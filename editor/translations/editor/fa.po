@@ -81,7 +81,7 @@ msgstr ""
 "X-Generator: Godot Persian source-validated localization\n"
 
 msgid "OK"
-msgstr "باشه"
+msgstr "تأیید"
 
 msgid "Failed"
 msgstr "ناموفق"
@@ -451,7 +451,7 @@ msgid "End"
 msgstr "پایان (End)"
 
 msgid "Cut"
-msgstr "بُرش (Cut)"
+msgstr "برش"
 
 msgid "Copy"
 msgstr "کپی"
@@ -466,7 +466,7 @@ msgid "Undo"
 msgstr "بازگردانی"
 
 msgid "Redo"
-msgstr "بازانجامیدن"
+msgstr "انجام دوباره"
 
 msgid "Completion Query"
 msgstr "تکمیل پرس و جو"
@@ -496,7 +496,7 @@ msgid "Backspace all to Left"
 msgstr "پس‌روبش همه به چپ"
 
 msgid "Delete"
-msgstr "زدایش"
+msgstr "حذف"
 
 msgid "Delete Word"
 msgstr "زدایش واژه"
@@ -580,16 +580,16 @@ msgid "Delete Nodes"
 msgstr "زدایش گره‌ها"
 
 msgid "Follow Input Port Connection"
-msgstr "دنبال کردن اتصال درگاه درونداد"
+msgstr "دنبال کردن اتصال درگاه ورودی"
 
 msgid "Follow Output Port Connection"
-msgstr "تعقیب اتصال درگاه خروجی"
+msgstr "دنبال کردن اتصال درگاه خروجی"
 
 msgid "Go Up One Level"
 msgstr "یک سطح بالا رفتن"
 
 msgid "Refresh"
-msgstr "نوگردانی"
+msgstr "تازه‌سازی"
 
 msgid "Show Hidden"
 msgstr "نمایش پنهان‌شده"
@@ -844,7 +844,7 @@ msgid "Blend"
 msgstr "درآمیختن"
 
 msgid "Open"
-msgstr "گشودن"
+msgstr "باز کردن"
 
 msgid "Index"
 msgstr "ایندکس"
@@ -1193,7 +1193,7 @@ msgid "Save"
 msgstr "ذخیره"
 
 msgid "Save As"
-msgstr "ذخیره در"
+msgstr "ذخیره با نام"
 
 msgid "Make Unique"
 msgstr "یکتا سازی"
@@ -3373,7 +3373,7 @@ msgid "This annotation may be changed or removed in future versions."
 msgstr "این پانویس شاید در نسخه‌های آینده برچیده یا دگرگون شود."
 
 msgid "Open in File Manager"
-msgstr "گشودن در مدیر پرونده"
+msgstr "باز کردن در مدیر پرونده"
 
 msgid "This property can only be set in the Inspector."
 msgstr "این ویژگی فقط در بازرس قابل تنظیم است."
@@ -3445,7 +3445,7 @@ msgid "This path does not exist."
 msgstr "این مسیر وجود ندارد."
 
 msgid "Search"
-msgstr "جستجو"
+msgstr "جست‌وجو"
 
 msgid "Search Documentation"
 msgstr "جستجوی مستندات"
@@ -3587,10 +3587,10 @@ msgid "Favorites"
 msgstr "دلخواه‌ها"
 
 msgid "View items as a grid of thumbnails."
-msgstr "دیدن موارد به‌عنوان یک توری از پیش‌نمایش‌ها."
+msgstr "نمایش موارد به‌صورت شبکه‌ای از تصاویر بندانگشتی."
 
 msgid "View items as a list."
-msgstr "مشاهده موارد به عنوان فهرست‌."
+msgstr "نمایش موارد به‌صورت فهرست."
 
 msgid "Status: Import of file failed. Please fix file and reimport manually."
 msgstr ""
@@ -3755,7 +3755,7 @@ msgid "Open Folder in Terminal"
 msgstr "گشودن پوشه در پایانه"
 
 msgid "New Folder..."
-msgstr "ساختن پوشه..."
+msgstr "پوشهٔ جدید..."
 
 msgid "Folder..."
 msgstr "پوشه..."
@@ -3788,16 +3788,16 @@ msgid "Sort Files"
 msgstr "چینش پرونده‌ها"
 
 msgid "Sort by Name (Ascending)"
-msgstr "چینش بر پایهٔ نام (از بالا به پایین)"
+msgstr "مرتب‌سازی بر اساس نام (صعودی)"
 
 msgid "Sort by Name (Descending)"
-msgstr "چینش بر پایهٔ نام (از پایین به بالا)"
+msgstr "مرتب‌سازی بر اساس نام (نزولی)"
 
 msgid "Sort by Type (Ascending)"
-msgstr "چینش بر پایهٔ گونه (از بالا به پایین)"
+msgstr "مرتب‌سازی بر اساس نوع (صعودی)"
 
 msgid "Sort by Type (Descending)"
-msgstr "چینش بر پایهٔ گونه (از پایین به بالا)"
+msgstr "مرتب‌سازی بر اساس نوع (نزولی)"
 
 msgid "Sort by Last Modified"
 msgstr "چینش بر پایهٔ زمان آخرین دگرگونی"
@@ -3812,7 +3812,7 @@ msgid "Open FileSystem Dock"
 msgstr "گشودن لنگرگاه سامانهٔ پرونده"
 
 msgid "Copy Path"
-msgstr "روگرفت مسیر"
+msgstr "کپی مسیر"
 
 msgid "Copy Absolute Path"
 msgstr "روگرفت مسیر مطلق"
@@ -6352,10 +6352,10 @@ msgid "Zoom Factor"
 msgstr "مقدار بزرگنمایی"
 
 msgid "Zoom In"
-msgstr "بزرگنمایی"
+msgstr "بزرگ‌نمایی"
 
 msgid "Zoom Out"
-msgstr "کوچکنمایی"
+msgstr "کوچک‌نمایی"
 
 msgid "Reset Zoom"
 msgstr "باز‌نشانی مقیاس"
@@ -6382,7 +6382,7 @@ msgid "The selected class can't be instantiated."
 msgstr "کلاس برگزیده نمی‌تواند نمونه‌سازی شود."
 
 msgid "Favorites:"
-msgstr "دلخواه‌ها:"
+msgstr "علاقه‌مندی‌ها:"
 
 msgid "Recent:"
 msgstr "اخیر:"
@@ -8734,7 +8734,7 @@ msgid "Clear Points"
 msgstr "پاک کردن نقطه‌ها"
 
 msgid "Please Confirm..."
-msgstr "لطفاً تأیید کنید…"
+msgstr "لطفاً تأیید کنید..."
 
 msgid "Remove all curve points?"
 msgstr "برچیدن همهٔ نقطه‌های کمانه؟"
@@ -10704,7 +10704,7 @@ msgid "Receiver Method"
 msgstr "روش گیرنده"
 
 msgid "Pick"
-msgstr "برداشتن"
+msgstr "انتخاب"
 
 msgid "Advanced"
 msgstr "پیشرفته"
@@ -11882,7 +11882,7 @@ msgid "Animation Frames:"
 msgstr "فریم‌های پویانمایی:"
 
 msgid "Load"
-msgstr "بارکنش"
+msgstr "بارگذاری"
 
 msgid "Delete Frame"
 msgstr "زدایش فریم"
@@ -11891,7 +11891,7 @@ msgid "Frame Duration:"
 msgstr "مدت زمان فریم:"
 
 msgid "Zoom Reset"
-msgstr "تنظیم مجدد بزرگنمایی"
+msgstr "بازنشانی بزرگ‌نمایی"
 
 msgid "Copy Frame(s)"
 msgstr "روگرفت فریم(ها)"
@@ -12147,7 +12147,7 @@ msgid "Bookmarks"
 msgstr "نشانک‌ها"
 
 msgid "Emoji & Symbols"
-msgstr "ایموجی و نمادها"
+msgstr "شکلک‌ها و نمادها"
 
 msgid "Open File in Inspector"
 msgstr "گشودن پرونده در بازرس"
@@ -24748,7 +24748,7 @@ msgstr "اجرای یک عبارت به‌عنوان رنگ."
 
 #: scene/gui/color_picker.cpp
 msgid "Load existing color palette."
-msgstr "بارگذاری رنگ‌وارهٔ موجود."
+msgstr "بارگذاری پالت رنگ موجود."
 
 #: scene/gui/label.cpp
 msgid ""

@@ -990,6 +990,7 @@ void EditorHelp::_update_doc() {
 	scroll_locked = true;
 
 	class_desc->clear();
+	class_desc->set_horizontal_alignment(is_layout_rtl() ? HORIZONTAL_ALIGNMENT_RIGHT : HORIZONTAL_ALIGNMENT_LEFT);
 	method_line.clear();
 	section_line.clear();
 	section_line.push_back(Pair<String, int>(TTR("Top"), 0));
@@ -2799,6 +2800,8 @@ static void _add_text_to_rt(const String &p_bbcode, RichTextLabel *p_rt, const C
 			p_rt->push_cell();
 			p_rt->set_cell_row_background_color(code_bg_color, Color(code_bg_color, 0.99));
 			p_rt->set_cell_padding(Rect2(10 * EDSCALE, 10 * EDSCALE, 10 * EDSCALE, 10 * EDSCALE));
+			// Examples retain their indentation and syntax direction in RTL help.
+			p_rt->push_paragraph(HORIZONTAL_ALIGNMENT_LEFT, Control::TEXT_DIRECTION_LTR);
 			p_rt->push_color(code_dark_color);
 
 			bool codeblock_printed = false;
@@ -2823,6 +2826,7 @@ static void _add_text_to_rt(const String &p_bbcode, RichTextLabel *p_rt, const C
 			}
 
 			p_rt->pop(); // color
+			p_rt->pop(); // paragraph
 			p_rt->pop(); // cell
 
 			// Copy codeblock button.

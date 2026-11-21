@@ -1,4 +1,4 @@
-name: ساخت و انتشار گودو فارسی
+name: ساخت و انتشار گودوت فارسی
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
       - editor/translations/**/fa.po
       - doc/translations/fa.po
       - editor/settings/editor_settings.cpp
+      - editor/doc/editor_help.cpp
       - editor/inspector/editor_properties.*
       - editor/inspector/editor_property_name_processor.*
       - editor/scene/rename_dialog.cpp
@@ -110,7 +111,7 @@ jobs:
           python-version: "3.12"
           architecture: x64
       - name: نصب ابزارهای ساخت
-        run: python -m pip install scons==4.11.1 zstandard==0.25.0
+        run: python -m pip install scons==4.11.1 zstandard==0.25.0 polib==1.2.0
       - name: بازیابی حافظهٔ نهان ساخت
         uses: ./.github/actions/godot-cache-restore
         with:
@@ -199,7 +200,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="persian-4.8-beta-${SOURCE_COMMIT:0:12}"
-          title="گودو فارسی ۴٫۸ بتا — ${SOURCE_COMMIT:0:12}"
+          title="گودوت فارسی ۴٫۸ بتا — ${SOURCE_COMMIT:0:12}"
           notes=misc/dist/persian/release-notes.fa.md
           assets=(dist/persian/*.zip dist/persian/*.sha256)
 
@@ -223,4 +224,4 @@ jobs:
           fi
 
           url="$(gh release view "$tag" --json url --jq .url)"
-          printf '## دریافت گودو فارسی\n\n[صفحهٔ انتشار](%s)\n\nسورس: `%s`\n' "$url" "$SOURCE_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          printf '## دریافت گودوت فارسی\n\n[صفحهٔ انتشار](%s)\n\nسورس: `%s`\n' "$url" "$SOURCE_COMMIT" >> "$GITHUB_STEP_SUMMARY"

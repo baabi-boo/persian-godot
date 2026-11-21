@@ -18,6 +18,7 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
+import polib
 from package_persian import ROOT, file_sha256
 
 PROBE = """@tool
@@ -48,22 +49,31 @@ func _verify() -> void:
 	if expected == "fa":
 		if base.tr("File") == "File":
 			failures.append("editor translation loading")
-		var catalogs := {
-			"godot.editor": {
-				"Baking finished.": "پخت به پایان رسید.",
-				"Copy": "کپی",
-			},
-			"godot.properties": {"Position": "موقعیت"},
-			"godot.documentation": {"Base class for audio streams.": "کلاس پایهٔ جریان‌های صوتی."},
-		}
+		var catalogs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://addons/persian_probe/catalogs.json"))
+		var checked := 0
+		var mismatches := 0
 		for domain_name in catalogs:
 			if not TranslationServer.has_domain(domain_name):
 				failures.append("missing translation domain: " + domain_name)
 				continue
 			var domain := TranslationServer.get_or_add_domain(domain_name)
-			for source in catalogs[domain_name]:
-				if domain.translate(source) != catalogs[domain_name][source]:
-					failures.append("compiled translation catalog: " + domain_name + ": " + source)
+			for item in catalogs[domain_name]:
+				var matches := true
+				if item.has("plural"):
+					for index in range(2):
+						if domain.translate_plural(item["source"], item["plural"], index + 1, item["context"]) != item["values"][index]:
+						matches = false
+				else:
+					matches = domain.translate(item["source"], item["context"]) == item["value"]
+				checked += 1
+				if not matches:
+					mismatches += 1
+					if mismatches <= 10:
+						failures.append("compiled translation catalog: " + domain_name + ": " + item["source"].left(100))
+		if mismatches == 0:
+			print("PERSIAN_COMPILED_CATALOGS_OK:", checked)
+		else:
+			failures.append("catalog mismatches: " + str(mismatches))
 		for character in "فارسی":
 			if not font.has_char(character.unicode_at(0)):
 				failures.append("Persian font coverage")
@@ -94,6 +104,37 @@ def run(binary, *arguments, cwd=None, timeout=120):
     return result.stdout
 
 
+def catalog_expectations():
+    """Compare every active PO entry with the actual compiled native domains."""
+    catalogs = {
+        "godot.editor": ["editor/translations/editor/fa.po", "editor/translations/extractable/fa.po"],
+        "godot.properties": ["editor/translations/properties/fa.po"],
+        "godot.documentation": ["doc/translations/fa.po"],
+    }
+    result = {}
+    for domain, paths in catalogs.items():
+        messages = {}
+        for path in paths:
+            for entry in polib.pofile(ROOT / path):
+                if entry.obsolete:
+                    continue
+                if "fuzzy" in entry.flags or not entry.translated():
+                    raise ValueError(f"Cannot check incomplete catalog entry in {path}: {entry.msgid[:100]}")
+                message = {"source": entry.msgid, "context": entry.msgctxt or ""}
+                if entry.msgid_plural:
+                    message.update(plural=entry.msgid_plural, values=[entry.msgstr_plural[index] for index in range(2)])
+                else:
+                    message["value"] = entry.msgstr
+                key = (entry.msgctxt or "", entry.msgid)
+                if key in messages and messages[key] != message:
+                    raise ValueError(f"Conflicting messages in {domain}: {entry.msgid[:100]}")
+                messages[key] = message
+        if not messages:
+            raise ValueError(f"No expected translations for {domain}")
+        result[domain] = list(messages.values())
+    return result
+
+
 def require_test_count(output, minimum=7):
     summary = re.search(r"test cases:\s*(\d+)\s*\|\s*(\d+)\s+passed\s*\|\s*(\d+)\s+failed", output)
     if not summary:
@@ -110,9 +151,7 @@ def check_regressions(binary):
     # Keep those temporary files out of the source tree checked by the packager.
     with tempfile.TemporaryDirectory(prefix="godot-persian-tests-") as temp:
         shutil.copytree(ROOT / "tests/data", Path(temp) / "tests/data")
-        output = run(
-            binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors", cwd=temp
-        )
+        output = run(binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors", cwd=temp)
     require_test_count(output)
 
 
@@ -200,6 +239,7 @@ def check_package(archive_path):
         )
         probe = plugin / "probe.gd"
         probe.write_text(PROBE, encoding="utf-8")
+        (plugin / "catalogs.json").write_text(json.dumps(catalog_expectations(), ensure_ascii=False), encoding="utf-8")
 
         def runtime_probe(locale):
             output = run(
