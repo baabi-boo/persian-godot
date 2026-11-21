@@ -1,76 +1,122 @@
-# Godot Engine
+<div dir="rtl" lang="fa">
+
+# موتور گودو — نسخهٔ فارسی
 
 <p align="center">
   <a href="https://godotengine.org">
-    <img src="misc/logo/logo_outlined.svg" width="400" alt="Godot Engine logo">
+    <img src="misc/logo/logo_outlined.svg" width="400" alt="نشان موتور گودو">
   </a>
 </p>
 
-## 2D and 3D cross-platform game engine
+## دربارهٔ این نسخه
 
-**[Godot Engine](https://godotengine.org) is a feature-packed, cross-platform
-game engine to create 2D and 3D games from a unified interface.** It provides a
-comprehensive set of [common tools](https://godotengine.org/features), so that
-users can focus on making games without having to reinvent the wheel. Games can
-be exported with one click to a number of platforms, including the major desktop
-platforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as
-Web-based platforms and [consoles](https://godotengine.org/consoles).
+این مخزن، شاخهٔ فارسی موتور گودو بر پایهٔ **گودو ۴٫۸ بتا** است. هدف این شاخه،
+ارائهٔ ویرایشگری با زبان پیش‌فرض فارسی، چیدمان راست‌به‌چپ، نام‌های فارسی ویژگی‌ها
+و نمایش درست حروف فارسی است. تکمیل ترجمه‌ها و اعتبارسنجی ساخت در حال انجام است؛
+وضعیت هر بسته و دامنهٔ ترجمهٔ آن در توضیحات انتشار همان بسته اعلام می‌شود.
 
-## Free, open source and community-driven
+این نسخه، انتشار رسمی یا پایدار پروژهٔ اصلی گودو نیست. نام کلاس‌ها، توابع،
+شناسه‌های برنامه‌نویسی و قالب فایل‌های پروژه حفظ می‌شوند تا کدها، افزونه‌ها و
+پروژه‌های گودو همچنان سازگار بمانند.
 
-Godot is completely free and open source under the very permissive [MIT license](https://godotengine.org/license).
-No strings attached, no royalties, nothing. The users' games are theirs, down
-to the last line of engine code. Godot's development is fully independent and
-community-driven, empowering users to help shape their engine to match their
-expectations. It is supported by the [Godot Foundation](https://godot.foundation/)
-not-for-profit.
+## موتور چندسکویی برای بازی‌های دوبعدی و سه‌بعدی
 
-Before being open sourced in [February 2014](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac),
-Godot had been developed by [Juan Linietsky](https://github.com/reduz) and
-[Ariel Manzur](https://github.com/punto-) for several years as an in-house
-engine, used to publish several work-for-hire titles.
+**[موتور گودو](https://godotengine.org)، موتوری چندسکویی و پرامکانات برای ساخت
+بازی‌های دوبعدی و سه‌بعدی در یک محیط یکپارچه است.** این موتور مجموعه‌ای جامع از
+[ابزارهای پرکاربرد](https://godotengine.org/features) را در اختیار شما می‌گذارد
+تا به‌جای ساخت دوبارهٔ ابزارهای پایه، روی ساخت بازی تمرکز کنید. از بازی‌ها می‌توان
+با یک کلیک برای سکوهای گوناگون خروجی گرفت؛ از جمله سکوهای اصلی رایانهٔ شخصی
+یعنی لینوکس، مک‌اواس و ویندوز، سکوهای همراه مانند اندروید و آی‌اواس، وب و
+[کنسول‌ها](https://godotengine.org/consoles).
 
-![Screenshot of a 3D scene in the Godot Engine editor](https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg)
+## رایگان، متن‌باز و با مشارکت جامعهٔ کاربران
 
-## Getting the engine
+گودو کاملاً رایگان و متن‌باز است و با [مجوز آسان‌گیر MIT](https://godotengine.org/license)
+منتشر می‌شود. استفاده از آن حق امتیاز یا سهمی از درآمد بازی شما ندارد. بازی‌هایی
+که می‌سازید متعلق به خود شما هستند و حتی کد موتور نیز طبق این مجوز در اختیارتان
+قرار دارد. توسعهٔ گودو مستقل و متکی بر مشارکت جامعهٔ کاربران است؛ کاربران می‌توانند
+در شکل‌دادن به موتور و نزدیک‌کردن آن به نیازهای خود نقش داشته باشند.
+[بنیاد غیرانتفاعی گودو](https://godot.foundation/) از این پروژه پشتیبانی می‌کند.
 
-### Binary downloads
+پیش از متن‌بازشدن گودو در
+[فوریهٔ ۲۰۱۴](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac)،
+[خوان لینیتسکی](https://github.com/reduz) و [آریل مانزور](https://github.com/punto-)
+چندین سال آن را به‌عنوان موتور داخلی خود توسعه داده بودند و با آن چند بازی سفارشی
+منتشر کرده بودند.
 
-Official binaries for the Godot editor and the export templates can be found
-[on the Godot website](https://godotengine.org/download).
+![نمونه‌ای از یک صحنهٔ سه‌بعدی در ویرایشگر اصلی گودو](https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg)
 
-### Compiling from source
+## دریافت موتور
 
-[See the official docs](https://docs.godotengine.org/en/latest/engine_details/development/compiling)
-for compilation instructions for every supported platform.
+### دریافت نسخهٔ فارسی
 
-## Community and contributing
+بسته‌های منتشرشدهٔ این شاخه، در صورت آماده‌بودن، همراه با توضیحات نسخه و فایل‌های
+قابل دریافت در [صفحهٔ انتشارهای نسخهٔ فارسی](https://github.com/baabi-boo/godot/releases)
+قرار می‌گیرند. فایل اجرایی متناسب با سیستم‌عامل خود را از همان انتشار انتخاب کنید.
+اگر انتشار یا فایل پیوستی وجود ندارد، هنوز بستهٔ قابل دریافت منتشر نشده است.
 
-Godot is not only an engine but an ever-growing community of users and engine
-developers. The main community channels are listed [on the homepage](https://godotengine.org/community).
+| سیستم‌عامل | نام بسته در انتشار فارسی |
+| --- | --- |
+| لینوکس، پردازندهٔ ۶۴ بیتی x86 | `godot-persian-4.8-beta-linux-x86_64.zip` |
+| ویندوز، پردازندهٔ ۶۴ بیتی x86 | `godot-persian-4.8-beta-windows-x86_64.zip` |
 
-The best way to get in touch with the core engine developers is to join the
-[Godot Contributors Chat](https://chat.godotengine.org).
+برای راهنمای اجرای بستهٔ قابل‌حمل،
+[راهنمای فارسی راه‌اندازی](misc/dist/persian/README.fa.md) را بخوانید. این بسته‌ها
+با پروندهٔ `_sc_`، تنظیمات خود را در پوشهٔ `editor_data` کنار برنامه نگه می‌دارند.
+زبان فارسی هنگام نخستین اجرا انتخاب می‌شود و تغییرات بعدی زبان از تنظیمات
+ویرایشگر قابل انجام و ذخیره‌سازی است.
 
-To get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).
-This document also includes guidelines for reporting bugs.
+### دریافت نسخهٔ رسمی گودو
 
-## Documentation and demos
+فایل‌های اجرایی رسمی ویرایشگر گودو و قالب‌های خروجی‌گیری در
+[وب‌سایت گودو](https://godotengine.org/download) قرار دارند. این فایل‌ها نسخهٔ اصلی
+گودو هستند و تغییرات اختصاصی این شاخهٔ فارسی را در بر ندارند.
 
-The official documentation is hosted on [Read the Docs](https://docs.godotengine.org).
-It is maintained by the Godot community in its own [GitHub repository](https://github.com/godotengine/godot-docs).
+برای خروجی‌گرفتن از بازی‌ها، باید قالب‌های خروجی‌گیری سازگار با نسخه و ساخت
+ویرایشگر خود را نصب کنید. بستهٔ ویرایشگر به‌تنهایی جایگزین این قالب‌ها نیست؛
+جزئیات قالب‌های همراه هر انتشار را در توضیحات همان انتشار بررسی کنید.
 
-The [class reference](https://docs.godotengine.org/en/latest/classes/)
-is also accessible from the Godot editor.
+### ساخت از کد منبع
 
-We also maintain official demos in their own [GitHub repository](https://github.com/godotengine/godot-demo-projects)
-as well as the [Asset Store](https://store.godotengine.org/).
+برای دستورالعمل ساخت موتور در هر یک از سکوهای پشتیبانی‌شده،
+[مستندات رسمی ساخت](https://docs.godotengine.org/en/latest/engine_details/development/compiling)
+را ببینید. برای ساخت این نسخهٔ فارسی، از کد منبع همین مخزن استفاده کنید و پشتیبانی
+متن پیشرفته را فعال نگه دارید؛ نمایش پیوستهٔ حروف فارسی و پردازش متن راست‌به‌چپ
+به آن نیاز دارد.
 
-There are also a number of other
-[learning resources](https://docs.godotengine.org/en/latest/community/tutorials.html)
-provided by the community, such as text and video tutorials, demos, etc.
-Consult the [community channels](https://godotengine.org/community)
-for more information.
+## جامعهٔ کاربران و مشارکت در توسعه
 
-[![Code Triagers Badge](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)
-[![Translate on Weblate](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
+گودو علاوه بر یک موتور بازی‌سازی، جامعه‌ای رو‌به‌رشد از کاربران و توسعه‌دهندگان
+موتور است. راه‌های اصلی ارتباط با این جامعه در
+[صفحهٔ جامعهٔ گودو](https://godotengine.org/community) معرفی شده‌اند.
+
+بهترین راه ارتباط با توسعه‌دهندگان هستهٔ موتور، پیوستن به
+[گفت‌وگوی مشارکت‌کنندگان گودو](https://chat.godotengine.org) است.
+
+برای آغاز مشارکت در پروژه، [راهنمای مشارکت](CONTRIBUTING.md) را بخوانید.
+این راهنما روش گزارش خطاها را نیز توضیح می‌دهد.
+
+## مستندات و نمونه‌پروژه‌ها
+
+مستندات رسمی در [سامانهٔ Read the Docs](https://docs.godotengine.org)
+میزبانی می‌شوند و جامعهٔ گودو آن‌ها را در
+[مخزن جداگانهٔ مستندات در گیت‌هاب](https://github.com/godotengine/godot-docs)
+نگهداری می‌کند.
+
+[مرجع کلاس‌ها](https://docs.godotengine.org/en/latest/classes/)
+از داخل ویرایشگر گودو نیز در دسترس است. وب‌سایت‌های بیرونی و محتوای افزونه‌های
+دیگران، زبان و روند ترجمهٔ مستقل خود را دارند.
+
+نمونه‌پروژه‌های رسمی در
+[مخزن جداگانهٔ نمونه‌های گودو](https://github.com/godotengine/godot-demo-projects)
+و همچنین در [فروشگاه دارایی‌ها](https://store.godotengine.org/) ارائه می‌شوند.
+
+جامعهٔ کاربران، [منابع آموزشی](https://docs.godotengine.org/en/latest/community/tutorials.html)
+دیگری نیز تهیه می‌کند؛ از جمله آموزش‌های نوشتاری و ویدیویی، نمونه‌پروژه‌ها و
+موارد دیگر. برای اطلاعات بیشتر،
+[راه‌های ارتباط با جامعهٔ گودو](https://godotengine.org/community) را ببینید.
+
+[![نشان مشارکت در بررسی گزارش‌ها](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)
+[![مشارکت در ترجمه با وب‌لیت](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
+
+</div>

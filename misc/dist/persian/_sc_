@@ -1,0 +1,7 @@
+; تنظیمات آغازین نسخهٔ قابل‌حمل فارسی؛ انتخاب‌های بعدی کاربر حفظ می‌شوند.
+[presets]
+interface/editor/localization/editor_language = "fa"
+interface/editor/localization/localize_settings = true
+interface/editor/localization/ui_layout_direction = 0
+interface/inspector/default_property_name_style = 2
+interface/editor/appearance/use_native_file_dialogs = false

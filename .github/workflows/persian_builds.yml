@@ -1,0 +1,175 @@
+name: ساخت و انتشار گودو فارسی
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/persian_builds.yml
+      - editor/translations/**/fa.po
+      - doc/translations/fa.po
+      - editor/settings/editor_settings.cpp
+      - misc/dist/persian/**
+      - misc/scripts/package_persian.py
+      - misc/scripts/validate_persian_localization.py
+      - misc/scripts/persian_l10n/**
+      - version.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: persian-release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf8
+  BUILD_NAME: persian
+  SCONS_CACHE_MSVC_CONFIG: true
+
+jobs:
+  validate:
+    name: بررسی ترجمه‌ها
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install polib==1.2.0
+      - run: python misc/scripts/validate_persian_localization.py --require-docs
+
+  build:
+    name: ساخت ${{ matrix.platform }}
+    needs: validate
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            scons-platform: linuxbsd
+            runner: ubuntu-24.04
+            binary: bin/godot.linuxbsd.editor.x86_64.persian
+            flags: wayland=yes
+          - platform: windows
+            scons-platform: windows
+            runner: windows-latest
+            binary: bin/godot.windows.editor.x86_64.persian.console.exe
+            flags: windows_subsystem=gui d3d12=yes angle=yes
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: نصب ابزارهای ساخت
+        run: python -m pip install scons==4.11.1 zstandard==0.25.0
+      - name: نصب وابستگی‌های لینوکس
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libwayland-bin
+      # Release builds require these dependencies. A failed download must not
+      # silently publish an editor with missing accessibility/rendering support.
+      - name: نصب پشتیبانی دسترس‌پذیری
+        run: python misc/scripts/install_accesskit.py
+      - name: نصب وابستگی‌های گرافیکی ویندوز
+        if: matrix.platform == 'windows'
+        run: |
+          python misc/scripts/install_d3d12_sdk_windows.py
+          python misc/scripts/install_angle.py
+      - name: ساخت ویرایشگر
+        run: >-
+          python -m SCons
+          platform=${{ matrix.scons-platform }} target=editor arch=x86_64
+          production=yes lto=none debug_symbols=no
+          module_text_server_adv_enabled=yes accesskit=yes
+          extra_suffix=persian ${{ matrix.flags }}
+          -j2
+      - name: بررسی اجرای ویرایشگر
+        env:
+          GODOT_BINARY: ${{ matrix.binary }}
+        run: |
+          "$GODOT_BINARY" --version
+          "$GODOT_BINARY" --headless --project-manager --language fa --quit
+      - name: بسته‌بندی نسخهٔ قابل‌حمل
+        run: >-
+          python misc/scripts/package_persian.py
+          --platform ${{ matrix.platform }}
+          --output-dir dist/persian
+          --require-clean
+      - name: بارگذاری بستهٔ ساخته‌شده
+        uses: actions/upload-artifact@v7
+        with:
+          name: persian-${{ matrix.platform }}-x86_64
+          path: dist/persian/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  release:
+    name: انتشار نسخهٔ قابل دریافت
+    needs: [validate, build]
+    if: github.repository == 'baabi-boo/godot' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: persian-*-x86_64
+          merge-multiple: true
+          path: dist/persian
+      - name: بررسی بسته‌ها و جمع‌های کنترلی
+        working-directory: dist/persian
+        run: |
+          test -f godot-persian-4.8-beta-linux-x86_64.zip
+          test -f godot-persian-4.8-beta-windows-x86_64.zip
+          sha256sum --check --strict *.sha256
+      - name: انتشار پیش‌نسخه با شناسهٔ ثابت سورس
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tag="persian-4.8-beta-${SOURCE_COMMIT:0:12}"
+          title="گودو فارسی ۴٫۸ بتا — ${SOURCE_COMMIT:0:12}"
+          notes=misc/dist/persian/release-notes.fa.md
+          assets=(dist/persian/*.zip dist/persian/*.sha256)
+
+          if gh release view "$tag" --json isDraft,targetCommitish > release-state.json 2>/dev/null; then
+            test "$(jq -r .targetCommitish release-state.json)" = "$SOURCE_COMMIT"
+            if test "$(jq -r .isDraft release-state.json)" = false; then
+              # Published releases are immutable: a rerun never replaces assets.
+              gh release view "$tag" --json assets --jq '.assets[].name' > release-assets.txt
+              for asset in "${assets[@]}"; do
+                grep -Fx -- "$(basename "$asset")" release-assets.txt > /dev/null
+              done
+            else
+              gh release upload "$tag" "${assets[@]}" --clobber
+              gh release edit "$tag" --title "$title" --notes-file "$notes" --prerelease --draft=false
+            fi
+          else
+            # Keep any incomplete upload private until every required asset exists.
+            gh release create "$tag" "${assets[@]}" --target "$SOURCE_COMMIT" \
+              --title "$title" --notes-file "$notes" --prerelease --draft
+            gh release edit "$tag" --draft=false
+          fi
+
+          url="$(gh release view "$tag" --json url --jq .url)"
+          printf '## دریافت گودو فارسی\n\n[صفحهٔ انتشار](%s)\n\nسورس: `%s`\n' "$url" "$SOURCE_COMMIT" >> "$GITHUB_STEP_SUMMARY"
