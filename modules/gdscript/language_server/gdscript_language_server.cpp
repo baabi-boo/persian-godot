@@ -94,10 +94,10 @@ void GDScriptLanguageServer::start() {
 	poll_limit_usec = (int)_EDITOR_GET("network/language_server/poll_limit_usec");
 	const Error status = GDScriptLanguageProtocol::get_singleton()->start(port, IPAddress(host));
 	if (status != OK) {
-		EditorNode::get_log()->add_message("--- Failed to start GDScript language server on port " + itos(port) + ": " + error_names[status] + " ---", EditorLog::MSG_TYPE_EDITOR);
+		EditorNode::get_log()->add_message(vformat(TTR("--- Failed to start GDScript language server on port %d: %s ---"), port, TTR(error_names[status])), EditorLog::MSG_TYPE_EDITOR);
 		return;
 	}
-	EditorNode::get_log()->add_message("--- GDScript language server started on port " + itos(port) + " ---", EditorLog::MSG_TYPE_EDITOR);
+	EditorNode::get_log()->add_message(vformat(TTR("--- GDScript language server started on port %d ---"), port), EditorLog::MSG_TYPE_EDITOR);
 	if (use_thread) {
 		thread_running = true;
 		thread.start(GDScriptLanguageServer::thread_main, this);
@@ -114,7 +114,7 @@ void GDScriptLanguageServer::stop() {
 	}
 	GDScriptLanguageProtocol::get_singleton()->stop();
 	started = false;
-	EditorNode::get_log()->add_message("--- GDScript language server stopped ---", EditorLog::MSG_TYPE_EDITOR);
+	EditorNode::get_log()->add_message(TTR("--- GDScript language server stopped ---"), EditorLog::MSG_TYPE_EDITOR);
 }
 
 void register_lsp_types() {

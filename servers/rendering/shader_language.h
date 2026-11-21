@@ -1119,7 +1119,7 @@ private:
 	}
 
 	void _set_parsing_error() {
-		_set_error("Parser bug.");
+		_set_error(RTR("Parser bug."));
 	}
 
 	static const char *token_names[TK_MAX];

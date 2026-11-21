@@ -62,7 +62,7 @@ func _verify() -> void:
 				if item.has("plural"):
 					for index in range(2):
 						if domain.translate_plural(item["source"], item["plural"], index + 1, item["context"]) != item["values"][index]:
-						matches = false
+							matches = false
 				else:
 					matches = domain.translate(item["source"], item["context"]) == item["value"]
 				checked += 1
@@ -135,7 +135,7 @@ def catalog_expectations():
     return result
 
 
-def require_test_count(output, minimum=7):
+def require_test_count(output, minimum=8):
     summary = re.search(r"test cases:\s*(\d+)\s*\|\s*(\d+)\s+passed\s*\|\s*(\d+)\s+failed", output)
     if not summary:
         raise ValueError("No doctest test-case summary was emitted")
@@ -152,7 +152,9 @@ def check_regressions(binary):
     with tempfile.TemporaryDirectory(prefix="godot-persian-tests-") as temp:
         shutil.copytree(ROOT / "tests/data", Path(temp) / "tests/data")
         output = run(binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors", cwd=temp)
-    require_test_count(output)
+        require_test_count(output, minimum=8)
+        output = run(binary, "--headless", "--test", "--test-case=*GDScriptLocalization*", "--no-colors", cwd=temp)
+        require_test_count(output, minimum=11)
 
 
 def unpack(archive_path, destination):
@@ -241,6 +243,20 @@ def check_package(archive_path):
         probe.write_text(PROBE, encoding="utf-8")
         (plugin / "catalogs.json").write_text(json.dumps(catalog_expectations(), ensure_ascii=False), encoding="utf-8")
 
+        # An editor plugin that fails to parse never reaches its quit call.
+        # Ask the actual packaged engine to parse it before starting the editor.
+        run(
+            binary,
+            "--headless",
+            "--path",
+            str(project),
+            "--script",
+            str(probe),
+            "--check-only",
+            cwd=workspace,
+            timeout=30,
+        )
+
         def runtime_probe(locale):
             output = run(
                 binary,
@@ -248,6 +264,10 @@ def check_package(archive_path):
                 "--editor",
                 "--path",
                 str(project),
+                "--max-fps",
+                "60",
+                "--quit-after",
+                "6000",
                 "--",
                 locale,
                 cwd=workspace,
@@ -283,8 +303,11 @@ def main():
         if args.archive:
             check_package(args.archive.resolve())
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
-        if isinstance(error, subprocess.CalledProcessError) and error.stdout:
-            print(error.stdout, file=sys.stderr)
+        if isinstance(error, (subprocess.CalledProcessError, subprocess.TimeoutExpired)) and error.stdout:
+            output = error.stdout
+            if isinstance(output, bytes):
+                output = output.decode("utf-8", errors="replace")
+            print(output, file=sys.stderr)
         print(f"Persian package smoke failed: {error}", file=sys.stderr)
         return 1
     return 0

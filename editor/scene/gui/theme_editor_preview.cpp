@@ -401,7 +401,7 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	le->set_text(TTR("Single-line Text"));
 	second_vb->add_child(le);
 	le = memnew(LineEdit);
-	le->set_text(TTRC("Disabled LineEdit"));
+	le->set_text(TTR("Disabled LineEdit"));
 	le->set_editable(false);
 	second_vb->add_child(le);
 	TextEdit *te = memnew(TextEdit);
@@ -460,7 +460,7 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	TreeItem *item = test_tree->create_item();
 	item->set_text(0, TTRC("Tree"));
 	item = test_tree->create_item(test_tree->get_root());
-	item->set_text(0, "Item");
+	item->set_text(0, TTRC("Item"));
 	item = test_tree->create_item(test_tree->get_root());
 	item->set_editable(0, true);
 	item->set_text(0, TTRC("Editable Item"));
@@ -469,7 +469,7 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	item = test_tree->create_item(sub_tree);
 	item->set_cell_mode(0, TreeItem::CELL_MODE_CHECK);
 	item->set_editable(0, true);
-	item->set_text(0, "Check Item");
+	item->set_text(0, TTRC("Check Item"));
 	item = test_tree->create_item(sub_tree);
 	item->set_cell_mode(0, TreeItem::CELL_MODE_RANGE);
 	item->set_editable(0, true);

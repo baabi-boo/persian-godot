@@ -12,7 +12,7 @@
 	<string name="menu_manipulate_from_editors_label">دست‌کاری از ویرایشگرها</string>
 	<string name="menu_embed_game_on_play_label">اجرای بازی به‌صورت توکار</string>
 	<string name="menu_camera_label">گزینه‌های دوربین</string>
-	<string name="menu_camera_override_label">بازنویسی دوربین</string>
+	<string name="menu_camera_override_label">جایگزینی دوربین</string>
 	<string name="embedded_game_not_running_message">برای آغاز بازی، دکمهٔ اجرا را بزنید.</string>
 	<string name="running_game_not_embedded_message">بازی به‌صورت جداگانه در حال اجراست.</string>
 	<string name="menu_keep_embed_game_on_top_label">نگه‌داشتن در بالا با حالت تصویر در تصویر</string>
@@ -23,5 +23,5 @@
 	<string name="lock_aspect_ratio_btn_text">قفل نسبت تصویر (%1$d × %2$d)</string>
 	<string name="don_t_select_locked_nodes">گره‌های قفل‌شده انتخاب نشوند</string>
 	<string name="select_group_over_children">انتخاب گروه به‌جای فرزندان</string>
-	<string name="show_selection_visibility">نمایش وضعیت پدیداری انتخاب</string>
+	<string name="show_selection_visibility">نمایش نشانه‌های انتخاب</string>
 </resources>

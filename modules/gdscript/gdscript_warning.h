@@ -170,7 +170,7 @@ public:
 	Vector<String> symbols;
 
 	String get_name() const;
-	String get_message() const;
+	String get_message(bool p_localize = false) const;
 	static int get_default_value(Code p_code);
 	static PropertyInfo get_property_info(Code p_code);
 	static String get_name_from_code(Code p_code);

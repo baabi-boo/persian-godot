@@ -82,10 +82,10 @@ void DebugAdapterServer::start() {
 	remote_port = (DebugAdapterServer::port_override > -1) ? DebugAdapterServer::port_override : (int)_EDITOR_GET("network/debug_adapter/remote_port");
 	const Error status = protocol.start(remote_port, IPAddress("127.0.0.1"));
 	if (status != OK) {
-		EditorNode::get_log()->add_message("--- Failed to start Debug adapter server on port " + itos(remote_port) + ": " + error_names[status] + " ---", EditorLog::MSG_TYPE_EDITOR);
+		EditorNode::get_log()->add_message(vformat(TTR("--- Failed to start Debug adapter server on port %d: %s ---"), remote_port, TTR(error_names[status])), EditorLog::MSG_TYPE_EDITOR);
 		return;
 	}
-	EditorNode::get_log()->add_message("--- Debug adapter server started on port " + itos(remote_port) + " ---", EditorLog::MSG_TYPE_EDITOR);
+	EditorNode::get_log()->add_message(vformat(TTR("--- Debug adapter server started on port %d ---"), remote_port), EditorLog::MSG_TYPE_EDITOR);
 	set_process_internal(true);
 	started = true;
 }
@@ -93,5 +93,5 @@ void DebugAdapterServer::start() {
 void DebugAdapterServer::stop() {
 	protocol.stop();
 	started = false;
-	EditorNode::get_log()->add_message("--- Debug adapter server stopped ---", EditorLog::MSG_TYPE_EDITOR);
+	EditorNode::get_log()->add_message(TTR("--- Debug adapter server stopped ---"), EditorLog::MSG_TYPE_EDITOR);
 }

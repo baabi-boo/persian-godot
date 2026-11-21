@@ -341,7 +341,7 @@ Error EditorExportPlatform::_load_patches(const Ref<EditorExportPreset> &p_prese
 				Error err = _extract_android_assets(path, pck_path, temp_dir);
 				if (err != OK) {
 					_unload_patches();
-					add_message(EXPORT_MESSAGE_ERROR, TTR("Patch Creation"), vformat(TTR("Could not extract assets from Android bundle \"%s\", due to error \"%s\"."), path, error_names[err]));
+					add_message(EXPORT_MESSAGE_ERROR, TTR("Patch Creation"), vformat(TTR("Could not extract assets from Android bundle \"%s\", due to error \"%s\"."), path, TTR(error_names[err])));
 					return err;
 				}
 

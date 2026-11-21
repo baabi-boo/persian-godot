@@ -546,7 +546,7 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 					bool _ended = false;
 					char32_t c = GETCHAR(0);
 					if (c == 0) {
-						return _make_token(TK_ERROR, "EOF reached before string termination.");
+						return _make_token(TK_ERROR, RTR("EOF reached before string termination."));
 					}
 					switch (c) {
 						case '"': {
@@ -566,13 +566,13 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 							break;
 						}
 						case '\n': {
-							return _make_token(TK_ERROR, "Unexpected end of string.");
+							return _make_token(TK_ERROR, RTR("Unexpected end of string."));
 						}
 						default: {
 							if (!_previous_backslash) {
 								_content += c;
 							} else {
-								return _make_token(TK_ERROR, "Only \\\" and \\\\ escape characters supported.");
+								return _make_token(TK_ERROR, RTR("Only \\\" and \\\\ escape characters supported."));
 							}
 							break;
 						}
@@ -713,7 +713,7 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 						include_markers_handled.insert(marker);
 
 						if (include_positions.size() == 1) {
-							return _make_token(TK_ERROR, "Invalid include exit hint @@< without matching enter hint.");
+							return _make_token(TK_ERROR, RTR("Invalid include exit hint @@< without matching enter hint."));
 						}
 						include_positions.resize(include_positions.size() - 1); // Pop back.
 					}
@@ -721,7 +721,7 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 					tk_line = include_positions[include_positions.size() - 1].line - 1; // Restore line.
 
 				} else {
-					return _make_token(TK_ERROR, "Invalid include enter/exit hint token (@@> and @@<)");
+					return _make_token(TK_ERROR, RTR("Invalid include enter/exit hint token (@@> and @@<)"));
 				}
 			} break;
 			default: {
@@ -816,15 +816,15 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 
 						if (error) {
 							if (hexa_found) {
-								return _make_token(TK_ERROR, "Invalid (hexadecimal) numeric constant");
+								return _make_token(TK_ERROR, RTR("Invalid (hexadecimal) numeric constant"));
 							}
 							if (period_found || exponent_found || float_suffix_found) {
-								return _make_token(TK_ERROR, "Invalid (float) numeric constant");
+								return _make_token(TK_ERROR, RTR("Invalid (float) numeric constant"));
 							}
 							if (uint_suffix_found) {
-								return _make_token(TK_ERROR, "Invalid (unsigned integer) numeric constant");
+								return _make_token(TK_ERROR, RTR("Invalid (unsigned integer) numeric constant"));
 							}
-							return _make_token(TK_ERROR, "Invalid (integer) numeric constant");
+							return _make_token(TK_ERROR, RTR("Invalid (integer) numeric constant"));
 						}
 						str += symbol;
 						i++;
@@ -841,28 +841,28 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 							char_idx += 1;
 						}
 						if (str.size() > 11 || !str.is_valid_hex_number(true)) { // > 0xFFFFFFFF
-							return _make_token(TK_ERROR, "Invalid (hexadecimal) numeric constant");
+							return _make_token(TK_ERROR, RTR("Invalid (hexadecimal) numeric constant"));
 						}
 					} else if (period_found || exponent_found || float_suffix_found) { // Float
 						if (exponent_found && (!digit_after_exp || (!is_digit(last_char) && last_char != 'f'))) { // Checks for eg: "2E", "2E-", "2E+" and 0ef, 0e+f, 0.0ef, 0.0e-f (exponent without digit after it).
-							return _make_token(TK_ERROR, "Invalid (float) numeric constant");
+							return _make_token(TK_ERROR, RTR("Invalid (float) numeric constant"));
 						}
 						if (period_found) {
 							if (float_suffix_found) {
 								//checks for eg "1.f" or "1.99f" notations
 								if (last_char != 'f') {
-									return _make_token(TK_ERROR, "Invalid (float) numeric constant");
+									return _make_token(TK_ERROR, RTR("Invalid (float) numeric constant"));
 								}
 							} else {
 								//checks for eg. "1." or "1.99" notations
 								if (last_char != '.' && !is_digit(last_char)) {
-									return _make_token(TK_ERROR, "Invalid (float) numeric constant");
+									return _make_token(TK_ERROR, RTR("Invalid (float) numeric constant"));
 								}
 							}
 						} else if (float_suffix_found) {
 							// if no period found the float suffix must be the last character, like in "2f" for "2.0"
 							if (last_char != 'f') {
-								return _make_token(TK_ERROR, "Invalid (float) numeric constant");
+								return _make_token(TK_ERROR, RTR("Invalid (float) numeric constant"));
 							}
 						}
 
@@ -874,7 +874,7 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 						}
 
 						if (!str.is_valid_float()) {
-							return _make_token(TK_ERROR, "Invalid (float) numeric constant");
+							return _make_token(TK_ERROR, RTR("Invalid (float) numeric constant"));
 						}
 					} else { // Integer
 						if (uint_suffix_found) {
@@ -885,9 +885,9 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 						}
 						if (!str.is_valid_int()) {
 							if (uint_suffix_found) {
-								return _make_token(TK_ERROR, "Invalid (unsigned integer) numeric constant");
+								return _make_token(TK_ERROR, RTR("Invalid (unsigned integer) numeric constant"));
 							} else {
-								return _make_token(TK_ERROR, "Invalid (integer) numeric constant");
+								return _make_token(TK_ERROR, RTR("Invalid (integer) numeric constant"));
 							}
 						}
 					}
@@ -944,9 +944,9 @@ ShaderLanguage::Token ShaderLanguage::_get_token() {
 				}
 
 				if (GETCHAR(0) > 32) {
-					return _make_token(TK_ERROR, "Tokenizer: Unknown character #" + itos(GETCHAR(0)) + ": '" + String::chr(GETCHAR(0)) + "'");
+					return _make_token(TK_ERROR, vformat(RTR("Tokenizer: Unknown character #%d: '%s'"), int64_t(GETCHAR(0)), String::chr(GETCHAR(0))));
 				} else {
-					return _make_token(TK_ERROR, "Tokenizer: Unknown character #" + itos(GETCHAR(0)));
+					return _make_token(TK_ERROR, vformat(RTR("Tokenizer: Unknown character #%d"), int64_t(GETCHAR(0))));
 				}
 
 			} break;
@@ -4121,7 +4121,7 @@ bool ShaderLanguage::_validate_function_call(BlockNode *p_block, const FunctionI
 		String err_str;
 		if (overload_errors.size() == 1) {
 			const OverloadErrorInfo &err_info = overload_errors[0];
-			err_str = vformat("No matching function for \"%s(%s)\" call: argument %d should be %s but is %s.", String(rname), err_info.arg_list, err_info.index, err_info.func_arg_name, err_info.arg_name);
+			err_str = vformat(RTR("No matching function for \"%s(%s)\" call: argument %d should be %s but is %s."), String(rname), err_info.arg_list, err_info.index, err_info.func_arg_name, err_info.arg_name);
 		} else {
 			err_str = vformat(RTR("No matching function for \"%s\" call:"), String(rname));
 			for (const OverloadErrorInfo &err_info : overload_errors) {

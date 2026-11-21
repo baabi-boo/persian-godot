@@ -97,9 +97,12 @@ void EditorNativeShaderSourceVisualizer::_inspect_shader(RID p_shader) {
 		vtab->set_v_size_flags(Control::SIZE_EXPAND_FILL);
 		vtab->set_h_size_flags(Control::SIZE_EXPAND_FILL);
 		versions->add_child(vtab);
+		versions->set_tab_title(i, vformat(TTR("Version %d"), i));
 		for (int j = 0; j < nsc.versions[i].stages.size(); j++) {
 			CodeEdit *code_edit = memnew(CodeEdit);
 			code_edit->set_editable(false);
+			code_edit->set_layout_direction(Control::LAYOUT_DIRECTION_LTR);
+			code_edit->set_text_direction(Control::TEXT_DIRECTION_LTR);
 			code_edit->set_syntax_highlighter(syntax_highlighter);
 			code_edit->add_theme_font_override(SceneStringName(font), get_theme_font("source", EditorStringName(EditorFonts)));
 			code_edit->add_theme_font_size_override(SceneStringName(font_size), get_theme_font_size("source_size", EditorStringName(EditorFonts)));

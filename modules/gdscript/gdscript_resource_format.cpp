@@ -37,6 +37,8 @@
 #include "core/object/class_db.h"
 
 #ifdef TOOLS_ENABLED
+#include "core/config/engine.h"
+
 #include "modules/gdscript/editor/gdscript_editor_language.h"
 #endif // TOOLS_ENABLED
 
@@ -47,7 +49,15 @@ Ref<Resource> ResourceFormatLoaderGDScript::load(const String &p_path, const Str
 
 	if (err && scr.is_valid()) {
 		// If !scr.is_valid(), the error was likely from scr->load_source_code(), which already generates an error.
-		ERR_PRINT_ED(vformat(R"(Failed to load script "%s" with error "%s".)", p_original_path, error_names[err]));
+		String message = TTRC("Failed to load script \"%s\" with error \"%s\".");
+		String detail = error_names[err];
+#ifdef TOOLS_ENABLED
+		if (Engine::get_singleton()->is_editor_hint()) {
+			message = TTR(message);
+			detail = TTR(detail);
+		}
+#endif
+		ERR_PRINT_ED(vformat(message, p_original_path, detail));
 	}
 
 	if (r_error) {

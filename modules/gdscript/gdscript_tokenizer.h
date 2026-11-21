@@ -176,7 +176,7 @@ public:
 		String source;
 
 		const char *get_name() const;
-		String get_debug_name() const;
+		String get_debug_name(bool p_localize = false) const;
 		bool can_precede_bin_op() const;
 		bool is_identifier() const;
 		bool is_node_name() const;
@@ -204,7 +204,7 @@ public:
 	virtual const HashMap<int, CommentData> &get_comments() const = 0;
 #endif // TOOLS_ENABLED
 
-	static String get_token_name(Token::Type p_token_type);
+	static String get_token_name(Token::Type p_token_type, bool p_localize = false);
 
 #ifdef TOOLS_ENABLED
 	// This is a temporary solution, as Tokens are not able to store their position, only lines and columns.
@@ -227,6 +227,8 @@ public:
 };
 
 class GDScriptTokenizerText : public GDScriptTokenizer {
+	bool localize_errors = false;
+	String localize_error(const String &p_message) const;
 	String source;
 	const char32_t *_source = nullptr;
 	const char32_t *_current = nullptr;
@@ -296,6 +298,7 @@ class GDScriptTokenizerText : public GDScriptTokenizer {
 	Token annotation();
 
 public:
+	void set_localize_errors(bool p_enabled) { localize_errors = p_enabled; }
 	void set_source_code(const String &p_source_code);
 
 	const Vector<int> &get_continuation_lines() const { return continuation_lines; }

@@ -80,7 +80,7 @@ Error Expression::_get_token(Token &r_token) {
 				int index = 0;
 				do {
 					if (!is_digit(expression[str_ofs])) {
-						_set_error("Expected number after '$'");
+						_set_error(RTR("Expected number after '$'"));
 						r_token.type = TK_ERROR;
 						return ERR_PARSE_ERROR;
 					}
@@ -98,7 +98,7 @@ Error Expression::_get_token(Token &r_token) {
 				if (cchar == '=') {
 					r_token.type = TK_OP_EQUAL;
 				} else {
-					_set_error("Expected '='");
+					_set_error(RTR("Expected '='"));
 					r_token.type = TK_ERROR;
 					return ERR_PARSE_ERROR;
 				}
@@ -198,7 +198,7 @@ Error Expression::_get_token(Token &r_token) {
 					char32_t ch = GET_CHAR();
 
 					if (ch == 0) {
-						_set_error("Unterminated String");
+						_set_error(RTR("Unterminated String"));
 						r_token.type = TK_ERROR;
 						return ERR_PARSE_ERROR;
 					} else if (ch == cchar) {
@@ -209,7 +209,7 @@ Error Expression::_get_token(Token &r_token) {
 
 						char32_t next = GET_CHAR();
 						if (next == 0) {
-							_set_error("Unterminated String");
+							_set_error(RTR("Unterminated String"));
 							r_token.type = TK_ERROR;
 							return ERR_PARSE_ERROR;
 						}
@@ -239,12 +239,12 @@ Error Expression::_get_token(Token &r_token) {
 									char32_t c = GET_CHAR();
 
 									if (c == 0) {
-										_set_error("Unterminated String");
+										_set_error(RTR("Unterminated String"));
 										r_token.type = TK_ERROR;
 										return ERR_PARSE_ERROR;
 									}
 									if (!is_hex_digit(c)) {
-										_set_error("Malformed hex constant in string");
+										_set_error(RTR("Malformed hex constant in string"));
 										r_token.type = TK_ERROR;
 										return ERR_PARSE_ERROR;
 									}
@@ -278,13 +278,13 @@ Error Expression::_get_token(Token &r_token) {
 								prev = res;
 								continue;
 							} else {
-								_set_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+								_set_error(RTR("Invalid UTF-16 sequence in string, unpaired lead surrogate"));
 								r_token.type = TK_ERROR;
 								return ERR_PARSE_ERROR;
 							}
 						} else if ((res & 0xfffffc00) == 0xdc00) {
 							if (prev == 0) {
-								_set_error("Invalid UTF-16 sequence in string, unpaired trail surrogate");
+								_set_error(RTR("Invalid UTF-16 sequence in string, unpaired trail surrogate"));
 								r_token.type = TK_ERROR;
 								return ERR_PARSE_ERROR;
 							} else {
@@ -293,14 +293,14 @@ Error Expression::_get_token(Token &r_token) {
 							}
 						}
 						if (prev != 0) {
-							_set_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+							_set_error(RTR("Invalid UTF-16 sequence in string, unpaired lead surrogate"));
 							r_token.type = TK_ERROR;
 							return ERR_PARSE_ERROR;
 						}
 						str += res;
 					} else {
 						if (prev != 0) {
-							_set_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+							_set_error(RTR("Invalid UTF-16 sequence in string, unpaired lead surrogate"));
 							r_token.type = TK_ERROR;
 							return ERR_PARSE_ERROR;
 						}
@@ -308,7 +308,7 @@ Error Expression::_get_token(Token &r_token) {
 					}
 				}
 				if (prev != 0) {
-					_set_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+					_set_error(RTR("Invalid UTF-16 sequence in string, unpaired lead surrogate"));
 					r_token.type = TK_ERROR;
 					return ERR_PARSE_ERROR;
 				}
@@ -500,7 +500,7 @@ Error Expression::_get_token(Token &r_token) {
 					return OK;
 
 				} else {
-					_set_error("Unexpected character.");
+					_set_error(RTR("Unexpected character."));
 					r_token.type = TK_ERROR;
 					return ERR_PARSE_ERROR;
 				}
@@ -589,7 +589,7 @@ Expression::ENode *Expression::_parse_expression() {
 
 					_get_token(tk);
 					if (tk.type != TK_COLON) {
-						_set_error("Expected ':'");
+						_set_error(RTR("Expected ':'"));
 						return nullptr;
 					}
 
@@ -607,7 +607,7 @@ Expression::ENode *Expression::_parse_expression() {
 					} else if (tk.type == TK_CURLY_BRACKET_CLOSE) {
 						str_ofs = cofs;
 					} else {
-						_set_error("Expected ',' or '}'");
+						_set_error(RTR("Expected ',' or '}'"));
 					}
 				}
 
@@ -639,7 +639,7 @@ Expression::ENode *Expression::_parse_expression() {
 					} else if (tk.type == TK_BRACKET_CLOSE) {
 						str_ofs = cofs;
 					} else {
-						_set_error("Expected ',' or ']'");
+						_set_error(RTR("Expected ',' or ']'"));
 					}
 				}
 
@@ -653,7 +653,7 @@ Expression::ENode *Expression::_parse_expression() {
 				}
 				_get_token(tk);
 				if (tk.type != TK_PARENTHESIS_CLOSE) {
-					_set_error("Expected ')'");
+					_set_error(RTR("Expected ')'"));
 					return nullptr;
 				}
 
@@ -694,7 +694,7 @@ Expression::ENode *Expression::_parse_expression() {
 						} else if (tk.type == TK_PARENTHESIS_CLOSE) {
 							str_ofs = cofs2;
 						} else {
-							_set_error("Expected ',' or ')'");
+							_set_error(RTR("Expected ',' or ')'"));
 						}
 					}
 
@@ -744,7 +744,7 @@ Expression::ENode *Expression::_parse_expression() {
 				Variant::Type bt = Variant::Type(int(tk.value));
 				_get_token(tk);
 				if (tk.type != TK_PARENTHESIS_OPEN) {
-					_set_error("Expected '('");
+					_set_error(RTR("Expected '('"));
 					return nullptr;
 				}
 
@@ -773,7 +773,7 @@ Expression::ENode *Expression::_parse_expression() {
 					} else if (tk.type == TK_PARENTHESIS_CLOSE) {
 						str_ofs = cofs;
 					} else {
-						_set_error("Expected ',' or ')'");
+						_set_error(RTR("Expected ',' or ')'"));
 					}
 				}
 
@@ -787,7 +787,7 @@ Expression::ENode *Expression::_parse_expression() {
 
 				_get_token(tk);
 				if (tk.type != TK_PARENTHESIS_OPEN) {
-					_set_error("Expected '('");
+					_set_error(RTR("Expected '('"));
 					return nullptr;
 				}
 
@@ -816,14 +816,14 @@ Expression::ENode *Expression::_parse_expression() {
 					} else if (tk.type == TK_PARENTHESIS_CLOSE) {
 						str_ofs = cofs;
 					} else {
-						_set_error("Expected ',' or ')'");
+						_set_error(RTR("Expected ',' or ')'"));
 					}
 				}
 
 				if (!Variant::is_utility_function_vararg(bifunc->func)) {
 					int expected_args = Variant::get_utility_function_argument_count(bifunc->func);
 					if (expected_args != bifunc->arguments.size()) {
-						_set_error("Builtin func '" + String(bifunc->func) + "' expects " + itos(expected_args) + " argument(s).");
+						_set_error(vformat(RTR("Builtin func '%s' expects %d argument(s)."), String(bifunc->func), expected_args));
 					}
 				}
 
@@ -846,7 +846,7 @@ Expression::ENode *Expression::_parse_expression() {
 			} break;
 
 			default: {
-				_set_error("Expected expression.");
+				_set_error(RTR("Expected expression."));
 				return nullptr;
 			} break;
 		}
@@ -878,7 +878,7 @@ Expression::ENode *Expression::_parse_expression() {
 
 					_get_token(tk);
 					if (tk.type != TK_BRACKET_CLOSE) {
-						_set_error("Expected ']' at end of index.");
+						_set_error(RTR("Expected ']' at end of index."));
 						return nullptr;
 					}
 					expr = index;
@@ -888,7 +888,7 @@ Expression::ENode *Expression::_parse_expression() {
 					//named indexing or function call
 					_get_token(tk);
 					if (tk.type != TK_IDENTIFIER && tk.type != TK_BUILTIN_FUNC) {
-						_set_error("Expected identifier after '.'");
+						_set_error(RTR("Expected identifier after '.'"));
 						return nullptr;
 					}
 
@@ -924,7 +924,7 @@ Expression::ENode *Expression::_parse_expression() {
 							} else if (tk.type == TK_PARENTHESIS_CLOSE) {
 								str_ofs = cofs3;
 							} else {
-								_set_error("Expected ',' or ')'");
+								_set_error(RTR("Expected ',' or ')'"));
 							}
 						}
 
@@ -1126,7 +1126,7 @@ Expression::ENode *Expression::_parse_expression() {
 					priority = 14;
 					break;
 				default: {
-					_set_error("Parser bug, invalid operator in expression: " + itos(expression_nodes[i].op));
+					_set_error(vformat(RTR("Parser bug, invalid operator in expression: %d"), expression_nodes[i].op));
 					return nullptr;
 				}
 			}
@@ -1142,7 +1142,7 @@ Expression::ENode *Expression::_parse_expression() {
 		}
 
 		if (next_op == -1) {
-			_set_error("Yet another parser bug....");
+			_set_error(RTR("Yet another parser bug...."));
 			ERR_FAIL_V(nullptr);
 		}
 
@@ -1153,7 +1153,7 @@ Expression::ENode *Expression::_parse_expression() {
 				expr_pos++;
 				if (expr_pos == expression_nodes.size()) {
 					//can happen..
-					_set_error("Unexpected end of expression...");
+					_set_error(RTR("Unexpected end of expression..."));
 					return nullptr;
 				}
 			}
@@ -1171,7 +1171,7 @@ Expression::ENode *Expression::_parse_expression() {
 
 		} else {
 			if (next_op < 1 || next_op >= (expression_nodes.size() - 1)) {
-				_set_error("Parser bug...");
+				_set_error(RTR("Parser bug..."));
 				ERR_FAIL_V(nullptr);
 			}
 
@@ -1179,7 +1179,7 @@ Expression::ENode *Expression::_parse_expression() {
 			op->op = expression_nodes[next_op].op;
 
 			if (expression_nodes[next_op - 1].is_op) {
-				_set_error("Parser bug...");
+				_set_error(RTR("Parser bug..."));
 				ERR_FAIL_V(nullptr);
 			}
 
@@ -1189,7 +1189,7 @@ Expression::ENode *Expression::_parse_expression() {
 				// can be followed by a unary op in a valid combination,
 				// due to how precedence works, unaries will always disappear first
 
-				_set_error("Unexpected two consecutive operators.");
+				_set_error(RTR("Unexpected two consecutive operators."));
 				return nullptr;
 			}
 
@@ -1414,7 +1414,7 @@ bool Expression::_execute(const Array &p_inputs, Object *p_instance, Expression:
 			Callable::CallError ce;
 			Variant::call_utility_function(bifunc->func, &r_ret, (const Variant **)argp.ptr(), argp.size(), ce);
 			if (ce.error != Callable::CallError::CALL_OK) {
-				r_error_str = "Builtin call failed: " + Variant::get_call_error_text(bifunc->func, (const Variant **)argp.ptr(), argp.size(), ce);
+				r_error_str = RTR("Builtin call failed:") + " " + Variant::get_call_error_text(bifunc->func, (const Variant **)argp.ptr(), argp.size(), ce);
 				return true;
 			}
 

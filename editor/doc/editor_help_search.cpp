@@ -1139,6 +1139,7 @@ TreeItem *EditorHelpSearch::Runner::_create_class_item(TreeItem *p_parent, const
 	TreeItem *item = nullptr;
 	if (_find_or_create_item(p_parent, item_meta, item)) {
 		item->set_icon(0, EditorNode::get_singleton()->get_class_icon(p_doc->name));
+		item->set_text_direction(0, Control::TEXT_DIRECTION_LTR);
 		item->set_text(1, TTR("Class"));
 		item->set_tooltip_text(0, tooltip);
 		item->set_tooltip_text(1, tooltip);
@@ -1233,8 +1234,8 @@ TreeItem *EditorHelpSearch::Runner::_create_constant_item(TreeItem *p_parent, co
 
 TreeItem *EditorHelpSearch::Runner::_create_property_item(TreeItem *p_parent, const DocData::ClassDoc *p_class_doc, const MemberMatch<DocData::PropertyDoc> &p_match) {
 	String tooltip = p_match.doc->type + " " + p_class_doc->name + "." + p_match.doc->name;
-	tooltip += "\n    " + p_class_doc->name + "." + p_match.doc->setter + "(value) setter";
-	tooltip += "\n    " + p_class_doc->name + "." + p_match.doc->getter + "() getter";
+	tooltip += "\n    " + p_class_doc->name + "." + p_match.doc->setter + "(value) " + TTR("setter");
+	tooltip += "\n    " + p_class_doc->name + "." + p_match.doc->getter + "() " + TTR("getter");
 	return _create_member_item(p_parent, p_class_doc->name, SNAME("MemberProperty"), p_match.doc->name, p_match.doc->name, TTRC("Property"), "property", tooltip, p_match.doc->keywords, p_match.doc->is_deprecated, p_match.doc->is_experimental, p_match.name ? String() : p_match.keyword);
 }
 
@@ -1250,6 +1251,7 @@ TreeItem *EditorHelpSearch::Runner::_create_member_item(TreeItem *p_parent, cons
 	TreeItem *item = nullptr;
 	if (_find_or_create_item(p_parent, item_meta, item)) {
 		item->set_icon(0, ui_service->get_editor_theme_icon(p_icon));
+		item->set_text_direction(0, Control::TEXT_DIRECTION_LTR);
 		item->set_text(1, TTR(p_type));
 		item->set_tooltip_text(0, p_tooltip);
 		item->set_tooltip_text(1, p_tooltip);

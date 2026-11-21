@@ -173,7 +173,7 @@ bool GDScriptEditorLanguage::validate(const String &p_script, const String &p_pa
 	GDScriptParser parser;
 	GDScriptAnalyzer analyzer(&parser);
 
-	Error err = parser.parse(p_script, p_path, false);
+	Error err = parser.parse(p_script, p_path, false, true, true);
 	if (err == OK) {
 		err = analyzer.analyze();
 	}
@@ -192,7 +192,7 @@ bool GDScriptEditorLanguage::validate(const String &p_script, const String &p_pa
 			w.end_line = warn.end_line;
 			w.end_column = warn.end_column;
 			w.string_code = warn.get_name();
-			w.message = warn.get_message();
+			w.message = warn.get_message(true);
 			r_warnings->push_back(w);
 		}
 	}
@@ -217,7 +217,47 @@ bool GDScriptEditorLanguage::validate(const String &p_script, const String &p_pa
 				}
 
 				GDScriptParser *depended_parser = E.value->get_parser();
-				for (const GDScriptParser::ParserError &pe : depended_parser->get_errors()) {
+				if (depended_parser->get_errors().is_empty()) {
+					continue;
+				}
+
+				// Cached parsers also serve the runtime and language server. Replay only
+				// this failed dependency for display instead of translating shared errors.
+				List<GDScriptParser::ParserError> displayed_errors(depended_parser->get_errors());
+				const String source_path = ResourceLoader::path_remap(E.key);
+				if (!source_path.has_extension("gdc")) {
+					Error read_error = OK;
+					const String source = FileAccess::get_file_as_string(source_path, &read_error);
+					if (read_error == OK && source.hash() == E.value->get_source_hash()) {
+						GDScriptParser localized_parser;
+						GDScriptAnalyzer localized_analyzer(&localized_parser);
+						const GDScriptParserRef::Status status = E.value->get_status();
+						Error localized_error = localized_parser.parse(source, E.key, false, true, true);
+						if (localized_error == OK && status >= GDScriptParserRef::INHERITANCE_SOLVED) {
+							localized_error = localized_analyzer.resolve_inheritance();
+						}
+						if (localized_error == OK && status >= GDScriptParserRef::INTERFACE_SOLVED) {
+							localized_error = localized_analyzer.resolve_interface();
+						}
+						if (localized_error == OK && status >= GDScriptParserRef::FULLY_SOLVED) {
+							localized_analyzer.resolve_body();
+						}
+
+						// Preserve cached locations even if a dependency changed while validating.
+						const List<GDScriptParser::ParserError> &localized_errors = localized_parser.get_errors();
+						if (localized_errors.size() == displayed_errors.size()) {
+							List<GDScriptParser::ParserError>::Element *original = displayed_errors.front();
+							for (const GDScriptParser::ParserError &localized : localized_errors) {
+								GDScriptParser::ParserError &displayed = original->get();
+								if (displayed.start_line == localized.start_line && displayed.start_column == localized.start_column && displayed.end_line == localized.end_line && displayed.end_column == localized.end_column) {
+									displayed.message = localized.message;
+								}
+								original = original->next();
+							}
+						}
+					}
+				}
+				for (const GDScriptParser::ParserError &pe : displayed_errors) {
 					ScriptError e;
 					e.path = E.key;
 					e.start_line = pe.start_line;

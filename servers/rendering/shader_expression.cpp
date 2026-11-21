@@ -83,7 +83,7 @@ Error ShaderExpression::_get_token(Token &r_token) {
 				if (cchar == '=') {
 					r_token.type = TK_OP_EQUAL;
 				} else {
-					_set_error("Expected '='.");
+					_set_error(RTR("Expected '='."));
 					r_token.type = TK_ERROR;
 					return ERR_PARSE_ERROR;
 				}
@@ -224,7 +224,7 @@ Error ShaderExpression::_get_token(Token &r_token) {
 									reading = READING_DONE;
 								}
 								if (is_float) {
-									_set_error("Floating-point number operations are not supported by the shader preprocessor.");
+									_set_error(RTR("Floating-point number operations are not supported by the shader preprocessor."));
 									r_token.type = TK_ERROR;
 									return ERR_PARSE_ERROR;
 								}
@@ -321,7 +321,7 @@ Error ShaderExpression::_get_token(Token &r_token) {
 			}
 		}
 		if (invalid_character) {
-			_set_error("Unexpected character.");
+			_set_error(RTR("Unexpected character."));
 			r_token.type = TK_ERROR;
 			return ERR_PARSE_ERROR;
 		}

@@ -9,6 +9,7 @@ on:
       - doc/translations/fa.po
       - editor/settings/editor_settings.cpp
       - editor/doc/editor_help.cpp
+      - editor/doc/editor_help_search.cpp
       - editor/inspector/editor_properties.*
       - editor/inspector/editor_property_name_processor.*
       - editor/scene/rename_dialog.cpp
@@ -16,6 +17,20 @@ on:
       - editor/scene/2d/abstract_polygon_2d_editor.cpp
       - editor/scene/gui/font_config_plugin.cpp
       - editor/scene/gui/theme_editor_preview.cpp
+      - core/math/expression.cpp
+      - editor/asset_library/asset_library_editor_plugin.cpp
+      - editor/audio/editor_audio_buses.cpp
+      - editor/debugger/editor_debugger_server.cpp
+      - editor/debugger/debug_adapter/debug_adapter_server.cpp
+      - editor/export/editor_export_platform.cpp
+      - editor/gui/editor_quick_open_dialog.cpp
+      - editor/shader/**
+      - modules/gdscript/gdscript_*
+      - modules/gdscript/language_server/gdscript_language_server.cpp
+      - modules/objectdb_profiler/editor/objectdb_profiler_panel.cpp
+      - modules/websocket/editor/editor_debugger_server_websocket.cpp
+      - platform/android/java/editor/src/main/res/values-fa/strings.xml
+      - servers/rendering/shader_*
       - editor/project_manager/quick_settings_dialog.cpp
       - editor/plugins/plugin_config_dialog.cpp
       - editor/translations/editor_locale_dialog.cpp
@@ -26,6 +41,8 @@ on:
       - modules/visual_shader/editor/visual_shader_editor_plugin.cpp
       - modules/openxr/editor/openxr_action_editor.cpp
       - tests/editor/test_property_option_translation.cpp
+      - tests/editor/test_gdscript_localization.cpp
+      - README.md
       - misc/dist/persian/**
       - misc/scripts/package_persian.py
       - misc/scripts/smoke_persian_package.py

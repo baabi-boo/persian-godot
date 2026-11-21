@@ -631,21 +631,21 @@ public:
 					case UNDEFINED:
 						return "???";
 					case CLASS:
-						return "class";
+						return TTRC("class");
 					case CONSTANT:
-						return "constant";
+						return TTRC("constant");
 					case FUNCTION:
-						return "function";
+						return TTRC("function");
 					case SIGNAL:
-						return "signal";
+						return TTRC("signal");
 					case VARIABLE:
-						return "variable";
+						return TTRC("variable");
 					case ENUM:
-						return "enum";
+						return TTRC("enum");
 					case ENUM_VALUE:
-						return "enum value";
+						return TTRC("enum value");
 					case GROUP:
-						return "group";
+						return TTRC("group");
 				}
 				return "";
 			}
@@ -1433,6 +1433,8 @@ private:
 	HashSet<int> unsafe_lines;
 #endif
 
+	// Editor diagnostics opt in; runtime and language-server callers keep source text.
+	bool localize_errors = false;
 	GDScriptTokenizer *tokenizer = nullptr;
 	GDScriptTokenizer::Token previous;
 	GDScriptTokenizer::Token current;
@@ -1685,7 +1687,9 @@ private:
 #endif // TOOLS_ENABLED
 
 public:
-	Error parse(const String &p_source_code, const String &p_script_path, bool p_for_completion, bool p_parse_body = true);
+	Error parse(const String &p_source_code, const String &p_script_path, bool p_for_completion, bool p_parse_body = true, bool p_localize_errors = false);
+	String localize_error(const String &p_message) const;
+	bool is_localizing_errors() const { return localize_errors; }
 	Error parse_binary(const Vector<uint8_t> &p_binary, const String &p_script_path);
 	ClassNode *get_tree() const { return head; }
 	bool is_tool() const { return _is_tool; }

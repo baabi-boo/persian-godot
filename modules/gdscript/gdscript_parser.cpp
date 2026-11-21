@@ -228,6 +228,15 @@ void GDScriptParser::clear() {
 	*this = GDScriptParser();
 }
 
+String GDScriptParser::localize_error(const String &p_message) const {
+#ifdef TOOLS_ENABLED
+	if (localize_errors) {
+		return TTR(p_message);
+	}
+#endif
+	return p_message;
+}
+
 void GDScriptParser::push_error(const String &p_message, const Node *p_origin) {
 	// TODO: Errors might point at more than one place at once (e.g. show previous declaration).
 	panic_mode = true;
@@ -314,7 +323,7 @@ void GDScriptParser::apply_pending_warnings() {
 		warning.end_column = pw.end_column;
 
 		if (pw.treated_as_error) {
-			push_error(warning.get_message() + String(" (Warning treated as error.)"), pw.start_line, pw.start_column, pw.end_line, pw.end_column);
+			push_error(warning.get_message(localize_errors) + localize_error(TTRC(" (Warning treated as error.)")), pw.start_line, pw.start_column, pw.end_line, pw.end_column);
 			continue;
 		}
 
@@ -445,8 +454,9 @@ void GDScriptParser::set_last_completion_call_arg(int p_argument) {
 	completion_call_stack.back()->get().argument = p_argument;
 }
 
-Error GDScriptParser::parse(const String &p_source_code, const String &p_script_path, bool p_for_completion, bool p_parse_body) {
+Error GDScriptParser::parse(const String &p_source_code, const String &p_script_path, bool p_for_completion, bool p_parse_body, bool p_localize_errors) {
 	clear();
+	localize_errors = p_localize_errors;
 
 	String source = p_source_code;
 	int cursor_line = -1;
@@ -481,6 +491,7 @@ Error GDScriptParser::parse(const String &p_source_code, const String &p_script_
 
 	GDScriptTokenizerText *text_tokenizer = memnew(GDScriptTokenizerText);
 	text_tokenizer->set_source_code(source);
+	text_tokenizer->set_localize_errors(localize_errors);
 
 	tokenizer = text_tokenizer;
 	tokenizer->set_cursor_position(cursor_line, cursor_column);
@@ -702,7 +713,7 @@ void GDScriptParser::end_statement(const String &p_context) {
 		found = true;
 	}
 	if (!found && !is_at_end()) {
-		push_error(vformat(R"(Expected end of statement after %s, found "%s" instead.)", p_context, current.get_name()));
+		push_error(vformat(localize_error(TTRC("Expected end of statement after %s, found \"%s\" instead.")), p_context, GDScriptTokenizer::get_token_name(current.type, localize_errors)));
 	}
 }
 
@@ -740,7 +751,7 @@ void GDScriptParser::parse_program() {
 					head->annotations.push_back(annotation);
 				} else if (annotation->applies_to(AnnotationInfo::STANDALONE)) {
 					if (previous.type != GDScriptTokenizer::Token::NEWLINE) {
-						push_error(R"(Expected newline after a standalone annotation.)");
+						push_error(localize_error(TTRC("Expected newline after a standalone annotation.")));
 					}
 					if (annotation->name == SNAME("@export_category") || annotation->name == SNAME("@export_group") || annotation->name == SNAME("@export_subgroup")) {
 						head->add_member_group(annotation);
@@ -752,7 +763,7 @@ void GDScriptParser::parse_program() {
 						// Some annotations need to be resolved and applied in the parser.
 						annotation->apply(this, nullptr, nullptr);
 					} else {
-						push_error(R"(Unexpected standalone annotation.)");
+						push_error(localize_error(TTRC("Unexpected standalone annotation.")));
 					}
 				} else {
 					annotation_stack.push_back(annotation);
@@ -781,7 +792,7 @@ void GDScriptParser::parse_program() {
 				PUSH_PENDING_ANNOTATIONS_TO_HEAD;
 				advance();
 				if (head->identifier != nullptr) {
-					push_error(R"("class_name" can only be used once.)");
+					push_error(localize_error(TTRC("\"class_name\" can only be used once.")));
 				} else {
 					parse_class_name();
 				}
@@ -790,10 +801,10 @@ void GDScriptParser::parse_program() {
 				PUSH_PENDING_ANNOTATIONS_TO_HEAD;
 				advance();
 				if (head->extends_used) {
-					push_error(R"("extends" can only be used once.)");
+					push_error(localize_error(TTRC("\"extends\" can only be used once.")));
 				} else {
 					parse_extends();
-					end_statement("superclass");
+					end_statement(localize_error(TTRC("superclass")));
 				}
 				break;
 			case GDScriptTokenizer::Token::TK_EOF:
@@ -863,7 +874,7 @@ void GDScriptParser::parse_program() {
 #endif // TOOLS_ENABLED
 
 	if (!check(GDScriptTokenizer::Token::TK_EOF)) {
-		push_error("Expected end of file.");
+		push_error(localize_error(TTRC("Expected end of file.")));
 	}
 
 	clear_unused_annotations();
@@ -944,7 +955,7 @@ GDScriptParser::ClassNode *GDScriptParser::parse_class(bool p_is_static) {
 	current_class = n_class;
 	n_class->outer = previous_class;
 
-	if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected identifier for the class name after "class".)")) {
+	if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected identifier for the class name after \"class\".")))) {
 		n_class->identifier = parse_identifier();
 		if (n_class->outer) {
 			String fqcn = n_class->outer->fqcn;
@@ -961,11 +972,11 @@ GDScriptParser::ClassNode *GDScriptParser::parse_class(bool p_is_static) {
 		parse_extends();
 	}
 
-	consume(GDScriptTokenizer::Token::COLON, R"(Expected ":" after class declaration.)");
+	consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" after class declaration.")));
 
 	bool multiline = match(GDScriptTokenizer::Token::NEWLINE);
 
-	if (multiline && !consume(GDScriptTokenizer::Token::INDENT, R"(Expected indented block after class declaration.)")) {
+	if (multiline && !consume(GDScriptTokenizer::Token::INDENT, localize_error(TTRC("Expected indented block after class declaration.")))) {
 		current_class = previous_class;
 		complete_extents(n_class);
 		return n_class;
@@ -973,17 +984,17 @@ GDScriptParser::ClassNode *GDScriptParser::parse_class(bool p_is_static) {
 
 	if (match(GDScriptTokenizer::Token::EXTENDS)) {
 		if (n_class->extends_used) {
-			push_error(R"(Cannot use "extends" more than once in the same class.)");
+			push_error(localize_error(TTRC("Cannot use \"extends\" more than once in the same class.")));
 		}
 		parse_extends();
-		end_statement("superclass");
+		end_statement(localize_error(TTRC("superclass")));
 	}
 
 	parse_class_body(multiline);
 	complete_extents(n_class);
 
 	if (multiline) {
-		consume(GDScriptTokenizer::Token::DEDENT, R"(Missing unindent at the end of the class body.)");
+		consume(GDScriptTokenizer::Token::DEDENT, localize_error(TTRC("Missing unindent at the end of the class body.")));
 	}
 
 	current_class = previous_class;
@@ -991,13 +1002,13 @@ GDScriptParser::ClassNode *GDScriptParser::parse_class(bool p_is_static) {
 }
 
 void GDScriptParser::parse_class_name() {
-	if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected identifier for the global class name after "class_name".)")) {
+	if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected identifier for the global class name after \"class_name\".")))) {
 		current_class->identifier = parse_identifier();
 		current_class->fqcn = String(current_class->identifier->name);
 	}
 
 	if (script_path.begins_with("res://") && script_path.contains("::")) {
-		push_error(R"("class_name" isn't allowed in built-in scripts.)");
+		push_error(localize_error(TTRC("\"class_name\" isn't allowed in built-in scripts.")));
 	}
 
 	make_completion_context(COMPLETION_DECLARATION, current_class);
@@ -1005,9 +1016,9 @@ void GDScriptParser::parse_class_name() {
 	if (match(GDScriptTokenizer::Token::EXTENDS)) {
 		// Allow extends on the same line.
 		parse_extends();
-		end_statement("superclass");
+		end_statement(localize_error(TTRC("superclass")));
 	} else {
-		end_statement("class_name statement");
+		end_statement(localize_error(TTRC("class_name statement")));
 	}
 }
 
@@ -1020,7 +1031,7 @@ void GDScriptParser::parse_extends() {
 
 	if (match(GDScriptTokenizer::Token::LITERAL)) {
 		if (previous.literal.get_type() != Variant::STRING) {
-			push_error(vformat(R"(Only strings or identifiers can be used after "extends", found "%s" instead.)", Variant::get_type_name(previous.literal.get_type())));
+			push_error(vformat(localize_error(TTRC("Only strings or identifiers can be used after \"extends\", found \"%s\" instead.")), Variant::get_type_name(previous.literal.get_type())));
 		}
 		current_class->extends_path = previous.literal;
 
@@ -1033,7 +1044,7 @@ void GDScriptParser::parse_extends() {
 
 	make_completion_context(COMPLETION_INHERIT_TYPE, current_class, chain_index++);
 
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected superclass name after "extends".)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected superclass name after \"extends\".")))) {
 		current_class->extends_end_line = previous.end_line;
 		current_class->extends_end_column = previous.end_column;
 		return;
@@ -1042,7 +1053,7 @@ void GDScriptParser::parse_extends() {
 
 	while (match(GDScriptTokenizer::Token::PERIOD)) {
 		make_completion_context(COMPLETION_INHERIT_TYPE, current_class, chain_index++);
-		if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected superclass name after ".".)")) {
+		if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected superclass name after \".\".")))) {
 			current_class->extends_end_line = previous.end_line;
 			current_class->extends_end_column = previous.end_column;
 			return;
@@ -1066,7 +1077,7 @@ void GDScriptParser::parse_class_member(T *(GDScriptParser::*p_parse_function)(b
 			annotations.push_front(last_annotation);
 			annotation_stack.pop_back();
 		} else {
-			push_error(vformat(R"(Annotation "%s" cannot be applied to a %s.)", last_annotation->name, p_member_kind));
+			push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be applied to a %s.")), last_annotation->name, localize_error(p_member_kind)));
 			clear_unused_annotations();
 		}
 	}
@@ -1115,7 +1126,7 @@ void GDScriptParser::parse_class_member(T *(GDScriptParser::*p_parse_function)(b
 	if (member->identifier != nullptr) {
 		if (!((String)member->identifier->name).is_empty()) { // Enums may be unnamed.
 			if (current_class->members_indices.has(member->identifier->name)) {
-				push_error(vformat(R"(%s "%s" has the same name as a previously declared %s.)", p_member_kind.capitalize(), member->identifier->name, current_class->get_member(member->identifier->name).get_type_name()), member->identifier);
+				push_error(vformat(localize_error(TTRC("%s \"%s\" has the same name as a previously declared %s.")), localize_error(p_member_kind).capitalize(), member->identifier->name, localize_error(current_class->get_member(member->identifier->name).get_type_name())), member->identifier);
 			} else {
 				current_class->add_member(member);
 			}
@@ -1132,31 +1143,31 @@ void GDScriptParser::parse_class_body(bool p_is_multiline) {
 		GDScriptTokenizer::Token token = current;
 		switch (token.type) {
 			case GDScriptTokenizer::Token::VAR:
-				parse_class_member(&GDScriptParser::parse_variable, AnnotationInfo::VARIABLE, "variable", next_is_static);
+				parse_class_member(&GDScriptParser::parse_variable, AnnotationInfo::VARIABLE, TTRC("variable"), next_is_static);
 				if (next_is_static) {
 					current_class->has_static_data = true;
 				}
 				break;
 			case GDScriptTokenizer::Token::TK_CONST:
-				parse_class_member(&GDScriptParser::parse_constant, AnnotationInfo::CONSTANT, "constant");
+				parse_class_member(&GDScriptParser::parse_constant, AnnotationInfo::CONSTANT, TTRC("constant"));
 				break;
 			case GDScriptTokenizer::Token::SIGNAL:
-				parse_class_member(&GDScriptParser::parse_signal, AnnotationInfo::SIGNAL, "signal");
+				parse_class_member(&GDScriptParser::parse_signal, AnnotationInfo::SIGNAL, TTRC("signal"));
 				break;
 			case GDScriptTokenizer::Token::FUNC:
-				parse_class_member(&GDScriptParser::parse_function, AnnotationInfo::FUNCTION, "function", next_is_static);
+				parse_class_member(&GDScriptParser::parse_function, AnnotationInfo::FUNCTION, TTRC("function"), next_is_static);
 				break;
 			case GDScriptTokenizer::Token::CLASS:
-				parse_class_member(&GDScriptParser::parse_class, AnnotationInfo::CLASS, "class");
+				parse_class_member(&GDScriptParser::parse_class, AnnotationInfo::CLASS, TTRC("class"));
 				break;
 			case GDScriptTokenizer::Token::ENUM:
-				parse_class_member(&GDScriptParser::parse_enum, AnnotationInfo::NONE, "enum");
+				parse_class_member(&GDScriptParser::parse_enum, AnnotationInfo::NONE, TTRC("enum"));
 				break;
 			case GDScriptTokenizer::Token::STATIC: {
 				advance();
 				next_is_static = true;
 				if (!check(GDScriptTokenizer::Token::FUNC) && !check(GDScriptTokenizer::Token::VAR)) {
-					push_error(R"(Expected "func" or "var" after "static".)");
+					push_error(localize_error(TTRC("Expected \"func\" or \"var\" after \"static\".")));
 				}
 			} break;
 			case GDScriptTokenizer::Token::ANNOTATION: {
@@ -1167,7 +1178,7 @@ void GDScriptParser::parse_class_body(bool p_is_multiline) {
 				if (annotation != nullptr) {
 					if (annotation->applies_to(AnnotationInfo::STANDALONE)) {
 						if (previous.type != GDScriptTokenizer::Token::NEWLINE) {
-							push_error(R"(Expected newline after a standalone annotation.)");
+							push_error(localize_error(TTRC("Expected newline after a standalone annotation.")));
 						}
 						if (annotation->name == SNAME("@export_category") || annotation->name == SNAME("@export_group") || annotation->name == SNAME("@export_subgroup")) {
 							current_class->add_member_group(annotation);
@@ -1175,7 +1186,7 @@ void GDScriptParser::parse_class_body(bool p_is_multiline) {
 							// Some annotations need to be resolved and applied in the parser.
 							annotation->apply(this, nullptr, nullptr);
 						} else {
-							push_error(R"(Unexpected standalone annotation.)");
+							push_error(localize_error(TTRC("Unexpected standalone annotation.")));
 						}
 					} else { // `AnnotationInfo::CLASS_LEVEL`.
 						annotation_stack.push_back(annotation);
@@ -1200,25 +1211,25 @@ void GDScriptParser::parse_class_body(bool p_is_multiline) {
 				make_completion_context(COMPLETION_IDENTIFIER, nullptr);
 				advance();
 				if (previous.get_identifier() == "export") {
-					push_error(R"(The "export" keyword was removed in Godot 4. Use an export annotation ("@export", "@export_range", etc.) instead.)");
+					push_error(localize_error(TTRC("The \"export\" keyword was removed in Godot 4. Use an export annotation (\"@export\", \"@export_range\", etc.) instead.")));
 				} else if (previous.get_identifier() == "tool") {
-					push_error(R"(The "tool" keyword was removed in Godot 4. Use the "@tool" annotation instead.)");
+					push_error(localize_error(TTRC("The \"tool\" keyword was removed in Godot 4. Use the \"@tool\" annotation instead.")));
 				} else if (previous.get_identifier() == "onready") {
-					push_error(R"(The "onready" keyword was removed in Godot 4. Use the "@onready" annotation instead.)");
+					push_error(localize_error(TTRC("The \"onready\" keyword was removed in Godot 4. Use the \"@onready\" annotation instead.")));
 				} else if (previous.get_identifier() == "remote") {
-					push_error(R"(The "remote" keyword was removed in Godot 4. Use the "@rpc" annotation with "any_peer" instead.)");
+					push_error(localize_error(TTRC("The \"remote\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" instead.")));
 				} else if (previous.get_identifier() == "remotesync") {
-					push_error(R"(The "remotesync" keyword was removed in Godot 4. Use the "@rpc" annotation with "any_peer" and "call_local" instead.)");
+					push_error(localize_error(TTRC("The \"remotesync\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" and \"call_local\" instead.")));
 				} else if (previous.get_identifier() == "puppet") {
-					push_error(R"(The "puppet" keyword was removed in Godot 4. Use the "@rpc" annotation with "authority" instead.)");
+					push_error(localize_error(TTRC("The \"puppet\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"authority\" instead.")));
 				} else if (previous.get_identifier() == "puppetsync") {
-					push_error(R"(The "puppetsync" keyword was removed in Godot 4. Use the "@rpc" annotation with "authority" and "call_local" instead.)");
+					push_error(localize_error(TTRC("The \"puppetsync\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"authority\" and \"call_local\" instead.")));
 				} else if (previous.get_identifier() == "master") {
-					push_error(R"(The "master" keyword was removed in Godot 4. Use the "@rpc" annotation with "any_peer" and perform a check inside the function instead.)");
+					push_error(localize_error(TTRC("The \"master\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" and perform a check inside the function instead.")));
 				} else if (previous.get_identifier() == "mastersync") {
-					push_error(R"(The "mastersync" keyword was removed in Godot 4. Use the "@rpc" annotation with "any_peer" and "call_local", and perform a check inside the function instead.)");
+					push_error(localize_error(TTRC("The \"mastersync\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" and \"call_local\", and perform a check inside the function instead.")));
 				} else {
-					push_error(vformat(R"(Unexpected %s in class body.)", previous.get_debug_name()));
+					push_error(vformat(localize_error(TTRC("Unexpected %s in class body.")), previous.get_debug_name(localize_errors)));
 				}
 				break;
 		}
@@ -1243,7 +1254,7 @@ GDScriptParser::VariableNode *GDScriptParser::parse_variable(bool p_is_static, b
 
 	make_completion_context(COMPLETION_DECLARATION, variable);
 
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected variable name after "var".)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected variable name after \"var\".")))) {
 		complete_extents(variable);
 		return nullptr;
 	}
@@ -1258,7 +1269,7 @@ GDScriptParser::VariableNode *GDScriptParser::parse_variable(bool p_is_static, b
 				advance();
 				return parse_property(variable, true);
 			} else {
-				push_error(R"(Expected type after ":")");
+				push_error(localize_error(TTRC("Expected type after \":\"")));
 				complete_extents(variable);
 				return nullptr;
 			}
@@ -1285,7 +1296,7 @@ GDScriptParser::VariableNode *GDScriptParser::parse_variable(bool p_is_static, b
 		// Initializer.
 		variable->initializer = parse_expression(false);
 		if (variable->initializer == nullptr) {
-			push_error(R"(Expected expression for variable initial value after "=".)");
+			push_error(localize_error(TTRC("Expected expression for variable initial value after \"=\".")));
 		}
 		variable->assignments++;
 	}
@@ -1299,14 +1310,14 @@ GDScriptParser::VariableNode *GDScriptParser::parse_variable(bool p_is_static, b
 	}
 
 	complete_extents(variable);
-	end_statement("variable declaration");
+	end_statement(localize_error(TTRC("variable declaration")));
 
 	return variable;
 }
 
 GDScriptParser::VariableNode *GDScriptParser::parse_property(VariableNode *p_variable, bool p_need_indent) {
 	if (p_need_indent) {
-		if (!consume(GDScriptTokenizer::Token::INDENT, R"(Expected indented block for property after ":".)")) {
+		if (!consume(GDScriptTokenizer::Token::INDENT, localize_error(TTRC("Expected indented block for property after \":\".")))) {
 			complete_extents(p_variable);
 			return nullptr;
 		}
@@ -1316,7 +1327,7 @@ GDScriptParser::VariableNode *GDScriptParser::parse_property(VariableNode *p_var
 
 	make_completion_context(COMPLETION_PROPERTY_DECLARATION, property);
 
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected "get" or "set" for property declaration.)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected \"get\" or \"set\" for property declaration.")))) {
 		complete_extents(p_variable);
 		return nullptr;
 	}
@@ -1328,7 +1339,7 @@ GDScriptParser::VariableNode *GDScriptParser::parse_property(VariableNode *p_var
 	} else {
 		p_variable->property = VariableNode::PROP_INLINE;
 		if (!p_need_indent) {
-			push_error("Property with inline code must go to an indented block.");
+			push_error(localize_error(TTRC("Property with inline code must go to an indented block.")));
 		}
 	}
 
@@ -1339,21 +1350,21 @@ GDScriptParser::VariableNode *GDScriptParser::parse_property(VariableNode *p_var
 	for (int i = 0; i < 2; i++) {
 		if (function->name == SNAME("set")) {
 			if (setter_used) {
-				push_error(R"(Properties can only have one setter.)");
+				push_error(localize_error(TTRC("Properties can only have one setter.")));
 			} else {
 				parse_property_setter(property);
 				setter_used = true;
 			}
 		} else if (function->name == SNAME("get")) {
 			if (getter_used) {
-				push_error(R"(Properties can only have one getter.)");
+				push_error(localize_error(TTRC("Properties can only have one getter.")));
 			} else {
 				parse_property_getter(property);
 				getter_used = true;
 			}
 		} else {
 			// TODO: Update message to only have the missing one if it's the case.
-			push_error(R"(Expected "get" or "set" for property declaration.)");
+			push_error(localize_error(TTRC("Expected \"get\" or \"set\" for property declaration.")));
 		}
 
 		if (i == 0 && p_variable->property == VariableNode::PROP_SETGET) {
@@ -1361,7 +1372,7 @@ GDScriptParser::VariableNode *GDScriptParser::parse_property(VariableNode *p_var
 				// Consume potential newline.
 				if (match(GDScriptTokenizer::Token::NEWLINE)) {
 					if (!p_need_indent) {
-						push_error(R"(Inline setter/getter setting cannot span across multiple lines (use "\\"" if needed).)");
+						push_error(localize_error(TTRC("Inline setter/getter setting cannot span across multiple lines (use \"\\\\\"\" if needed).")));
 					}
 				}
 			} else {
@@ -1377,11 +1388,11 @@ GDScriptParser::VariableNode *GDScriptParser::parse_property(VariableNode *p_var
 	complete_extents(p_variable);
 
 	if (p_variable->property == VariableNode::PROP_SETGET) {
-		end_statement("property declaration");
+		end_statement(localize_error(TTRC("property declaration")));
 	}
 
 	if (p_need_indent) {
-		consume(GDScriptTokenizer::Token::DEDENT, R"(Expected end of indented block for property.)");
+		consume(GDScriptTokenizer::Token::DEDENT, localize_error(TTRC("Expected end of indented block for property.")));
 	}
 	return property;
 }
@@ -1397,10 +1408,10 @@ void GDScriptParser::parse_property_setter(VariableNode *p_variable) {
 			function->identifier = identifier;
 			function->is_static = p_variable->is_static;
 
-			consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, R"(Expected "(" after "set".)");
+			consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, localize_error(TTRC("Expected \"(\" after \"set\".")));
 
 			ParameterNode *parameter = alloc_node<ParameterNode>();
-			if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected parameter name after "(".)")) {
+			if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected parameter name after \"(\".")))) {
 				reset_extents(parameter, previous);
 				p_variable->setter_parameter = parse_identifier();
 				parameter->identifier = p_variable->setter_parameter;
@@ -1409,8 +1420,8 @@ void GDScriptParser::parse_property_setter(VariableNode *p_variable) {
 			}
 			complete_extents(parameter);
 
-			consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected ")" after parameter name.)*");
-			consume(GDScriptTokenizer::Token::COLON, R"*(Expected ":" after ")".)*");
+			consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected \")\" after parameter name.")));
+			consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" after \")\".")));
 
 			function->header_end_line = previous.start_line;
 			function->header_end_column = previous.start_column;
@@ -1420,7 +1431,7 @@ void GDScriptParser::parse_property_setter(VariableNode *p_variable) {
 			if (p_variable->setter_parameter != nullptr) {
 				SuiteNode *body = alloc_node<SuiteNode>();
 				body->add_local(parameter, function);
-				function->body = parse_suite("setter declaration", body);
+				function->body = parse_suite(localize_error(TTRC("setter declaration")), body);
 				p_variable->setter = function;
 			}
 			current_function = previous_function;
@@ -1428,9 +1439,9 @@ void GDScriptParser::parse_property_setter(VariableNode *p_variable) {
 			break;
 		}
 		case VariableNode::PROP_SETGET:
-			consume(GDScriptTokenizer::Token::EQUAL, R"(Expected "=" after "set")");
+			consume(GDScriptTokenizer::Token::EQUAL, localize_error(TTRC("Expected \"=\" after \"set\"")));
 			make_completion_context(COMPLETION_PROPERTY_METHOD, p_variable);
-			if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected setter function name after "=".)")) {
+			if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected setter function name after \"=\".")))) {
 				p_variable->setter_pointer = parse_identifier();
 			}
 			break;
@@ -1445,10 +1456,10 @@ void GDScriptParser::parse_property_getter(VariableNode *p_variable) {
 			FunctionNode *function = alloc_node<FunctionNode>();
 
 			if (match(GDScriptTokenizer::Token::PARENTHESIS_OPEN)) {
-				consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected ")" after "get(".)*");
-				consume(GDScriptTokenizer::Token::COLON, R"*(Expected ":" after "get()".)*");
+				consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected \")\" after \"get(\".")));
+				consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" after \"get()\".")));
 			} else {
-				consume(GDScriptTokenizer::Token::COLON, R"(Expected ":" or "(" after "get".)");
+				consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" or \"(\" after \"get\".")));
 			}
 
 			function->header_end_line = previous.start_line;
@@ -1465,7 +1476,7 @@ void GDScriptParser::parse_property_getter(VariableNode *p_variable) {
 			current_function = function;
 
 			SuiteNode *body = alloc_node<SuiteNode>();
-			function->body = parse_suite("getter declaration", body);
+			function->body = parse_suite(localize_error(TTRC("getter declaration")), body);
 			p_variable->getter = function;
 
 			current_function = previous_function;
@@ -1473,9 +1484,9 @@ void GDScriptParser::parse_property_getter(VariableNode *p_variable) {
 			break;
 		}
 		case VariableNode::PROP_SETGET:
-			consume(GDScriptTokenizer::Token::EQUAL, R"(Expected "=" after "get")");
+			consume(GDScriptTokenizer::Token::EQUAL, localize_error(TTRC("Expected \"=\" after \"get\"")));
 			make_completion_context(COMPLETION_PROPERTY_METHOD, p_variable);
-			if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected getter function name after "=".)")) {
+			if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected getter function name after \"=\".")))) {
 				p_variable->getter_pointer = parse_identifier();
 			}
 			break;
@@ -1489,7 +1500,7 @@ GDScriptParser::ConstantNode *GDScriptParser::parse_constant(bool p_is_static) {
 
 	make_completion_context(COMPLETION_DECLARATION, constant);
 
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected constant name after "const".)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected constant name after \"const\".")))) {
 		complete_extents(constant);
 		return nullptr;
 	}
@@ -1506,12 +1517,12 @@ GDScriptParser::ConstantNode *GDScriptParser::parse_constant(bool p_is_static) {
 		}
 	}
 
-	if (consume(GDScriptTokenizer::Token::EQUAL, R"(Expected initializer after constant name.)")) {
+	if (consume(GDScriptTokenizer::Token::EQUAL, localize_error(TTRC("Expected initializer after constant name.")))) {
 		// Initializer.
 		constant->initializer = parse_expression(false);
 
 		if (constant->initializer == nullptr) {
-			push_error(R"(Expected initializer expression for constant.)");
+			push_error(localize_error(TTRC("Expected initializer expression for constant.")));
 			complete_extents(constant);
 			return nullptr;
 		}
@@ -1521,13 +1532,13 @@ GDScriptParser::ConstantNode *GDScriptParser::parse_constant(bool p_is_static) {
 	}
 
 	complete_extents(constant);
-	end_statement("constant declaration");
+	end_statement(localize_error(TTRC("constant declaration")));
 
 	return constant;
 }
 
 GDScriptParser::ParameterNode *GDScriptParser::parse_parameter() {
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected parameter name.)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected parameter name.")))) {
 		return nullptr;
 	}
 
@@ -1559,7 +1570,7 @@ GDScriptParser::SignalNode *GDScriptParser::parse_signal(bool p_is_static) {
 
 	make_completion_context(COMPLETION_DECLARATION, signal);
 
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected signal name after "signal".)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected signal name after \"signal\".")))) {
 		complete_extents(signal);
 		return nullptr;
 	}
@@ -1577,14 +1588,14 @@ GDScriptParser::SignalNode *GDScriptParser::parse_signal(bool p_is_static) {
 
 			ParameterNode *parameter = parse_parameter();
 			if (parameter == nullptr) {
-				push_error("Expected signal parameter name.");
+				push_error(localize_error(TTRC("Expected signal parameter name.")));
 				break;
 			}
 			if (parameter->initializer != nullptr) {
-				push_error(R"(Signal parameters cannot have a default value.)");
+				push_error(localize_error(TTRC("Signal parameters cannot have a default value.")));
 			}
 			if (signal->parameters_indices.has(parameter->identifier->name)) {
-				push_error(vformat(R"(Parameter with name "%s" was already declared for this signal.)", parameter->identifier->name));
+				push_error(vformat(localize_error(TTRC("Parameter with name \"%s\" was already declared for this signal.")), parameter->identifier->name));
 			} else {
 				signal->parameters_indices[parameter->identifier->name] = signal->parameters.size();
 				signal->parameters.push_back(parameter);
@@ -1592,11 +1603,11 @@ GDScriptParser::SignalNode *GDScriptParser::parse_signal(bool p_is_static) {
 		} while (match(GDScriptTokenizer::Token::COMMA) && !is_at_end());
 
 		pop_multiline();
-		consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected closing ")" after signal parameters.)*");
+		consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected closing \")\" after signal parameters.")));
 	}
 
 	complete_extents(signal);
-	end_statement("signal declaration");
+	end_statement(localize_error(TTRC("signal declaration")));
 
 	return signal;
 }
@@ -1613,7 +1624,7 @@ GDScriptParser::EnumNode *GDScriptParser::parse_enum(bool p_is_static) {
 	}
 
 	push_multiline(true);
-	consume(GDScriptTokenizer::Token::BRACE_OPEN, vformat(R"(Expected "{" after %s.)", named ? "enum name" : R"("enum")"));
+	consume(GDScriptTokenizer::Token::BRACE_OPEN, vformat(localize_error(TTRC("Expected \"{\" after %s.")), named ? localize_error(TTRC("enum name")) : R"("enum")"));
 #ifdef TOOLS_ENABLED
 	int min_enum_value_doc_line = previous.end_line + 1;
 #endif
@@ -1629,7 +1640,7 @@ GDScriptParser::EnumNode *GDScriptParser::parse_enum(bool p_is_static) {
 		if (check(GDScriptTokenizer::Token::BRACE_CLOSE)) {
 			break; // Allow trailing comma.
 		}
-		if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected identifier for enum key.)")) {
+		if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected identifier for enum key.")))) {
 			GDScriptParser::IdentifierNode *identifier = parse_identifier();
 
 			EnumNode::Value item;
@@ -1640,10 +1651,10 @@ GDScriptParser::EnumNode *GDScriptParser::parse_enum(bool p_is_static) {
 			item.end_column = previous.end_column;
 
 			if (elements.has(item.identifier->name)) {
-				push_error(vformat(R"(Name "%s" was already in this enum (at line %d).)", item.identifier->name, elements[item.identifier->name]), item.identifier);
+				push_error(vformat(localize_error(TTRC("Name \"%s\" was already in this enum (at line %d).")), item.identifier->name, elements[item.identifier->name]), item.identifier);
 			} else if (!named) {
 				if (current_class->members_indices.has(item.identifier->name)) {
-					push_error(vformat(R"(Name "%s" is already used as a class %s.)", item.identifier->name, current_class->get_member(item.identifier->name).get_type_name()));
+					push_error(vformat(localize_error(TTRC("Name \"%s\" is already used as a class %s.")), item.identifier->name, localize_error(current_class->get_member(item.identifier->name).get_type_name())));
 				}
 			}
 
@@ -1652,7 +1663,7 @@ GDScriptParser::EnumNode *GDScriptParser::parse_enum(bool p_is_static) {
 			if (match(GDScriptTokenizer::Token::EQUAL)) {
 				ExpressionNode *value = parse_expression(false);
 				if (value == nullptr) {
-					push_error(R"(Expected expression value after "=".)");
+					push_error(localize_error(TTRC("Expected expression value after \"=\".")));
 				}
 				item.custom_value = value;
 			}
@@ -1694,9 +1705,9 @@ GDScriptParser::EnumNode *GDScriptParser::parse_enum(bool p_is_static) {
 #endif // TOOLS_ENABLED
 
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::BRACE_CLOSE, R"(Expected closing "}" for enum.)");
+	consume(GDScriptTokenizer::Token::BRACE_CLOSE, localize_error(TTRC("Expected closing \"}\" for enum.")));
 	complete_extents(enum_node);
-	end_statement("enum");
+	end_statement(localize_error(TTRC("enum")));
 
 	return enum_node;
 }
@@ -1721,25 +1732,25 @@ bool GDScriptParser::parse_function_signature(FunctionNode *p_function, SuiteNod
 			}
 
 			if (p_function->is_vararg()) {
-				push_error("Cannot have parameters after the rest parameter.");
+				push_error(localize_error(TTRC("Cannot have parameters after the rest parameter.")));
 				continue;
 			}
 
 			if (parameter->initializer != nullptr) {
 				if (is_rest) {
-					push_error("The rest parameter cannot have a default value.");
+					push_error(localize_error(TTRC("The rest parameter cannot have a default value.")));
 					continue;
 				}
 				default_used = true;
 			} else {
 				if (default_used && !is_rest) {
-					push_error("Cannot have mandatory parameters after optional parameters.");
+					push_error(localize_error(TTRC("Cannot have mandatory parameters after optional parameters.")));
 					continue;
 				}
 			}
 
 			if (p_function->parameters_indices.has(parameter->identifier->name)) {
-				push_error(vformat(R"(Parameter with name "%s" was already declared for this %s.)", parameter->identifier->name, p_type));
+				push_error(vformat(localize_error(TTRC("Parameter with name \"%s\" was already declared for this %s.")), parameter->identifier->name, localize_error(p_type)));
 			} else if (is_rest) {
 				p_function->rest_parameter = parameter;
 				p_body->add_local(parameter, current_function);
@@ -1752,22 +1763,22 @@ bool GDScriptParser::parse_function_signature(FunctionNode *p_function, SuiteNod
 	}
 
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, vformat(R"*(Expected closing ")" after %s parameters.)*", p_type));
+	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, vformat(localize_error(TTRC("Expected closing \")\" after %s parameters.")), localize_error(p_type)));
 
 	if (match(GDScriptTokenizer::Token::FORWARD_ARROW)) {
 		make_completion_context(COMPLETION_TYPE_NAME_OR_VOID, p_function);
 		p_function->return_type = parse_type(true);
 		if (p_function->return_type == nullptr) {
-			push_error(R"(Expected return type or "void" after "->".)");
+			push_error(localize_error(TTRC("Expected return type or \"void\" after \"->\".")));
 		}
 	}
 
 	if (!p_function->source_lambda && p_function->identifier && p_function->identifier->name == GDScriptLanguage::get_singleton()->strings._static_init) {
 		if (!p_function->is_static) {
-			push_error(R"(Static constructor must be declared static.)");
+			push_error(localize_error(TTRC("Static constructor must be declared static.")));
 		}
 		if (!p_function->parameters.is_empty() || p_function->is_vararg()) {
-			push_error(R"(Static constructor cannot have parameters.)");
+			push_error(localize_error(TTRC("Static constructor cannot have parameters.")));
 		}
 		current_class->has_static_data = true;
 	}
@@ -1785,7 +1796,7 @@ bool GDScriptParser::parse_function_signature(FunctionNode *p_function, SuiteNod
 
 	// TODO: Improve token consumption so it synchronizes to a statement boundary. This way we can get into the function body with unrecognized tokens.
 	if (p_type == "lambda") {
-		return consume(GDScriptTokenizer::Token::COLON, R"(Expected ":" after lambda declaration.)");
+		return consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" after lambda declaration.")));
 	}
 	// The colon may not be present in the case of abstract functions.
 	return match(GDScriptTokenizer::Token::COLON);
@@ -1803,7 +1814,7 @@ GDScriptParser::FunctionNode *GDScriptParser::parse_function(bool p_is_static) {
 	const int signature_start_pos = tokenizer->get_current_position();
 #endif // TOOLS_ENABLED
 
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected function name after "func".)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected function name after \"func\".")))) {
 		complete_extents(function);
 		return nullptr;
 	}
@@ -1819,12 +1830,12 @@ GDScriptParser::FunctionNode *GDScriptParser::parse_function(bool p_is_static) {
 	current_suite = body;
 
 	push_multiline(true);
-	consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, R"(Expected opening "(" after function name.)");
+	consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, localize_error(TTRC("Expected opening \"(\" after function name.")));
 
 #ifdef TOOLS_ENABLED
-	const bool has_body = parse_function_signature(function, body, "function", signature_start_pos);
+	const bool has_body = parse_function_signature(function, body, TTRC("function"), signature_start_pos);
 #else // !TOOLS_ENABLED
-	const bool has_body = parse_function_signature(function, body, "function", -1);
+	const bool has_body = parse_function_signature(function, body, TTRC("function"), -1);
 #endif // TOOLS_ENABLED
 
 	current_suite = previous_suite;
@@ -1835,12 +1846,12 @@ GDScriptParser::FunctionNode *GDScriptParser::parse_function(bool p_is_static) {
 
 	if (!has_body) {
 		// Abstract functions do not have a body.
-		end_statement("bodyless function declaration");
+		end_statement(localize_error(TTRC("bodyless function declaration")));
 		reset_extents(body, current);
 		complete_extents(body);
 		function->body = body;
 	} else {
-		function->body = parse_suite("function declaration", body);
+		function->body = parse_suite(localize_error(TTRC("function declaration")), body);
 	}
 
 	current_function = previous_function;
@@ -1859,13 +1870,13 @@ GDScriptParser::AnnotationNode *GDScriptParser::parse_annotation(uint32_t p_vali
 
 	if (!valid_annotations.has(annotation->name)) {
 		if (annotation->name == "@deprecated") {
-			push_error(R"("@deprecated" annotation does not exist. Use "## @deprecated: Reason here." instead.)");
+			push_error(localize_error(TTRC("\"@deprecated\" annotation does not exist. Use \"## @deprecated: Reason here.\" instead.")));
 		} else if (annotation->name == "@experimental") {
-			push_error(R"("@experimental" annotation does not exist. Use "## @experimental: Reason here." instead.)");
+			push_error(localize_error(TTRC("\"@experimental\" annotation does not exist. Use \"## @experimental: Reason here.\" instead.")));
 		} else if (annotation->name == "@tutorial") {
-			push_error(R"("@tutorial" annotation does not exist. Use "## @tutorial(Title): https://example.com" instead.)");
+			push_error(localize_error(TTRC("\"@tutorial\" annotation does not exist. Use \"## @tutorial(Title): https://example.com\" instead.")));
 		} else {
-			push_error(vformat(R"(Unrecognized annotation: "%s".)", annotation->name));
+			push_error(vformat(localize_error(TTRC("Unrecognized annotation: \"%s\".")), annotation->name));
 		}
 		valid = false;
 	}
@@ -1875,9 +1886,9 @@ GDScriptParser::AnnotationNode *GDScriptParser::parse_annotation(uint32_t p_vali
 
 		if (!annotation->applies_to(p_valid_targets)) {
 			if (annotation->applies_to(AnnotationInfo::SCRIPT)) {
-				push_error(vformat(R"(Annotation "%s" must be at the top of the script, before "extends" and "class_name".)", annotation->name));
+				push_error(vformat(localize_error(TTRC("Annotation \"%s\" must be at the top of the script, before \"extends\" and \"class_name\".")), annotation->name));
 			} else {
-				push_error(vformat(R"(Annotation "%s" is not allowed in this level.)", annotation->name));
+				push_error(vformat(localize_error(TTRC("Annotation \"%s\" is not allowed in this level.")), annotation->name));
 			}
 			valid = false;
 		}
@@ -1900,7 +1911,7 @@ GDScriptParser::AnnotationNode *GDScriptParser::parse_annotation(uint32_t p_vali
 			ExpressionNode *argument = parse_expression(false);
 
 			if (argument == nullptr) {
-				push_error("Expected expression as the annotation argument.");
+				push_error(localize_error(TTRC("Expected expression as the annotation argument.")));
 				valid = false;
 			} else {
 				annotation->arguments.push_back(argument);
@@ -1914,7 +1925,7 @@ GDScriptParser::AnnotationNode *GDScriptParser::parse_annotation(uint32_t p_vali
 		} while (match(GDScriptTokenizer::Token::COMMA));
 
 		pop_multiline();
-		consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected ")" after annotation arguments.)*");
+		consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected \")\" after annotation arguments.")));
 		pop_completion_call();
 	}
 	complete_extents(annotation);
@@ -1930,7 +1941,7 @@ GDScriptParser::AnnotationNode *GDScriptParser::parse_annotation(uint32_t p_vali
 
 void GDScriptParser::clear_unused_annotations() {
 	for (const AnnotationNode *annotation : annotation_stack) {
-		push_error(vformat(R"(Annotation "%s" does not precede a valid target, so it will have no effect.)", annotation->name), annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" does not precede a valid target, so it will have no effect.")), annotation->name), annotation);
 	}
 
 	annotation_stack.clear();
@@ -1970,7 +1981,7 @@ GDScriptParser::SuiteNode *GDScriptParser::parse_suite(const String &p_context, 
 	}
 
 	if (multiline) {
-		if (!consume(GDScriptTokenizer::Token::INDENT, vformat(R"(Expected indented block after %s.)", p_context))) {
+		if (!consume(GDScriptTokenizer::Token::INDENT, vformat(localize_error(TTRC("Expected indented block after %s.")), p_context))) {
 			current_suite = suite->parent_block;
 			complete_extents(suite);
 			return suite;
@@ -1987,7 +1998,7 @@ GDScriptParser::SuiteNode *GDScriptParser::parse_suite(const String &p_context, 
 		Node *statement = parse_statement();
 		if (statement == nullptr) {
 			if (error_count++ > 100) {
-				push_error("Too many statement errors.", suite);
+				push_error(localize_error(TTRC("Too many statement errors.")), suite);
 				break;
 			}
 			continue;
@@ -2000,7 +2011,7 @@ GDScriptParser::SuiteNode *GDScriptParser::parse_suite(const String &p_context, 
 				VariableNode *variable = static_cast<VariableNode *>(statement);
 				const SuiteNode::Local &local = current_suite->get_local(variable->identifier->name);
 				if (local.type != SuiteNode::Local::UNDEFINED) {
-					push_error(vformat(R"(There is already a %s named "%s" declared in this scope.)", local.get_name(), variable->identifier->name), variable->identifier);
+					push_error(vformat(localize_error(TTRC("There is already a %s named \"%s\" declared in this scope.")), localize_error(local.get_name()), variable->identifier->name), variable->identifier);
 				}
 				current_suite->add_local(variable, current_function);
 				break;
@@ -2015,7 +2026,7 @@ GDScriptParser::SuiteNode *GDScriptParser::parse_suite(const String &p_context, 
 					} else {
 						name = "variable";
 					}
-					push_error(vformat(R"(There is already a %s named "%s" declared in this scope.)", name, constant->identifier->name), constant->identifier);
+					push_error(vformat(localize_error(TTRC("There is already a %s named \"%s\" declared in this scope.")), localize_error(name), constant->identifier->name), constant->identifier);
 				}
 				current_suite->add_local(constant, current_function);
 				break;
@@ -2030,13 +2041,13 @@ GDScriptParser::SuiteNode *GDScriptParser::parse_suite(const String &p_context, 
 
 	if (multiline) {
 		if (!lambda_ended) {
-			consume(GDScriptTokenizer::Token::DEDENT, vformat(R"(Missing unindent at the end of %s.)", p_context));
+			consume(GDScriptTokenizer::Token::DEDENT, vformat(localize_error(TTRC("Missing unindent at the end of %s.")), p_context));
 
 		} else {
 			match(GDScriptTokenizer::Token::DEDENT);
 		}
 	} else if (previous.type == GDScriptTokenizer::Token::SEMICOLON) {
-		consume(GDScriptTokenizer::Token::NEWLINE, vformat(R"(Expected newline after ";" at the end of %s.)", p_context));
+		consume(GDScriptTokenizer::Token::NEWLINE, vformat(localize_error(TTRC("Expected newline after \";\" at the end of %s.")), p_context));
 	}
 
 	if (p_for_lambda) {
@@ -2060,7 +2071,7 @@ GDScriptParser::Node *GDScriptParser::parse_statement() {
 				annotations.push_front(last_annotation);
 				annotation_stack.pop_back();
 			} else {
-				push_error(vformat(R"(Annotation "%s" cannot be applied to a statement.)", last_annotation->name));
+				push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be applied to a statement.")), last_annotation->name));
 				clear_unused_annotations();
 			}
 		}
@@ -2110,7 +2121,7 @@ GDScriptParser::Node *GDScriptParser::parse_statement() {
 			ReturnNode *n_return = alloc_node<ReturnNode>();
 			if (!is_statement_end()) {
 				if (current_function && (current_function->identifier->name == GDScriptLanguage::get_singleton()->strings._init || current_function->identifier->name == GDScriptLanguage::get_singleton()->strings._static_init)) {
-					push_error(R"(Constructor cannot return a value.)");
+					push_error(localize_error(TTRC("Constructor cannot return a value.")));
 				}
 				n_return->return_value = parse_expression(false);
 			} else if (in_lambda && !is_statement_end_token()) {
@@ -2123,7 +2134,7 @@ GDScriptParser::Node *GDScriptParser::parse_statement() {
 
 			current_suite->has_return = true;
 
-			end_statement("return statement");
+			end_statement(localize_error(TTRC("return statement")));
 			break;
 		}
 		case GDScriptTokenizer::Token::BREAKPOINT:
@@ -2142,13 +2153,13 @@ GDScriptParser::Node *GDScriptParser::parse_statement() {
 			if (annotation != nullptr) {
 				if (annotation->applies_to(AnnotationInfo::STANDALONE)) {
 					if (previous.type != GDScriptTokenizer::Token::NEWLINE) {
-						push_error(R"(Expected newline after a standalone annotation.)");
+						push_error(localize_error(TTRC("Expected newline after a standalone annotation.")));
 					}
 					if (annotation->name == SNAME("@warning_ignore_start") || annotation->name == SNAME("@warning_ignore_restore")) {
 						// Some annotations need to be resolved and applied in the parser.
 						annotation->apply(this, nullptr, nullptr);
 					} else {
-						push_error(R"(Unexpected standalone annotation.)");
+						push_error(localize_error(TTRC("Unexpected standalone annotation.")));
 					}
 				} else {
 					annotation_stack.push_back(annotation);
@@ -2167,10 +2178,10 @@ GDScriptParser::Node *GDScriptParser::parse_statement() {
 					has_ended_lambda = true;
 				} else {
 					advance();
-					push_error(vformat(R"(Expected statement, found "%s" instead.)", previous.get_name()));
+					push_error(vformat(localize_error(TTRC("Expected statement, found \"%s\" instead.")), GDScriptTokenizer::get_token_name(previous.type, localize_errors)));
 				}
 			} else {
-				end_statement("expression");
+				end_statement(localize_error(TTRC("expression")));
 			}
 			lambda_ended = lambda_ended || has_ended_lambda;
 			result = expression;
@@ -2189,7 +2200,7 @@ GDScriptParser::Node *GDScriptParser::parse_statement() {
 						break;
 					case Node::LAMBDA:
 						// Standalone lambdas can't be used, so make this an error.
-						push_error("Standalone lambdas cannot be accessed. Consider assigning it to a variable.", expression);
+						push_error(localize_error(TTRC("Standalone lambdas cannot be accessed. Consider assigning it to a variable.")), expression);
 						break;
 					case Node::TERNARY_OPERATOR:
 						push_warning(expression, GDScriptWarning::STANDALONE_TERNARY);
@@ -2262,11 +2273,11 @@ GDScriptParser::AssertNode *GDScriptParser::parse_assert() {
 	AssertNode *assert = alloc_node<AssertNode>();
 
 	push_multiline(true);
-	consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, R"(Expected "(" after "assert".)");
+	consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, localize_error(TTRC("Expected \"(\" after \"assert\".")));
 
 	assert->condition = parse_expression(false);
 	if (assert->condition == nullptr) {
-		push_error("Expected expression to assert.");
+		push_error(localize_error(TTRC("Expected expression to assert.")));
 		pop_multiline();
 		complete_extents(assert);
 		return nullptr;
@@ -2275,7 +2286,7 @@ GDScriptParser::AssertNode *GDScriptParser::parse_assert() {
 	if (match(GDScriptTokenizer::Token::COMMA) && !check(GDScriptTokenizer::Token::PARENTHESIS_CLOSE)) {
 		assert->message = parse_expression(false);
 		if (assert->message == nullptr) {
-			push_error(R"(Expected error message for assert after ",".)");
+			push_error(localize_error(TTRC("Expected error message for assert after \",\".")));
 			pop_multiline();
 			complete_extents(assert);
 			return nullptr;
@@ -2284,7 +2295,7 @@ GDScriptParser::AssertNode *GDScriptParser::parse_assert() {
 	}
 
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected ")" after assert expression.)*");
+	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected \")\" after assert expression.")));
 
 	complete_extents(assert);
 	end_statement(R"("assert")");
@@ -2294,7 +2305,7 @@ GDScriptParser::AssertNode *GDScriptParser::parse_assert() {
 
 GDScriptParser::BreakNode *GDScriptParser::parse_break() {
 	if (!can_break) {
-		push_error(R"(Cannot use "break" outside of a loop.)");
+		push_error(localize_error(TTRC("Cannot use \"break\" outside of a loop.")));
 	}
 	BreakNode *break_node = alloc_node<BreakNode>();
 	complete_extents(break_node);
@@ -2304,7 +2315,7 @@ GDScriptParser::BreakNode *GDScriptParser::parse_break() {
 
 GDScriptParser::ContinueNode *GDScriptParser::parse_continue() {
 	if (!can_continue) {
-		push_error(R"(Cannot use "continue" outside of a loop.)");
+		push_error(localize_error(TTRC("Cannot use \"continue\" outside of a loop.")));
 	}
 	current_suite->has_continue = true;
 	ContinueNode *cont = alloc_node<ContinueNode>();
@@ -2319,31 +2330,31 @@ GDScriptParser::ForNode *GDScriptParser::parse_for() {
 	// Will be overridden with the loop body suite at a later point.
 	make_completion_context(COMPLETION_DECLARATION, n_for);
 
-	if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected loop variable name after "for".)")) {
+	if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected loop variable name after \"for\".")))) {
 		n_for->variable = parse_identifier();
 	}
 
 	if (match(GDScriptTokenizer::Token::COLON)) {
 		n_for->datatype_specifier = parse_type();
 		if (n_for->datatype_specifier == nullptr) {
-			push_error(R"(Expected type specifier after ":".)");
+			push_error(localize_error(TTRC("Expected type specifier after \":\".")));
 		}
 	}
 
 	if (n_for->datatype_specifier == nullptr) {
-		consume(GDScriptTokenizer::Token::TK_IN, R"(Expected "in" or ":" after "for" variable name.)");
+		consume(GDScriptTokenizer::Token::TK_IN, localize_error(TTRC("Expected \"in\" or \":\" after \"for\" variable name.")));
 	} else {
-		consume(GDScriptTokenizer::Token::TK_IN, R"(Expected "in" after "for" variable type specifier.)");
+		consume(GDScriptTokenizer::Token::TK_IN, localize_error(TTRC("Expected \"in\" after \"for\" variable type specifier.")));
 	}
 
 	n_for->list = parse_expression(false);
 
 	if (!n_for->list) {
-		push_error(R"(Expected iterable after "in".)");
+		push_error(localize_error(TTRC("Expected iterable after \"in\".")));
 	}
 
 	if (!match(GDScriptTokenizer::Token::COLON)) {
-		push_error(vformat(R"(Expected ":" after "for" condition, found "%s" instead.)", current.get_name()), current);
+		push_error(vformat(localize_error(TTRC("Expected \":\" after \"for\" condition, found \"%s\" instead.")), GDScriptTokenizer::get_token_name(current.type, localize_errors)), current);
 	}
 
 	// Save break/continue state.
@@ -2358,7 +2369,7 @@ GDScriptParser::ForNode *GDScriptParser::parse_for() {
 	if (n_for->variable) {
 		const SuiteNode::Local &local = current_suite->get_local(n_for->variable->name);
 		if (local.type != SuiteNode::Local::UNDEFINED) {
-			push_error(vformat(R"(There is already a %s named "%s" declared in this scope.)", local.get_name(), n_for->variable->name), n_for->variable);
+			push_error(vformat(localize_error(TTRC("There is already a %s named \"%s\" declared in this scope.")), localize_error(local.get_name()), n_for->variable->name), n_for->variable);
 		}
 		suite->add_local(SuiteNode::Local(n_for->variable, current_function));
 	}
@@ -2372,7 +2383,7 @@ GDScriptParser::ForNode *GDScriptParser::parse_for() {
 	current_suite = previous_suite;
 #endif
 
-	n_for->loop = parse_suite(R"("for" block)", suite);
+	n_for->loop = parse_suite(localize_error(TTRC("\"for\" block")), suite);
 	complete_extents(n_for);
 
 	// Reset break/continue state.
@@ -2387,14 +2398,14 @@ GDScriptParser::IfNode *GDScriptParser::parse_if(const String &p_token) {
 
 	n_if->condition = parse_expression(false);
 	if (n_if->condition == nullptr) {
-		push_error(vformat(R"(Expected conditional expression after "%s".)", p_token));
+		push_error(vformat(localize_error(TTRC("Expected conditional expression after \"%s\".")), p_token));
 	}
 
 	if (!match(GDScriptTokenizer::Token::COLON)) {
-		push_error(vformat(R"(Expected ":" after "%s" condition, found "%s" instead.)", p_token, current.get_name()), current);
+		push_error(vformat(localize_error(TTRC("Expected \":\" after \"%s\" condition, found \"%s\" instead.")), p_token, GDScriptTokenizer::get_token_name(current.type, localize_errors)), current);
 	}
 
-	n_if->true_block = parse_suite(vformat(R"("%s" block)", p_token));
+	n_if->true_block = parse_suite(vformat(localize_error(TTRC("\"%s\" block")), p_token));
 	n_if->true_block->parent_if = n_if;
 
 	if (n_if->true_block->has_continue) {
@@ -2416,8 +2427,8 @@ GDScriptParser::IfNode *GDScriptParser::parse_if(const String &p_token) {
 
 		current_suite = previous_suite;
 	} else if (match(GDScriptTokenizer::Token::ELSE)) {
-		consume(GDScriptTokenizer::Token::COLON, R"(Expected ":" after "else".)");
-		n_if->false_block = parse_suite(R"("else" block)");
+		consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" after \"else\".")));
+		n_if->false_block = parse_suite(localize_error(TTRC("\"else\" block")));
 	}
 	complete_extents(n_if);
 
@@ -2436,13 +2447,13 @@ GDScriptParser::MatchNode *GDScriptParser::parse_match() {
 
 	match_node->test = parse_expression(false);
 	if (match_node->test == nullptr) {
-		push_error(R"(Expected expression to test after "match".)");
+		push_error(localize_error(TTRC("Expected expression to test after \"match\".")));
 	}
 
-	consume(GDScriptTokenizer::Token::COLON, R"(Expected ":" after "match" expression.)");
-	consume(GDScriptTokenizer::Token::NEWLINE, R"(Expected a newline after "match" statement.)");
+	consume(GDScriptTokenizer::Token::COLON, localize_error(TTRC("Expected \":\" after \"match\" expression.")));
+	consume(GDScriptTokenizer::Token::NEWLINE, localize_error(TTRC("Expected a newline after \"match\" statement.")));
 
-	if (!consume(GDScriptTokenizer::Token::INDENT, R"(Expected an indented block after "match" statement.)")) {
+	if (!consume(GDScriptTokenizer::Token::INDENT, localize_error(TTRC("Expected an indented block after \"match\" statement.")))) {
 		complete_extents(match_node);
 		return match_node;
 	}
@@ -2454,7 +2465,7 @@ GDScriptParser::MatchNode *GDScriptParser::parse_match() {
 
 	while (!check(GDScriptTokenizer::Token::DEDENT) && !is_at_end()) {
 		if (match(GDScriptTokenizer::Token::PASS)) {
-			consume(GDScriptTokenizer::Token::NEWLINE, R"(Expected newline after "pass".)");
+			consume(GDScriptTokenizer::Token::NEWLINE, localize_error(TTRC("Expected newline after \"pass\".")));
 			continue;
 		}
 
@@ -2464,7 +2475,7 @@ GDScriptParser::MatchNode *GDScriptParser::parse_match() {
 				continue;
 			}
 			if (annotation->name != SNAME("@warning_ignore")) {
-				push_error(vformat(R"(Annotation "%s" is not allowed in this level.)", annotation->name), annotation);
+				push_error(vformat(localize_error(TTRC("Annotation \"%s\" is not allowed in this level.")), annotation->name), annotation);
 				continue;
 			}
 			match_branch_annotation_stack.push_back(annotation);
@@ -2494,14 +2505,14 @@ GDScriptParser::MatchNode *GDScriptParser::parse_match() {
 	}
 	complete_extents(match_node);
 
-	consume(GDScriptTokenizer::Token::DEDENT, R"(Expected an indented block after "match" statement.)");
+	consume(GDScriptTokenizer::Token::DEDENT, localize_error(TTRC("Expected an indented block after \"match\" statement.")));
 
 	if (all_have_return && have_wildcard) {
 		current_suite->has_return = true;
 	}
 
 	for (const AnnotationNode *annotation : match_branch_annotation_stack) {
-		push_error(vformat(R"(Annotation "%s" does not precede a valid target, so it will have no effect.)", annotation->name), annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" does not precede a valid target, so it will have no effect.")), annotation->name), annotation);
 	}
 	match_branch_annotation_stack.clear();
 
@@ -2523,10 +2534,10 @@ GDScriptParser::MatchBranchNode *GDScriptParser::parse_match_branch() {
 			has_bind = true;
 		}
 		if (branch->patterns.size() > 0 && has_bind) {
-			push_error(R"(Cannot use a variable bind with multiple patterns.)");
+			push_error(localize_error(TTRC("Cannot use a variable bind with multiple patterns.")));
 		}
 		if (pattern->pattern_type == PatternNode::PT_REST) {
-			push_error(R"(Rest pattern can only be used inside array and dictionary patterns.)");
+			push_error(localize_error(TTRC("Rest pattern can only be used inside array and dictionary patterns.")));
 		} else if (pattern->pattern_type == PatternNode::PT_BIND || pattern->pattern_type == PatternNode::PT_WILDCARD) {
 			branch->has_wildcard = true;
 		}
@@ -2534,7 +2545,7 @@ GDScriptParser::MatchBranchNode *GDScriptParser::parse_match_branch() {
 	} while (match(GDScriptTokenizer::Token::COMMA));
 
 	if (branch->patterns.is_empty()) {
-		push_error(R"(No pattern found for "match" branch.)");
+		push_error(localize_error(TTRC("No pattern found for \"match\" branch.")));
 	}
 
 	bool has_guard = false;
@@ -2556,7 +2567,7 @@ GDScriptParser::MatchBranchNode *GDScriptParser::parse_match_branch() {
 
 		ExpressionNode *guard = parse_expression(false);
 		if (guard == nullptr) {
-			push_error(R"(Expected expression for pattern guard after "when".)");
+			push_error(localize_error(TTRC("Expected expression for pattern guard after \"when\".")));
 		} else {
 			branch->guard_body->statements.push_back(guard);
 		}
@@ -2567,7 +2578,7 @@ GDScriptParser::MatchBranchNode *GDScriptParser::parse_match_branch() {
 		branch->has_wildcard = false; // If it has a guard, the wildcard might still not match.
 	}
 
-	if (!consume(GDScriptTokenizer::Token::COLON, vformat(R"(Expected ":"%s after "match" %s.)", has_guard ? "" : R"( or "when")", has_guard ? "pattern guard" : "patterns"))) {
+	if (!consume(GDScriptTokenizer::Token::COLON, vformat(localize_error(TTRC("Expected \":\"%s after \"match\" %s.")), has_guard ? "" : localize_error(TTRC(" or \"when\"")), has_guard ? localize_error(TTRC("pattern guard")) : localize_error(TTRC("patterns"))))) {
 		branch->block = alloc_recovery_suite();
 		complete_extents(branch);
 		// Consume the whole line and treat the next one as new match branch.
@@ -2589,7 +2600,7 @@ GDScriptParser::MatchBranchNode *GDScriptParser::parse_match_branch() {
 		}
 	}
 
-	branch->block = parse_suite("match pattern block", suite);
+	branch->block = parse_suite(localize_error(TTRC("match pattern block")), suite);
 	complete_extents(branch);
 
 	return branch;
@@ -2603,7 +2614,7 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 		case GDScriptTokenizer::Token::VAR: {
 			// Bind.
 			advance();
-			if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected bind name after "var".)")) {
+			if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected bind name after \"var\".")))) {
 				complete_extents(pattern);
 				return nullptr;
 			}
@@ -2614,14 +2625,14 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 
 			if (p_root_pattern != nullptr) {
 				if (p_root_pattern->has_bind(pattern->bind->name)) {
-					push_error(vformat(R"(Bind variable name "%s" was already used in this pattern.)", pattern->bind->name));
+					push_error(vformat(localize_error(TTRC("Bind variable name \"%s\" was already used in this pattern.")), pattern->bind->name));
 					complete_extents(pattern);
 					return nullptr;
 				}
 			}
 
 			if (current_suite->has_local(pattern->bind->name)) {
-				push_error(vformat(R"(There's already a %s named "%s" in this scope.)", current_suite->get_local(pattern->bind->name).get_name(), pattern->bind->name));
+				push_error(vformat(localize_error(TTRC("There's already a %s named \"%s\" in this scope.")), localize_error(current_suite->get_local(pattern->bind->name).get_name()), pattern->bind->name));
 				complete_extents(pattern);
 				return nullptr;
 			}
@@ -2653,13 +2664,13 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 					continue;
 				}
 				if (pattern->rest_used) {
-					push_error(R"(The ".." pattern must be the last element in the pattern array.)");
+					push_error(localize_error(TTRC("The \"..\" pattern must be the last element in the pattern array.")));
 				} else if (sub_pattern->pattern_type == PatternNode::PT_REST) {
 					pattern->rest_used = true;
 				}
 				pattern->array.push_back(sub_pattern);
 			} while (match(GDScriptTokenizer::Token::COMMA));
-			consume(GDScriptTokenizer::Token::BRACKET_CLOSE, R"(Expected "]" to close the array pattern.)");
+			consume(GDScriptTokenizer::Token::BRACKET_CLOSE, localize_error(TTRC("Expected \"]\" to close the array pattern.")));
 			pop_multiline();
 			break;
 		}
@@ -2675,7 +2686,7 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 				if (match(GDScriptTokenizer::Token::PERIOD_PERIOD)) {
 					// Rest.
 					if (pattern->rest_used) {
-						push_error(R"(The ".." pattern must be the last element in the pattern dictionary.)");
+						push_error(localize_error(TTRC("The \"..\" pattern must be the last element in the pattern dictionary.")));
 					} else {
 						PatternNode *sub_pattern = alloc_node<PatternNode>();
 						complete_extents(sub_pattern);
@@ -2686,7 +2697,7 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 				} else {
 					ExpressionNode *key = parse_expression(false);
 					if (key == nullptr) {
-						push_error(R"(Expected expression as key for dictionary pattern.)");
+						push_error(localize_error(TTRC("Expected expression as key for dictionary pattern.")));
 					}
 					if (match(GDScriptTokenizer::Token::COLON)) {
 						// Value pattern.
@@ -2695,9 +2706,9 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 							continue;
 						}
 						if (pattern->rest_used) {
-							push_error(R"(The ".." pattern must be the last element in the pattern dictionary.)");
+							push_error(localize_error(TTRC("The \"..\" pattern must be the last element in the pattern dictionary.")));
 						} else if (sub_pattern->pattern_type == PatternNode::PT_REST) {
-							push_error(R"(The ".." pattern cannot be used as a value.)");
+							push_error(localize_error(TTRC("The \"..\" pattern cannot be used as a value.")));
 						} else {
 							pattern->dictionary.push_back({ key, sub_pattern });
 						}
@@ -2707,7 +2718,7 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 					}
 				}
 			} while (match(GDScriptTokenizer::Token::COMMA));
-			consume(GDScriptTokenizer::Token::BRACE_CLOSE, R"(Expected "}" to close the dictionary pattern.)");
+			consume(GDScriptTokenizer::Token::BRACE_CLOSE, localize_error(TTRC("Expected \"}\" to close the dictionary pattern.")));
 			pop_multiline();
 			break;
 		}
@@ -2715,7 +2726,7 @@ GDScriptParser::PatternNode *GDScriptParser::parse_match_pattern(PatternNode *p_
 			// Expression.
 			ExpressionNode *expression = parse_expression(false);
 			if (expression == nullptr) {
-				push_error(R"(Expected expression for match pattern.)");
+				push_error(localize_error(TTRC("Expected expression for match pattern.")));
 				complete_extents(pattern);
 				return nullptr;
 			} else {
@@ -2747,11 +2758,11 @@ GDScriptParser::WhileNode *GDScriptParser::parse_while() {
 
 	n_while->condition = parse_expression(false);
 	if (n_while->condition == nullptr) {
-		push_error(R"(Expected conditional expression after "while".)");
+		push_error(localize_error(TTRC("Expected conditional expression after \"while\".")));
 	}
 
 	if (!match(GDScriptTokenizer::Token::COLON)) {
-		push_error(vformat(R"(Expected ":" after "while" condition, found "%s" instead.)", current.get_name()), current);
+		push_error(vformat(localize_error(TTRC("Expected \":\" after \"while\" condition, found \"%s\" instead.")), GDScriptTokenizer::get_token_name(current.type, localize_errors)), current);
 	}
 
 	// Save break/continue state.
@@ -2764,7 +2775,7 @@ GDScriptParser::WhileNode *GDScriptParser::parse_while() {
 
 	SuiteNode *suite = alloc_node<SuiteNode>();
 	suite->is_in_loop = true;
-	n_while->loop = parse_suite(R"("while" block)", suite);
+	n_while->loop = parse_suite(localize_error(TTRC("\"while\" block")), suite);
 	complete_extents(n_while);
 
 	// Reset break/continue state.
@@ -2897,7 +2908,7 @@ GDScriptParser::LiteralNode *GDScriptParser::parse_literal() {
 
 GDScriptParser::ExpressionNode *GDScriptParser::parse_literal(ExpressionNode *p_previous_operand, bool p_can_assign) {
 	if (previous.type != GDScriptTokenizer::Token::LITERAL) {
-		push_error("Parser bug: parsing literal node without literal token.");
+		push_error(localize_error(TTRC("Parser bug: parsing literal node without literal token.")));
 		ERR_FAIL_V_MSG(nullptr, "Parser bug: parsing literal node without literal token.");
 	}
 
@@ -2912,7 +2923,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_literal(ExpressionNode *p_
 
 GDScriptParser::ExpressionNode *GDScriptParser::parse_self(ExpressionNode *p_previous_operand, bool p_can_assign) {
 	if (current_function && current_function->is_static) {
-		push_error(R"(Cannot use "self" inside a static function.)");
+		push_error(localize_error(TTRC("Cannot use \"self\" inside a static function.")));
 	}
 	SelfNode *self = alloc_node<SelfNode>();
 	complete_extents(self);
@@ -2955,7 +2966,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_unary_operator(ExpressionN
 			operation->variant_op = Variant::OP_NEGATE;
 			operation->operand = parse_precedence(PREC_SIGN, false);
 			if (operation->operand == nullptr) {
-				push_error(R"(Expected expression after "-" operator.)");
+				push_error(localize_error(TTRC("Expected expression after \"-\" operator.")));
 			}
 			break;
 		case GDScriptTokenizer::Token::PLUS:
@@ -2963,7 +2974,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_unary_operator(ExpressionN
 			operation->variant_op = Variant::OP_POSITIVE;
 			operation->operand = parse_precedence(PREC_SIGN, false);
 			if (operation->operand == nullptr) {
-				push_error(R"(Expected expression after "+" operator.)");
+				push_error(localize_error(TTRC("Expected expression after \"+\" operator.")));
 			}
 			break;
 		case GDScriptTokenizer::Token::TILDE:
@@ -2971,7 +2982,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_unary_operator(ExpressionN
 			operation->variant_op = Variant::OP_BIT_NEGATE;
 			operation->operand = parse_precedence(PREC_BIT_NOT, false);
 			if (operation->operand == nullptr) {
-				push_error(R"(Expected expression after "~" operator.)");
+				push_error(localize_error(TTRC("Expected expression after \"~\" operator.")));
 			}
 			break;
 		case GDScriptTokenizer::Token::NOT:
@@ -2980,7 +2991,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_unary_operator(ExpressionN
 			operation->variant_op = Variant::OP_NOT;
 			operation->operand = parse_precedence(PREC_LOGIC_NOT, false);
 			if (operation->operand == nullptr) {
-				push_error(vformat(R"(Expected expression after "%s" operator.)", op_type == GDScriptTokenizer::Token::NOT ? "not" : "!"));
+				push_error(vformat(localize_error(TTRC("Expected expression after \"%s\" operator.")), op_type == GDScriptTokenizer::Token::NOT ? "not" : "!"));
 			}
 			break;
 		default:
@@ -2997,7 +3008,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_binary_not_in_operator(Exp
 	UnaryOpNode *operation = alloc_node<UnaryOpNode>();
 	reset_extents(operation, p_previous_operand);
 	update_extents(operation);
-	consume(GDScriptTokenizer::Token::TK_IN, R"(Expected "in" after "not" in content-test operator.)");
+	consume(GDScriptTokenizer::Token::TK_IN, localize_error(TTRC("Expected \"in\" after \"not\" in content-test operator.")));
 	ExpressionNode *in_operation = parse_binary_operator(p_previous_operand, p_can_assign);
 	operation->operation = UnaryOpNode::OP_LOGIC_NOT;
 	operation->variant_op = Variant::OP_NOT;
@@ -3018,7 +3029,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_binary_operator(Expression
 	complete_extents(operation);
 
 	if (operation->right_operand == nullptr) {
-		push_error(vformat(R"(Expected expression after "%s" operator.)", op.get_name()));
+		push_error(vformat(localize_error(TTRC("Expected expression after \"%s\" operator.")), GDScriptTokenizer::get_token_name(op.type, localize_errors)));
 	}
 
 	// TODO: Also for unary, ternary, and assignment.
@@ -3122,15 +3133,15 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_ternary_operator(Expressio
 	operation->condition = parse_precedence(PREC_TERNARY, false);
 
 	if (operation->condition == nullptr) {
-		push_error(R"(Expected expression as ternary condition after "if".)");
+		push_error(localize_error(TTRC("Expected expression as ternary condition after \"if\".")));
 	}
 
-	consume(GDScriptTokenizer::Token::ELSE, R"(Expected "else" after ternary operator condition.)");
+	consume(GDScriptTokenizer::Token::ELSE, localize_error(TTRC("Expected \"else\" after ternary operator condition.")));
 
 	operation->false_expr = parse_precedence(PREC_TERNARY, false);
 
 	if (operation->false_expr == nullptr) {
-		push_error(R"(Expected expression after "else".)");
+		push_error(localize_error(TTRC("Expected expression after \"else\".")));
 	}
 
 	complete_extents(operation);
@@ -3139,7 +3150,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_ternary_operator(Expressio
 
 GDScriptParser::ExpressionNode *GDScriptParser::parse_assignment(ExpressionNode *p_previous_operand, bool p_can_assign) {
 	if (!p_can_assign) {
-		push_error("Assignment is not allowed inside an expression.");
+		push_error(localize_error(TTRC("Assignment is not allowed inside an expression.")));
 		return parse_expression(false); // Return the following expression.
 	}
 	if (p_previous_operand == nullptr) {
@@ -3147,7 +3158,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_assignment(ExpressionNode 
 	}
 
 	if (p_previous_operand->type != Node::SUBSCRIPT && p_previous_operand->type != Node::IDENTIFIER) {
-		push_error(R"(Only identifier, attribute access, and subscription access can be used as assignment target.)");
+		push_error(localize_error(TTRC("Only identifier, attribute access, and subscription access can be used as assignment target.")));
 		return parse_expression(false); // Return the following expression.
 	}
 
@@ -3216,7 +3227,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_assignment(ExpressionNode 
 	}
 #endif
 	if (assignment->assigned_value == nullptr) {
-		push_error(R"(Expected an expression after "=".)");
+		push_error(localize_error(TTRC("Expected an expression after \"=\".")));
 	}
 	complete_extents(assignment);
 
@@ -3227,7 +3238,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_await(ExpressionNode *p_pr
 	AwaitNode *await = alloc_node<AwaitNode>();
 	ExpressionNode *element = parse_precedence(PREC_AWAIT, false);
 	if (element == nullptr) {
-		push_error(R"(Expected signal or coroutine after "await".)");
+		push_error(localize_error(TTRC("Expected signal or coroutine after \"await\".")));
 	}
 	await->to_await = element;
 	complete_extents(await);
@@ -3251,14 +3262,14 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_array(ExpressionNode *p_pr
 
 			ExpressionNode *element = parse_expression(false);
 			if (element == nullptr) {
-				push_error(R"(Expected expression as array element.)");
+				push_error(localize_error(TTRC("Expected expression as array element.")));
 			} else {
 				array->elements.push_back(element);
 			}
 		} while (match(GDScriptTokenizer::Token::COMMA) && !is_at_end());
 	}
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::BRACKET_CLOSE, R"(Expected closing "]" after array elements.)");
+	consume(GDScriptTokenizer::Token::BRACKET_CLOSE, localize_error(TTRC("Expected closing \"]\" after array elements.")));
 	complete_extents(array);
 
 	return array;
@@ -3279,7 +3290,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_dictionary(ExpressionNode 
 			ExpressionNode *key = parse_expression(false, true); // Stop on "=" so we can check for Lua table style.
 
 			if (key == nullptr) {
-				push_error(R"(Expected expression as dictionary key.)");
+				push_error(localize_error(TTRC("Expected expression as dictionary key.")));
 			}
 
 			if (!decided_style) {
@@ -3291,7 +3302,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_dictionary(ExpressionNode 
 						dictionary->style = DictionaryNode::LUA_TABLE;
 						break;
 					default:
-						push_error(R"(Expected ":" or "=" after dictionary key.)");
+						push_error(localize_error(TTRC("Expected \":\" or \"=\" after dictionary key.")));
 						break;
 				}
 				decided_style = true;
@@ -3300,17 +3311,17 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_dictionary(ExpressionNode 
 			switch (dictionary->style) {
 				case DictionaryNode::LUA_TABLE:
 					if (key != nullptr && key->type != Node::IDENTIFIER && key->type != Node::LITERAL) {
-						push_error(R"(Expected identifier or string as Lua-style dictionary key (e.g "{ key = value }").)");
+						push_error(localize_error(TTRC("Expected identifier or string as Lua-style dictionary key (e.g \"{ key = value }\").")));
 					}
 					if (key != nullptr && key->type == Node::LITERAL && static_cast<LiteralNode *>(key)->value.get_type() != Variant::STRING) {
-						push_error(R"(Expected identifier or string as Lua-style dictionary key (e.g "{ key = value }").)");
+						push_error(localize_error(TTRC("Expected identifier or string as Lua-style dictionary key (e.g \"{ key = value }\").")));
 					}
 					if (!match(GDScriptTokenizer::Token::EQUAL)) {
 						if (match(GDScriptTokenizer::Token::COLON)) {
-							push_error(R"(Expected "=" after dictionary key. Mixing dictionary styles is not allowed.)");
+							push_error(localize_error(TTRC("Expected \"=\" after dictionary key. Mixing dictionary styles is not allowed.")));
 							advance(); // Consume wrong separator anyway.
 						} else {
-							push_error(R"(Expected "=" after dictionary key.)");
+							push_error(localize_error(TTRC("Expected \"=\" after dictionary key.")));
 						}
 					}
 					if (key != nullptr) {
@@ -3325,10 +3336,10 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_dictionary(ExpressionNode 
 				case DictionaryNode::PYTHON_DICT:
 					if (!match(GDScriptTokenizer::Token::COLON)) {
 						if (match(GDScriptTokenizer::Token::EQUAL)) {
-							push_error(R"(Expected ":" after dictionary key. Mixing dictionary styles is not allowed.)");
+							push_error(localize_error(TTRC("Expected \":\" after dictionary key. Mixing dictionary styles is not allowed.")));
 							advance(); // Consume wrong separator anyway.
 						} else {
-							push_error(R"(Expected ":" after dictionary key.)");
+							push_error(localize_error(TTRC("Expected \":\" after dictionary key.")));
 						}
 					}
 					break;
@@ -3337,7 +3348,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_dictionary(ExpressionNode 
 			// Value.
 			ExpressionNode *value = parse_expression(false);
 			if (value == nullptr) {
-				push_error(R"(Expected expression as dictionary value.)");
+				push_error(localize_error(TTRC("Expected expression as dictionary value.")));
 			}
 
 			if (key != nullptr && value != nullptr) {
@@ -3361,7 +3372,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_dictionary(ExpressionNode 
 		} while (match(GDScriptTokenizer::Token::COMMA) && !is_at_end());
 	}
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::BRACE_CLOSE, R"(Expected closing "}" after dictionary elements.)");
+	consume(GDScriptTokenizer::Token::BRACE_CLOSE, localize_error(TTRC("Expected closing \"}\" after dictionary elements.")));
 	complete_extents(dictionary);
 
 	return dictionary;
@@ -3371,9 +3382,9 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_grouping(ExpressionNode *p
 	ExpressionNode *grouped = parse_expression(false);
 	pop_multiline();
 	if (grouped == nullptr) {
-		push_error(R"(Expected grouping expression.)");
+		push_error(localize_error(TTRC("Expected grouping expression.")));
 	} else {
-		consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected closing ")" after grouping expression.)*");
+		consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected closing \")\" after grouping expression.")));
 	}
 	return grouped;
 }
@@ -3403,7 +3414,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_attribute(ExpressionNode *
 	if (current.is_node_name()) {
 		current.type = GDScriptTokenizer::Token::IDENTIFIER;
 	}
-	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected identifier after "." for attribute access.)")) {
+	if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected identifier after \".\" for attribute access.")))) {
 		complete_extents(attribute);
 		return attribute;
 	}
@@ -3432,11 +3443,11 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_subscript(ExpressionNode *
 #endif
 
 	if (subscript->index == nullptr) {
-		push_error(R"(Expected expression after "[".)");
+		push_error(localize_error(TTRC("Expected expression after \"[\".")));
 	}
 
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::BRACKET_CLOSE, R"(Expected "]" after subscription index.)");
+	consume(GDScriptTokenizer::Token::BRACKET_CLOSE, localize_error(TTRC("Expected \"]\" after subscription index.")));
 	complete_extents(subscript);
 
 	return subscript;
@@ -3452,7 +3463,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_cast(ExpressionNode *p_pre
 	complete_extents(cast);
 
 	if (cast->cast_type == nullptr) {
-		push_error(R"(Expected type specifier after "as".)");
+		push_error(localize_error(TTRC("Expected type specifier after \"as\".")));
 		return p_previous_operand;
 	}
 
@@ -3474,7 +3485,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 			advance();
 			// Implicit call to the parent method of the same name.
 			if (current_function == nullptr) {
-				push_error(R"(Cannot use implicit "super" call outside of a function.)");
+				push_error(localize_error(TTRC("Cannot use implicit \"super\" call outside of a function.")));
 				pop_multiline();
 				complete_extents(call);
 				return nullptr;
@@ -3485,9 +3496,9 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 				call->function_name = SNAME("<anonymous>");
 			}
 		} else {
-			consume(GDScriptTokenizer::Token::PERIOD, R"(Expected "." or "(" after "super".)");
+			consume(GDScriptTokenizer::Token::PERIOD, localize_error(TTRC("Expected \".\" or \"(\" after \"super\".")));
 			make_completion_context(COMPLETION_SUPER_METHOD, call);
-			if (!consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected function name after ".".)")) {
+			if (!consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected function name after \".\".")))) {
 				complete_extents(call);
 				return nullptr;
 			}
@@ -3499,7 +3510,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 				push_multiline(true);
 				advance();
 			} else {
-				push_error(R"(Expected "(" after function name.)");
+				push_error(localize_error(TTRC("Expected \"(\" after function name.")));
 				complete_extents(call);
 				return nullptr;
 			}
@@ -3508,7 +3519,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 		call->callee = p_previous_operand;
 
 		if (call->callee == nullptr) {
-			push_error(R"*(Cannot call on an expression. Use ".call()" if it's a Callable.)*");
+			push_error(localize_error(TTRC("Cannot call on an expression. Use \".call()\" if it's a Callable.")));
 		} else if (call->callee->type == Node::IDENTIFIER) {
 			call->function_name = static_cast<IdentifierNode *>(call->callee)->name;
 			make_completion_context(COMPLETION_METHOD, call->callee);
@@ -3521,10 +3532,10 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 				make_completion_context(COMPLETION_ATTRIBUTE_METHOD, call->callee);
 			} else {
 				// TODO: The analyzer can see if this is actually a Callable and give better error message.
-				push_error(R"*(Cannot call on an expression. Use ".call()" if it's a Callable.)*");
+				push_error(localize_error(TTRC("Cannot call on an expression. Use \".call()\" if it's a Callable.")));
 			}
 		} else {
-			push_error(R"*(Cannot call on an expression. Use ".call()" if it's a Callable.)*");
+			push_error(localize_error(TTRC("Cannot call on an expression. Use \".call()\" if it's a Callable.")));
 		}
 	}
 
@@ -3544,7 +3555,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 		}
 		ExpressionNode *argument = parse_expression(false);
 		if (argument == nullptr) {
-			push_error(R"(Expected expression as the function argument.)");
+			push_error(localize_error(TTRC("Expected expression as the function argument.")));
 		} else {
 			call->arguments.push_back(argument);
 
@@ -3559,7 +3570,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_call(ExpressionNode *p_pre
 	pop_completion_call();
 
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected closing ")" after call arguments.)*");
+	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected closing \")\" after call arguments.")));
 	complete_extents(call);
 
 	return call;
@@ -3570,13 +3581,13 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_get_node(ExpressionNode *p
 	make_completion_context(COMPLETION_GET_NODE, nullptr, -1);
 
 	if (!current.is_node_name() && !check(GDScriptTokenizer::Token::LITERAL) && !check(GDScriptTokenizer::Token::SLASH) && !check(GDScriptTokenizer::Token::PERCENT)) {
-		push_error(vformat(R"(Expected node path as string or identifier after "%s".)", previous.get_name()));
+		push_error(vformat(localize_error(TTRC("Expected node path as string or identifier after \"%s\".")), GDScriptTokenizer::get_token_name(previous.type, localize_errors)));
 		return nullptr;
 	}
 
 	if (check(GDScriptTokenizer::Token::LITERAL)) {
 		if (current.literal.get_type() != Variant::STRING) {
-			push_error(vformat(R"(Expected node path as string or identifier after "%s".)", previous.get_name()));
+			push_error(vformat(localize_error(TTRC("Expected node path as string or identifier after \"%s\".")), GDScriptTokenizer::get_token_name(previous.type, localize_errors)));
 			return nullptr;
 		}
 	}
@@ -3604,7 +3615,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_get_node(ExpressionNode *p
 	do {
 		if (previous.type == GDScriptTokenizer::Token::PERCENT) {
 			if (path_state != PATH_STATE_START && path_state != PATH_STATE_SLASH) {
-				push_error(R"("%" is only valid in the beginning of a node name (either after "$" or after "/"))");
+				push_error(localize_error(TTRC("\"%\" is only valid in the beginning of a node name (either after \"$\" or after \"/\")")));
 				complete_extents(get_node);
 				return nullptr;
 			}
@@ -3614,7 +3625,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_get_node(ExpressionNode *p
 			path_state = PATH_STATE_PERCENT;
 		} else if (previous.type == GDScriptTokenizer::Token::SLASH) {
 			if (path_state != PATH_STATE_START && path_state != PATH_STATE_NODE_NAME) {
-				push_error(R"("/" is only valid at the beginning of the path or after a node name.)");
+				push_error(localize_error(TTRC("\"/\" is only valid at the beginning of the path or after a node name.")));
 				complete_extents(get_node);
 				return nullptr;
 			}
@@ -3642,7 +3653,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_get_node(ExpressionNode *p
 					default:
 						break;
 				}
-				push_error(vformat(R"(Expected node path as string or identifier after "%s".)", previous_token));
+				push_error(vformat(localize_error(TTRC("Expected node path as string or identifier after \"%s\".")), previous_token));
 				complete_extents(get_node);
 				return nullptr;
 			}
@@ -3664,7 +3675,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_get_node(ExpressionNode *p
 
 			path_state = PATH_STATE_NODE_NAME;
 		} else if (!check(GDScriptTokenizer::Token::SLASH) && !check(GDScriptTokenizer::Token::PERCENT)) {
-			push_error(vformat(R"(Unexpected "%s" in node path.)", current.get_name()));
+			push_error(vformat(localize_error(TTRC("Unexpected \"%s\" in node path.")), GDScriptTokenizer::get_token_name(current.type, localize_errors)));
 			complete_extents(get_node);
 			return nullptr;
 		}
@@ -3679,7 +3690,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_preload(ExpressionNode *p_
 	preload->resolved_path = "<missing path>";
 
 	push_multiline(true);
-	consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, R"(Expected "(" after "preload".)");
+	consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, localize_error(TTRC("Expected \"(\" after \"preload\".")));
 
 	make_completion_context(COMPLETION_RESOURCE_PATH, preload);
 	push_completion_call(preload);
@@ -3687,7 +3698,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_preload(ExpressionNode *p_
 	preload->path = parse_expression(false);
 
 	if (preload->path == nullptr) {
-		push_error(R"(Expected resource path after "(".)");
+		push_error(localize_error(TTRC("Expected resource path after \"(\".")));
 	} else if (preload->path->type == Node::LITERAL) {
 		override_completion_context(preload->path, COMPLETION_RESOURCE_PATH, preload);
 	}
@@ -3698,7 +3709,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_preload(ExpressionNode *p_
 	match(GDScriptTokenizer::Token::COMMA);
 
 	pop_multiline();
-	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, R"*(Expected ")" after preload path.)*");
+	consume(GDScriptTokenizer::Token::PARENTHESIS_CLOSE, localize_error(TTRC("Expected \")\" after preload path.")));
 	complete_extents(preload);
 
 	return preload;
@@ -3730,9 +3741,9 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_lambda(ExpressionNode *p_p
 
 	push_multiline(true); // For the parameters.
 	if (function->identifier) {
-		consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, R"(Expected opening "(" after lambda name.)");
+		consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, localize_error(TTRC("Expected opening \"(\" after lambda name.")));
 	} else {
-		consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, R"(Expected opening "(" after "func".)");
+		consume(GDScriptTokenizer::Token::PARENTHESIS_OPEN, localize_error(TTRC("Expected opening \"(\" after \"func\".")));
 	}
 
 	FunctionNode *previous_function = current_function;
@@ -3748,7 +3759,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_lambda(ExpressionNode *p_p
 	SuiteNode *previous_suite = current_suite;
 	current_suite = body;
 
-	parse_function_signature(function, body, "lambda", -1);
+	parse_function_signature(function, body, TTRC("lambda"), -1);
 
 	current_suite = previous_suite;
 
@@ -3763,7 +3774,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_lambda(ExpressionNode *p_p
 	can_break = false;
 	can_continue = false;
 
-	function->body = parse_suite("lambda declaration", body, true);
+	function->body = parse_suite(localize_error(TTRC("lambda declaration")), body, true);
 	complete_extents(function);
 	complete_extents(lambda);
 
@@ -3820,9 +3831,9 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_type_test(ExpressionNode *
 
 	if (type_test->test_type == nullptr) {
 		if (not_node == nullptr) {
-			push_error(R"(Expected type specifier after "is".)");
+			push_error(localize_error(TTRC("Expected type specifier after \"is\".")));
 		} else {
-			push_error(R"(Expected type specifier after "is not".)");
+			push_error(localize_error(TTRC("Expected type specifier after \"is not\".")));
 		}
 	}
 
@@ -3834,7 +3845,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_type_test(ExpressionNode *
 }
 
 GDScriptParser::ExpressionNode *GDScriptParser::parse_yield(ExpressionNode *p_previous_operand, bool p_can_assign) {
-	push_error(R"("yield" was removed in Godot 4. Use "await" instead.)");
+	push_error(localize_error(TTRC("\"yield\" was removed in Godot 4. Use \"await\" instead.")));
 	return nullptr;
 }
 
@@ -3844,7 +3855,7 @@ GDScriptParser::ExpressionNode *GDScriptParser::parse_invalid_token(ExpressionNo
 
 	switch (invalid) {
 		case GDScriptTokenizer::Token::QUESTION_MARK:
-			push_error(R"(Unexpected "?" in source. If you want a ternary operator, use "truthy_value if true_condition else falsy_value".)");
+			push_error(localize_error(TTRC("Unexpected \"?\" in source. If you want a ternary operator, use \"truthy_value if true_condition else falsy_value\".")));
 			break;
 		default:
 			return nullptr; // Unreachable.
@@ -3865,7 +3876,7 @@ GDScriptParser::TypeNode *GDScriptParser::parse_type(bool p_allow_void) {
 				TypeNode *void_type = type;
 				return void_type;
 			} else {
-				push_error(R"("void" is only allowed for a function return type.)");
+				push_error(localize_error(TTRC("\"void\" is only allowed for a function return type.")));
 			}
 		}
 		// Leave error message to the caller who knows the context.
@@ -3883,18 +3894,18 @@ GDScriptParser::TypeNode *GDScriptParser::parse_type(bool p_allow_void) {
 		do {
 			TypeNode *container_type = parse_type(false); // Don't allow void for element type.
 			if (container_type == nullptr) {
-				push_error(vformat(R"(Expected type for collection after "%s".)", first_pass ? "[" : ","));
+				push_error(vformat(localize_error(TTRC("Expected type for collection after \"%s\".")), first_pass ? "[" : ","));
 				complete_extents(type);
 				type = nullptr;
 				break;
 			} else if (container_type->container_types.size() > 0) {
-				push_error("Nested typed collections are not supported.");
+				push_error(localize_error(TTRC("Nested typed collections are not supported.")));
 			} else {
 				type->container_types.push_back(container_type);
 			}
 			first_pass = false;
 		} while (match(GDScriptTokenizer::Token::COMMA));
-		consume(GDScriptTokenizer::Token::BRACKET_CLOSE, R"(Expected closing "]" after collection type.)");
+		consume(GDScriptTokenizer::Token::BRACKET_CLOSE, localize_error(TTRC("Expected closing \"]\" after collection type.")));
 		if (type != nullptr) {
 			complete_extents(type);
 		}
@@ -3904,7 +3915,7 @@ GDScriptParser::TypeNode *GDScriptParser::parse_type(bool p_allow_void) {
 	int chain_index = 1;
 	while (match(GDScriptTokenizer::Token::PERIOD)) {
 		make_completion_context(COMPLETION_TYPE_ATTRIBUTE, type, chain_index++);
-		if (consume(GDScriptTokenizer::Token::IDENTIFIER, R"(Expected inner type name after ".".)")) {
+		if (consume(GDScriptTokenizer::Token::IDENTIFIER, localize_error(TTRC("Expected inner type name after \".\".")))) {
 			type_element = parse_identifier();
 			type->type_chain.push_back(type_element);
 		}
@@ -3922,7 +3933,7 @@ bool GDScriptParser::parse_standalone_string() {
 		push_warning(previous.start_line, previous.start_column, previous.end_line, previous.end_column, GDScriptWarning::STANDALONE_EXPRESSION);
 #endif
 		if (!match(GDScriptTokenizer::Token::NEWLINE)) {
-			push_error("Expected newline after comment string.");
+			push_error(localize_error(TTRC("Expected newline after comment string.")));
 		}
 		return true;
 	}
@@ -4413,12 +4424,12 @@ bool GDScriptParser::validate_annotation_arguments(AnnotationNode *p_annotation)
 	const MethodInfo &info = valid_annotations[p_annotation->name].info;
 
 	if (((info.flags & METHOD_FLAG_VARARG) == 0) && p_annotation->arguments.size() > info.arguments.size()) {
-		push_error(vformat(R"(Annotation "%s" requires at most %d arguments, but %d were given.)", p_annotation->name, info.arguments.size(), p_annotation->arguments.size()));
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" requires at most %d arguments, but %d were given.")), p_annotation->name, info.arguments.size(), p_annotation->arguments.size()));
 		return false;
 	}
 
 	if (p_annotation->arguments.size() < info.arguments.size() - info.default_arguments.size()) {
-		push_error(vformat(R"(Annotation "%s" requires at least %d arguments, but %d were given.)", p_annotation->name, info.arguments.size() - info.default_arguments.size(), p_annotation->arguments.size()));
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" requires at least %d arguments, but %d were given.")), p_annotation->name, info.arguments.size() - info.default_arguments.size(), p_annotation->arguments.size()));
 		return false;
 	}
 
@@ -4428,14 +4439,14 @@ bool GDScriptParser::validate_annotation_arguments(AnnotationNode *p_annotation)
 			ExpressionNode *argument = p_annotation->arguments[i];
 
 			if (argument->type != Node::LITERAL) {
-				push_error(vformat(R"(Argument %d of annotation "%s" must be a string literal.)", i + 1, p_annotation->name), argument);
+				push_error(vformat(localize_error(TTRC("Argument %d of annotation \"%s\" must be a string literal.")), i + 1, p_annotation->name), argument);
 				return false;
 			}
 
 			Variant value = static_cast<LiteralNode *>(argument)->value;
 
 			if (value.get_type() != Variant::STRING) {
-				push_error(vformat(R"(Argument %d of annotation "%s" must be a string literal.)", i + 1, p_annotation->name), argument);
+				push_error(vformat(localize_error(TTRC("Argument %d of annotation \"%s\" must be a string literal.")), i + 1, p_annotation->name), argument);
 				return false;
 			}
 
@@ -4451,7 +4462,7 @@ bool GDScriptParser::validate_annotation_arguments(AnnotationNode *p_annotation)
 bool GDScriptParser::tool_annotation(AnnotationNode *p_annotation, Node *p_target, ClassNode *p_class) {
 #ifdef DEBUG_ENABLED
 	if (_is_tool) {
-		push_error(R"("@tool" annotation can only be used once.)", p_annotation);
+		push_error(localize_error(TTRC("\"@tool\" annotation can only be used once.")), p_annotation);
 		return false;
 	}
 #endif // DEBUG_ENABLED
@@ -4468,11 +4479,11 @@ bool GDScriptParser::icon_annotation(AnnotationNode *p_annotation, Node *p_targe
 
 #ifdef DEBUG_ENABLED
 	if (!class_node->icon_path.is_empty()) {
-		push_error(R"("@icon" annotation can only be used once.)", p_annotation);
+		push_error(localize_error(TTRC("\"@icon\" annotation can only be used once.")), p_annotation);
 		return false;
 	}
 	if (path.is_empty()) {
-		push_error(R"("@icon" annotation argument must contain the path to the icon.)", p_annotation->arguments[0]);
+		push_error(localize_error(TTRC("\"@icon\" annotation argument must contain the path to the icon.")), p_annotation->arguments[0]);
 		return false;
 	}
 #endif // DEBUG_ENABLED
@@ -4494,7 +4505,7 @@ bool GDScriptParser::static_unload_annotation(AnnotationNode *p_annotation, Node
 	ERR_FAIL_COND_V_MSG(p_target->type != Node::CLASS, false, vformat(R"("%s" annotation can only be applied to classes.)", p_annotation->name));
 	ClassNode *class_node = static_cast<ClassNode *>(p_target);
 	if (class_node->annotated_static_unload) {
-		push_error(vformat(R"("%s" annotation can only be used once per script.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("\"%s\" annotation can only be used once per script.")), p_annotation->name), p_annotation);
 		return false;
 	}
 	class_node->annotated_static_unload = true;
@@ -4506,7 +4517,7 @@ bool GDScriptParser::abstract_annotation(AnnotationNode *p_annotation, Node *p_t
 	if (p_target->type == Node::CLASS) {
 		ClassNode *class_node = static_cast<ClassNode *>(p_target);
 		if (class_node->is_abstract) {
-			push_error(R"("@abstract" annotation can only be used once per class.)", p_annotation);
+			push_error(localize_error(TTRC("\"@abstract\" annotation can only be used once per class.")), p_annotation);
 			return false;
 		}
 		class_node->is_abstract = true;
@@ -4515,11 +4526,11 @@ bool GDScriptParser::abstract_annotation(AnnotationNode *p_annotation, Node *p_t
 	if (p_target->type == Node::FUNCTION) {
 		FunctionNode *function_node = static_cast<FunctionNode *>(p_target);
 		if (function_node->is_static) {
-			push_error(R"("@abstract" annotation cannot be applied to static functions.)", p_annotation);
+			push_error(localize_error(TTRC("\"@abstract\" annotation cannot be applied to static functions.")), p_annotation);
 			return false;
 		}
 		if (function_node->is_abstract) {
-			push_error(R"("@abstract" annotation can only be used once per function.)", p_annotation);
+			push_error(localize_error(TTRC("\"@abstract\" annotation can only be used once per function.")), p_annotation);
 			return false;
 		}
 		function_node->is_abstract = true;
@@ -4532,17 +4543,17 @@ bool GDScriptParser::onready_annotation(AnnotationNode *p_annotation, Node *p_ta
 	ERR_FAIL_COND_V_MSG(p_target->type != Node::VARIABLE, false, R"("@onready" annotation can only be applied to class variables.)");
 
 	if (current_class && !ClassDB::is_parent_class(current_class->self_type.native_type, SNAME("Node"))) {
-		push_error(R"("@onready" can only be used in classes that inherit "Node".)", p_annotation);
+		push_error(localize_error(TTRC("\"@onready\" can only be used in classes that inherit \"Node\".")), p_annotation);
 		return false;
 	}
 
 	VariableNode *variable = static_cast<VariableNode *>(p_target);
 	if (variable->is_static) {
-		push_error(R"("@onready" annotation cannot be applied to a static variable.)", p_annotation);
+		push_error(localize_error(TTRC("\"@onready\" annotation cannot be applied to a static variable.")), p_annotation);
 		return false;
 	}
 	if (variable->onready) {
-		push_error(R"("@onready" annotation can only be used once per variable.)", p_annotation);
+		push_error(localize_error(TTRC("\"@onready\" annotation can only be used once per variable.")), p_annotation);
 		return false;
 	}
 	variable->onready = true;
@@ -4550,7 +4561,7 @@ bool GDScriptParser::onready_annotation(AnnotationNode *p_annotation, Node *p_ta
 	return true;
 }
 
-static String _get_annotation_error_string(const StringName &p_annotation_name, const Vector<Variant::Type> &p_expected_types, const GDScriptParser::DataType &p_provided_type) {
+static String _get_annotation_error_string(const GDScriptParser *p_parser, const StringName &p_annotation_name, const Vector<Variant::Type> &p_expected_types, const GDScriptParser::DataType &p_provided_type) {
 	Vector<String> types;
 	for (int i = 0; i < p_expected_types.size(); i++) {
 		const Variant::Type &type = p_expected_types[i];
@@ -4590,16 +4601,16 @@ static String _get_annotation_error_string(const StringName &p_annotation_name, 
 	if (types.size() == 1) {
 		string = types[0].quote();
 	} else if (types.size() == 2) {
-		string = types[0].quote() + " or " + types[1].quote();
+		string = types[0].quote() + p_parser->localize_error(TTRC(" or ")) + types[1].quote();
 	} else if (types.size() >= 3) {
 		string = types[0].quote();
 		for (int i = 1; i < types.size() - 1; i++) {
 			string += ", " + types[i].quote();
 		}
-		string += ", or " + types[types.size() - 1].quote();
+		string += p_parser->localize_error(TTRC(", or ")) + types[types.size() - 1].quote();
 	}
 
-	return vformat(R"("%s" annotation requires a variable of type %s, but type "%s" was given instead.)", p_annotation_name, string, p_provided_type.to_string());
+	return vformat(p_parser->localize_error(TTRC("\"%s\" annotation requires a variable of type %s, but type \"%s\" was given instead.")), p_annotation_name, string, p_provided_type.to_string());
 }
 
 static StringName _find_narrowest_native_or_global_class(const GDScriptParser::DataType &p_type) {
@@ -4671,11 +4682,11 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 
 	VariableNode *variable = static_cast<VariableNode *>(p_target);
 	if (variable->is_static) {
-		push_error(vformat(R"(Annotation "%s" cannot be applied to a static variable.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be applied to a static variable.")), p_annotation->name), p_annotation);
 		return false;
 	}
 	if (variable->exported) {
-		push_error(vformat(R"(Annotation "%s" cannot be used with another "@export" annotation.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be used with another \"@export\" annotation.")), p_annotation->name), p_annotation);
 		return false;
 	}
 
@@ -4690,11 +4701,11 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 
 		if (p_annotation->name != SNAME("@export_placeholder")) {
 			if (arg_string.is_empty()) {
-				push_error(vformat(R"(Argument %d of annotation "%s" is empty.)", i + 1, p_annotation->name), p_annotation->arguments[i]);
+				push_error(vformat(localize_error(TTRC("Argument %d of annotation \"%s\" is empty.")), i + 1, p_annotation->name), p_annotation->arguments[i]);
 				return false;
 			}
 			if (arg_string.contains_char(',')) {
-				push_error(vformat(R"(Argument %d of annotation "%s" contains a comma. Use separate arguments instead.)", i + 1, p_annotation->name), p_annotation->arguments[i]);
+				push_error(vformat(localize_error(TTRC("Argument %d of annotation \"%s\" contains a comma. Use separate arguments instead.")), i + 1, p_annotation->name), p_annotation->arguments[i]);
 				return false;
 			}
 		}
@@ -4704,25 +4715,25 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 			const int64_t max_flags = 32;
 			Vector<String> t = arg_string.split(":", true, 1);
 			if (t[0].is_empty()) {
-				push_error(vformat(R"(Invalid argument %d of annotation "@export_flags": Expected flag name.)", i + 1), p_annotation->arguments[i]);
+				push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_flags\": Expected flag name.")), i + 1), p_annotation->arguments[i]);
 				return false;
 			}
 			if (t.size() == 2) {
 				if (t[1].is_empty()) {
-					push_error(vformat(R"(Invalid argument %d of annotation "@export_flags": Expected flag value.)", i + 1), p_annotation->arguments[i]);
+					push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_flags\": Expected flag value.")), i + 1), p_annotation->arguments[i]);
 					return false;
 				}
 				if (!t[1].is_valid_int()) {
-					push_error(vformat(R"(Invalid argument %d of annotation "@export_flags": The flag value must be a valid integer.)", i + 1), p_annotation->arguments[i]);
+					push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_flags\": The flag value must be a valid integer.")), i + 1), p_annotation->arguments[i]);
 					return false;
 				}
 				int64_t value = t[1].to_int();
 				if (value < 1 || value >= (1LL << max_flags)) {
-					push_error(vformat(R"(Invalid argument %d of annotation "@export_flags": The flag value must be at least 1 and at most 2 ** %d - 1.)", i + 1, max_flags), p_annotation->arguments[i]);
+					push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_flags\": The flag value must be at least 1 and at most 2 ** %d - 1.")), i + 1, max_flags), p_annotation->arguments[i]);
 					return false;
 				}
 			} else if (i >= max_flags) {
-				push_error(vformat(R"(Invalid argument %d of annotation "@export_flags": Starting from argument %d, the flag value must be specified explicitly.)", i + 1, max_flags + 1), p_annotation->arguments[i]);
+				push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_flags\": Starting from argument %d, the flag value must be specified explicitly.")), i + 1, max_flags + 1), p_annotation->arguments[i]);
 				return false;
 			}
 		} else if (p_annotation->name == SNAME("@export_node_path")) {
@@ -4731,10 +4742,10 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 				native_class = ScriptServer::get_global_class_native_base(arg_string);
 			}
 			if (!ClassDB::class_exists(native_class) || !ClassDB::is_class_exposed(native_class)) {
-				push_error(vformat(R"(Invalid argument %d of annotation "@export_node_path": The class "%s" was not found in the global scope.)", i + 1, arg_string), p_annotation->arguments[i]);
+				push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_node_path\": The class \"%s\" was not found in the global scope.")), i + 1, arg_string), p_annotation->arguments[i]);
 				return false;
 			} else if (!ClassDB::is_parent_class(native_class, SNAME("Node"))) {
-				push_error(vformat(R"(Invalid argument %d of annotation "@export_node_path": The class "%s" does not inherit "Node".)", i + 1, arg_string), p_annotation->arguments[i]);
+				push_error(vformat(localize_error(TTRC("Invalid argument %d of annotation \"@export_node_path\": The class \"%s\" does not inherit \"Node\".")), i + 1, arg_string), p_annotation->arguments[i]);
 				return false;
 			}
 		}
@@ -4787,7 +4798,7 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 
 		if (export_type.builtin_type != Variant::STRING && export_type.builtin_type != Variant::DICTIONARY) {
 			Vector<Variant::Type> expected_types = { Variant::STRING, Variant::DICTIONARY };
-			push_error(_get_annotation_error_string(p_annotation->name, expected_types, variable->type_constraint), p_annotation);
+			push_error(_get_annotation_error_string(this, p_annotation->name, expected_types, variable->type_constraint), p_annotation);
 			return false;
 		}
 
@@ -4798,12 +4809,12 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 		use_default_variable_type_check = false;
 
 		if (variable->datatype_specifier == nullptr && variable->initializer == nullptr) {
-			push_error(R"(Cannot use simple "@export" annotation with variable without type or initializer, since type can't be inferred.)", p_annotation);
+			push_error(localize_error(TTRC("Cannot use simple \"@export\" annotation with variable without type or initializer, since type can't be inferred.")), p_annotation);
 			return false;
 		}
 
 		if (export_type.has_no_type()) {
-			push_error(R"(Cannot use simple "@export" annotation because the type of the initialized value can't be inferred.)", p_annotation);
+			push_error(localize_error(TTRC("Cannot use simple \"@export\" annotation because the type of the initialized value can't be inferred.")), p_annotation);
 			return false;
 		}
 
@@ -4826,7 +4837,7 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 					variable->export_info.hint = PROPERTY_HINT_NODE_TYPE;
 					variable->export_info.hint_string = class_name;
 				} else {
-					push_error(R"(Export type can only be built-in, a resource, a node, or an enum.)", p_annotation);
+					push_error(localize_error(TTRC("Export type can only be built-in, a resource, a node, or an enum.")), p_annotation);
 					return false;
 				}
 			} break;
@@ -4862,12 +4873,12 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 				}
 			} break;
 			default:
-				push_error(R"(Export type can only be built-in, a resource, a node, or an enum.)", p_annotation);
+				push_error(localize_error(TTRC("Export type can only be built-in, a resource, a node, or an enum.")), p_annotation);
 				return false;
 		}
 
 		if (variable->export_info.hint == PROPERTY_HINT_NODE_TYPE && !ClassDB::is_parent_class(p_class->base_type.native_type, SNAME("Node"))) {
-			push_error(vformat(R"(Node export is only supported in Node-derived classes, but the current class inherits "%s".)", p_class->base_type.to_string()), p_annotation);
+			push_error(vformat(localize_error(TTRC("Node export is only supported in Node-derived classes, but the current class inherits \"%s\".")), p_class->base_type.to_string()), p_annotation);
 			return false;
 		}
 
@@ -4903,7 +4914,7 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 						variable->export_info.hint = PROPERTY_HINT_NODE_TYPE;
 						variable->export_info.hint_string = class_name;
 					} else {
-						push_error(R"(Export type can only be built-in, a resource, a node, or an enum.)", p_annotation);
+						push_error(localize_error(TTRC("Export type can only be built-in, a resource, a node, or an enum.")), p_annotation);
 						return false;
 					}
 				} break;
@@ -4933,12 +4944,12 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 					}
 				} break;
 				default:
-					push_error(R"(Export type can only be built-in, a resource, a node, or an enum.)", p_annotation);
+					push_error(localize_error(TTRC("Export type can only be built-in, a resource, a node, or an enum.")), p_annotation);
 					return false;
 			}
 
 			if (variable->export_info.hint == PROPERTY_HINT_NODE_TYPE && !ClassDB::is_parent_class(p_class->base_type.native_type, SNAME("Node"))) {
-				push_error(vformat(R"(Node export is only supported in Node-derived classes, but the current class inherits "%s".)", p_class->base_type.to_string()), p_annotation);
+				push_error(vformat(localize_error(TTRC("Node export is only supported in Node-derived classes, but the current class inherits \"%s\".")), p_class->base_type.to_string()), p_annotation);
 				return false;
 			}
 
@@ -4971,7 +4982,7 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 
 		if (!export_type.is_variant() && (export_type.kind != DataType::BUILTIN || export_type.builtin_type != enum_type)) {
 			Vector<Variant::Type> expected_types = { Variant::INT, Variant::STRING, Variant::STRING_NAME };
-			push_error(_get_annotation_error_string(p_annotation->name, expected_types, variable->type_constraint), p_annotation);
+			push_error(_get_annotation_error_string(this, p_annotation->name, expected_types, variable->type_constraint), p_annotation);
 			return false;
 		}
 	}
@@ -4982,7 +4993,7 @@ bool GDScriptParser::_export_annotations(AnnotationNode *p_annotation, Node *p_t
 			// Allow float/int conversion.
 			if ((p_type != Variant::FLOAT || export_type.builtin_type != Variant::INT) && (p_type != Variant::INT || export_type.builtin_type != Variant::FLOAT)) {
 				Vector<Variant::Type> expected_types = { p_type };
-				push_error(_get_annotation_error_string(p_annotation->name, expected_types, variable->type_constraint), p_annotation);
+				push_error(_get_annotation_error_string(this, p_annotation->name, expected_types, variable->type_constraint), p_annotation);
 				return false;
 			}
 		}
@@ -5011,11 +5022,11 @@ bool GDScriptParser::export_storage_annotation(AnnotationNode *p_annotation, Nod
 
 	VariableNode *variable = static_cast<VariableNode *>(p_target);
 	if (variable->is_static) {
-		push_error(vformat(R"(Annotation "%s" cannot be applied to a static variable.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be applied to a static variable.")), p_annotation->name), p_annotation);
 		return false;
 	}
 	if (variable->exported) {
-		push_error(vformat(R"(Annotation "%s" cannot be used with another "@export" annotation.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be used with another \"@export\" annotation.")), p_annotation->name), p_annotation);
 		return false;
 	}
 
@@ -5034,11 +5045,11 @@ bool GDScriptParser::export_custom_annotation(AnnotationNode *p_annotation, Node
 
 	VariableNode *variable = static_cast<VariableNode *>(p_target);
 	if (variable->is_static) {
-		push_error(vformat(R"(Annotation "%s" cannot be applied to a static variable.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be applied to a static variable.")), p_annotation->name), p_annotation);
 		return false;
 	}
 	if (variable->exported) {
-		push_error(vformat(R"(Annotation "%s" cannot be used with another "@export" annotation.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be used with another \"@export\" annotation.")), p_annotation->name), p_annotation);
 		return false;
 	}
 
@@ -5062,25 +5073,25 @@ bool GDScriptParser::export_tool_button_annotation(AnnotationNode *p_annotation,
 	ERR_FAIL_COND_V(p_annotation->resolved_arguments.is_empty(), false);
 
 	if (!is_tool()) {
-		push_error(R"(Tool buttons can only be used in tool scripts (add "@tool" to the top of the script).)", p_annotation);
+		push_error(localize_error(TTRC("Tool buttons can only be used in tool scripts (add \"@tool\" to the top of the script).")), p_annotation);
 		return false;
 	}
 
 	VariableNode *variable = static_cast<VariableNode *>(p_target);
 
 	if (variable->is_static) {
-		push_error(vformat(R"(Annotation "%s" cannot be applied to a static variable.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be applied to a static variable.")), p_annotation->name), p_annotation);
 		return false;
 	}
 	if (variable->exported) {
-		push_error(vformat(R"(Annotation "%s" cannot be used with another "@export" annotation.)", p_annotation->name), p_annotation);
+		push_error(vformat(localize_error(TTRC("Annotation \"%s\" cannot be used with another \"@export\" annotation.")), p_annotation->name), p_annotation);
 		return false;
 	}
 
 	const DataType variable_type = variable->type_constraint;
 	if (!variable_type.is_variant() && variable_type.is_hard_type()) {
 		if (variable_type.kind != DataType::BUILTIN || variable_type.builtin_type != Variant::CALLABLE) {
-			push_error(vformat(R"("@export_tool_button" annotation requires a variable of type "Callable", but type "%s" was given instead.)", variable_type.to_string()), p_annotation);
+			push_error(vformat(localize_error(TTRC("\"@export_tool_button\" annotation requires a variable of type \"Callable\", but type \"%s\" was given instead.")), variable_type.to_string()), p_annotation);
 			return false;
 		}
 	}
@@ -5137,7 +5148,7 @@ bool GDScriptParser::warning_ignore_annotation(AnnotationNode *p_annotation, Nod
 	for (const Variant &warning_name : p_annotation->resolved_arguments) {
 		GDScriptWarning::Code warning_code = GDScriptWarning::get_code_from_name(String(warning_name).to_upper());
 		if (warning_code == GDScriptWarning::WARNING_MAX) {
-			push_error(vformat(R"(Invalid warning name: "%s".)", warning_name), p_annotation);
+			push_error(vformat(localize_error(TTRC("Invalid warning name: \"%s\".")), warning_name), p_annotation);
 			has_error = true;
 		} else {
 			int start_line = p_annotation->start_line;
@@ -5215,20 +5226,20 @@ bool GDScriptParser::warning_ignore_region_annotations(AnnotationNode *p_annotat
 	for (const Variant &warning_name : p_annotation->resolved_arguments) {
 		GDScriptWarning::Code warning_code = GDScriptWarning::get_code_from_name(String(warning_name).to_upper());
 		if (warning_code == GDScriptWarning::WARNING_MAX) {
-			push_error(vformat(R"(Invalid warning name: "%s".)", warning_name), p_annotation);
+			push_error(vformat(localize_error(TTRC("Invalid warning name: \"%s\".")), warning_name), p_annotation);
 			has_error = true;
 			continue;
 		}
 		if (is_start) {
 			if (warning_ignore_start_lines[warning_code] != INT_MAX) {
-				push_error(vformat(R"(Warning "%s" is already being ignored by "@warning_ignore_start" at line %d.)", String(warning_name).to_upper(), warning_ignore_start_lines[warning_code]), p_annotation);
+				push_error(vformat(localize_error(TTRC("Warning \"%s\" is already being ignored by \"@warning_ignore_start\" at line %d.")), String(warning_name).to_upper(), warning_ignore_start_lines[warning_code]), p_annotation);
 				has_error = true;
 				continue;
 			}
 			warning_ignore_start_lines[warning_code] = p_annotation->start_line;
 		} else {
 			if (warning_ignore_start_lines[warning_code] == INT_MAX) {
-				push_error(vformat(R"(Warning "%s" is not being ignored by "@warning_ignore_start".)", String(warning_name).to_upper()), p_annotation);
+				push_error(vformat(localize_error(TTRC("Warning \"%s\" is not being ignored by \"@warning_ignore_start\".")), String(warning_name).to_upper()), p_annotation);
 				has_error = true;
 				continue;
 			}
@@ -5252,7 +5263,7 @@ bool GDScriptParser::rpc_annotation(AnnotationNode *p_annotation, Node *p_target
 
 	FunctionNode *function = static_cast<FunctionNode *>(p_target);
 	if (function->rpc_config.get_type() != Variant::NIL) {
-		push_error(R"(RPC annotations can only be used once per function.)", p_annotation);
+		push_error(localize_error(TTRC("RPC annotations can only be used once per function.")), p_annotation);
 		return false;
 	}
 
@@ -5293,16 +5304,16 @@ bool GDScriptParser::rpc_annotation(AnnotationNode *p_annotation, Node *p_target
 				transfer_mode_args++;
 				rpc_config["transfer_mode"] = MultiplayerPeer::TRANSFER_MODE_UNRELIABLE_ORDERED;
 			} else {
-				push_error(R"(Invalid RPC argument. Must be one of: "call_local"/"call_remote" (local calls), "any_peer"/"authority" (permission), "reliable"/"unreliable"/"unreliable_ordered" (transfer mode).)", p_annotation);
+				push_error(localize_error(TTRC("Invalid RPC argument. Must be one of: \"call_local\"/\"call_remote\" (local calls), \"any_peer\"/\"authority\" (permission), \"reliable\"/\"unreliable\"/\"unreliable_ordered\" (transfer mode).")), p_annotation);
 			}
 		}
 
 		if (locality_args > 1) {
-			push_error(R"(Invalid RPC config. The locality ("call_local"/"call_remote") must be specified no more than once.)", p_annotation);
+			push_error(localize_error(TTRC("Invalid RPC config. The locality (\"call_local\"/\"call_remote\") must be specified no more than once.")), p_annotation);
 		} else if (permission_args > 1) {
-			push_error(R"(Invalid RPC config. The permission ("any_peer"/"authority") must be specified no more than once.)", p_annotation);
+			push_error(localize_error(TTRC("Invalid RPC config. The permission (\"any_peer\"/\"authority\") must be specified no more than once.")), p_annotation);
 		} else if (transfer_mode_args > 1) {
-			push_error(R"(Invalid RPC config. The transfer mode ("reliable"/"unreliable"/"unreliable_ordered") must be specified no more than once.)", p_annotation);
+			push_error(localize_error(TTRC("Invalid RPC config. The transfer mode (\"reliable\"/\"unreliable\"/\"unreliable_ordered\") must be specified no more than once.")), p_annotation);
 		}
 	}
 	function->rpc_config = rpc_config;
@@ -5329,15 +5340,15 @@ GDScriptParser::DataType GDScriptParser::SuiteNode::Local::get_datatype() const 
 String GDScriptParser::SuiteNode::Local::get_name() const {
 	switch (type) {
 		case SuiteNode::Local::PARAMETER:
-			return "parameter";
+			return TTRC("parameter");
 		case SuiteNode::Local::CONSTANT:
-			return "constant";
+			return TTRC("constant");
 		case SuiteNode::Local::VARIABLE:
-			return "variable";
+			return TTRC("variable");
 		case SuiteNode::Local::FOR_VARIABLE:
-			return "for loop iterator";
+			return TTRC("for loop iterator");
 		case SuiteNode::Local::PATTERN_BIND:
-			return "pattern bind";
+			return TTRC("pattern bind");
 		case SuiteNode::Local::UNDEFINED:
 			return "<undefined>";
 		default:

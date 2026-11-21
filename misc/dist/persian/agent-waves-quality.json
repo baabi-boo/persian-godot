@@ -1,0 +1,198 @@
+{
+  "requested_agents": 60,
+  "requested_waves": 10,
+  "maximum_concurrent_workers": 3,
+  "baseline_commit": "5a09a8e7677ef3f0ef0ec022ba18779f565ae908",
+  "purpose": "Complete Persian localization, audit every interface and property message, verify packages and publish native builds. This ledger records this run separately from earlier translation work.",
+  "assignments": [
+    {
+      "wave": 1,
+      "assignment": 1,
+      "task": "w01_01_catalog_audit",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 2,
+      "task": "w01_02_rtl_audit",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 3,
+      "task": "w01_03_build_audit",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 4,
+      "task": "w01_04_gdscript_warnings",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 5,
+      "task": "w01_05_visible_text_fixes",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 6,
+      "task": "w01_06_package_smoke_fix",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 7,
+      "task": "w02_07_parser_diagnostics",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 8,
+      "task": "w02_08_analyzer_diagnostics",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 9,
+      "task": "w02_09_tokenizer_diagnostics",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 10,
+      "task": "w02_10_diagnostic_tests",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 11,
+      "task": "w02_11_shader_and_details",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 12,
+      "task": "w02_12_readme_locale_review",
+      "status": "completed"
+    },
+    {
+      "wave": 3,
+      "assignment": 13,
+      "task": "w03_13_editor01",
+      "status": "completed",
+      "input": "editor_01.json",
+      "reviewed_messages": 318,
+      "proposed_corrections": 81
+    },
+    {
+      "wave": 3,
+      "assignment": 14,
+      "task": "w03_14_editor02",
+      "status": "completed",
+      "input": "editor_02.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 146
+    },
+    {
+      "wave": 3,
+      "assignment": 15,
+      "task": "w03_15_editor03",
+      "status": "completed",
+      "input": "editor_03.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 115
+    },
+    {
+      "wave": 3,
+      "assignment": 16,
+      "task": "w03_16_editor04",
+      "status": "completed",
+      "input": "editor_04.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 125
+    },
+    {
+      "wave": 3,
+      "assignment": 17,
+      "task": "w03_17_editor05",
+      "status": "completed",
+      "input": "editor_05.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 101
+    },
+    {
+      "wave": 3,
+      "assignment": 18,
+      "task": "w03_18_editor06",
+      "status": "completed",
+      "input": "editor_06.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 133
+    },
+    {
+      "wave": 4,
+      "assignment": 19,
+      "task": "w04_19_editor07",
+      "status": "completed",
+      "input": "editor_07.json",
+      "reviewed_messages": 318,
+      "proposed_corrections": 139
+    },
+    {
+      "wave": 4,
+      "assignment": 20,
+      "task": "w04_20_editor08",
+      "status": "completed",
+      "input": "editor_08.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 118
+    },
+    {
+      "wave": 4,
+      "assignment": 21,
+      "task": "w04_21_editor09",
+      "status": "completed",
+      "input": "editor_09.json",
+      "reviewed_messages": 319,
+      "proposed_corrections": 139
+    },
+    {
+      "wave": 4,
+      "assignment": 22,
+      "task": "w04_22_editor10_11",
+      "status": "running",
+      "input": "editor_10_11.json"
+    },
+    {
+      "wave": 4,
+      "assignment": 23,
+      "task": "w04_23_editor12_13",
+      "status": "running",
+      "input": "editor_12_13.json"
+    },
+    {
+      "wave": 4,
+      "assignment": 24,
+      "task": "w04_24_editor14_15",
+      "status": "running",
+      "input": "editor_14_15.json"
+    }
+  ],
+  "additional_helper_reviews": [
+    {
+      "parent_assignment": 18,
+      "task": "w03_18_editor06/spotcheck",
+      "reviewed_messages": 55,
+      "status": "completed",
+      "note": "An additional subordinate review overlapped the parent assignment; excluded from the sixty primary assignments."
+    }
+  ],
+  "remaining_plan": {
+    "wave_5": "Finish review of editor sections16–24 in six assignments.",
+    "waves_6_to_8": "Translate all6,252 missing built-in reference messages in eighteen balanced exact-source batches.",
+    "wave_9": "Review all5,534 property labels in six assignments.",
+    "wave_10": "Final integration, language, RTL, source, runtime and release audits."
+  }
+}

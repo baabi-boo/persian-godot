@@ -219,7 +219,7 @@ ShaderPreprocessor::Tokenizer::Tokenizer(const String &p_code) {
 
 String ShaderPreprocessor::CommentRemover::get_error() const {
 	if (comments_open != 0) {
-		return "Block comment mismatch";
+		return RTR("Block comment mismatch");
 	}
 	return "";
 }

@@ -4,6 +4,7 @@ import contextlib
 import importlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -95,13 +96,32 @@ class PackagedContentTests(unittest.TestCase):
 
 class RuntimeGateTests(unittest.TestCase):
     def test_zero_selected_tests_cannot_pass(self):
-        with self.assertRaisesRegex(ValueError, "at least 7"):
+        with self.assertRaisesRegex(ValueError, "at least 8"):
             smoke.require_test_count("[doctest] test cases: 0 | 0 passed | 0 failed | 500 skipped")
 
     def test_all_expected_tests_must_pass(self):
-        smoke.require_test_count("[doctest] test cases: 7 | 7 passed | 0 failed | 500 skipped")
+        smoke.require_test_count("[doctest] test cases: 8 | 8 passed | 0 failed | 500 skipped")
         with self.assertRaises(ValueError):
-            smoke.require_test_count("[doctest] test cases: 7 | 6 passed | 1 failed | 500 skipped")
+            smoke.require_test_count("[doctest] test cases: 7 | 7 passed | 0 failed | 500 skipped")
+        with self.assertRaises(ValueError):
+            smoke.require_test_count("[doctest] test cases: 8 | 7 passed | 1 failed | 500 skipped")
+
+    def test_timeout_preserves_engine_diagnostics(self):
+        for output in ("Parse Error: پیام آزمایشی", "Parse Error: پیام آزمایشی".encode("utf-8")):
+            with self.subTest(output_type=type(output).__name__):
+                captured = io.StringIO()
+                with (
+                    patch.object(sys, "argv", ["smoke_persian_package.py", "--binary", "godot"]),
+                    patch.object(
+                        smoke,
+                        "check_regressions",
+                        side_effect=subprocess.TimeoutExpired("godot", 120, output=output),
+                    ),
+                    contextlib.redirect_stderr(captured),
+                ):
+                    self.assertEqual(smoke.main(), 1)
+                self.assertIn("Parse Error: پیام آزمایشی", captured.getvalue())
+                self.assertIn("timed out", captured.getvalue())
 
     def test_missing_settings_are_not_assumed_to_match_defaults(self):
         with self.assertRaisesRegex(ValueError, "Missing saved portable setting"):

@@ -148,7 +148,7 @@ void ObjectDBProfilerPanel::receive_snapshot(int request_id) {
 		EditorDebuggerNode::get_singleton()->debug_continue();
 	}
 	take_snapshot->set_disabled(false);
-	take_snapshot->set_text("Take ObjectDB Snapshot");
+	take_snapshot->set_text(TTRC("Take ObjectDB Snapshot"));
 }
 
 Ref<DirAccess> ObjectDBProfilerPanel::_get_and_create_snapshot_storage_dir() {
@@ -375,7 +375,7 @@ ObjectDBProfilerPanel::ObjectDBProfilerPanel() {
 	snapshot_list->set_hide_root(true);
 	snapshot_list->set_columns(1);
 	snapshot_list->set_column_titles_visible(true);
-	snapshot_list->set_column_title(0, "Snapshots");
+	snapshot_list->set_column_title(0, TTRC("Snapshots"));
 	snapshot_list->set_column_expand(0, true);
 	snapshot_list->set_column_clip_content(0, true);
 	snapshot_list->connect(SceneStringName(item_selected), callable_mp(this, &ObjectDBProfilerPanel::_show_selected_snapshot));

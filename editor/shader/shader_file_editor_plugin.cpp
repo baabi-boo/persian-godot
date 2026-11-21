@@ -135,7 +135,7 @@ void ShaderFileEditor::_update_options() {
 	for (int i = 0; i < version_list.size(); i++) {
 		String version_title = version_list[i];
 		if (version_title.is_empty()) {
-			version_title = "default";
+			version_title = TTR("Default");
 		}
 
 		Ref<Texture2D> outcome_icon;
@@ -158,6 +158,7 @@ void ShaderFileEditor::_update_options() {
 		}
 
 		versions->add_item(version_title, outcome_icon);
+		versions->set_item_auto_translate_mode(i, Control::AUTO_TRANSLATE_MODE_DISABLED);
 		versions->set_item_metadata(i, version_list[i]);
 
 		if (i == c) {

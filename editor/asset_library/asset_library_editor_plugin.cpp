@@ -1195,7 +1195,11 @@ void EditorAssetLibrary::_update_repository_options() {
 	repository->clear();
 	int i = 0;
 	for (const KeyValue<Variant, Variant> &kv : available_urls) {
-		repository->add_item(kv.key);
+		const String repository_name = kv.key;
+		const bool is_official_repository = repository_name == "godotengine.org (Official)" && String(kv.value) == "https://store.godotengine.org/api/v1";
+		// Localize the built-in caption without translating custom names or changing stored keys and URLs.
+		repository->add_item(is_official_repository ? TTRC("godotengine.org (Official)") : repository_name);
+		repository->set_item_auto_translate_mode(i, is_official_repository ? AUTO_TRANSLATE_MODE_ALWAYS : AUTO_TRANSLATE_MODE_DISABLED);
 		repository->set_item_metadata(i, kv.value);
 		i++;
 	}

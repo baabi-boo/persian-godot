@@ -42,11 +42,11 @@
 #endif
 
 static const char *token_names[] = {
-	"Empty", // EMPTY,
+	TTRC("Empty"), // EMPTY,
 	// Basic
-	"Annotation", // ANNOTATION
-	"Identifier", // IDENTIFIER,
-	"Literal", // LITERAL,
+	TTRC("Annotation"), // ANNOTATION
+	TTRC("Identifier"), // IDENTIFIER,
+	TTRC("Literal"), // LITERAL,
 	// Comparison
 	"<", // LESS,
 	"<=", // LESS_EQUAL,
@@ -140,21 +140,21 @@ static const char *token_names[] = {
 	"->", // FORWARD_ARROW,
 	"_", // UNDERSCORE,
 	// Whitespace
-	"Newline", // NEWLINE,
-	"Indent", // INDENT,
-	"Dedent", // DEDENT,
+	TTRC("Newline"), // NEWLINE,
+	TTRC("Indent"), // INDENT,
+	TTRC("Dedent"), // DEDENT,
 	// Constants
 	"PI", // CONST_PI,
 	"TAU", // CONST_TAU,
 	"INF", // CONST_INF,
 	"NaN", // CONST_NAN,
 	// Error message improvement
-	"VCS conflict marker", // VCS_CONFLICT_MARKER,
+	TTRC("VCS conflict marker"), // VCS_CONFLICT_MARKER,
 	"`", // BACKTICK,
 	"?", // QUESTION_MARK,
 	// Special
-	"Error", // ERROR,
-	"End of file", // EOF,
+	TTRC("Error"), // ERROR,
+	TTRC("End of file"), // EOF,
 };
 
 // Avoid desync.
@@ -165,12 +165,17 @@ const char *GDScriptTokenizer::Token::get_name() const {
 	return token_names[type];
 }
 
-String GDScriptTokenizer::Token::get_debug_name() const {
+String GDScriptTokenizer::Token::get_debug_name(bool p_localize) const {
 	switch (type) {
 		case IDENTIFIER:
+#ifdef TOOLS_ENABLED
+			if (p_localize) {
+				return vformat(TTR("identifier \"%s\""), source);
+			}
+#endif
 			return vformat(R"(identifier "%s")", source);
 		default:
-			return vformat(R"("%s")", get_name());
+			return vformat(R"("%s")", GDScriptTokenizer::get_token_name(type, p_localize));
 	}
 }
 
@@ -261,9 +266,38 @@ bool GDScriptTokenizer::Token::is_node_name() const {
 	}
 }
 
-String GDScriptTokenizer::get_token_name(Token::Type p_token_type) {
+String GDScriptTokenizer::get_token_name(Token::Type p_token_type, bool p_localize) {
 	ERR_FAIL_INDEX_V_MSG(p_token_type, Token::TK_MAX, "<error>", "Using token type out of the enum.");
+	if (p_localize) {
+#ifdef TOOLS_ENABLED
+		// Translate descriptive token kinds, never actual language tokens.
+		switch (p_token_type) {
+			case Token::EMPTY:
+			case Token::ANNOTATION:
+			case Token::IDENTIFIER:
+			case Token::LITERAL:
+			case Token::NEWLINE:
+			case Token::INDENT:
+			case Token::DEDENT:
+			case Token::VCS_CONFLICT_MARKER:
+			case Token::ERROR:
+			case Token::TK_EOF:
+				return TTR(token_names[p_token_type]);
+			default:
+				break;
+		}
+#endif
+	}
 	return token_names[p_token_type];
+}
+
+String GDScriptTokenizerText::localize_error(const String &p_message) const {
+	if (localize_errors) {
+#ifdef TOOLS_ENABLED
+		return TTR(p_message);
+#endif
+	}
+	return p_message;
 }
 
 void GDScriptTokenizerText::set_source_code(const String &p_source_code) {
@@ -437,9 +471,9 @@ void GDScriptTokenizerText::push_error(const Token &p_error) {
 
 GDScriptTokenizer::Token GDScriptTokenizerText::make_paren_error(char32_t p_paren) {
 	if (paren_stack.is_empty()) {
-		return make_error(vformat("Closing \"%c\" doesn't have an opening counterpart.", p_paren));
+		return make_error(vformat(localize_error(TTRC("Closing \"%c\" doesn't have an opening counterpart.")), p_paren));
 	}
-	Token error = make_error(vformat("Closing \"%c\" doesn't match the opening \"%c\".", p_paren, paren_stack.back()->get()));
+	Token error = make_error(vformat(localize_error(TTRC("Closing \"%c\" doesn't match the opening \"%c\".")), p_paren, paren_stack.back()->get()));
 	paren_stack.pop_back(); // Remove opening one anyway.
 	return error;
 }
@@ -472,7 +506,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::annotation() {
 	if (is_unicode_identifier_start(_peek())) {
 		_advance(); // Consume start character.
 	} else {
-		push_error("Expected annotation identifier after \"@\".");
+		push_error(localize_error(TTRC("Expected annotation identifier after \"@\".")));
 	}
 	while (is_unicode_identifier_continue(_peek())) {
 		// Consume all identifier characters.
@@ -593,7 +627,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::potential_identifier() {
 		if (TS->has_feature(TextServer::FEATURE_UNICODE_SECURITY)) {
 			int64_t confusable = TS->is_confusable(name, keyword_list);
 			if (confusable >= 0) {
-				push_error(vformat(R"(Identifier "%s" is visually similar to the GDScript keyword "%s" and thus not allowed.)", name, keyword_list[confusable]));
+				push_error(vformat(localize_error(TTRC("Identifier \"%s\" is visually similar to the GDScript keyword \"%s\" and thus not allowed.")), name, keyword_list[confusable]));
 			}
 		}
 #endif // DEBUG_ENABLED
@@ -699,7 +733,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 	}
 
 	if (base != 10 && is_underscore(_peek())) { // Disallow `0x_` and `0b_`.
-		Token error = make_error(vformat(R"(Unexpected underscore after "0%c".)", _peek(-1)));
+		Token error = make_error(vformat(localize_error(TTRC("Unexpected underscore after \"0%c\".")), _peek(-1)));
 		error.start_column = column;
 		error.end_column = column + 1;
 		push_error(error);
@@ -709,7 +743,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 	while (digit_check_func(_peek()) || is_underscore(_peek())) {
 		if (is_underscore(_peek())) {
 			if (previous_was_underscore) {
-				Token error = make_error(R"(Multiple underscores cannot be adjacent in a numeric literal.)");
+				Token error = make_error(localize_error(TTRC("Multiple underscores cannot be adjacent in a numeric literal.")));
 				error.start_column = column;
 				error.end_column = column + 1;
 				push_error(error);
@@ -727,19 +761,19 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 		if (base == 10 && !has_decimal) {
 			has_decimal = true;
 		} else if (base == 10) {
-			Token error = make_error("Cannot use a decimal point twice in a number.");
+			Token error = make_error(localize_error(TTRC("Cannot use a decimal point twice in a number.")));
 			error.start_column = column;
 			error.end_column = column + 1;
 			push_error(error);
 			has_error = true;
 		} else if (base == 16) {
-			Token error = make_error("Cannot use a decimal point in a hexadecimal number.");
+			Token error = make_error(localize_error(TTRC("Cannot use a decimal point in a hexadecimal number.")));
 			error.start_column = column;
 			error.end_column = column + 1;
 			push_error(error);
 			has_error = true;
 		} else {
-			Token error = make_error("Cannot use a decimal point in a binary number.");
+			Token error = make_error(localize_error(TTRC("Cannot use a decimal point in a binary number.")));
 			error.start_column = column;
 			error.end_column = column + 1;
 			push_error(error);
@@ -750,7 +784,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 
 			// Consume decimal digits.
 			if (is_underscore(_peek())) { // Disallow `10._`, but allow `10.`.
-				Token error = make_error(R"(Unexpected underscore after decimal point.)");
+				Token error = make_error(localize_error(TTRC("Unexpected underscore after decimal point.")));
 				error.start_column = column;
 				error.end_column = column + 1;
 				push_error(error);
@@ -760,7 +794,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 			while (is_digit(_peek()) || is_underscore(_peek())) {
 				if (is_underscore(_peek())) {
 					if (previous_was_underscore) {
-						Token error = make_error(R"(Multiple underscores cannot be adjacent in a numeric literal.)");
+						Token error = make_error(localize_error(TTRC("Multiple underscores cannot be adjacent in a numeric literal.")));
 						error.start_column = column;
 						error.end_column = column + 1;
 						push_error(error);
@@ -783,7 +817,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 			}
 			// Consume exponent digits.
 			if (!is_digit(_peek())) {
-				Token error = make_error(R"(Expected exponent value after "e".)");
+				Token error = make_error(localize_error(TTRC("Expected exponent value after \"e\".")));
 				error.start_column = column;
 				error.end_column = column + 1;
 				push_error(error);
@@ -792,7 +826,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 			while (is_digit(_peek()) || is_underscore(_peek())) {
 				if (is_underscore(_peek())) {
 					if (previous_was_underscore) {
-						Token error = make_error(R"(Multiple underscores cannot be adjacent in a numeric literal.)");
+						Token error = make_error(localize_error(TTRC("Multiple underscores cannot be adjacent in a numeric literal.")));
 						error.start_column = column;
 						error.end_column = column + 1;
 						push_error(error);
@@ -808,7 +842,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 
 	if (need_digits) {
 		// No digits in hex or bin literal.
-		Token error = make_error(vformat(R"(Expected %s digit after "0%c".)", (base == 16 ? "hexadecimal" : "binary"), (base == 16 ? 'x' : 'b')));
+		Token error = make_error(vformat(localize_error(TTRC("Expected %s digit after \"0%c\".")), (base == 16 ? localize_error(TTRC("hexadecimal")) : localize_error(TTRC("binary"))), (base == 16 ? 'x' : 'b')));
 		error.start_column = column;
 		error.end_column = column + 1;
 		return error;
@@ -816,14 +850,14 @@ GDScriptTokenizer::Token GDScriptTokenizerText::number() {
 
 	// Detect extra decimal point.
 	if (!has_error && has_decimal && _peek() == '.' && _peek(1) != '.') {
-		Token error = make_error("Cannot use a decimal point twice in a number.");
+		Token error = make_error(localize_error(TTRC("Cannot use a decimal point twice in a number.")));
 		error.start_column = column;
 		error.end_column = column + 1;
 		push_error(error);
 		has_error = true;
 	} else if (is_unicode_identifier_start(_peek()) || is_unicode_identifier_continue(_peek())) {
 		// Letter at the end of the number.
-		push_error("Invalid numeric notation.");
+		push_error(localize_error(TTRC("Invalid numeric notation.")));
 	}
 
 	// Create a string with the whole number.
@@ -885,7 +919,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 	for (;;) {
 		// Consume actual string.
 		if (_is_at_end()) {
-			return make_error("Unterminated string.");
+			return make_error(localize_error(TTRC("Unterminated string.")));
 		}
 
 		char32_t ch = _peek();
@@ -893,9 +927,9 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 		if (ch == 0x200E || ch == 0x200F || (ch >= 0x202A && ch <= 0x202E) || (ch >= 0x2066 && ch <= 0x2069)) {
 			Token error;
 			if (is_raw) {
-				error = make_error("Invisible text direction control character present in the string, use regular string literal instead of r-string.");
+				error = make_error(localize_error(TTRC("Invisible text direction control character present in the string, use regular string literal instead of r-string.")));
 			} else {
-				error = make_error("Invisible text direction control character present in the string, escape it (\"\\u" + String::num_int64(ch, 16) + "\") to avoid confusion.");
+				error = make_error(vformat(localize_error(TTRC("Invisible text direction control character present in the string, escape it (\"\\u%s\") to avoid confusion.")), String::num_int64(ch, 16)));
 			}
 			error.start_line = line;
 			error.start_column = column;
@@ -907,21 +941,21 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 			// Escape pattern.
 			_advance();
 			if (_is_at_end()) {
-				return make_error("Unterminated string.");
+				return make_error(localize_error(TTRC("Unterminated string.")));
 			}
 
 			if (is_raw) {
 				if (_peek() == quote_char) {
 					_advance();
 					if (_is_at_end()) {
-						return make_error("Unterminated string.");
+						return make_error(localize_error(TTRC("Unterminated string.")));
 					}
 					result += '\\';
 					result += quote_char;
 				} else if (_peek() == '\\') { // For `\\\"`.
 					_advance();
 					if (_is_at_end()) {
-						return make_error("Unterminated string.");
+						return make_error(localize_error(TTRC("Unterminated string.")));
 					}
 					result += '\\';
 					result += '\\';
@@ -933,7 +967,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 				char32_t code = _peek();
 				_advance();
 				if (_is_at_end()) {
-					return make_error("Unterminated string.");
+					return make_error(localize_error(TTRC("Unterminated string.")));
 				}
 
 				char32_t escaped = 0;
@@ -976,7 +1010,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 						int hex_len = (code == 'U') ? 6 : 4;
 						for (int j = 0; j < hex_len; j++) {
 							if (_is_at_end()) {
-								return make_error("Unterminated string.");
+								return make_error(localize_error(TTRC("Unterminated string.")));
 							}
 
 							char32_t digit = _peek();
@@ -991,7 +1025,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 								value += 10;
 							} else {
 								// Make error, but keep parsing the string.
-								Token error = make_error("Invalid hexadecimal digit in unicode escape sequence.");
+								Token error = make_error(localize_error(TTRC("Invalid hexadecimal digit in unicode escape sequence.")));
 								error.start_line = line;
 								error.start_column = column;
 								error.end_column = column + 1;
@@ -1021,7 +1055,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 						valid_escape = false; // Don't add to the string.
 						break;
 					default:
-						Token error = make_error("Invalid escape in string.");
+						Token error = make_error(localize_error(TTRC("Invalid escape in string.")));
 						error.start_line = line;
 						error.start_column = column - 2;
 						push_error(error);
@@ -1037,7 +1071,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 							prev_line = line;
 							continue;
 						} else {
-							Token error = make_error("Invalid UTF-16 sequence in string, unpaired lead surrogate.");
+							Token error = make_error(localize_error(TTRC("Invalid UTF-16 sequence in string, unpaired lead surrogate.")));
 							error.start_line = line;
 							error.start_column = column - 2;
 							push_error(error);
@@ -1046,7 +1080,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 						}
 					} else if ((escaped & 0xfffffc00) == 0xdc00) {
 						if (prev == 0) {
-							Token error = make_error("Invalid UTF-16 sequence in string, unpaired trail surrogate.");
+							Token error = make_error(localize_error(TTRC("Invalid UTF-16 sequence in string, unpaired trail surrogate.")));
 							error.start_line = line;
 							error.start_column = column - 2;
 							push_error(error);
@@ -1057,7 +1091,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 						}
 					}
 					if (prev != 0) {
-						Token error = make_error("Invalid UTF-16 sequence in string, unpaired lead surrogate.");
+						Token error = make_error(localize_error(TTRC("Invalid UTF-16 sequence in string, unpaired lead surrogate.")));
 						error.start_line = prev_line;
 						error.start_column = prev_pos;
 						error.end_line = prev_line;
@@ -1073,7 +1107,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 			}
 		} else if (ch == quote_char) {
 			if (prev != 0) {
-				Token error = make_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+				Token error = make_error(localize_error(TTRC("Invalid UTF-16 sequence in string, unpaired lead surrogate")));
 				error.start_line = prev_line;
 				error.start_column = prev_pos;
 				error.end_line = prev_line;
@@ -1098,7 +1132,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 			}
 		} else {
 			if (prev != 0) {
-				Token error = make_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+				Token error = make_error(localize_error(TTRC("Invalid UTF-16 sequence in string, unpaired lead surrogate")));
 				error.start_line = prev_line;
 				error.start_column = prev_pos;
 				error.end_line = prev_line;
@@ -1114,7 +1148,7 @@ GDScriptTokenizer::Token GDScriptTokenizerText::string() {
 		}
 	}
 	if (prev != 0) {
-		Token error = make_error("Invalid UTF-16 sequence in string, unpaired lead surrogate");
+		Token error = make_error(localize_error(TTRC("Invalid UTF-16 sequence in string, unpaired lead surrogate")));
 		error.start_line = prev_line;
 		error.start_column = prev_pos;
 		error.end_line = prev_line;
@@ -1168,7 +1202,7 @@ void GDScriptTokenizerText::check_indent() {
 		if (_peek() == '\r') {
 			_advance();
 			if (_peek() != '\n') {
-				push_error("Stray carriage return character in source code.");
+				push_error(localize_error(TTRC("Stray carriage return character in source code.")));
 			}
 		}
 		if (_peek() == '\n') {
@@ -1205,7 +1239,7 @@ void GDScriptTokenizerText::check_indent() {
 		if (_peek() == '\r') {
 			_advance();
 			if (_peek() != '\n') {
-				push_error("Stray carriage return character in source code.");
+				push_error(localize_error(TTRC("Stray carriage return character in source code.")));
 			}
 		}
 		if (_peek() == '\n') {
@@ -1239,7 +1273,7 @@ void GDScriptTokenizerText::check_indent() {
 		}
 
 		if (mixed && !line_continuation && !multiline_mode) {
-			Token error = make_error("Mixed use of tabs and spaces for indentation.");
+			Token error = make_error(localize_error(TTRC("Mixed use of tabs and spaces for indentation.")));
 			error.start_line = line;
 			error.start_column = 1;
 			push_error(error);
@@ -1256,7 +1290,7 @@ void GDScriptTokenizerText::check_indent() {
 			// First time indenting, choose character now.
 			indent_char = current_indent_char;
 		} else if (current_indent_char != indent_char) {
-			Token error = make_error(vformat("Used %s character for indentation instead of %s as used before in the file.",
+			Token error = make_error(vformat(localize_error(TTRC("Used %s character for indentation instead of %s as used before in the file.")),
 					_get_indent_char_name(current_indent_char), _get_indent_char_name(indent_char)));
 			error.start_line = line;
 			error.start_column = 1;
@@ -1281,7 +1315,7 @@ void GDScriptTokenizerText::check_indent() {
 		} else {
 			// Indentation decreased (dedent).
 			if (indent_level() == 0) {
-				push_error("Tokenizer bug: trying to dedent without previous indent.");
+				push_error(localize_error(TTRC("Tokenizer bug: trying to dedent without previous indent.")));
 				return;
 			}
 			while (indent_level() > 0 && indent_stack.back()->get() > indent_count) {
@@ -1290,7 +1324,7 @@ void GDScriptTokenizerText::check_indent() {
 			}
 			if ((indent_level() > 0 && indent_stack.back()->get() != indent_count) || (indent_level() == 0 && indent_count != 0)) {
 				// Mismatched indentation alignment.
-				Token error = make_error("Unindent doesn't match the previous indentation level.");
+				Token error = make_error(localize_error(TTRC("Unindent doesn't match the previous indentation level.")));
 				error.start_line = line;
 				error.start_column = 1;
 				error.end_column = column + 1;
@@ -1306,7 +1340,7 @@ void GDScriptTokenizerText::check_indent() {
 String GDScriptTokenizerText::_get_indent_char_name(char32_t ch) {
 	ERR_FAIL_COND_V(ch != ' ' && ch != '\t', String::chr(ch).c_escape());
 
-	return ch == ' ' ? "space" : "tab";
+	return ch == ' ' ? localize_error(TTRC("space")) : localize_error(TTRC("tab"));
 }
 
 void GDScriptTokenizerText::_skip_whitespace() {
@@ -1332,7 +1366,7 @@ void GDScriptTokenizerText::_skip_whitespace() {
 			case '\r':
 				_advance(); // Consume either way.
 				if (_peek() != '\n') {
-					push_error("Stray carriage return character in source code.");
+					push_error(localize_error(TTRC("Stray carriage return character in source code.")));
 					return;
 				}
 				break;
@@ -1418,12 +1452,12 @@ GDScriptTokenizer::Token GDScriptTokenizerText::scan() {
 		// Line continuation with backslash.
 		if (_peek() == '\r') {
 			if (_peek(1) != '\n') {
-				return make_error("Unexpected carriage return character.");
+				return make_error(localize_error(TTRC("Unexpected carriage return character.")));
 			}
 			_advance();
 		}
 		if (_peek() != '\n') {
-			return make_error("Expected new line after \"\\\".");
+			return make_error(localize_error(TTRC("Expected new line after \"\\\".")));
 		}
 		_advance();
 		newline(false);
@@ -1644,9 +1678,9 @@ GDScriptTokenizer::Token GDScriptTokenizerText::scan() {
 
 		default:
 			if (is_whitespace(c)) {
-				return make_error(vformat(R"(Invalid white space character U+%04X.)", static_cast<int32_t>(c)));
+				return make_error(vformat(localize_error(TTRC("Invalid white space character U+%04X.")), static_cast<int32_t>(c)));
 			} else {
-				return make_error(vformat(R"(Invalid character "%c" (U+%04X).)", c, static_cast<int32_t>(c)));
+				return make_error(vformat(localize_error(TTRC("Invalid character \"%c\" (U+%04X).")), c, static_cast<int32_t>(c)));
 			}
 	}
 }

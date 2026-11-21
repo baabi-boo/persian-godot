@@ -99,11 +99,11 @@ Error EditorDebuggerServerTCP::start(const String &p_uri) {
 			break;
 		}
 		if (attempt >= max_attempts) {
-			EditorNode::get_log()->add_message(vformat("Cannot listen on port %d, remote debugging unavailable.", bind_port), EditorLog::MSG_TYPE_ERROR);
+			EditorNode::get_log()->add_message(vformat(TTR("Cannot listen on port %d, remote debugging unavailable."), bind_port), EditorLog::MSG_TYPE_ERROR);
 			return err;
 		}
 		int last_port = bind_port++;
-		EditorNode::get_log()->add_message(vformat("Cannot listen on port %d, trying %d instead.", last_port, bind_port), EditorLog::MSG_TYPE_WARNING);
+		EditorNode::get_log()->add_message(vformat(TTR("Cannot listen on port %d, trying %d instead."), last_port, bind_port), EditorLog::MSG_TYPE_WARNING);
 	}
 
 	// Endpoint that the client should connect to
@@ -153,7 +153,7 @@ Error EditorDebuggerServerUDS::start(const String &p_uri) {
 
 	const Error err = server->listen(bind_path);
 	if (err != OK) {
-		EditorNode::get_log()->add_message(vformat("Cannot listen at path %s, remote debugging unavailable.", bind_path), EditorLog::MSG_TYPE_ERROR);
+		EditorNode::get_log()->add_message(vformat(TTR("Cannot listen at path %s, remote debugging unavailable."), bind_path), EditorLog::MSG_TYPE_ERROR);
 		return err;
 	}
 	endpoint = "unix://" + bind_path;

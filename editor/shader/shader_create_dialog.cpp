@@ -540,7 +540,21 @@ ShaderCreateDialog::ShaderCreateDialog() {
 	mode_menu->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED);
 	mode_menu->set_accessibility_name(TTRC("Mode:"));
 	for (const String &type_name : ShaderTypes::get_singleton()->get_types_list()) {
-		mode_menu->add_item(type_name.capitalize());
+		// Translate captions without changing the shader mode index or keyword.
+		const char *caption = nullptr;
+		if (type_name == "spatial") {
+			caption = TTRC("Spatial");
+		} else if (type_name == "canvas_item") {
+			caption = TTRC("Canvas Item");
+		} else if (type_name == "particles") {
+			caption = TTRC("Particles");
+		} else if (type_name == "sky") {
+			caption = TTRC("Sky");
+		} else if (type_name == "fog") {
+			caption = TTRC("Fog");
+		}
+		mode_menu->add_item(caption ? String(caption) : type_name.capitalize());
+		mode_menu->set_item_auto_translate_mode(mode_menu->get_item_count() - 1, caption ? AUTO_TRANSLATE_MODE_ALWAYS : AUTO_TRANSLATE_MODE_DISABLED);
 	}
 	gc->add_child(memnew(Label(TTR("Mode:"))));
 	gc->add_child(mode_menu);

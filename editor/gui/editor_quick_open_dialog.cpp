@@ -139,12 +139,15 @@ EditorQuickOpenDialog::EditorQuickOpenDialog() {
 }
 
 String EditorQuickOpenDialog::get_dialog_title(const Vector<StringName> &p_base_types) {
-	if (p_base_types.size() > 1) {
+	if (p_base_types.size() > 1 || p_base_types[0] == SNAME("Resource")) {
 		return TTR("Select Resource");
 	}
 
 	if (p_base_types[0] == SNAME("PackedScene")) {
 		return TTR("Select Scene");
+	}
+	if (p_base_types[0] == SNAME("Script")) {
+		return TTR("Select Script");
 	}
 
 	return vformat(TTR("Select %s"), p_base_types[0]);
