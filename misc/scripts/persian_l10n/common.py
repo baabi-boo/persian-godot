@@ -2,7 +2,6 @@ import enum
 import fnmatch
 import os.path
 import re
-from typing import Dict, List, Set
 
 
 class Message:
@@ -19,18 +18,18 @@ class Message:
         lines.append("#: " + " ".join(self.locations))
 
         if self.msgctxt:
-            lines.append('msgctxt "{}"'.format(self.msgctxt))
+            lines.append(f'msgctxt "{self.msgctxt}"')
 
         if self.msgid_plural:
             lines += [
-                'msgid "{}"'.format(self.msgid),
-                'msgid_plural "{}"'.format(self.msgid_plural),
+                f'msgid "{self.msgid}"',
+                f'msgid_plural "{self.msgid_plural}"',
                 'msgstr[0] ""',
                 'msgstr[1] ""',
             ]
         else:
             lines += [
-                'msgid "{}"'.format(self.msgid),
+                f'msgid "{self.msgid}"',
                 'msgstr ""',
             ]
 
@@ -45,9 +44,9 @@ class ExtractType(enum.IntEnum):
 
 
 class PropertyNameProcessor:
-    remaps: Dict[str, str] = {}
-    stop_words: Set[str] = set()
-    contexts: Dict[str, Dict[str, str]] = {}
+    remaps: dict[str, str] = {}
+    stop_words: set[str] = set()
+    contexts: dict[str, dict[str, str]] = {}
 
     # See String::_camelcase_to_underscore().
     capitalize_re = re.compile(r"(?<=\D)(?=\d)|(?<=\d)(?=\D([a-z]|\d))")
@@ -55,7 +54,9 @@ class PropertyNameProcessor:
     def __init__(self):
         remap_re = re.compile(r'^\t*capitalize_string_remaps\["(?P<from>.+)"\] = (String::utf8\(|U)?"(?P<to>.+)"')
         stop_words_re = re.compile(r'^\t*"(?P<word>.+)",')
-        contexts_re = re.compile(r'^\t*translation_contexts\["(?P<message>.+)"\]\["(?P<condition>.+)"\] = (String::utf8\(|U)?"(?P<context>.+)"')
+        contexts_re = re.compile(
+            r'^\t*translation_contexts\["(?P<message>.+)"\]\["(?P<condition>.+)"\] = (String::utf8\(|U)?"(?P<context>.+)"'
+        )
         with open("editor/inspector/editor_property_name_processor.cpp") as f:
             for line in f:
                 m = remap_re.search(line)
@@ -110,7 +111,7 @@ class PropertyNameProcessor:
         return context or ""
 
 
-def get_source_files() -> List[str]:
+def get_source_files() -> list[str]:
     matches = []
     for root, dirnames, filenames in os.walk("."):
         dirnames[:] = [d for d in dirnames if d not in ["tests", "thirdparty", "bin", ".git"]]
@@ -120,4 +121,3 @@ def get_source_files() -> List[str]:
             matches.append(os.path.join(root, filename))
     matches.sort()
     return matches
-

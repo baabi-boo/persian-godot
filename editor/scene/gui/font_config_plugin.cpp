@@ -36,6 +36,7 @@
 #include "editor/import/dynamic_font_import_settings.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
+#include "editor/translations/editor_translation.h"
 #include "scene/gui/margin_container.h"
 
 /*************************************************************************/
@@ -270,9 +271,9 @@ void EditorPropertyFontMetaOverride::update_property() {
 			prop->set_object_and_property(object.ptr(), "keys/" + name);
 
 			if (script_editor) {
-				prop->set_label(TranslationServer::get_singleton()->get_script_name(name));
+				prop->set_label(TTR(TranslationServer::get_singleton()->get_script_name(name)));
 			} else {
-				prop->set_label(TranslationServer::get_singleton()->get_locale_name(name));
+				prop->set_label(get_editor_locale_name(name));
 			}
 			prop->set_tooltip_text(name);
 			prop->set_selectable(false);
@@ -357,7 +358,7 @@ EditorPropertyFontMetaOverride::EditorPropertyFontMetaOverride(bool p_script) {
 	if (script_editor) {
 		script_codes = TranslationServer::get_singleton()->get_all_scripts();
 		for (int i = 0; i < script_codes.size(); i++) {
-			menu->add_item(TranslationServer::get_singleton()->get_script_name(script_codes[i]) + " (" + script_codes[i] + ")", i);
+			menu->add_item(TTR(TranslationServer::get_singleton()->get_script_name(script_codes[i])) + " (" + script_codes[i] + ")", i);
 		}
 	}
 	add_child(menu);

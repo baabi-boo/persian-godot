@@ -50,6 +50,24 @@ Vector<String> get_editor_locales() {
 	return locales;
 }
 
+String get_editor_locale_name(const String &p_locale) {
+	TranslationServer *server = TranslationServer::get_singleton();
+	const Vector<String> elements = server->standardize_locale(p_locale).split("_");
+	if (elements.is_empty()) {
+		return p_locale;
+	}
+	String name = TTR(server->get_language_name(elements[0]));
+	for (int i = 1; i < elements.size(); i++) {
+		const String &part = elements[i];
+		if (part.length() == 4 && is_ascii_upper_case(part[0]) && is_ascii_lower_case(part[1])) {
+			name += " (" + TTR(server->get_script_name(part)) + ")";
+		} else if (part.length() == 2 && is_ascii_upper_case(part[0]) && is_ascii_upper_case(part[1])) {
+			name += ", " + TTR(server->get_country_name(part));
+		}
+	}
+	return name;
+}
+
 static void _load(const Ref<TranslationDomain> p_domain, const String &p_locale, const EditorTranslationList *p_etl, const uint8_t *p_data, unsigned int p_decomp_size, unsigned int p_comp_size) {
 	LocalVector<uint8_t> data;
 	data.resize_uninitialized(p_decomp_size);

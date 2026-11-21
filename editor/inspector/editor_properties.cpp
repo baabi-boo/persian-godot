@@ -534,7 +534,7 @@ void EditorPropertyTextEnum::update_property() {
 	}
 }
 
-void EditorPropertyTextEnum::setup(const Vector<String> &p_options, const Vector<String> &p_option_names, bool p_string_name, bool p_loose_mode) {
+void EditorPropertyTextEnum::setup(const Vector<String> &p_options, const Vector<String> &p_option_names, bool p_string_name, bool p_loose_mode, bool p_translate_options) {
 	ERR_FAIL_COND(!p_option_names.is_empty() && p_option_names.size() != p_options.size());
 
 	string_name = p_string_name;
@@ -545,6 +545,12 @@ void EditorPropertyTextEnum::setup(const Vector<String> &p_options, const Vector
 		option_names = p_options;
 	} else {
 		option_names = p_option_names;
+	}
+	if (p_translate_options) {
+		// Keep options verbatim: selection and serialization use these originals.
+		for (String &name : option_names) {
+			name = EditorPropertyNameProcessor::translate_option_name(name);
+		}
 	}
 
 	if (loose_mode) {
@@ -975,7 +981,7 @@ void EditorPropertyEnum::update_property() {
 	options->set_text(itos(which));
 }
 
-void EditorPropertyEnum::setup(const Vector<String> &p_options) {
+void EditorPropertyEnum::setup(const Vector<String> &p_options, bool p_translate_options) {
 	options->clear();
 	HashMap<int64_t, Vector<String>> items;
 	int64_t current_val = 0;
@@ -983,7 +989,8 @@ void EditorPropertyEnum::setup(const Vector<String> &p_options) {
 		if (option.get_slice_count(":") != 1) {
 			current_val = option.get_slicec(':', 1).to_int();
 		}
-		items[current_val].push_back(option.get_slicec(':', 0));
+		const String label = option.get_slicec(':', 0);
+		items[current_val].push_back(p_translate_options ? EditorPropertyNameProcessor::translate_option_name(label) : label);
 		current_val += 1;
 	}
 
@@ -1042,7 +1049,7 @@ void EditorPropertyFlags::update_property() {
 	}
 }
 
-void EditorPropertyFlags::setup(const Vector<String> &p_options) {
+void EditorPropertyFlags::setup(const Vector<String> &p_options, bool p_translate_options) {
 	ERR_FAIL_COND(flags.size());
 
 	bool first = true;
@@ -1070,7 +1077,7 @@ void EditorPropertyFlags::setup(const Vector<String> &p_options) {
 
 		// Create a CheckBox for the current flag.
 		CheckBox *cb = memnew(CheckBox);
-		cb->set_text(text_split[0]);
+		cb->set_text(p_translate_options ? EditorPropertyNameProcessor::translate_option_name(text_split[0]) : text_split[0]);
 		cb->set_clip_text(true);
 		cb->connect(SceneStringName(pressed), callable_mp(this, &EditorPropertyFlags::_flag_toggled).bind(flag_index));
 		add_focusable(cb);
@@ -4010,6 +4017,24 @@ static EditorProperty *_get_audio_bus_editor(bool is_string_name) {
 EditorProperty *EditorInspectorDefaultPlugin::get_editor_for_property(Object *p_object, const Variant::Type p_type, const String &p_path, const PropertyHint p_hint, const String &p_hint_text, const BitField<PropertyUsageFlags> p_usage, const bool p_wide) {
 	double default_float_step = EDITOR_GET("interface/inspector/default_float_step");
 
+	bool localize_options = false;
+	if (p_object && !(p_usage & PROPERTY_USAGE_SCRIPT_VARIABLE) &&
+			(!p_object->get_script_instance() || ClassDB::has_property(p_object->get_class_name(), p_path))) {
+		// Script-defined choices, action names and audio-bus names are user data.
+		// Built-in option captions follow the same opt-out as property labels.
+		const String class_name = p_object->get_class_name();
+		const bool settings_object = class_name.begins_with("Editor") ||
+				p_object->is_class("ProjectSettings") || p_object->is_class("SectionedInspectorFilter");
+		EditorPropertyNameProcessor::Style style = settings_object ? EditorPropertyNameProcessor::get_settings_style() : EditorPropertyNameProcessor::get_default_inspector_style();
+		if (!settings_object && InspectorDock::get_singleton()) {
+			EditorInspector *inspector = InspectorDock::get_inspector_singleton();
+			if (inspector && inspector->get_edited_object() == p_object) {
+				style = inspector->get_property_name_style();
+			}
+		}
+		localize_options = style == EditorPropertyNameProcessor::STYLE_LOCALIZED;
+	}
+
 	switch (p_type) {
 		// atomic types
 		case Variant::NIL: {
@@ -4027,13 +4052,13 @@ EditorProperty *EditorInspectorDefaultPlugin::get_editor_for_property(Object *p_
 			if (p_hint == PROPERTY_HINT_ENUM) {
 				EditorPropertyEnum *editor = memnew(EditorPropertyEnum);
 				Vector<String> options = p_hint_text.split(",");
-				editor->setup(options);
+				editor->setup(options, localize_options);
 				return editor;
 
 			} else if (p_hint == PROPERTY_HINT_FLAGS) {
 				EditorPropertyFlags *editor = memnew(EditorPropertyFlags);
 				Vector<String> options = p_hint_text.split(",");
-				editor->setup(options);
+				editor->setup(options, localize_options);
 				return editor;
 
 			} else if (p_hint == PROPERTY_HINT_LAYERS_2D_PHYSICS ||
@@ -4122,7 +4147,7 @@ EditorProperty *EditorInspectorDefaultPlugin::get_editor_for_property(Object *p_
 				} else {
 					options = p_hint_text.split(",", false);
 				}
-				editor->setup(options, option_names, false, (p_hint == PROPERTY_HINT_ENUM_SUGGESTION));
+				editor->setup(options, option_names, false, (p_hint == PROPERTY_HINT_ENUM_SUGGESTION), localize_options);
 				return editor;
 			} else if (p_hint == PROPERTY_HINT_INPUT_NAME) {
 				return _get_input_action_editor(p_hint_text, false);
@@ -4288,7 +4313,7 @@ EditorProperty *EditorInspectorDefaultPlugin::get_editor_for_property(Object *p_
 			if (p_hint == PROPERTY_HINT_ENUM || p_hint == PROPERTY_HINT_ENUM_SUGGESTION) {
 				EditorPropertyTextEnum *editor = memnew(EditorPropertyTextEnum);
 				Vector<String> options = p_hint_text.split(",", false);
-				editor->setup(options, Vector<String>(), true, (p_hint == PROPERTY_HINT_ENUM_SUGGESTION));
+				editor->setup(options, Vector<String>(), true, (p_hint == PROPERTY_HINT_ENUM_SUGGESTION), localize_options);
 				return editor;
 			} else if (p_hint == PROPERTY_HINT_INPUT_NAME) {
 				return _get_input_action_editor(p_hint_text, true);

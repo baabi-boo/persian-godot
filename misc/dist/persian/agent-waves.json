@@ -1,0 +1,484 @@
+{
+  "requested_workers": 60,
+  "requested_waves": 10,
+  "maximum_concurrent_workers": 3,
+  "note": "Actual worker assignments grouped into ten phases; queued against the available concurrency limit. Planned entries are not claimed completed.",
+  "waves": [
+    {
+      "wave": 1,
+      "agents": [
+        {
+          "task": "w01_a01_build_audit",
+          "status": "completed",
+          "scope": "build_audit"
+        },
+        {
+          "task": "w01_a02_rtl_audit",
+          "status": "completed",
+          "scope": "rtl_audit"
+        },
+        {
+          "task": "w01_a03_catalog_audit",
+          "status": "completed",
+          "scope": "catalog_audit"
+        },
+        {
+          "task": "w01_a04_persian_defaults",
+          "status": "completed",
+          "scope": "persian_defaults"
+        },
+        {
+          "task": "w01_a05_persian_readme",
+          "status": "completed",
+          "scope": "persian_readme"
+        },
+        {
+          "task": "w01_a06_release_workflow",
+          "status": "completed",
+          "scope": "release_workflow"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "agents": [
+        {
+          "task": "w02_a01_editor_translation",
+          "status": "completed",
+          "scope": "editor_translation"
+        },
+        {
+          "task": "w02_a02_editor_translation",
+          "status": "completed",
+          "scope": "editor_translation"
+        },
+        {
+          "task": "w02_a03_properties_translation",
+          "status": "completed",
+          "scope": "properties_translation"
+        },
+        {
+          "task": "w02_a04_properties_translation",
+          "status": "completed",
+          "scope": "properties_translation"
+        },
+        {
+          "task": "w02_a05_properties_translation",
+          "status": "completed",
+          "scope": "properties_translation"
+        },
+        {
+          "task": "w02_a06_controls_and_enums",
+          "status": "completed",
+          "scope": "controls_and_enums"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "agents": [
+        {
+          "task": "w03_a01_reference_translation",
+          "status": "completed",
+          "scope": "built-in class reference",
+          "source_entries": 654,
+          "translated_entries": 654,
+          "source_words": 15597
+        },
+        {
+          "task": "w03_a02_reference_translation",
+          "status": "completed",
+          "scope": "built-in class reference",
+          "source_entries": 776,
+          "translated_entries": 776,
+          "source_words": 16036
+        },
+        {
+          "task": "w03_a03_reference_translation",
+          "status": "completed",
+          "scope": "built-in class reference",
+          "source_entries": 399,
+          "translated_entries": 399,
+          "source_words": 16296
+        },
+        {
+          "task": "w03_a04_reference_translation",
+          "status": "completed",
+          "scope": "built-in class reference",
+          "source_entries": 656,
+          "translated_entries": 656,
+          "source_words": 16187
+        },
+        {
+          "task": "w03_a05_reference_translation",
+          "status": "running",
+          "scope": "built-in class reference",
+          "source_entries": 584,
+          "translated_entries": 450,
+          "source_words": 16246
+        },
+        {
+          "task": "w03_a06_reference_translation",
+          "status": "running",
+          "scope": "built-in class reference",
+          "source_entries": 464,
+          "translated_entries": 75,
+          "source_words": 16198
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "agents": [
+        {
+          "task": "w04_a01_reference_translation",
+          "status": "running",
+          "scope": "built-in class reference",
+          "source_entries": 652,
+          "translated_entries": 60,
+          "source_words": 15974
+        },
+        {
+          "task": "w04_a02_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 583,
+          "translated_entries": 0,
+          "source_words": 16271
+        },
+        {
+          "task": "w04_a03_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 377,
+          "translated_entries": 0,
+          "source_words": 16258
+        },
+        {
+          "task": "w04_a04_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 658,
+          "translated_entries": 0,
+          "source_words": 16203
+        },
+        {
+          "task": "w04_a05_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 732,
+          "translated_entries": 0,
+          "source_words": 16176
+        },
+        {
+          "task": "w04_a06_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 527,
+          "translated_entries": 0,
+          "source_words": 16243
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "agents": [
+        {
+          "task": "w05_a01_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 533,
+          "translated_entries": 0,
+          "source_words": 16230
+        },
+        {
+          "task": "w05_a02_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 570,
+          "translated_entries": 0,
+          "source_words": 16193
+        },
+        {
+          "task": "w05_a03_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 578,
+          "translated_entries": 0,
+          "source_words": 16155
+        },
+        {
+          "task": "w05_a04_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 609,
+          "translated_entries": 0,
+          "source_words": 16182
+        },
+        {
+          "task": "w05_a05_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 403,
+          "translated_entries": 0,
+          "source_words": 16170
+        },
+        {
+          "task": "w05_a06_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 645,
+          "translated_entries": 0,
+          "source_words": 16245
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "agents": [
+        {
+          "task": "w06_a01_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 672,
+          "translated_entries": 0,
+          "source_words": 16233
+        },
+        {
+          "task": "w06_a02_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 535,
+          "translated_entries": 0,
+          "source_words": 16185
+        },
+        {
+          "task": "w06_a03_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 463,
+          "translated_entries": 0,
+          "source_words": 16206
+        },
+        {
+          "task": "w06_a04_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 438,
+          "translated_entries": 0,
+          "source_words": 16172
+        },
+        {
+          "task": "w06_a05_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 649,
+          "translated_entries": 0,
+          "source_words": 16268
+        },
+        {
+          "task": "w06_a06_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 490,
+          "translated_entries": 0,
+          "source_words": 16435
+        }
+      ]
+    },
+    {
+      "wave": 7,
+      "agents": [
+        {
+          "task": "w07_a01_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 707,
+          "translated_entries": 0,
+          "source_words": 16500
+        },
+        {
+          "task": "w07_a02_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 685,
+          "translated_entries": 0,
+          "source_words": 16173
+        },
+        {
+          "task": "w07_a03_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 437,
+          "translated_entries": 0,
+          "source_words": 16159
+        },
+        {
+          "task": "w07_a04_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 431,
+          "translated_entries": 0,
+          "source_words": 16249
+        },
+        {
+          "task": "w07_a05_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 537,
+          "translated_entries": 0,
+          "source_words": 16142
+        },
+        {
+          "task": "w07_a06_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 655,
+          "translated_entries": 0,
+          "source_words": 16067
+        }
+      ]
+    },
+    {
+      "wave": 8,
+      "agents": [
+        {
+          "task": "w08_a01_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 537,
+          "translated_entries": 0,
+          "source_words": 16135
+        },
+        {
+          "task": "w08_a02_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 688,
+          "translated_entries": 0,
+          "source_words": 16146
+        },
+        {
+          "task": "w08_a03_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 453,
+          "translated_entries": 0,
+          "source_words": 16133
+        },
+        {
+          "task": "w08_a04_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 588,
+          "translated_entries": 0,
+          "source_words": 16112
+        },
+        {
+          "task": "w08_a05_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 631,
+          "translated_entries": 0,
+          "source_words": 16134
+        },
+        {
+          "task": "w08_a06_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 605,
+          "translated_entries": 0,
+          "source_words": 16116
+        }
+      ]
+    },
+    {
+      "wave": 9,
+      "agents": [
+        {
+          "task": "w09_a01_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 808,
+          "translated_entries": 0,
+          "source_words": 16069
+        },
+        {
+          "task": "w09_a02_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 586,
+          "translated_entries": 0,
+          "source_words": 16086
+        },
+        {
+          "task": "w09_a03_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 563,
+          "translated_entries": 0,
+          "source_words": 16087
+        },
+        {
+          "task": "w09_a04_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 508,
+          "translated_entries": 0,
+          "source_words": 16091
+        },
+        {
+          "task": "w09_a05_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 831,
+          "translated_entries": 0,
+          "source_words": 16041
+        },
+        {
+          "task": "w09_a06_reference_translation",
+          "status": "planned",
+          "scope": "built-in class reference",
+          "source_entries": 800,
+          "translated_entries": 0,
+          "source_words": 15886
+        }
+      ]
+    },
+    {
+      "wave": 10,
+      "agents": [
+        {
+          "task": "w10_a01",
+          "status": "planned",
+          "scope": "independent integration, language, runtime and release review"
+        },
+        {
+          "task": "w10_a02",
+          "status": "planned",
+          "scope": "independent integration, language, runtime and release review"
+        },
+        {
+          "task": "w10_a03",
+          "status": "planned",
+          "scope": "independent integration, language, runtime and release review"
+        },
+        {
+          "task": "w10_a04",
+          "status": "planned",
+          "scope": "independent integration, language, runtime and release review"
+        },
+        {
+          "task": "w10_a05",
+          "status": "planned",
+          "scope": "independent integration, language, runtime and release review"
+        },
+        {
+          "task": "w10_a06",
+          "status": "planned",
+          "scope": "independent integration, language, runtime and release review"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 import argparse
 import os
-import shutil
+import sys
 import textwrap
 from collections import OrderedDict
 
@@ -90,10 +90,14 @@ BASE_STRINGS = [
 ]
 
 ## <xml-line-number-hack from="https://stackoverflow.com/a/36430270/10846399">
-import sys
 
+# The pure-Python parser is required for attaching source line numbers.
+# This import must remain after disabling the C accelerator.
+# isort: off
 sys.modules["_elementtree"] = None  # type: ignore
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # noqa: E402
+# isort: on
+
 
 ## override the parser to get the line number
 class LineNumberingParser(ET.XMLParser):
@@ -138,13 +142,13 @@ class DescList:
 
 
 def print_error(error):
-    print("ERROR: {}".format(error))
+    print(f"ERROR: {error}")
 
 
 ## build classes with xml elements recursively
 def _collect_classes_dir(path, classes):
     if not os.path.isdir(path):
-        print_error("Invalid directory path: {}".format(path))
+        print_error(f"Invalid directory path: {path}")
         exit(1)
     for _dir in map(lambda dir: os.path.join(path, dir), os.listdir(path)):
         if os.path.isdir(_dir):
@@ -159,14 +163,14 @@ def _collect_classes_dir(path, classes):
 ## opens a file and parse xml add to classes
 def _collect_classes_file(path, classes):
     if not os.path.isfile(path) or not path.endswith(".xml"):
-        print_error("Invalid xml file path: {}".format(path))
+        print_error(f"Invalid xml file path: {path}")
         exit(1)
-    print("Collecting file: {}".format(os.path.basename(path)))
+    print(f"Collecting file: {os.path.basename(path)}")
 
     try:
         tree = ET.parse(path, parser=LineNumberingParser())
     except ET.ParseError as e:
-        print_error("Parse error reading file '{}': {}".format(path, e))
+        print_error(f"Parse error reading file '{path}': {e}")
         exit(1)
 
     doc = tree.getroot()
@@ -174,11 +178,11 @@ def _collect_classes_file(path, classes):
     if "name" in doc.attrib:
         name = doc.attrib["name"]
         if name in classes:
-            print_error("Duplicate class {} at path {}".format(name, path))
+            print_error(f"Duplicate class {name} at path {path}")
             exit(1)
         classes[name] = DescList(doc, path)
     else:
-        print_error("Unknown XML file {}, skipping".format(path))
+        print_error(f"Unknown XML file {path}, skipping")
 
 
 def _c_escape(string):
@@ -246,7 +250,7 @@ def _generate_translation_catalog_file(unique_msgs, output, location_line=False)
         f.write(HEADER)
         for msg in BASE_STRINGS:
             f.write("#: doc/tools/make_rst.py\n")
-            f.write('msgid "{}"\n'.format(msg))
+            f.write(f'msgid "{msg}"\n')
             f.write('msgstr ""\n\n')
         for msg in unique_msgs:
             if len(msg) == 0 or msg in BASE_STRINGS:
@@ -259,16 +263,17 @@ def _generate_translation_catalog_file(unique_msgs, output, location_line=False)
                 if path.startswith("./"):
                     path = path[2:]
                 if location_line:  # Can be skipped as diffs on line numbers are spammy.
-                    f.write(" {}:{}".format(path, desc.line_no))
+                    f.write(f" {path}:{desc.line_no}")
                 else:
-                    f.write(" {}".format(path))
+                    f.write(f" {path}")
             f.write("\n")
 
-            f.write('msgid "{}"\n'.format(msg))
+            f.write(f'msgid "{msg}"\n')
             f.write('msgstr ""\n\n')
 
     # Portable wrapping, without invoking a shell or overwriting on failure.
     import polib
+
     catalog = polib.pofile(output, wrapwidth=80)
     catalog.save(output)
 
@@ -283,16 +288,16 @@ def main():
 
     output = os.path.abspath(args.output)
     if not os.path.isdir(os.path.dirname(output)) or not output.endswith(".pot"):
-        print_error("Invalid output path: {}".format(output))
+        print_error(f"Invalid output path: {output}")
         exit(1)
 
     classes = OrderedDict()
     for path in args.path:
         if not os.path.isdir(path):
-            print_error("Invalid working directory path: {}".format(path))
+            print_error(f"Invalid working directory path: {path}")
             exit(1)
 
-        print("\nCurrent working dir: {}".format(path))
+        print(f"\nCurrent working dir: {path}")
 
         path_classes = OrderedDict()  ## dictionary of key=class_name, value=DescList objects
         _collect_classes_dir(path, path_classes)
@@ -305,4 +310,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

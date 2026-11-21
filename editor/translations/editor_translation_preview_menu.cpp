@@ -33,6 +33,7 @@
 #include "core/object/callable_mp.h"
 #include "core/string/translation_server.h"
 #include "editor/editor_node.h"
+#include "editor/translations/editor_translation.h"
 
 void EditorTranslationPreviewMenu::_prepare() {
 	const String current_preview_locale = EditorNode::get_singleton()->get_preview_locale();
@@ -60,7 +61,7 @@ void EditorTranslationPreviewMenu::_prepare() {
 	}
 
 	for (const String &locale : locales) {
-		const String name = TranslationServer::get_singleton()->get_locale_name(locale);
+		const String name = get_editor_locale_name(locale);
 		add_radio_check_item(name == locale ? name : name + " [" + locale + "]");
 		set_item_auto_translate_mode(-1, AUTO_TRANSLATE_MODE_DISABLED);
 		set_item_metadata(-1, locale);

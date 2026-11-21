@@ -43,6 +43,7 @@
 #include "editor/settings/editor_command_palette.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/settings/project_settings_editor.h"
+#include "editor/translations/editor_translation.h"
 #include "editor/translations/editor_translation_parser.h"
 #include "editor/translations/template_generator.h"
 #include "scene/gui/control.h"
@@ -232,7 +233,7 @@ void LocalizationEditor::_translation_res_option_selected(const String &p_locale
 	TreeItem *ed = translation_remap_options->get_edited();
 	ERR_FAIL_NULL(ed);
 
-	ed->set_text(1, TranslationServer::get_singleton()->get_locale_name(p_locale));
+	ed->set_text(1, get_editor_locale_name(p_locale));
 	ed->set_tooltip_text(1, p_locale);
 
 	LocalizationEditor::_translation_res_option_changed();
@@ -721,7 +722,7 @@ void LocalizationEditor::update_translations() {
 					t2->set_metadata(0, j);
 					t2->add_button(0, get_editor_theme_icon(SNAME("Remove")), 0, false, TTRC("Remove"));
 					t2->set_cell_mode(1, TreeItem::CELL_MODE_CUSTOM);
-					t2->set_text(1, TranslationServer::get_singleton()->get_locale_name(locale));
+					t2->set_text(1, get_editor_locale_name(locale));
 					t2->set_editable(1, true);
 					t2->set_metadata(1, path);
 					t2->set_tooltip_text(1, locale);

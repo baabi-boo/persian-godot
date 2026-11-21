@@ -32,6 +32,7 @@
 
 #include "core/string/translation_server.h"
 #include "editor/settings/editor_settings.h"
+#include "editor/translations/editor_translation.h"
 
 EditorPropertyNameProcessor *EditorPropertyNameProcessor::singleton = nullptr;
 
@@ -60,6 +61,61 @@ EditorPropertyNameProcessor::Style EditorPropertyNameProcessor::get_tooltip_styl
 
 bool EditorPropertyNameProcessor::is_localization_available() {
 	return EditorSettings::get_singleton() && EditorSettings::get_singleton()->get_language() != "en";
+}
+
+String EditorPropertyNameProcessor::translate_option_name(const String &p_name) {
+	TranslationServer *server = TranslationServer::get_singleton();
+	if (!server) {
+		return p_name;
+	}
+
+	const String translated = server->get_property_domain()->translate(p_name, StringName());
+	if (translated != p_name) {
+		return translated;
+	}
+
+	const String editor_label = TTR(p_name);
+	if (editor_label != p_name) {
+		return editor_label;
+	}
+	// Language selectors retain locale codes in metadata and in their captions.
+	if (p_name.begins_with("[")) {
+		const int end = p_name.find("] ");
+		if (end > 1) {
+			const String locale = p_name.substr(1, end - 1);
+			if (locale == "en" || get_editor_locales().has(locale)) {
+				return "[" + locale + "] " + get_editor_locale_name(locale);
+			}
+		}
+	}
+
+	// These labels contain runtime values, so a literal catalog entry cannot
+	// cover every screen index, display scale, or automatically chosen option.
+	if (p_name.begins_with("Auto (") && p_name.ends_with(")")) {
+		const String value = p_name.substr(6, p_name.length() - 7);
+		return vformat(TTR("Auto (%s)"), translate_option_name(value));
+	}
+	if (p_name.begins_with("Screen ")) {
+		const String screen = p_name.substr(7);
+		if (screen.is_valid_int()) {
+			return vformat(TTR("Screen %s"), screen);
+		}
+	}
+
+	if (p_name.contains(", ")) {
+		Vector<String> parts = p_name.split(", ");
+		for (String &part : parts) {
+			part = translate_option_name(part);
+		}
+		return String(", ").join(parts);
+	}
+	const int bracket = p_name.find(" (");
+	if (bracket > 0 && p_name.ends_with(")")) {
+		return translate_option_name(p_name.substr(0, bracket)) + " (" +
+				translate_option_name(p_name.substr(bracket + 2, p_name.length() - bracket - 3)) + ")";
+	}
+
+	return p_name;
 }
 
 String EditorPropertyNameProcessor::_capitalize_name(const String &p_name) const {

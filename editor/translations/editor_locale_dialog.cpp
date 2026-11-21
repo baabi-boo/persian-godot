@@ -287,7 +287,7 @@ void EditorLocaleDialog::_update_tree() {
 	Vector<String> languages = TranslationServer::get_singleton()->get_all_languages();
 	for (const String &E : languages) {
 		if (is_edit_mode || (filter == SHOW_ALL_LOCALES) || f_lang_all.has(E) || f_lang_all.is_empty()) {
-			const String &lang = TranslationServer::get_singleton()->get_language_name(E);
+			const String lang = TTR(TranslationServer::get_singleton()->get_language_name(E));
 			TreeItem *t = lang_list->create_item(l_root);
 			if (is_edit_mode) {
 				t->set_cell_mode(0, TreeItem::CELL_MODE_CHECK);
@@ -315,7 +315,7 @@ void EditorLocaleDialog::_update_tree() {
 	Vector<String> scripts = TranslationServer::get_singleton()->get_all_scripts();
 	for (const String &E : scripts) {
 		if (is_edit_mode || (filter == SHOW_ALL_LOCALES) || f_script_all.has(E) || f_script_all.is_empty()) {
-			const String &scr_code = TranslationServer::get_singleton()->get_script_name(E);
+			const String scr_code = TTR(TranslationServer::get_singleton()->get_script_name(E));
 			TreeItem *t = script_list->create_item(s_root);
 			if (is_edit_mode) {
 				t->set_cell_mode(0, TreeItem::CELL_MODE_CHECK);
@@ -343,7 +343,7 @@ void EditorLocaleDialog::_update_tree() {
 	Vector<String> countries = TranslationServer::get_singleton()->get_all_countries();
 	for (const String &E : countries) {
 		if (is_edit_mode || (filter == SHOW_ALL_LOCALES) || f_cnt_all.has(E) || f_cnt_all.is_empty()) {
-			const String &cnt = TranslationServer::get_singleton()->get_country_name(E);
+			const String cnt = TTR(TranslationServer::get_singleton()->get_country_name(E));
 			TreeItem *t = cnt_list->create_item(c_root);
 			if (is_edit_mode) {
 				t->set_cell_mode(0, TreeItem::CELL_MODE_CHECK);
@@ -545,7 +545,7 @@ EditorLocaleDialog::EditorLocaleDialog() {
 				{
 					country_code = memnew(LineEdit);
 					country_code->set_max_length(2);
-					country_code->set_tooltip_text("Country");
+					country_code->set_tooltip_text(TTRC("Country"));
 					vb_country->add_child(country_code);
 				}
 				hb_locale->add_child(vb_country);

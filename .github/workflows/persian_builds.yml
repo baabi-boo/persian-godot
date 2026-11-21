@@ -8,6 +8,11 @@ on:
       - editor/translations/**/fa.po
       - doc/translations/fa.po
       - editor/settings/editor_settings.cpp
+      - editor/inspector/editor_properties.*
+      - editor/inspector/editor_property_name_processor.*
+      - editor/scene/rename_dialog.cpp
+      - editor/scene/gui/theme_editor_preview.cpp
+      - editor/translations/editor_locale_dialog.cpp
       - misc/dist/persian/**
       - misc/scripts/package_persian.py
       - misc/scripts/validate_persian_localization.py
@@ -40,6 +45,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install polib==1.2.0
+      - run: python -m unittest discover -s misc/scripts/tests -p 'test_persian_*.py'
       - run: python misc/scripts/validate_persian_localization.py --require-docs
 
   build:
@@ -92,7 +98,7 @@ jobs:
         run: >-
           python -m SCons
           platform=${{ matrix.scons-platform }} target=editor arch=x86_64
-          production=yes lto=none debug_symbols=no
+          production=yes lto=none debug_symbols=no tests=yes
           module_text_server_adv_enabled=yes accesskit=yes
           extra_suffix=persian ${{ matrix.flags }}
           -j2
@@ -101,6 +107,7 @@ jobs:
           GODOT_BINARY: ${{ matrix.binary }}
         run: |
           "$GODOT_BINARY" --version
+          "$GODOT_BINARY" --headless --test --test-case='*PropertyOptionTranslation*'
           "$GODOT_BINARY" --headless --project-manager --language fa --quit
       - name: بسته‌بندی نسخهٔ قابل‌حمل
         run: >-

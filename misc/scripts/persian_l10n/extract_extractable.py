@@ -1,16 +1,14 @@
-#!/bin/python
+#!/usr/bin/env python3
 
 import os
 import os.path
 import re
-import shutil
-import subprocess
 import sys
-from typing import Dict, Tuple
-from common import get_source_files, ExtractType, Message, PropertyNameProcessor
 
+import polib
+from common import ExtractType, Message, PropertyNameProcessor, get_source_files
 
-messages_map: Dict[Tuple[str, str], Message] = {}  # (id, context) -> Message.
+messages_map: dict[tuple[str, str], Message] = {}  # (id, context) -> Message.
 
 line_nb = False
 
@@ -93,8 +91,8 @@ def _extract_translator_comment(line, is_block_translator_comment):
 
 
 def process_file(f, fname):
-    l = f.readline()
-    ls = l.lstrip()
+    source_line = f.readline()
+    ls = source_line.lstrip()
     lc = 1
 
     reading_translator_comment = False
@@ -102,19 +100,25 @@ def process_file(f, fname):
     translator_comment = ""
     patterns = message_patterns
 
-    while l:
-        has_translation_comment = l.find("TRANSLATORS:") != -1
+    while source_line:
+        has_translation_comment = source_line.find("TRANSLATORS:") != -1
         # Skip code comments that aren't for translators.
-        if (not ls.startswith("//") and not ls.startswith("* ")) or reading_translator_comment or has_translation_comment:
+        if (
+            (not ls.startswith("//") and not ls.startswith("* "))
+            or reading_translator_comment
+            or has_translation_comment
+        ):
             # Detect translator comments.
             if not reading_translator_comment and has_translation_comment:
                 reading_translator_comment = True
-                is_block_translator_comment = _is_block_translator_comment(l)
+                is_block_translator_comment = _is_block_translator_comment(source_line)
                 translator_comment = ""
 
             # Gather translator comments. It will be gathered for the next translation function.
             if reading_translator_comment:
-                reading_translator_comment, extracted_comment = _extract_translator_comment(l, is_block_translator_comment)
+                reading_translator_comment, extracted_comment = _extract_translator_comment(
+                    source_line, is_block_translator_comment
+                )
                 if extracted_comment != "":
                     translator_comment += extracted_comment + "\n"
                 if not reading_translator_comment:
@@ -122,7 +126,7 @@ def process_file(f, fname):
 
             if not reading_translator_comment:
                 for pattern, extract_type in patterns.items():
-                    for m in pattern.finditer(l):
+                    for m in pattern.finditer(source_line):
                         location = os.path.relpath(fname).replace("\\", "/")
                         if line_nb:
                             location += ":" + str(lc)
@@ -136,8 +140,8 @@ def process_file(f, fname):
                             _add_message(msg, msg_plural, msgctx, location, translator_comment)
                 translator_comment = ""
 
-        l = f.readline()
-        ls = l.lstrip()
+        source_line = f.readline()
+        ls = source_line.lstrip()
         lc += 1
 
 
@@ -157,6 +161,7 @@ def _add_message(msg, msg_plural, msgctx, location, translator_comment):
     if translator_comment and translator_comment not in message.comments:
         message.comments.append(translator_comment)
 
+
 print("Updating the extractable.pot template...")
 
 for fname in get_source_files():
@@ -166,7 +171,6 @@ for fname in get_source_files():
 main_po += "\n\n".join(message.format() for message in messages_map.values())
 
 # Output handling adapted for the Persian fork; extraction logic is upstream.
-import polib
 
 output_directory = os.environ.get("GODOT_PERSIAN_TEMPLATE_DIR", ".")
 os.makedirs(output_directory, exist_ok=True)

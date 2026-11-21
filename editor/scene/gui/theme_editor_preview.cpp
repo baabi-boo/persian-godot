@@ -338,9 +338,9 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	first_vb->set_h_size_flags(SIZE_EXPAND_FILL);
 	first_vb->add_theme_constant_override("separation", 10);
 
-	first_vb->add_child(memnew(Label("Label")));
+	first_vb->add_child(memnew(Label(TTRC("Label"))));
 
-	first_vb->add_child(memnew(Button("Button")));
+	first_vb->add_child(memnew(Button(TTRC("Button"))));
 	Button *bt = memnew(Button);
 	bt->set_text(TTRC("Toggle Button"));
 	bt->set_toggle_mode(true);
@@ -352,18 +352,18 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	first_vb->add_child(bt);
 	Button *tb = memnew(Button);
 	tb->set_flat(true);
-	tb->set_text("Flat Button");
+	tb->set_text(TTRC("Flat Button"));
 	first_vb->add_child(tb);
 
 	CheckButton *cb = memnew(CheckButton);
-	cb->set_text("CheckButton");
+	cb->set_text(TTRC("Check Button"));
 	first_vb->add_child(cb);
 	CheckBox *cbx = memnew(CheckBox);
-	cbx->set_text("CheckBox");
+	cbx->set_text(TTRC("Check Box"));
 	first_vb->add_child(cbx);
 
 	MenuButton *test_menu_button = memnew(MenuButton);
-	test_menu_button->set_text("MenuButton");
+	test_menu_button->set_text(TTRC("Menu Button"));
 	test_menu_button->get_popup()->add_item(TTRC("Item"));
 	test_menu_button->get_popup()->add_item(TTRC("Disabled Item"));
 	test_menu_button->get_popup()->set_item_disabled(1, true);
@@ -384,7 +384,7 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	first_vb->add_child(test_menu_button);
 
 	OptionButton *test_option_button = memnew(OptionButton);
-	test_option_button->add_item("OptionButton");
+	test_option_button->add_item(TTRC("Option Button"));
 	test_option_button->add_separator();
 	test_option_button->add_item(TTRC("Has"));
 	test_option_button->add_item(TTRC("Many"));
@@ -398,14 +398,14 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	main_hb->add_child(second_vb);
 	second_vb->add_theme_constant_override("separation", 10);
 	LineEdit *le = memnew(LineEdit);
-	le->set_text("LineEdit");
+	le->set_text(TTR("Single-line Text"));
 	second_vb->add_child(le);
 	le = memnew(LineEdit);
 	le->set_text(TTRC("Disabled LineEdit"));
 	le->set_editable(false);
 	second_vb->add_child(le);
 	TextEdit *te = memnew(TextEdit);
-	te->set_text("TextEdit");
+	te->set_text(TTR("Multiline Text"));
 	te->set_custom_minimum_size(Size2(0, 100));
 	second_vb->add_child(te);
 	second_vb->add_child(memnew(SpinBox));

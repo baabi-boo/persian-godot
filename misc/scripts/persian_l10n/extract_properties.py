@@ -1,16 +1,15 @@
-#!/bin/python
+#!/usr/bin/env python3
 
 import os
 import os.path
 import re
-import shutil
-import subprocess
 import sys
-from typing import Dict, Tuple
-from common import get_source_files, ExtractType, Message, PropertyNameProcessor
 
+import polib
+from common import ExtractType, Message, PropertyNameProcessor, get_source_files
+from enum_hints import collect_enum_labels
 
-messages_map: Dict[Tuple[str, str], Message] = {}  # (id, context) -> Message.
+messages_map: dict[tuple[str, str], Message] = {}  # (id, context) -> Message.
 
 line_nb = False
 
@@ -69,7 +68,9 @@ message_patterns = {
     re.compile(r'PNAME\("(?P<message>[^"]+)"\)'): ExtractType.PROPERTY_PATH,
 }
 theme_property_patterns = {
-    re.compile(r'set_(?P<theme_item>constant|font|font_size|stylebox|color|icon)\("(?P<message>[^"]+)", '): ExtractType.PROPERTY_PATH,
+    re.compile(
+        r'set_(?P<theme_item>constant|font|font_size|stylebox|color|icon)\("(?P<message>[^"]+)", '
+    ): ExtractType.PROPERTY_PATH,
 }
 class_name_pattern = re.compile(r"^\w+ (?P<class_name>\w+)::\w+\(")
 
@@ -112,8 +113,8 @@ def _extract_translator_comment(line, is_block_translator_comment):
 
 
 def process_file(f, fname):
-    l = f.readline()
-    ls = l.lstrip()
+    source_line = f.readline()
+    ls = source_line.lstrip()
     lc = 1
 
     reading_translator_comment = False
@@ -127,24 +128,30 @@ def process_file(f, fname):
     if os.path.basename(fname) == "default_theme.cpp":
         patterns = {**message_patterns, **theme_property_patterns}
 
-    while l:
-        has_translation_comment = l.find("TRANSLATORS:") != -1
+    while source_line:
+        has_translation_comment = source_line.find("TRANSLATORS:") != -1
         # Skip code comments that aren't for translators.
-        if (not ls.startswith("//") and not ls.startswith("* ")) or reading_translator_comment or has_translation_comment:
+        if (
+            (not ls.startswith("//") and not ls.startswith("* "))
+            or reading_translator_comment
+            or has_translation_comment
+        ):
             # Detect class name.
-            m = class_name_pattern.match(l)
+            m = class_name_pattern.match(source_line)
             if m:
                 current_class = m.group("class_name")
 
             # Detect translator comments.
             if not reading_translator_comment and has_translation_comment:
                 reading_translator_comment = True
-                is_block_translator_comment = _is_block_translator_comment(l)
+                is_block_translator_comment = _is_block_translator_comment(source_line)
                 translator_comment = ""
 
             # Gather translator comments. It will be gathered for the next translation function.
             if reading_translator_comment:
-                reading_translator_comment, extracted_comment = _extract_translator_comment(l, is_block_translator_comment)
+                reading_translator_comment, extracted_comment = _extract_translator_comment(
+                    source_line, is_block_translator_comment
+                )
                 if extracted_comment != "":
                     translator_comment += extracted_comment + "\n"
                 if not reading_translator_comment:
@@ -152,7 +159,7 @@ def process_file(f, fname):
 
             if not reading_translator_comment:
                 for pattern, extract_type in patterns.items():
-                    for m in pattern.finditer(l):
+                    for m in pattern.finditer(source_line):
                         location = os.path.relpath(fname).replace("\\", "/")
                         if line_nb:
                             location += ":" + str(lc)
@@ -214,7 +221,9 @@ def process_file(f, fname):
                                 msg = msg.split(".", 1)[0]
                             for part in msg.split("/"):
                                 msgctx = processor.get_context(part, property_path, current_class)
-                                _add_message(processor.process_name(part), msg_plural, msgctx, location, translator_comment)
+                                _add_message(
+                                    processor.process_name(part), msg_plural, msgctx, location, translator_comment
+                                )
                         elif extract_type == ExtractType.GROUP:
                             _add_message(msg, msg_plural, msgctx, location, translator_comment)
                             current_group = captures["prefix"]
@@ -224,8 +233,8 @@ def process_file(f, fname):
                             current_subgroup = captures["prefix"]
                 translator_comment = ""
 
-        l = f.readline()
-        ls = l.lstrip()
+        source_line = f.readline()
+        ls = source_line.lstrip()
         lc += 1
 
 
@@ -252,10 +261,14 @@ for fname in get_source_files():
     with open(fname, "r", encoding="utf8") as f:
         process_file(f, fname)
 
+# Persian fork: include displayed enum/flags choices in the property domain.
+for label, location in collect_enum_labels(get_source_files()):
+    escaped = label.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+    _add_message(escaped, "", "", location, "Displayed enum/flag label; its stored value is not translated.")
+
 main_po += "\n\n".join(message.format() for message in messages_map.values())
 
 # Output handling adapted for the Persian fork; extraction logic is upstream.
-import polib
 
 output_directory = os.environ.get("GODOT_PERSIAN_TEMPLATE_DIR", ".")
 os.makedirs(output_directory, exist_ok=True)

@@ -12,7 +12,6 @@ import sys
 import zipfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -93,6 +92,9 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         files.append((ROOT / "misc/dist/persian" / name, name, False))
     for name in ("LICENSE.txt", "COPYRIGHT.txt"):
         files.append((ROOT / name, name, False))
+
+    for license_file in sorted((ROOT / "misc/dist/persian/licenses").glob("*.txt")):
+        files.append((license_file, "licenses/" + license_file.name, False))
 
     # Validate every input before writing an archive, so a missing README or
     # license cannot leave behind a plausible-looking incomplete release ZIP.

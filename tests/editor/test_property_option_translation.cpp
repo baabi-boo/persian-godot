@@ -1,0 +1,222 @@
+/**************************************************************************/
+/*  test_property_option_translation.cpp                                  */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
+#include "tests/test_macros.h"
+
+TEST_FORCE_LINK(test_property_option_translation)
+
+#ifdef TOOLS_ENABLED
+
+#include "core/string/translation.h"
+#include "core/string/translation_server.h"
+#include "editor/inspector/editor_properties.h"
+#include "editor/inspector/editor_property_name_processor.h"
+#include "editor/settings/editor_settings.h"
+#include "editor/translations/editor_translation.h"
+#include "scene/gui/check_box.h"
+#include "scene/gui/option_button.h"
+#include "tests/signal_watcher.h"
+
+namespace TestPropertyOptionTranslation {
+
+struct TranslationFixture {
+	Ref<TranslationDomain> properties = TranslationServer::get_singleton()->get_property_domain();
+	Ref<TranslationDomain> editor = TranslationServer::get_singleton()->get_editor_domain();
+	HashSet<Ref<Translation>> original_properties = properties->get_translations();
+	HashSet<Ref<Translation>> original_editor = editor->get_translations();
+	String original_property_locale = properties->get_locale_override();
+	String original_editor_locale = editor->get_locale_override();
+
+	TranslationFixture() {
+		properties->clear();
+		editor->clear();
+		properties->set_locale_override("fa");
+		editor->set_locale_override("fa");
+
+		Ref<Translation> labels;
+		labels.instantiate();
+		labels->set_locale("fa");
+		labels->add_message("Enabled", String(U"فعال"));
+		labels->add_message("Disabled", String(U"غیرفعال"));
+		labels->add_message("Alias", String(U"نام مستعار"));
+		properties->add_translation(labels);
+
+		Ref<Translation> patterns;
+		patterns.instantiate();
+		patterns->set_locale("fa");
+		patterns->add_message("Auto (%s)", String(U"خودکار (%s)"));
+		patterns->add_message("Screen %s", String(U"نمایشگر %s"));
+		patterns->add_message("Persian", String(U"فارسی"));
+		patterns->add_message("English", String(U"انگلیسی"));
+		patterns->add_message("Iran", String(U"ایران"));
+		editor->add_translation(patterns);
+	}
+
+	~TranslationFixture() {
+		properties->clear();
+		editor->clear();
+		for (const Ref<Translation> &translation : original_properties) {
+			properties->add_translation(translation);
+		}
+		for (const Ref<Translation> &translation : original_editor) {
+			editor->add_translation(translation);
+		}
+		properties->set_locale_override(original_property_locale);
+		editor->set_locale_override(original_editor_locale);
+	}
+};
+
+static OptionButton *find_option_button(Node *p_parent) {
+	if (OptionButton *button = Object::cast_to<OptionButton>(p_parent)) {
+		return button;
+	}
+	for (Node *child : p_parent->iterate_children()) {
+		if (OptionButton *button = find_option_button(child)) {
+			return button;
+		}
+	}
+	return nullptr;
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Dynamic labels and unknown identifiers") {
+	TranslationFixture fixture;
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Enabled") == String(U"فعال"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Auto (Enabled)") == String(U"خودکار (فعال)"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Auto (125%)") == String(U"خودکار (125%)"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Screen 12") == String(U"نمایشگر 12"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Screen Shader") == "Screen Shader");
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Vulkan") == "Vulkan");
+	CHECK(get_editor_locale_name("fa_IR") == String(U"فارسی, ایران"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("[en] English") == String(U"[en] انگلیسی"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Auto (English)") == String(U"خودکار (انگلیسی)"));
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Integer aliases preserve explicit values") {
+	TranslationFixture fixture;
+	EditorPropertyEnum *property = memnew(EditorPropertyEnum);
+	property->setup({ "Disabled:-3", "Enabled:7", "Alias:7" }, true);
+	OptionButton *options = property->get_option_button();
+	CHECK(options->get_item_count() == 2);
+	for (int index = 0; index < options->get_item_count(); index++) {
+		const int64_t value = options->get_item_metadata(index);
+		if (value == -3) {
+			CHECK(options->get_item_text(index) == String(U"غیرفعال"));
+		} else {
+			CHECK(value == 7);
+			CHECK(options->get_item_text(index) == String(U"فعال, نام مستعار"));
+			SIGNAL_WATCH(property, "property_changed");
+			options->emit_signal("item_selected", index);
+			Array emitted = { { StringName(), int64_t(7), StringName(), false } };
+			SIGNAL_CHECK("property_changed", emitted);
+			SIGNAL_UNWATCH(property, "property_changed");
+		}
+	}
+	memdelete(property);
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] String selection emits original serialized value") {
+	TranslationFixture fixture;
+	EditorPropertyTextEnum *property = memnew(EditorPropertyTextEnum);
+	property->setup({ "Disabled", "Enabled" }, {}, false, false, true);
+	OptionButton *options = find_option_button(property);
+	REQUIRE(options != nullptr);
+	CHECK(options->get_item_text(1) == String(U"فعال"));
+	CHECK(String(options->get_item_metadata(1)) == "Enabled");
+	SIGNAL_WATCH(property, "property_changed");
+	options->emit_signal("item_selected", 1);
+	Array emitted = { { StringName(), "Enabled", StringName(), false } };
+	SIGNAL_CHECK("property_changed", emitted);
+	SIGNAL_UNWATCH(property, "property_changed");
+	memdelete(property);
+
+	EditorPropertyTextEnum *verbatim = memnew(EditorPropertyTextEnum);
+	verbatim->setup({ "Disabled", "Enabled" });
+	CHECK(find_option_button(verbatim)->get_item_text(1) == "Enabled");
+	memdelete(verbatim);
+}
+
+static void collect_checkboxes(Node *p_parent, Vector<CheckBox *> &r_boxes) {
+	if (CheckBox *box = Object::cast_to<CheckBox>(p_parent)) {
+		r_boxes.push_back(box);
+	}
+	for (Node *child : p_parent->iterate_children()) {
+		collect_checkboxes(child, r_boxes);
+	}
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Flags keep explicit bit masks") {
+	TranslationFixture fixture;
+	Node *object = memnew(Node);
+	object->set("process_thread_messages", 1);
+	EditorPropertyFlags *property = memnew(EditorPropertyFlags);
+	property->set_object_and_property(object, "process_thread_messages");
+	property->setup({ "None:0", "Disabled:1", "Enabled:8" }, true);
+	Vector<CheckBox *> boxes;
+	collect_checkboxes(property, boxes);
+	REQUIRE(boxes.size() == 2);
+	CHECK(boxes[0]->get_text() == String(U"غیرفعال"));
+	CHECK(boxes[1]->get_text() == String(U"فعال"));
+	SIGNAL_WATCH(property, "property_changed");
+	boxes[1]->set_pressed(true);
+	boxes[1]->emit_signal("pressed");
+	Array emitted = { { StringName("process_thread_messages"), 9, StringName(), false } };
+	SIGNAL_CHECK("property_changed", emitted);
+	SIGNAL_UNWATCH(property, "property_changed");
+	memdelete(property);
+	memdelete(object);
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Script variables and raw style stay verbatim") {
+	TranslationFixture fixture;
+	EditorSettings *settings = EditorSettings::get_singleton();
+	settings->set("interface/inspector/default_property_name_style", EditorPropertyNameProcessor::STYLE_LOCALIZED);
+	Object *object = memnew(Object);
+	EditorProperty *property = EditorInspectorDefaultPlugin::get_editor_for_property(object, Variant::INT,
+			"custom_option", PROPERTY_HINT_ENUM, "Disabled,Enabled", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_SCRIPT_VARIABLE);
+	CHECK(find_option_button(property)->get_item_text(1) == "Enabled");
+	memdelete(property);
+
+	settings->set("interface/inspector/default_property_name_style", EditorPropertyNameProcessor::STYLE_RAW);
+	property = EditorInspectorDefaultPlugin::get_editor_for_property(object, Variant::INT,
+			"native_option", PROPERTY_HINT_ENUM, "Disabled,Enabled", PROPERTY_USAGE_DEFAULT);
+	CHECK(find_option_button(property)->get_item_text(1) == "Enabled");
+	memdelete(property);
+	memdelete(object);
+
+	settings->set("interface/editor/localization/localize_settings", false);
+	property = EditorInspectorDefaultPlugin::get_editor_for_property(settings, Variant::INT,
+			"native_option", PROPERTY_HINT_ENUM, "Disabled,Enabled", PROPERTY_USAGE_DEFAULT);
+	CHECK(find_option_button(property)->get_item_text(1) == "Enabled");
+	memdelete(property);
+}
+
+} // namespace TestPropertyOptionTranslation
+
+#endif // TOOLS_ENABLED

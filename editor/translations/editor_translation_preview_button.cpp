@@ -33,6 +33,7 @@
 #include "core/object/callable_mp.h"
 #include "core/string/translation_server.h"
 #include "editor/editor_node.h"
+#include "editor/translations/editor_translation.h"
 
 void EditorTranslationPreviewButton::_update() {
 	const String &locale = EditorNode::get_singleton()->get_preview_locale();
@@ -44,7 +45,7 @@ void EditorTranslationPreviewButton::_update() {
 	}
 
 	if (!locale.is_empty() && locale != TranslationServer::get_singleton()->get_fallback_locale()) {
-		const String name = TranslationServer::get_singleton()->get_locale_name(locale);
+		const String name = get_editor_locale_name(locale);
 		set_text(vformat(TTR("Previewing: %s"), name == locale ? locale : name + " [" + locale + "]") + (pseudo ? " (" + TTR("pseudolocalized") + ")" : ""));
 	} else {
 		set_text(TTR("Previewing pseudolocalization"));
