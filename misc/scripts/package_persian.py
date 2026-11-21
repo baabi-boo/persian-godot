@@ -94,9 +94,13 @@ def add_file(archive, path, name, executable=False):
 
 def package(platform, bin_dir, output_dir, require_clean=False):
     commit = git_output("rev-parse", "HEAD")
-    dirty = bool(git_output("status", "--porcelain", "--untracked-files=normal"))
+    source_status = git_output("status", "--porcelain", "--untracked-files=normal")
+    dirty = bool(source_status)
     if require_clean and dirty:
-        raise ValueError("The source tree is modified or has untracked files; commit it before packaging a release.")
+        raise ValueError(
+            "The source tree is modified or has untracked files; commit it before packaging a release.\n"
+            + source_status
+        )
 
     version = engine_version()
     platform_name = "linuxbsd" if platform == "linux" else "windows"

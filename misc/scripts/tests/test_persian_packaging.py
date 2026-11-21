@@ -89,7 +89,7 @@ class PackagedContentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with patch.object(packager, "git_output", side_effect=[COMMIT, " M README.md"]):
-                with self.assertRaisesRegex(ValueError, "source tree is modified"):
+                with self.assertRaisesRegex(ValueError, r"(?s)source tree is modified.* M README.md"):
                     packager.package("linux", root, root / "output", require_clean=True)
             self.assertFalse((root / "output").exists())
 
@@ -107,7 +107,7 @@ class RuntimeGateTests(unittest.TestCase):
             smoke.require_test_count("[doctest] test cases: 8 | 7 passed | 1 failed | 500 skipped")
 
     def test_timeout_preserves_engine_diagnostics(self):
-        for output in ("Parse Error: پیام آزمایشی", "Parse Error: پیام آزمایشی".encode("utf-8")):
+        for output in ("Parse Error: پیام آزمایشی", "Parse Error: پیام آزمایشی".encode()):
             with self.subTest(output_type=type(output).__name__):
                 captured = io.StringIO()
                 with (
