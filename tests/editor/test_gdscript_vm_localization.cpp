@@ -89,6 +89,9 @@ struct DiagnosticFixture {
 		handler.errfunc = capture;
 		handler.userdata = this;
 		add_error_handler(&handler);
+		// Unit-test startup registers the language but does not populate its
+		// native-class globals. Match the upstream dynamic-script test setup.
+		GDScriptLanguage::get_singleton()->init();
 	}
 
 	~DiagnosticFixture() {
@@ -104,6 +107,14 @@ struct DiagnosticFixture {
 		domain->set_pseudolocalization_enabled(original_pseudolocalization);
 	}
 
+	String describe() const {
+		String result;
+		for (int i = 0; i < errors.size(); i++) {
+			result += vformat("line %d: %s\n", lines[i], errors[i]);
+		}
+		return result;
+	}
+
 	void clear() {
 		errors.clear();
 		lines.clear();
@@ -115,9 +126,17 @@ TEST_CASE("[GDScriptLocalization] VM errors localize only for editor execution")
 	Ref<GDScript> script;
 	script.instantiate();
 	script->set_source_code("@tool\nextends RefCounted\nstatic func probe(left: Variant, right: Variant) -> Variant:\n\treturn left + right\n");
-	REQUIRE(script->reload() == OK);
+	const Error reload_error = script->reload();
+	INFO("GDScript reload diagnostics: ", fixture.describe());
+	REQUIRE(reload_error == OK);
+	if (reload_error != OK) {
+		return; // REQUIRE does not stop execution in no-exception builds.
+	}
 	const HashMap<StringName, GDScriptFunction *>::ConstIterator function = script->get_member_functions().find("probe");
 	REQUIRE(static_cast<bool>(function));
+	if (!function) {
+		return;
+	}
 	Variant left = 7;
 	Variant right = "value";
 	const Variant *arguments[] = { &left, &right };
@@ -127,7 +146,11 @@ TEST_CASE("[GDScriptLocalization] VM errors localize only for editor execution")
 		fixture.clear();
 		Callable::CallError error;
 		function->value->call(nullptr, arguments, 2, error);
+		INFO("Editor execution: ", editor, "; VM diagnostics: ", fixture.describe());
 		REQUIRE(fixture.errors.size() == 1);
+		if (fixture.errors.size() != 1) {
+			return;
+		}
 		CHECK(fixture.errors[0] == (editor ? String(U"عملوندهای «int» و «String» در عملگر «+» نامعتبرند.") : String("Invalid operands 'int' and 'String' in operator '+'.")));
 		CHECK(fixture.lines[0] == 4);
 	}
@@ -138,9 +161,17 @@ TEST_CASE("[GDScriptLocalization] VM assertion localization preserves user messa
 	Ref<GDScript> script;
 	script.instantiate();
 	script->set_source_code("@tool\nextends RefCounted\nstatic func probe(message: String) -> void:\n\tassert(false, message)\n");
-	REQUIRE(script->reload() == OK);
+	const Error reload_error = script->reload();
+	INFO("GDScript reload diagnostics: ", fixture.describe());
+	REQUIRE(reload_error == OK);
+	if (reload_error != OK) {
+		return; // REQUIRE does not stop execution in no-exception builds.
+	}
 	const HashMap<StringName, GDScriptFunction *>::ConstIterator function = script->get_member_functions().find("probe");
 	REQUIRE(static_cast<bool>(function));
+	if (!function) {
+		return;
+	}
 	Variant message = "User Node %s res://Player.gd";
 	const Variant *arguments[] = { &message };
 	const bool modes[] = { false, true };
@@ -149,7 +180,11 @@ TEST_CASE("[GDScriptLocalization] VM assertion localization preserves user messa
 		fixture.clear();
 		Callable::CallError error;
 		function->value->call(nullptr, arguments, 1, error);
+		INFO("Editor execution: ", editor, "; VM diagnostics: ", fixture.describe());
 		REQUIRE(fixture.errors.size() == 1);
+		if (fixture.errors.size() != 1) {
+			return;
+		}
 		CHECK(fixture.errors[0] == (editor ? String(U"شرط تأییدی برقرار نیست: User Node %s res://Player.gd") : String("Assertion failed: User Node %s res://Player.gd")));
 		CHECK(message == Variant("User Node %s res://Player.gd"));
 		CHECK(fixture.lines[0] == 4);
@@ -165,8 +200,16 @@ TEST_CASE("[GDScriptLocalization] Resource reload localizes diagnostic prefix an
 		script.instantiate();
 		script->set_source_code("extends RefCounted\nvar = 1\n");
 		fixture.clear();
-		REQUIRE(script->reload() == ERR_PARSE_ERROR);
+		const Error reload_error = script->reload();
+		INFO("Editor execution: ", editor, "; parser diagnostics: ", fixture.describe());
+		REQUIRE(reload_error == ERR_PARSE_ERROR);
+		if (reload_error != ERR_PARSE_ERROR) {
+			return;
+		}
 		REQUIRE_FALSE(fixture.errors.is_empty());
+		if (fixture.errors.is_empty()) {
+			return;
+		}
 		CHECK(fixture.errors[0] == (editor ? String(U"خطای تجزیه: پس از «var» نام متغیر لازم است.") : String("Parse Error: Expected variable name after \"var\".")));
 		CHECK(fixture.lines[0] == 2);
 	}

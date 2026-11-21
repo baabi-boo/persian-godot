@@ -157,6 +157,7 @@ func _verify() -> void:
 		else:
 			failures.append("catalog mismatches: " + str(mismatches))
 		_verify_persian_shaping(text_server, font, failures)
+	await _verify_visual_shader_ui(failures)
 	if not failures.is_empty():
 		push_error("Persian package smoke failed: " + ", ".join(failures))
 		get_tree().quit(1)
@@ -164,6 +165,8 @@ func _verify() -> void:
 	print("PERSIAN_PACKAGE_SMOKE_OK:", expected)
 	get_tree().quit()
 """
+
+PROBE += "\n" + (ROOT / "misc/scripts/persian_l10n/visual_shader_probe.gd").read_text(encoding="utf-8")
 
 
 def run(binary, *arguments, cwd=None, timeout=120):
