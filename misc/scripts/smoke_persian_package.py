@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import stat
 import subprocess
 import sys
@@ -17,7 +18,7 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from package_persian import file_sha256
+from package_persian import ROOT, file_sha256
 
 PROBE = """@tool
 extends EditorPlugin
@@ -105,7 +106,13 @@ def require_test_count(output, minimum=7):
 
 
 def check_regressions(binary):
-    output = run(binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors")
+    # Editor test fixtures can create settings markers in their working directory.
+    # Keep those temporary files out of the source tree checked by the packager.
+    with tempfile.TemporaryDirectory(prefix="godot-persian-tests-") as temp:
+        shutil.copytree(ROOT / "tests/data", Path(temp) / "tests/data")
+        output = run(
+            binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors", cwd=temp
+        )
     require_test_count(output)
 
 

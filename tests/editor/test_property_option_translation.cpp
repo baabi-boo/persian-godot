@@ -34,6 +34,7 @@ TEST_FORCE_LINK(test_property_option_translation)
 
 #ifdef TOOLS_ENABLED
 
+#include "core/object/callable_mp.h"
 #include "core/string/translation.h"
 #include "core/string/translation_server.h"
 #include "editor/inspector/editor_properties.h"
@@ -46,9 +47,38 @@ TEST_FORCE_LINK(test_property_option_translation)
 #include "scene/gui/option_button.h"
 #include "scene/gui/popup_menu.h"
 #include "scene/resources/font.h"
-#include "tests/signal_watcher.h"
 
 namespace TestPropertyOptionTranslation {
+
+// EditorProperty emits four arguments, while SignalWatcher supports up to three.
+class PropertyChangeCapture : public Object {
+	int count = 0;
+	StringName property;
+	Variant value;
+	StringName field;
+	bool changing = false;
+
+public:
+	void record(const StringName &p_property, const Variant &p_value, const StringName &p_field, bool p_changing) {
+		count++;
+		property = p_property;
+		value = p_value;
+		field = p_field;
+		changing = p_changing;
+	}
+
+	void watch(EditorProperty *p_property) {
+		p_property->connect("property_changed", callable_mp(this, &PropertyChangeCapture::record));
+	}
+
+	void check(const StringName &p_property, const Variant &p_value) const {
+		CHECK(count == 1);
+		CHECK(property == p_property);
+		CHECK(value == p_value);
+		CHECK(field == StringName());
+		CHECK_FALSE(changing);
+	}
+};
 
 struct TranslationFixture {
 	Ref<TranslationDomain> properties = TranslationServer::get_singleton()->get_property_domain();
@@ -137,11 +167,10 @@ TEST_CASE("[Editor][PropertyOptionTranslation] Integer aliases preserve explicit
 		} else {
 			CHECK(value == 7);
 			CHECK(options->get_item_text(index) == String(U"فعال, نام مستعار"));
-			SIGNAL_WATCH(property, "property_changed");
+			PropertyChangeCapture changes;
+			changes.watch(property);
 			options->emit_signal("item_selected", index);
-			Array emitted = { { StringName(), int64_t(7), StringName(), false } };
-			SIGNAL_CHECK("property_changed", emitted);
-			SIGNAL_UNWATCH(property, "property_changed");
+			changes.check(StringName(), int64_t(7));
 		}
 	}
 	memdelete(property);
@@ -155,11 +184,10 @@ TEST_CASE("[Editor][PropertyOptionTranslation] String selection emits original s
 	REQUIRE(options != nullptr);
 	CHECK(options->get_item_text(1) == String(U"فعال"));
 	CHECK(String(options->get_item_metadata(1)) == "Enabled");
-	SIGNAL_WATCH(property, "property_changed");
+	PropertyChangeCapture changes;
+	changes.watch(property);
 	options->emit_signal("item_selected", 1);
-	Array emitted = { { StringName(), "Enabled", StringName(), false } };
-	SIGNAL_CHECK("property_changed", emitted);
-	SIGNAL_UNWATCH(property, "property_changed");
+	changes.check(StringName(), "Enabled");
 	memdelete(property);
 
 	EditorPropertyTextEnum *verbatim = memnew(EditorPropertyTextEnum);
@@ -179,22 +207,23 @@ static void collect_checkboxes(Node *p_parent, Vector<CheckBox *> &r_boxes) {
 
 TEST_CASE("[Editor][PropertyOptionTranslation] Flags keep explicit bit masks") {
 	TranslationFixture fixture;
-	Node *object = memnew(Node);
-	object->set("process_thread_messages", 1);
+	// Plain metadata exercises the stored flags without requiring an EditorNode
+	// singleton for scene-node override/pinning state.
+	Object *object = memnew(Object);
+	object->set_meta("flags", 1);
 	EditorPropertyFlags *property = memnew(EditorPropertyFlags);
-	property->set_object_and_property(object, "process_thread_messages");
+	property->set_object_and_property(object, "metadata/flags");
 	property->setup({ "None:0", "Disabled:1", "Enabled:8" }, true);
 	Vector<CheckBox *> boxes;
 	collect_checkboxes(property, boxes);
 	REQUIRE(boxes.size() == 2);
 	CHECK(boxes[0]->get_text() == String(U"غیرفعال"));
 	CHECK(boxes[1]->get_text() == String(U"فعال"));
-	SIGNAL_WATCH(property, "property_changed");
+	PropertyChangeCapture changes;
+	changes.watch(property);
 	boxes[1]->set_pressed(true);
 	boxes[1]->emit_signal("pressed");
-	Array emitted = { { StringName("process_thread_messages"), 9, StringName(), false } };
-	SIGNAL_CHECK("property_changed", emitted);
-	SIGNAL_UNWATCH(property, "property_changed");
+	changes.check("metadata/flags", 9);
 	memdelete(property);
 	memdelete(object);
 }
@@ -282,13 +311,12 @@ TEST_CASE("[Editor][PropertyOptionTranslation] Font family selection emits the o
 	// Display translation and menu IDs must not become font-family names.
 	fonts->set_item_text(0, String(U"بدون سریف"));
 	fonts->set_item_id(0, 197);
-	SIGNAL_WATCH(property, "property_changed");
+	PropertyChangeCapture changes;
+	changes.watch(property);
 	fonts->emit_signal("id_pressed", 197);
 	PackedStringArray expected_names;
 	expected_names.push_back("Sans-Serif");
-	Array emitted = { { StringName("font_names"), expected_names, StringName(), false } };
-	SIGNAL_CHECK("property_changed", emitted);
-	SIGNAL_UNWATCH(property, "property_changed");
+	changes.check("font_names", expected_names);
 	memdelete(property);
 }
 
