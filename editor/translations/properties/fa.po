@@ -149,10 +149,10 @@ msgid "Size"
 msgstr "اندازه"
 
 msgid "Viewport Width"
-msgstr "عرض ویوپورت"
+msgstr "پهنای نمای دید"
 
 msgid "Viewport Height"
-msgstr "ارتفاع ویوپورت"
+msgstr "ارتفاع نمای دید"
 
 msgid "Mode"
 msgstr "حالت"
@@ -452,7 +452,7 @@ msgid "Default Texture Filter"
 msgstr "فیلتر پیشفرض بافت"
 
 msgid "Default Texture Repeat"
-msgstr "تکرار کنندۀ پیشفرض بافت"
+msgstr "تکرار پیش‌فرض بافت"
 
 msgid "Collada"
 msgstr "Collada"
@@ -602,7 +602,7 @@ msgid "Position"
 msgstr "موقعیت"
 
 msgid "Global Position"
-msgstr "موقعیت عمومی"
+msgstr "موقعیت سراسری"
 
 msgid "Factor"
 msgstr "عامل"
@@ -626,7 +626,7 @@ msgid "Pen Inverted"
 msgstr "قلم معکوس"
 
 msgid "Relative"
-msgstr "نسبت"
+msgstr "نسبی"
 
 msgid "Velocity"
 msgstr "سرعت"
@@ -686,7 +686,7 @@ msgid "Big Endian"
 msgstr "اندیان بزرگ"
 
 msgid "Blocking Mode Enabled"
-msgstr "حالت مسدود کردن روشن شد"
+msgstr "فعال‌بودن حالت مسدودکننده"
 
 msgid "Connection"
 msgstr "اتصال"
@@ -893,7 +893,7 @@ msgid "Embed PCK"
 msgstr "نهادینه‌سازی پی.سی.کی"
 
 msgid "Texture Format"
-msgstr "چارچوب بافت"
+msgstr "قالب بافت"
 
 msgid "Export Path"
 msgstr "مسیر برون‌بری"
@@ -971,7 +971,7 @@ msgid "Visibility Range End Margin"
 msgstr "لبهٔ پایانی برد پدیداری"
 
 msgid "Visibility Range Fade Mode"
-msgstr "حالت پریدگی برد پدیداری"
+msgstr "حالت محوشدن در محدودهٔ دید"
 
 msgid "Advanced"
 msgstr "پیشرفته"
@@ -1551,7 +1551,7 @@ msgid "Sort Members Outline Alphabetically"
 msgstr "چینش پیراخط عضوها بر پایهٔ الفبا"
 
 msgid "Script Temperature Enabled"
-msgstr "حرارت اسکریپت فعال شد"
+msgstr "فعال‌بودن نمایش حرارت اسکریپت"
 
 msgid "Script Temperature History Size"
 msgstr "اندازه تاریخچه حرارت اسکریپت"
@@ -1668,7 +1668,7 @@ msgid "Bone Outline Size"
 msgstr "اندازهٔ پیراخط استخوان"
 
 msgid "Viewport Border Color"
-msgstr "رنگ مرز دیدگستره"
+msgstr "رنگ حاشیهٔ نمای دید"
 
 msgid "Unset"
 msgstr "تنظیم نشده"
@@ -1875,7 +1875,7 @@ msgid "Custom Image"
 msgstr "تصویر سفارشی"
 
 msgid "Tooltip Position Offset"
-msgstr "بازه از مبدای نهشت پندابزار"
+msgstr "جابه‌جایی موقعیت راهنمای شناور"
 
 msgid "Show Image"
 msgstr "نمایش تصویر"
@@ -1944,10 +1944,10 @@ msgid "Use Collision"
 msgstr "به‌کارگیری برخوردگاه"
 
 msgid "Collision Layer"
-msgstr "لایهٔ برخوردگاه"
+msgstr "لایهٔ برخورد"
 
 msgid "Collision Mask"
-msgstr "ماسک برخوردگاه"
+msgstr "ماسک برخورد"
 
 msgid "Collision Priority"
 msgstr "اولویت برخوردگاه"
@@ -2079,7 +2079,7 @@ msgid "Godot Bone Node"
 msgstr "گرهٔ استخوان گودوت"
 
 msgid "Min Filter"
-msgstr "کمینهٔ پالایه"
+msgstr "فیلتر کوچک‌نمایی"
 
 msgid "Physics Material"
 msgstr "جنس فیزیکی"
@@ -2148,7 +2148,7 @@ msgid "Next"
 msgstr "بعدی"
 
 msgid "Layer Viewport"
-msgstr "دیدگسترهٔ لایه"
+msgstr "نمای دید لایه"
 
 msgid "Border Color"
 msgstr "رنگ مرز"
@@ -2529,7 +2529,7 @@ msgid "Colors"
 msgstr "رنگ‌ها"
 
 msgid "Gravity"
-msgstr "جاذبه"
+msgstr "گرانش"
 
 msgid "Initial Velocity"
 msgstr "سرعت آغازین"
@@ -2760,7 +2760,7 @@ msgid "End"
 msgstr "پایان"
 
 msgid "Follow Viewport"
-msgstr "دنبال کردن دیدگستره"
+msgstr "دنبال‌کردن نمای دید"
 
 msgid "Ignore Camera Scroll"
 msgstr "نادیده گرفتن پیمایش دوربین"
@@ -2931,7 +2931,7 @@ msgid "Follow Bone When Simulating"
 msgstr "دنبال کردن استخوان هنگام شبیه‌سازی"
 
 msgid "Target Position"
-msgstr "نهشت هدف"
+msgstr "موقعیت هدف"
 
 msgid "Collide With"
 msgstr "برخورد کن با"
@@ -2998,10 +2998,10 @@ msgid "Constant Angular Velocity"
 msgstr "سرعت زاویه‌ای ثابت"
 
 msgid "Texture Normal"
-msgstr "بهنجاری بافت"
+msgstr "بافت نرمال"
 
 msgid "Texture Pressed"
-msgstr "فشرده شدن بافت"
+msgstr "بافت حالت فشرده"
 
 msgid "Shape Visible"
 msgstr "پدیداری شکل"
@@ -3058,7 +3058,7 @@ msgid "Keep Aspect"
 msgstr "نگهداری نما"
 
 msgid "Cull Mask"
-msgstr "گردآوری ماسک"
+msgstr "ماسک حذف"
 
 msgid "Near"
 msgstr "نزدیک"
@@ -3079,7 +3079,7 @@ msgid "Flatness"
 msgstr "تختی"
 
 msgid "Scale Curve Z"
-msgstr "مقیاس کمانهٔ Z"
+msgstr "منحنی مقیاس Z"
 
 msgid "Emission"
 msgstr "برون‌پاشی"
@@ -3277,7 +3277,7 @@ msgid "Blend Distance"
 msgstr "فاصلهٔ درآمیزی"
 
 msgid "Reflection Mask"
-msgstr "لایهٔ بازتاب"
+msgstr "ماسک بازتاب"
 
 msgid "Deprecated"
 msgstr "منسوخ"
@@ -3508,7 +3508,7 @@ msgid "Selected"
 msgstr "برگزیده"
 
 msgid "Autoshrink Enabled"
-msgstr "تنجش خودکار بکارافتاد"
+msgstr "فعال‌بودن کوچک‌سازی خودکار"
 
 msgid "Autoshrink Margin"
 msgstr "لبهٔ تنجش خودکار"
@@ -3718,7 +3718,7 @@ msgid "SDF"
 msgstr "اس‌دی‌اف"
 
 msgid "Viewport Path"
-msgstr "مسیر دیدگستره"
+msgstr "مسیر نمای دید"
 
 msgid "Disable 3D"
 msgstr "ازکاراندازی سه‌بعدی"
@@ -4009,7 +4009,7 @@ msgid "Baking AABB"
 msgstr "پخت ای.ای.بی.بی"
 
 msgid "Damping as Friction"
-msgstr "میرایی به‌عنوان اصطحکاک"
+msgstr "میرایی به‌عنوان اصطکاک"
 
 msgid "Scale Curve"
 msgstr "کمانهٔ مقیاس"
@@ -4324,7 +4324,7 @@ msgid "IDs"
 msgstr "شناسه‌ها"
 
 msgid "Render Loop Enabled"
-msgstr "چرخهٔ نماپردازش بکارافتاد"
+msgstr "فعال‌بودن حلقهٔ رندر"
 
 msgid "Soft Shadow Filter Quality"
 msgstr "کیفیت پالایهٔ سایه نرم"

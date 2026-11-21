@@ -989,8 +989,8 @@ void EditorPropertyEnum::setup(const Vector<String> &p_options, bool p_translate
 		if (option.get_slice_count(":") != 1) {
 			current_val = option.get_slicec(':', 1).to_int();
 		}
-		const String label = option.get_slicec(':', 0);
-		items[current_val].push_back(p_translate_options ? EditorPropertyNameProcessor::translate_option_name(label, p_property) : label);
+		const String option_label = option.get_slicec(':', 0);
+		items[current_val].push_back(p_translate_options ? EditorPropertyNameProcessor::translate_option_name(option_label, p_property) : option_label);
 		current_val += 1;
 	}
 

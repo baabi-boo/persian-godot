@@ -1,0 +1,424 @@
+{
+  "requested_agents": 60,
+  "requested_waves": 10,
+  "maximum_concurrent_workers": 3,
+  "baseline_commit": "1cc502c968b171f58032c587c2c397a1b89d20af",
+  "initial_reference_messages": 24695,
+  "initial_reference_missing": 6252,
+  "assignments": [
+    {
+      "wave": 1,
+      "assignment": 1,
+      "task": "w01_catalog_audit",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 2,
+      "task": "w01_rtl_audit",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 3,
+      "task": "w01_build_audit",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 4,
+      "task": "w01_build_repair",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 5,
+      "task": "w01_shaping_probe",
+      "status": "completed"
+    },
+    {
+      "wave": 1,
+      "assignment": 6,
+      "task": "w01_ui_semantics",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 7,
+      "task": "w02_reference_01",
+      "scope": "reference_shard_01",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 8,
+      "task": "w02_reference_02",
+      "scope": "reference_shard_02",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 9,
+      "task": "w02_reference_03",
+      "scope": "reference_shard_03",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 10,
+      "task": "w02_reference_04",
+      "scope": "reference_shard_04",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 11,
+      "task": "w02_reference_05",
+      "scope": "reference_shard_05",
+      "status": "completed"
+    },
+    {
+      "wave": 2,
+      "assignment": 12,
+      "task": "w02_reference_06",
+      "scope": "reference_shard_06",
+      "status": "completed",
+      "source_notes": [
+        "Reference message 19013 repeats horizontal for bottom and right positions; source wording retained."
+      ]
+    },
+    {
+      "wave": 3,
+      "assignment": 13,
+      "task": "w03_reference_07",
+      "scope": "reference_shard_07",
+      "status": "completed"
+    },
+    {
+      "wave": 3,
+      "assignment": 14,
+      "task": "w03_reference_08",
+      "scope": "reference_shard_08",
+      "status": "completed"
+    },
+    {
+      "wave": 3,
+      "assignment": 15,
+      "task": "w03_reference_09",
+      "scope": "reference_shard_09",
+      "status": "completed"
+    },
+    {
+      "wave": 3,
+      "assignment": 16,
+      "task": "w03_reference_10",
+      "scope": "reference_shard_10",
+      "status": "completed"
+    },
+    {
+      "wave": 3,
+      "assignment": 17,
+      "task": "w03_reference_11",
+      "scope": "reference_shard_11",
+      "status": "completed"
+    },
+    {
+      "wave": 3,
+      "assignment": 18,
+      "task": "w03_reference_12",
+      "scope": "reference_shard_12",
+      "status": "completed"
+    },
+    {
+      "wave": 4,
+      "assignment": 19,
+      "task": "w04_reference_13",
+      "scope": "reference_shard_13",
+      "status": "completed"
+    },
+    {
+      "wave": 4,
+      "assignment": 20,
+      "task": "w04_reference_14",
+      "scope": "reference_shard_14",
+      "status": "completed"
+    },
+    {
+      "wave": 4,
+      "assignment": 21,
+      "task": "w04_reference_15",
+      "scope": "reference_shard_15",
+      "status": "completed"
+    },
+    {
+      "wave": 4,
+      "assignment": 22,
+      "task": "w04_reference_16",
+      "scope": "reference_shard_16",
+      "status": "completed",
+      "source_notes": [
+        "Reference message 20233 describes indexing as avoiding vertex reuse; source wording retained."
+      ]
+    },
+    {
+      "wave": 4,
+      "assignment": 23,
+      "task": "w04_reference_17",
+      "scope": "reference_shard_17",
+      "status": "completed"
+    },
+    {
+      "wave": 4,
+      "assignment": 24,
+      "task": "w04_reference_18",
+      "scope": "reference_shard_18",
+      "status": "completed"
+    },
+    {
+      "wave": 5,
+      "assignment": 25,
+      "task": "w05_reference_19",
+      "scope": "reference_shard_19",
+      "status": "running"
+    },
+    {
+      "wave": 5,
+      "assignment": 26,
+      "task": "w05_reference_20",
+      "scope": "reference_shard_20",
+      "status": "running"
+    },
+    {
+      "wave": 5,
+      "assignment": 27,
+      "task": "w05_reference_21",
+      "scope": "reference_shard_21",
+      "status": "running"
+    },
+    {
+      "wave": 5,
+      "assignment": 28,
+      "task": "w05_reference_22",
+      "scope": "reference_shard_22",
+      "status": "planned"
+    },
+    {
+      "wave": 5,
+      "assignment": 29,
+      "task": "w05_reference_23",
+      "scope": "reference_shard_23",
+      "status": "planned"
+    },
+    {
+      "wave": 5,
+      "assignment": 30,
+      "task": "w05_reference_24",
+      "scope": "reference_shard_24",
+      "status": "planned"
+    },
+    {
+      "wave": 6,
+      "assignment": 31,
+      "task": "w06_reference_25",
+      "scope": "reference_shard_25",
+      "status": "planned"
+    },
+    {
+      "wave": 6,
+      "assignment": 32,
+      "task": "w06_reference_26",
+      "scope": "reference_shard_26",
+      "status": "planned"
+    },
+    {
+      "wave": 6,
+      "assignment": 33,
+      "task": "w06_reference_27",
+      "scope": "reference_shard_27",
+      "status": "planned"
+    },
+    {
+      "wave": 6,
+      "assignment": 34,
+      "task": "w06_reference_28",
+      "scope": "reference_shard_28",
+      "status": "planned"
+    },
+    {
+      "wave": 6,
+      "assignment": 35,
+      "task": "w06_reference_29",
+      "scope": "reference_shard_29",
+      "status": "planned"
+    },
+    {
+      "wave": 6,
+      "assignment": 36,
+      "task": "w06_reference_30",
+      "scope": "reference_shard_30",
+      "status": "planned"
+    },
+    {
+      "wave": 7,
+      "assignment": 37,
+      "task": "w07_reference_31",
+      "scope": "reference_shard_31",
+      "status": "planned"
+    },
+    {
+      "wave": 7,
+      "assignment": 38,
+      "task": "w07_reference_32",
+      "scope": "reference_shard_32",
+      "status": "planned"
+    },
+    {
+      "wave": 7,
+      "assignment": 39,
+      "task": "w07_reference_33",
+      "scope": "reference_shard_33",
+      "status": "planned"
+    },
+    {
+      "wave": 7,
+      "assignment": 40,
+      "task": "w07_reference_34",
+      "scope": "reference_shard_34",
+      "status": "planned"
+    },
+    {
+      "wave": 7,
+      "assignment": 41,
+      "task": "w07_reference_35",
+      "scope": "reference_shard_35",
+      "status": "planned"
+    },
+    {
+      "wave": 7,
+      "assignment": 42,
+      "task": "w07_reference_36",
+      "scope": "reference_shard_36",
+      "status": "planned"
+    },
+    {
+      "wave": 8,
+      "assignment": 43,
+      "task": "w08_reference_37",
+      "scope": "reference_shard_37",
+      "status": "planned"
+    },
+    {
+      "wave": 8,
+      "assignment": 44,
+      "task": "w08_reference_38",
+      "scope": "reference_shard_38",
+      "status": "planned"
+    },
+    {
+      "wave": 8,
+      "assignment": 45,
+      "task": "w08_reference_39",
+      "scope": "reference_shard_39",
+      "status": "planned"
+    },
+    {
+      "wave": 8,
+      "assignment": 46,
+      "task": "w08_reference_40",
+      "scope": "reference_shard_40",
+      "status": "planned"
+    },
+    {
+      "wave": 8,
+      "assignment": 47,
+      "task": "w08_reference_41",
+      "scope": "reference_shard_41",
+      "status": "planned"
+    },
+    {
+      "wave": 8,
+      "assignment": 48,
+      "task": "w08_reference_42",
+      "scope": "reference_shard_42",
+      "status": "planned"
+    },
+    {
+      "wave": 9,
+      "assignment": 49,
+      "task": "w09_reference_43",
+      "scope": "reference_shard_43",
+      "status": "planned"
+    },
+    {
+      "wave": 9,
+      "assignment": 50,
+      "task": "w09_reference_44",
+      "scope": "reference_shard_44",
+      "status": "planned"
+    },
+    {
+      "wave": 9,
+      "assignment": 51,
+      "task": "w09_reference_45",
+      "scope": "reference_shard_45",
+      "status": "planned"
+    },
+    {
+      "wave": 9,
+      "assignment": 52,
+      "task": "w09_reference_46",
+      "scope": "reference_shard_46",
+      "status": "planned"
+    },
+    {
+      "wave": 9,
+      "assignment": 53,
+      "task": "w09_reference_47",
+      "scope": "reference_shard_47",
+      "status": "planned"
+    },
+    {
+      "wave": 9,
+      "assignment": 54,
+      "task": "w09_reference_48",
+      "scope": "reference_shard_48",
+      "status": "planned"
+    },
+    {
+      "wave": 10,
+      "assignment": 55,
+      "task": "w10_semantic_review_a",
+      "status": "planned"
+    },
+    {
+      "wave": 10,
+      "assignment": 56,
+      "task": "w10_semantic_review_b",
+      "status": "planned"
+    },
+    {
+      "wave": 10,
+      "assignment": 57,
+      "task": "w10_runtime_review",
+      "status": "planned"
+    },
+    {
+      "wave": 10,
+      "assignment": 58,
+      "task": "w10_release_docs",
+      "status": "planned"
+    },
+    {
+      "wave": 10,
+      "assignment": 59,
+      "task": "w10_catalog_gate",
+      "status": "planned"
+    },
+    {
+      "wave": 10,
+      "assignment": 60,
+      "task": "w10_package_review",
+      "status": "planned"
+    }
+  ]
+}

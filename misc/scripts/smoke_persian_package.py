@@ -2,8 +2,9 @@
 """Check selected C++ tests and a freshly unpacked Persian editor on its native OS.
 
 These headless checks establish portable first-run settings, saved-language
-persistence, runtime RTL state, translation loading, and text-server/font support.
-They do not replace visual review for shaping, clipping, or interaction quality.
+persistence, runtime RTL state, translation loading, contextual glyph shaping,
+and mixed-script text direction. They do not replace visual review for clipping,
+appearance, or interaction quality.
 """
 
 import argparse
@@ -27,6 +28,72 @@ extends EditorPlugin
 func _enter_tree() -> void:
 	call_deferred("_verify")
 
+func _shape(text_server: TextServer, font: Font, sample: String, failures: Array[String], path: bool = false) -> Array[Dictionary]:
+	var buffer := text_server.create_shaped_text(TextServer.DIRECTION_AUTO)
+	if not text_server.shaped_text_add_string(buffer, sample, font.get_rids(), 20, {}, "fa"):
+		failures.append("could not add shaping sample: " + sample)
+	if path:
+		text_server.shaped_text_set_bidi_override(buffer, text_server.parse_structured_text(TextServer.STRUCTURED_TEXT_FILE, [], sample))
+	if not text_server.shaped_text_shape(buffer):
+		failures.append("could not shape sample: " + sample)
+	var glyphs := text_server.shaped_text_get_glyphs(buffer)
+	if glyphs.is_empty() or text_server.shaped_text_get_width(buffer) <= 0:
+		failures.append("empty shaped sample: " + sample)
+	for glyph in glyphs:
+		# Flags belong to the first glyph of each cluster, not every glyph.
+		if int(glyph["count"]) > 0 and (int(glyph["flags"]) & TextServer.GRAPHEME_IS_VALID) == 0:
+			failures.append("unsupported shaped cluster: " + sample)
+	text_server.free_rid(buffer)
+	return glyphs
+
+func _glyph_identity(glyphs: Array[Dictionary], position: int) -> Array:
+	for glyph in glyphs:
+		if int(glyph["start"]) == position and int(glyph["count"]) > 0:
+			return [glyph["font_rid"], glyph["index"]]
+	return []
+
+func _verify_persian_shaping(text_server: TextServer, font: Font, failures: Array[String]) -> void:
+	var alphabet := "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی"
+	for character in alphabet:
+		if not font.has_char(character.unicode_at(0)):
+			failures.append("Persian font coverage: " + character)
+	_shape(text_server, font, alphabet, failures)
+	_shape(text_server, font, "زبان فارسی؛ پژوهش، گرافیک و می‌نویسیم", failures)
+	# Compare the same font at runtime; no fixed glyph IDs or pixel metrics.
+	var isolated := _glyph_identity(_shape(text_server, font, "ب", failures), 0)
+	var joined := _shape(text_server, font, "بب", failures)
+	var separated := _shape(text_server, font, "ب‌ب", failures)
+	if isolated.is_empty():
+		failures.append("missing isolated Persian glyph")
+	else:
+		for position in [0, 1]:
+			var contextual := _glyph_identity(joined, position)
+			if contextual.is_empty() or contextual == isolated:
+				failures.append("Persian contextual joining")
+		for position in [0, 2]:
+			if _glyph_identity(separated, position) != isolated:
+				failures.append("Persian half-space joining boundary")
+	var mixed_path := "res://پروژه/Player2D.gd"
+	var path_glyphs := _shape(text_server, font, mixed_path, failures, true)
+	var rtl_clusters := 0
+	var ltr_clusters := 0
+	for glyph in path_glyphs:
+		if int(glyph["count"]) == 0:
+			continue
+		var position := int(glyph["start"])
+		var character := mixed_path.substr(position, 1)
+		var is_rtl := (int(glyph["flags"]) & TextServer.GRAPHEME_IS_RTL) != 0
+		if alphabet.contains(character):
+			rtl_clusters += 1
+			if not is_rtl:
+				failures.append("Persian path component direction")
+		elif "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".contains(character):
+			ltr_clusters += 1
+			if is_rtl:
+				failures.append("Latin path component direction")
+	if rtl_clusters == 0 or ltr_clusters == 0:
+		failures.append("missing mixed-script path runs")
+
 func _verify() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -46,6 +113,21 @@ func _verify() -> void:
 		failures.append("editor layout direction")
 	if not text_server.has_feature(TextServer.FEATURE_BIDI_LAYOUT) or not text_server.has_feature(TextServer.FEATURE_SHAPING):
 		failures.append("advanced text support")
+	var sample_script: Script = load("res://mixed_text.gd")
+	EditorInterface.edit_script(sample_script)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var script_editor := EditorInterface.get_script_editor().get_current_editor()
+	if script_editor == null or not script_editor.get_base_editor() is CodeEdit:
+		failures.append("script editor probe did not open")
+	else:
+		var code := script_editor.get_base_editor() as CodeEdit
+		if code.is_layout_rtl() or code.text_direction != Control.TEXT_DIRECTION_LTR:
+			failures.append("code editor must remain left-to-right")
+		if code.structured_text_bidi_override != TextServer.STRUCTURED_TEXT_GDSCRIPT:
+			failures.append("GDScript structured text direction")
+		if code.text != sample_script.source_code:
+			failures.append("mixed-script source text changed")
 	if expected == "fa":
 		if base.tr("File") == "File":
 			failures.append("editor translation loading")
@@ -74,11 +156,7 @@ func _verify() -> void:
 			print("PERSIAN_COMPILED_CATALOGS_OK:", checked)
 		else:
 			failures.append("catalog mismatches: " + str(mismatches))
-		for character in "فارسی":
-			if not font.has_char(character.unicode_at(0)):
-				failures.append("Persian font coverage")
-		if font.get_string_size("فارسی", HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= 0:
-			failures.append("Persian text measurement")
+		_verify_persian_shaping(text_server, font, failures)
 	if not failures.is_empty():
 		push_error("Persian package smoke failed: " + ", ".join(failures))
 		get_tree().quit(1)
@@ -243,6 +321,10 @@ def check_package(archive_path):
         )
         probe = plugin / "probe.gd"
         probe.write_text(PROBE, encoding="utf-8")
+        (project / "mixed_text.gd").write_text(
+            'extends Node\n# توضیح فارسی کنار شناسهٔ لاتین\nvar player_name := "بازیکن"\n',
+            encoding="utf-8",
+        )
         (plugin / "catalogs.json").write_text(json.dumps(catalog_expectations(), ensure_ascii=False), encoding="utf-8")
 
         # An editor plugin that fails to parse never reaches its quit call.
