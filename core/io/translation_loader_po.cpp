@@ -41,7 +41,7 @@ static String _unescape_po_string(const String &p_string) {
 		return p_string;
 	}
 	String decoded;
-	decoded.resize(p_string.length() + 1);
+	decoded.resize_uninitialized(p_string.length() + 1);
 	char32_t *write = decoded.ptrw();
 	int length = 0;
 	for (int i = 0; i < p_string.length(); i++) {
@@ -83,7 +83,7 @@ static String _unescape_po_string(const String &p_string) {
 		write[length++] = character;
 	}
 	write[length] = 0;
-	decoded.resize(length + 1);
+	decoded.resize_uninitialized(length + 1);
 	return decoded;
 }
 
