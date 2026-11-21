@@ -1,0 +1,112 @@
+"""Regression checks for release provenance and packaged runtime verification."""
+
+import contextlib
+import importlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS))
+packager = importlib.import_module("package_persian")
+smoke = importlib.import_module("smoke_persian_package")
+
+
+COMMIT = "0123456789abcdef0123456789abcdef01234567"
+VERSION = "4.8.beta.persian.012345678"
+
+
+class BinaryProvenanceTests(unittest.TestCase):
+    def setUp(self):
+        config = patch.object(
+            packager, "version_config", return_value=SimpleNamespace(major=4, minor=8, patch=0, status="beta")
+        )
+        config.start()
+        self.addCleanup(config.stop)
+
+    def test_matching_embedded_commit_is_recorded(self):
+        with patch.object(packager.subprocess, "check_output", return_value=VERSION + "\n"):
+            self.assertEqual(packager.require_binary_version(Path("godot"), COMMIT), VERSION)
+
+    def test_stale_binary_is_rejected(self):
+        with patch.object(packager.subprocess, "check_output", return_value="4.8.beta.persian.aaaaaaaaa\n"):
+            with self.assertRaisesRegex(ValueError, "does not match HEAD"):
+                packager.require_binary_version(Path("godot"), COMMIT)
+
+    def test_different_engine_version_is_rejected(self):
+        with patch.object(packager.subprocess, "check_output", return_value="4.7.beta.persian.012345678\n"):
+            with self.assertRaisesRegex(ValueError, "does not match source version"):
+                packager.require_binary_version(Path("godot"), COMMIT)
+
+    def test_missing_commit_is_rejected(self):
+        with patch.object(packager.subprocess, "check_output", return_value="4.8.beta.persian\n"):
+            with self.assertRaisesRegex(ValueError, "embedded source commit"):
+                packager.require_binary_version(Path("godot"), COMMIT)
+
+
+class PackagedContentTests(unittest.TestCase):
+    def test_round_trip_hashes_permissions_and_clean_profile(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary_dir = root / "bin"
+            binary_dir.mkdir()
+            (binary_dir / "godot.linuxbsd.editor.x86_64.persian").write_bytes(b"\x7fELFfixture")
+            dist = root / "misc/dist/persian"
+            dist.mkdir(parents=True)
+            (dist / "_sc_").write_text('[presets]\ninterface/editor/localization/editor_language = "fa"\n')
+            (dist / "README.fa.md").write_text("راهنمای فارسی", encoding="utf-8")
+            (root / "LICENSE.txt").write_text("License fixture")
+            (root / "COPYRIGHT.txt").write_text("Copyright fixture")
+            (root / "version.py").write_text('major=4\nminor=8\npatch=0\nstatus="beta"\n')
+            with (
+                patch.object(packager, "ROOT", root),
+                patch.object(packager, "git_output", side_effect=[COMMIT, ""]),
+                patch.object(packager, "require_binary_version", return_value=VERSION),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                archive = packager.package("linux", binary_dir, root / "output", require_clean=True)
+            target = root / "unpacked"
+            target.mkdir()
+            smoke.unpack(archive, target)
+            manifest = json.loads((target / "build-info.json").read_text(encoding="utf-8"))
+            smoke.verify_manifest(target, manifest)
+            self.assertEqual(manifest["binary_version"], VERSION)
+            self.assertFalse((target / "editor_data").exists())
+            self.assertEqual(archive.with_suffix(".zip.sha256").read_text().split()[0], packager.file_sha256(archive))
+            if sys.platform != "win32":
+                self.assertEqual((target / manifest["executable"]).stat().st_mode & 0o777, 0o755)
+            (target / "README.fa.md").write_text("Corrupted after packaging")
+            with self.assertRaisesRegex(ValueError, "does not match manifest"):
+                smoke.verify_manifest(target, manifest)
+
+    def test_release_rejects_modified_source_before_writing_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(packager, "git_output", side_effect=[COMMIT, " M README.md"]):
+                with self.assertRaisesRegex(ValueError, "source tree is modified"):
+                    packager.package("linux", root, root / "output", require_clean=True)
+            self.assertFalse((root / "output").exists())
+
+
+class RuntimeGateTests(unittest.TestCase):
+    def test_zero_selected_tests_cannot_pass(self):
+        with self.assertRaisesRegex(ValueError, "at least 7"):
+            smoke.require_test_count("[doctest] test cases: 0 | 0 passed | 0 failed | 500 skipped")
+
+    def test_all_expected_tests_must_pass(self):
+        smoke.require_test_count("[doctest] test cases: 7 | 7 passed | 0 failed | 500 skipped")
+        with self.assertRaises(ValueError):
+            smoke.require_test_count("[doctest] test cases: 7 | 6 passed | 1 failed | 500 skipped")
+
+    def test_missing_settings_are_not_assumed_to_match_defaults(self):
+        with self.assertRaisesRegex(ValueError, "Missing saved portable setting"):
+            smoke.setting_value('[gd_resource type="EditorSettings"]', "interface/editor/localization/editor_language")
+
+
+if __name__ == "__main__":
+    unittest.main()

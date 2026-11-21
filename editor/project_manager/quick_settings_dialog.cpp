@@ -34,6 +34,7 @@
 #include "editor/doc/editor_help.h"
 #include "editor/editor_string_names.h"
 #include "editor/inspector/editor_properties.h"
+#include "editor/inspector/editor_property_name_processor.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/settings/editor_settings_dialog.h"
 #include "editor/themes/editor_scale.h"
@@ -78,16 +79,18 @@ void QuickSettingsDialog::_fetch_setting_values() {
 }
 
 void QuickSettingsDialog::_update_current_values() {
+	const bool localize = EditorPropertyNameProcessor::get_settings_style() == EditorPropertyNameProcessor::STYLE_LOCALIZED;
+
 	// Language options.
 	{
 		const String current_lang = EDITOR_GET("interface/editor/localization/editor_language");
 
 		for (int i = 0; i < editor_languages.size(); i++) {
 			const String &lang_value = editor_languages[i].get_slicec('/', 0);
+			const String &lang_name = editor_languages[i].get_slicec('/', 1);
+			language_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(lang_name) : lang_name);
 			if (current_lang == lang_value) {
-				language_option_button->set_text(editor_languages[i].get_slicec('/', 1));
 				language_option_button->select(i);
-				break;
 			}
 		}
 	}
@@ -98,6 +101,7 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_styles.size(); i++) {
 			const String &style_value = editor_styles[i];
+			style_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(style_value) : style_value);
 			if (current_style == style_value) {
 				style_option_button->select(i);
 			}
@@ -110,10 +114,9 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_themes.size(); i++) {
 			const String &theme_value = editor_themes[i];
+			theme_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(theme_value) : theme_value);
 			if (current_theme == theme_value) {
-				theme_option_button->set_text(current_theme);
 				theme_option_button->select(i);
-				theme_option_button->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED);
 
 				custom_theme_label->set_visible(current_theme == "Custom");
 			}
@@ -126,8 +129,8 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_scales.size(); i++) {
 			const String &scale_value = editor_scales[i];
+			scale_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(scale_value) : scale_value);
 			if (current_scale == i) {
-				scale_option_button->set_text(scale_value);
 				scale_option_button->select(i);
 			}
 		}
@@ -139,8 +142,8 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_network_modes.size(); i++) {
 			const String &network_mode_value = editor_network_modes[i];
+			network_mode_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(network_mode_value) : network_mode_value);
 			if (current_network_mode == i) {
-				network_mode_option_button->set_text(network_mode_value);
 				network_mode_option_button->select(i);
 			}
 		}
@@ -152,8 +155,8 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_check_for_updates.size(); i++) {
 			const String &check_for_update_value = editor_check_for_updates[i];
+			check_for_update_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(check_for_update_value) : check_for_update_value);
 			if (current_update_mode == i) {
-				check_for_update_button->set_text(check_for_update_value);
 				check_for_update_button->select(i);
 
 				// Disables Check for Updates selection if Network mode is set to Offline.
@@ -168,8 +171,8 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_directory_naming_conventions.size(); i++) {
 			const String &directory_naming_value = editor_directory_naming_conventions[i];
+			directory_naming_convention_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(directory_naming_value) : directory_naming_value);
 			if (current_directory_naming == i) {
-				directory_naming_convention_button->set_text(directory_naming_value);
 				directory_naming_convention_button->select(i);
 			}
 		}
@@ -186,6 +189,9 @@ void QuickSettingsDialog::_add_setting_control(const String &p_text, const Strin
 	label->set_mouse_filter(Control::MOUSE_FILTER_STOP);
 	container->add_child(label);
 
+	// Captions are translated explicitly through the property domain, while
+	// item metadata and indices keep the original serialized setting values.
+	p_control->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED);
 	p_control->set_h_size_flags(Control::SIZE_EXPAND_FILL);
 	container->add_child(p_control);
 }
@@ -196,12 +202,12 @@ void QuickSettingsDialog::_language_selected(int p_id) {
 }
 
 void QuickSettingsDialog::_style_selected(int p_id) {
-	const String selected_style = style_option_button->get_item_text(p_id);
+	const String selected_style = style_option_button->get_item_metadata(p_id);
 	_set_setting_value("interface/theme/style", selected_style);
 }
 
 void QuickSettingsDialog::_theme_selected(int p_id) {
-	const String selected_theme = theme_option_button->get_item_text(p_id);
+	const String selected_theme = theme_option_button->get_item_metadata(p_id);
 	_set_setting_value("interface/theme/color_preset", selected_theme);
 
 	custom_theme_label->set_visible(selected_theme == "Custom");
@@ -276,6 +282,12 @@ void QuickSettingsDialog::_notification(int p_what) {
 			custom_theme_label->add_theme_color_override(SceneStringName(font_color), get_theme_color(SNAME("font_placeholder_color"), EditorStringName(Editor)));
 		} break;
 
+		case NOTIFICATION_TRANSLATION_CHANGED: {
+			if (directory_naming_convention_button) {
+				_update_current_values();
+			}
+		} break;
+
 		case NOTIFICATION_VISIBILITY_CHANGED: {
 			if (is_visible()) {
 				_update_current_values();
@@ -333,6 +345,7 @@ QuickSettingsDialog::QuickSettingsDialog() {
 			for (int i = 0; i < editor_styles.size(); i++) {
 				const String &style_value = editor_styles[i];
 				style_option_button->add_item(style_value, i);
+				style_option_button->set_item_metadata(i, style_value);
 			}
 
 			_add_setting_control(TTRC("Style"), "interface/theme/style", style_option_button);
@@ -347,6 +360,7 @@ QuickSettingsDialog::QuickSettingsDialog() {
 			for (int i = 0; i < editor_themes.size(); i++) {
 				const String &theme_value = editor_themes[i];
 				theme_option_button->add_item(theme_value, i);
+				theme_option_button->set_item_metadata(i, theme_value);
 			}
 
 			_add_setting_control(TTRC("Color Preset"), "interface/theme/color_preset", theme_option_button);

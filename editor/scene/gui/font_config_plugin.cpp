@@ -1009,11 +1009,14 @@ void EditorPropertyFontNamesArray::_add_font(int p_option) {
 		return;
 	}
 
+	const int item_index = menu->get_item_index(p_option);
+	ERR_FAIL_COND(item_index < 0);
+
 	Variant array = object->get_array();
 	int previous_size = array.call("size");
 
 	array.call("resize", previous_size + 1);
-	array.set(previous_size, menu->get_item_text(p_option));
+	array.set(previous_size, menu->get_item_metadata(item_index));
 
 	emit_changed(get_edited_property(), array, "", false);
 	object->set_array(array);
@@ -1022,11 +1025,17 @@ void EditorPropertyFontNamesArray::_add_font(int p_option) {
 
 EditorPropertyFontNamesArray::EditorPropertyFontNamesArray() {
 	menu = memnew(PopupMenu);
-	menu->add_item("Sans-Serif", 0);
-	menu->add_item("Serif", 1);
-	menu->add_item("Monospace", 2);
-	menu->add_item("Fantasy", 3);
-	menu->add_item("Cursive", 4);
+	const char *generic_fonts[] = {
+		TTRC("Sans-Serif"),
+		TTRC("Serif"),
+		TTRC("Monospace"),
+		TTRC("Fantasy"),
+		TTRC("Cursive"),
+	};
+	for (int i = 0; i < 5; i++) {
+		menu->add_item(generic_fonts[i], i);
+		menu->set_item_metadata(i, generic_fonts[i]);
+	}
 
 	menu->add_separator();
 
@@ -1035,6 +1044,8 @@ EditorPropertyFontNamesArray::EditorPropertyFontNamesArray() {
 		fonts.sort();
 		for (int i = 0; i < fonts.size(); i++) {
 			menu->add_item(fonts[i], i + 6);
+			menu->set_item_metadata(i + 6, fonts[i]);
+			menu->set_item_auto_translate_mode(i + 6, AUTO_TRANSLATE_MODE_DISABLED);
 		}
 	}
 	add_child(menu);

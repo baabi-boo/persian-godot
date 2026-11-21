@@ -38,10 +38,14 @@ TEST_FORCE_LINK(test_property_option_translation)
 #include "core/string/translation_server.h"
 #include "editor/inspector/editor_properties.h"
 #include "editor/inspector/editor_property_name_processor.h"
+#include "editor/project_manager/quick_settings_dialog.h"
+#include "editor/scene/gui/font_config_plugin.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/translations/editor_translation.h"
 #include "scene/gui/check_box.h"
 #include "scene/gui/option_button.h"
+#include "scene/gui/popup_menu.h"
+#include "scene/resources/font.h"
 #include "tests/signal_watcher.h"
 
 namespace TestPropertyOptionTranslation {
@@ -66,6 +70,8 @@ struct TranslationFixture {
 		labels->add_message("Enabled", String(U"فعال"));
 		labels->add_message("Disabled", String(U"غیرفعال"));
 		labels->add_message("Alias", String(U"نام مستعار"));
+		labels->add_message("Modern", String(U"نوین"));
+		labels->add_message("Custom", String(U"سفارشی"));
 		properties->add_translation(labels);
 
 		Ref<Translation> patterns;
@@ -191,6 +197,99 @@ TEST_CASE("[Editor][PropertyOptionTranslation] Flags keep explicit bit masks") {
 	SIGNAL_UNWATCH(property, "property_changed");
 	memdelete(property);
 	memdelete(object);
+}
+
+static OptionButton *find_option_with_value(Node *p_parent, const String &p_value, int &r_index) {
+	if (OptionButton *button = Object::cast_to<OptionButton>(p_parent)) {
+		for (int i = 0; i < button->get_item_count(); i++) {
+			const Variant value = button->get_item_metadata(i);
+			if (value.get_type() == Variant::STRING && String(value) == p_value) {
+				r_index = i;
+				return button;
+			}
+		}
+	}
+	for (Node *child : p_parent->iterate_children()) {
+		if (OptionButton *button = find_option_with_value(child, p_value, r_index)) {
+			return button;
+		}
+	}
+	return nullptr;
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Quick Settings captions preserve original values") {
+	TranslationFixture fixture;
+	EditorSettings *settings = EditorSettings::get_singleton();
+	const Variant original_localize = settings->get("interface/editor/localization/localize_settings");
+	const Variant original_language = settings->get("interface/editor/localization/editor_language");
+	const Variant original_style = settings->get("interface/theme/style");
+	const Variant original_theme = settings->get("interface/theme/color_preset");
+	settings->set("interface/editor/localization/localize_settings", true);
+	settings->set("interface/editor/localization/editor_language", "en");
+	settings->set("interface/theme/style", "Modern");
+	settings->set("interface/theme/color_preset", "Custom");
+
+	QuickSettingsDialog *dialog = memnew(QuickSettingsDialog);
+	int index = -1;
+	OptionButton *language = find_option_with_value(dialog, "en", index);
+	REQUIRE(language != nullptr);
+	CHECK(language->get_item_text(index) == String(U"[en] انگلیسی"));
+	CHECK(language->get_selected() == index);
+
+	OptionButton *style = find_option_with_value(dialog, "Modern", index);
+	REQUIRE(style != nullptr);
+	CHECK(style->get_item_text(index) == String(U"نوین"));
+	CHECK(style->get_text() == String(U"نوین"));
+
+	OptionButton *theme = find_option_with_value(dialog, "Custom", index);
+	REQUIRE(theme != nullptr);
+	CHECK(theme->get_item_text(index) == String(U"سفارشی"));
+	CHECK(theme->get_text() == String(U"سفارشی"));
+
+	settings->set("interface/editor/localization/localize_settings", false);
+	dialog->notification(Node::NOTIFICATION_TRANSLATION_CHANGED);
+	CHECK(style->get_text() == "Modern");
+	CHECK(theme->get_text() == "Custom");
+	CHECK(String(style->get_item_metadata(style->get_selected())) == "Modern");
+	CHECK(String(theme->get_item_metadata(theme->get_selected())) == "Custom");
+	memdelete(dialog);
+
+	settings->set("interface/editor/localization/localize_settings", original_localize);
+	settings->set("interface/editor/localization/editor_language", original_language);
+	settings->set("interface/theme/style", original_style);
+	settings->set("interface/theme/color_preset", original_theme);
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Font family selection emits the original identifier") {
+	TranslationFixture fixture;
+	Ref<SystemFont> font;
+	font.instantiate();
+	font->set_font_names(PackedStringArray());
+	EditorPropertyFontNamesArray *property = memnew(EditorPropertyFontNamesArray);
+	property->set_object_and_property(font.ptr(), "font_names");
+	property->setup(Variant::PACKED_STRING_ARRAY, "");
+	property->update_property();
+
+	PopupMenu *fonts = nullptr;
+	for (Node *child : property->iterate_children()) {
+		PopupMenu *popup = Object::cast_to<PopupMenu>(child);
+		if (popup && popup->get_item_count() > 0 && popup->get_item_metadata(0) == Variant("Sans-Serif")) {
+			fonts = popup;
+			break;
+		}
+	}
+	REQUIRE(fonts != nullptr);
+	// Display translation and menu IDs must not become font-family names.
+	fonts->set_item_text(0, String(U"بدون سریف"));
+	fonts->set_item_id(0, 197);
+	SIGNAL_WATCH(property, "property_changed");
+	fonts->emit_signal("id_pressed", 197);
+	PackedStringArray expected_names;
+	expected_names.push_back("Sans-Serif");
+	Array emitted = { { StringName("font_names"), expected_names, StringName(), false } };
+	SIGNAL_CHECK("property_changed", emitted);
+	SIGNAL_UNWATCH(property, "property_changed");
+	memdelete(property);
 }
 
 TEST_CASE("[Editor][PropertyOptionTranslation] Script variables and raw style stay verbatim") {

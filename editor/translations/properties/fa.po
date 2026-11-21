@@ -188,10 +188,10 @@ msgid "Sharp Corners"
 msgstr "گوشه‌های تیز"
 
 msgid "Minimize Disabled"
-msgstr "کوچک‌سازی (Minimize) غیرفعال است"
+msgstr "غیرفعال‌بودن کمینه‌سازی"
 
 msgid "Maximize Disabled"
-msgstr "بزرگ‌نمایی (Maximize) غیرفعال است"
+msgstr "غیرفعال‌بودن بیشینه‌سازی"
 
 msgid "Window Width Override"
 msgstr "عرض پنجره اجباری"
@@ -221,7 +221,7 @@ msgid "Compatibility"
 msgstr "سازگاری"
 
 msgid "Default Parent Skeleton in Mesh Instance 3D"
-msgstr "اسکلت والد پیش‌فرض در Mesh Instance 3D"
+msgstr "اسکلت والد پیش‌فرض در نمونهٔ مش سه‌بعدی"
 
 msgid "Audio"
 msgstr "صدا"
@@ -329,7 +329,7 @@ msgid "Window Log Size"
 msgstr "اندازه پنجره گزارش گیری"
 
 msgid "Zlib"
-msgstr "‌Zlib"
+msgstr "Zlib"
 
 msgid "Gzip"
 msgstr "Gzip"
@@ -341,10 +341,10 @@ msgid "Message"
 msgstr "پیام"
 
 msgid "Rendering"
-msgstr "نماپردازش"
+msgstr "رندر"
 
 msgid "Occlusion Culling"
-msgstr "جمع آوری انسداد"
+msgstr "حذف اشیای پوشیده"
 
 msgid "BVH Build Quality"
 msgstr "کیفیت ساخت BVH"
@@ -503,10 +503,10 @@ msgid "Baking"
 msgstr "پخت"
 
 msgid "Use Crash Prevention Checks"
-msgstr "از بررسی‌های جلوگیری از کرش (Crash) استفاده کنید"
+msgstr "استفاده از بررسی‌های پیشگیری از ازکارافتادن برنامه"
 
 msgid "Baking Use High Priority Threads"
-msgstr "بِیکینگ (Baking) با استفاده از نخ‌های با اولویت بالا"
+msgstr "استفاده از رشته‌های دارای اولویت بالا برای پخت"
 
 msgid "Low Processor Usage Mode"
 msgstr "حالت کاربرد کم پردازنده"
@@ -962,7 +962,7 @@ msgid "Visibility Range Begin"
 msgstr "آغاز برد پدیداری"
 
 msgid "Visibility Range Begin Margin"
-msgstr "لبهٔ آغازین برد پدیداری"
+msgstr "حاشیهٔ آغاز محدودهٔ دید"
 
 msgid "Visibility Range End"
 msgstr "پایان برد پدیداری"
@@ -986,7 +986,7 @@ msgid "Radius"
 msgstr "شعاع"
 
 msgid "Occluder"
-msgstr "بندآور"
+msgstr "مسدودکننده"
 
 msgid "LODs"
 msgstr "LODs"
@@ -1704,7 +1704,7 @@ msgid "Show Previous Outline"
 msgstr "نمایش پیراخط پیشین"
 
 msgid "Auto Bake Delay"
-msgstr "پخت خودکار دیرکرد"
+msgstr "تأخیر پخت خودکار"
 
 msgid "Autorename Animation Tracks"
 msgstr "بازنامگذاری خودکار نوارهای پویانمایی"
@@ -1983,7 +1983,7 @@ msgid "Bake FPS"
 msgstr "پخت فریم بر ثانیه"
 
 msgid "glTF"
-msgstr "‌glTF"
+msgstr "glTF"
 
 msgid "Color"
 msgstr "رنگ"
@@ -2619,7 +2619,7 @@ msgid "Offset Curve"
 msgstr "کمانهٔ بازه از مبدا"
 
 msgid "Interp to End"
-msgstr "Interp تا پایان"
+msgstr "میان‌یابی تا پایان"
 
 msgid "Interpolate"
 msgstr "درون‌یابی"
@@ -2628,7 +2628,7 @@ msgid "Base Size"
 msgstr "اندازهٔ پایه"
 
 msgid "Visibility Rect"
-msgstr "پدیداری Rect"
+msgstr "مستطیل محدودهٔ دید"
 
 msgid "Process Material"
 msgstr "پردازش جنس"
@@ -2805,7 +2805,7 @@ msgid "Rotates"
 msgstr "می‌چرخد"
 
 msgid "Cubic Interp"
-msgstr "Interp مکعبی"
+msgstr "میان‌یابی مکعبی"
 
 msgid "Sync to Physics"
 msgstr "همگام‌سازی با فیزیک"
@@ -3007,7 +3007,7 @@ msgid "Shape Visible"
 msgstr "پدیداری شکل"
 
 msgid "UV"
-msgstr "فرابنفش"
+msgstr "UV"
 
 msgid "Vertex Colors"
 msgstr "رنگ‌های راس"
@@ -3103,7 +3103,7 @@ msgid "Thickness"
 msgstr "کلفتی"
 
 msgid "Bake Mask"
-msgstr "پخت ماسک"
+msgstr "ماسک پخت"
 
 msgid "Update Mode"
 msgstr "حالت به‌روزرسانی"
@@ -3154,7 +3154,7 @@ msgid "Uppercase"
 msgstr "حروف بزرگ"
 
 msgid "BiDi"
-msgstr "‌BiDi"
+msgstr "BiDi"
 
 msgid "Text Direction"
 msgstr "سوی نوشتار"
@@ -3691,7 +3691,7 @@ msgid "Draw 2D Outlines"
 msgstr "کشیدن پیراخط‌های دوبعدی"
 
 msgid "Viewport"
-msgstr "دیدگستره (viewport)"
+msgstr "نمای دید"
 
 msgid "Anti Aliasing"
 msgstr "نادندانگی"
@@ -3802,7 +3802,7 @@ msgid "Density Texture"
 msgstr "بافت چگالی"
 
 msgid "Add UV2"
-msgstr "افزودن فرابنفش ۲"
+msgstr "افزودن UV2"
 
 msgid "Left to Right"
 msgstr "چپ به راست"
@@ -3970,19 +3970,19 @@ msgid "Metallic"
 msgstr "فلزی"
 
 msgid "On UV2"
-msgstr "روی فرابنفش ۲"
+msgstr "روی UV2"
 
 msgid "Max Layers"
 msgstr "لایه‌های بیشینه‌"
 
 msgid "UV Layer"
-msgstr "لایهٔ فرابنفش"
+msgstr "لایهٔ UV"
 
 msgid "UV1"
-msgstr "فرابنفش ۱"
+msgstr "UV1"
 
 msgid "UV2"
-msgstr "فرابنفش ۲"
+msgstr "UV2"
 
 msgid "Shadows"
 msgstr "سایه‌ها"
@@ -3991,7 +3991,7 @@ msgid "Grow"
 msgstr "رشد"
 
 msgid "MSDF"
-msgstr "MSDF‌"
+msgstr "MSDF"
 
 msgid "Pixel Range"
 msgstr "برد پیکسل"
@@ -4078,7 +4078,7 @@ msgid "Arrow Margin"
 msgstr "لبهٔ پیکان"
 
 msgid "Unchecked"
-msgstr "بررسی‌نشده"
+msgstr "انتخاب‌نشده"
 
 msgid "Shadow Outline Size"
 msgstr "اندازهٔ پیراخط سایه"
@@ -9490,7 +9490,7 @@ msgstr "توضیح بومی‌شدهٔ استفاده از پوشهٔ دریاف
 
 #: platform/macos/export/export_plugin.cpp
 msgid "Network Volumes Usage Description"
-msgstr "توضیح استفاده از حجم‌های شبکه"
+msgstr "توضیح استفاده از درایوهای شبکه"
 
 #: platform/macos/export/export_plugin.cpp
 msgid "Network Volumes Usage Description Localized"

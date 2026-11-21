@@ -34,6 +34,15 @@ TAG = re.compile(r"\[/?[A-Za-z][^\]\n]*\]")
 CODE = re.compile(r"\[(code|codeblock|gdscript|csharp)(?: [^\]]*)?\].*?\[/\1\]", re.DOTALL)
 URL = re.compile(r"https?://[^\s\]<>\"']+")
 BIDI_OVERRIDE = re.compile("[\u202a-\u202e\u2066-\u2069]")
+PERSIAN_LETTER = re.compile("[اآأبپتثجچحخدذرزژسشصضطظعغفقکكگلمنوهیي]")
+TECHNICAL_IDENTIFIERS = frozenset(
+    json.loads((EXTRACTORS / "unchanged_identifiers.json").read_text(encoding="utf-8"))["identifiers"]
+)
+CLASS_IDENTIFIERS = frozenset(
+    path.stem
+    for pattern in ("doc/classes/*.xml", "modules/*/doc_classes/*.xml", "platform/*/doc_classes/*.xml")
+    for path in ROOT.glob(pattern)
+)
 
 
 def key(entry: polib.POEntry) -> tuple[str, str, str]:
@@ -141,6 +150,32 @@ def translation_errors(source: str, translation: str, *, documentation: bool = F
     return errors
 
 
+def language_errors(source: str, translation: str, *, documentation: bool = False) -> list[str]:
+    """Reject untranslated prose without mistaking protected code for English UI.
+
+    This checks language presence, not semantic quality. Exact technical labels
+    have a reviewed allowlist; documentation class titles come from this source
+    tree. Translators must still review meaning and mixed-language sentences.
+    """
+    if source in TECHNICAL_IDENTIFIERS or (documentation and source in CLASS_IDENTIFIERS):
+        return []
+
+    def prose(value: str) -> str:
+        value = CODE.sub("", value)
+        value = URL.sub("", value)
+        value = TAG.sub("", value)
+        return FORMAT.sub("", value)
+
+    source_prose = prose(source)
+    if not re.search(r"[A-Za-z]", source_prose):
+        return []
+    if source == translation:
+        return ["untranslated prose copied from source"]
+    if not PERSIAN_LETTER.search(prose(translation)):
+        return ["translated prose contains no Persian letters"]
+    return []
+
+
 def validate_catalog(category: str, template: polib.POFile) -> dict[str, Any]:
     path = CATALOGS[category]
     po = polib.pofile(str(path)) if path.exists() else polib.POFile()
@@ -170,8 +205,10 @@ def validate_catalog(category: str, template: polib.POFile) -> dict[str, Any]:
                 value = entry.msgstr_plural.get(index, entry.msgstr_plural.get(str(index), ""))
                 source = expected.msgid if index == 0 else expected.msgid_plural
                 errors.extend(translation_errors(source, value, documentation=category == "classes"))
+                errors.extend(language_errors(source, value, documentation=category == "classes"))
         else:
             errors.extend(translation_errors(expected.msgid, entry.msgstr, documentation=category == "classes"))
+            errors.extend(language_errors(expected.msgid, entry.msgstr, documentation=category == "classes"))
             if entry.msgstr == expected.msgid and re.search(r"[A-Za-z]", expected.msgid):
                 unchanged.append(expected.msgid)
         if errors:

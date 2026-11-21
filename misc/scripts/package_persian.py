@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -27,16 +28,45 @@ def file_sha256(path):
     return digest.hexdigest()
 
 
-def engine_version():
+def version_config():
     spec = importlib.util.spec_from_file_location("godot_package_version", ROOT / "version.py")
     version = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(version)
+    return version
+
+
+def engine_version():
+    version = version_config()
     number = f"{version.major}.{version.minor}"
     if version.patch:
         number += f".{version.patch}"
     if version.status != "stable":
         number += f"-{version.status}"
     return number
+
+
+def require_binary_version(binary, commit):
+    """Reject a stale executable instead of attributing it to the current source."""
+    output = subprocess.check_output(
+        [str(binary), "--version"], text=True, encoding="utf-8", errors="replace", timeout=30
+    )
+    versions = [
+        line.strip() for line in output.splitlines() if re.fullmatch(r"\d+\.\d+\..*\.[0-9a-f]{9}", line.strip())
+    ]
+    if len(versions) != 1:
+        raise ValueError(f"Executable did not report one Godot version with an embedded source commit: {binary}")
+    reported = versions[0]
+    version = version_config()
+    number = f"{version.major}.{version.minor}"
+    if version.patch:
+        number += f".{version.patch}"
+    if not reported.startswith(f"{number}.{version.status}."):
+        raise ValueError(f"Executable version {reported!r} does not match source version {engine_version()!r}")
+    if reported.rsplit(".", 1)[1] != commit[:9]:
+        raise ValueError(
+            f"Executable source hash in {reported!r} does not match HEAD {commit}; rebuild before packaging"
+        )
+    return reported
 
 
 def require_binary(path, platform):
@@ -77,9 +107,11 @@ def package(platform, bin_dir, output_dir, require_clean=False):
     require_binary(binary, platform)
 
     files = [(binary, filename, True)]
+    version_binary = binary
     if platform == "windows":
         console = bin_dir / filename.replace(".exe", ".console.exe")
         require_binary(console, platform)
+        version_binary = console
         files.append((console, console.name, True))
         # SCons emits the redistributable Direct3D/PIX DLLs here. Never recurse
         # into build_deps or include intermediate files/debugging libraries.
@@ -87,6 +119,8 @@ def package(platform, bin_dir, output_dir, require_clean=False):
             if directory.is_dir():
                 for library in sorted(directory.glob("*.dll")):
                     files.append((library, library.relative_to(bin_dir).as_posix(), False))
+
+    binary_version = require_binary_version(version_binary, commit)
 
     for name in ("_sc_", "README.fa.md"):
         files.append((ROOT / "misc/dist/persian" / name, name, False))
@@ -109,6 +143,7 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         "architecture": "x86_64",
         "source_commit": commit,
         "source_modified": dirty,
+        "binary_version": binary_version,
         "source_repository": "https://github.com/baabi-boo/godot",
         "executable": filename,
         "default_locale": "fa",
@@ -150,7 +185,7 @@ def main():
     args = parser.parse_args()
     try:
         package(args.platform, args.bin_dir.resolve(), args.output_dir.resolve(), args.require_clean)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"Packaging failed: {error}", file=sys.stderr)
         return 1
     return 0

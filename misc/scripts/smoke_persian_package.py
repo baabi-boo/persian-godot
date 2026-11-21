@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Check selected C++ tests and a freshly unpacked Persian editor on its native OS.
+
+These headless checks establish portable first-run settings, saved-language
+persistence, runtime RTL state, translation loading, and text-server/font support.
+They do not replace visual review for shaping, clipping, or interaction quality.
+"""
+
+import argparse
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
+
+from package_persian import file_sha256
+
+PROBE = """@tool
+extends SceneTree
+
+func _initialize() -> void:
+	call_deferred("_verify")
+
+func _verify() -> void:
+	await process_frame
+	await process_frame
+	var expected := OS.get_cmdline_user_args()[0]
+	var settings := EditorInterface.get_editor_settings()
+	var base := EditorInterface.get_base_control()
+	var text_server := TextServerManager.get_primary_interface()
+	var font := EditorInterface.get_editor_theme().get_font("main", "EditorFonts")
+	var failures: Array[String] = []
+	if settings.get_setting("interface/editor/localization/editor_language") != expected:
+		failures.append("saved editor locale")
+	if EditorInterface.get_editor_language() != expected or TranslationServer.get_tool_locale() != expected:
+		failures.append("active editor locale")
+	if base.is_layout_rtl() != (expected == "fa"):
+		failures.append("editor layout direction")
+	if not text_server.has_feature(TextServer.FEATURE_BIDI_LAYOUT) or not text_server.has_feature(TextServer.FEATURE_SHAPING):
+		failures.append("advanced text support")
+	if expected == "fa":
+		if base.tr("File") == "File":
+			failures.append("editor translation loading")
+		for character in "فارسی":
+			if not font.has_char(character.unicode_at(0)):
+				failures.append("Persian font coverage")
+		if font.get_string_size("فارسی", HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= 0:
+			failures.append("Persian text measurement")
+	if not failures.is_empty():
+		push_error("Persian package smoke failed: " + ", ".join(failures))
+		quit(1)
+		return
+	print("PERSIAN_PACKAGE_SMOKE_OK:", expected)
+	quit()
+"""
+
+
+def run(binary, *arguments, cwd=None, timeout=120):
+    result = subprocess.run(
+        [str(binary), *arguments],
+        cwd=cwd,
+        check=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        timeout=timeout,
+    )
+    print(result.stdout, end="")
+    return result.stdout
+
+
+def require_test_count(output, minimum=7):
+    summary = re.search(r"test cases:\s*(\d+)\s*\|\s*(\d+)\s+passed\s*\|\s*(\d+)\s+failed", output)
+    if not summary:
+        raise ValueError("No doctest test-case summary was emitted")
+    total, passed, failed = map(int, summary.groups())
+    if total < minimum or passed != total or failed:
+        raise ValueError(
+            f"Expected at least {minimum} passing localization tests; got {total} total, {passed} passed, {failed} failed"
+        )
+
+
+def check_regressions(binary):
+    output = run(binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors")
+    require_test_count(output)
+
+
+def unpack(archive_path, destination):
+    with zipfile.ZipFile(archive_path) as archive:
+        for member in archive.infolist():
+            name = PurePosixPath(member.filename)
+            mode = member.external_attr >> 16
+            if name.is_absolute() or ".." in name.parts or "\\" in member.filename or stat.S_ISLNK(mode):
+                raise ValueError(f"Unsafe archive member: {member.filename}")
+            archive.extract(member, destination)
+            path = destination / member.filename
+            if os.name != "nt" and path.is_file():
+                path.chmod(mode & 0o777)
+
+
+def verify_manifest(directory, manifest):
+    if manifest.get("source_modified") is not False:
+        raise ValueError("A release smoke test requires a package from clean source")
+    commit = manifest.get("source_commit", "")
+    reported = manifest.get("binary_version", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", commit) or reported.rsplit(".", 1)[-1] != commit[:9]:
+        raise ValueError("Package lacks matching source/binary version provenance")
+    for name, digest in manifest["files"].items():
+        path = directory / name
+        if not path.is_file() or file_sha256(path) != digest:
+            raise ValueError(f"Package content does not match manifest: {name}")
+    if not (directory / "_sc_").is_file() or (directory / "editor_data").exists():
+        raise ValueError("Package must contain a portable marker and no pre-existing editor profile")
+
+
+def setting_value(text, name):
+    match = re.search(rf"^{re.escape(name)}\s*=\s*(.+)$", text, re.MULTILINE)
+    if not match:
+        raise ValueError(f"Missing saved portable setting: {name}")
+    return match.group(1).strip()
+
+
+def check_package(archive_path):
+    with tempfile.TemporaryDirectory(prefix="godot-persian-smoke-") as temp:
+        workspace = Path(temp)
+        unpacked = workspace / "editor"
+        unpacked.mkdir()
+        unpack(archive_path, unpacked)
+        manifest = json.loads((unpacked / "build-info.json").read_text(encoding="utf-8"))
+        verify_manifest(unpacked, manifest)
+        binary = unpacked / manifest["executable"]
+        if manifest["platform"] == "windows":
+            binary = binary.with_name(binary.name.replace(".exe", ".console.exe"))
+        version = run(binary, "--version", cwd=workspace).strip()
+        if version != manifest["binary_version"]:
+            raise ValueError("Unpacked executable version differs from the manifest")
+
+        # No --language override: the actual first launch must choose Persian.
+        run(binary, "--headless", "--project-manager", "--quit-after", "3", cwd=workspace)
+        settings_files = list((unpacked / "editor_data").glob("editor_settings-*.tres"))
+        if len(settings_files) != 1:
+            raise ValueError("Expected exactly one new settings file beside the portable executable")
+        settings_file = settings_files[0]
+        settings = settings_file.read_text(encoding="utf-8")
+        expected_settings = {
+            "interface/editor/localization/editor_language": '"fa"',
+            "interface/editor/localization/localize_settings": "true",
+            "interface/editor/localization/ui_layout_direction": "0",
+            "interface/inspector/default_property_name_style": "2",
+            "interface/editor/appearance/use_native_file_dialogs": "false",
+        }
+        for name, expected in expected_settings.items():
+            if setting_value(settings, name) != expected:
+                raise ValueError(f"Unexpected first-launch setting: {name}")
+
+        project = workspace / "probe"
+        project.mkdir()
+        (project / "project.godot").write_text(
+            'config_version=5\n[application]\nconfig/name="Persian package verification"\n', encoding="utf-8"
+        )
+        probe = project / "probe.gd"
+        probe.write_text(PROBE, encoding="utf-8")
+
+        def runtime_probe(locale):
+            output = run(
+                binary,
+                "--headless",
+                "--editor",
+                "--path",
+                str(project),
+                "--script",
+                str(probe),
+                "--quit-after",
+                "300",
+                "--",
+                locale,
+                cwd=workspace,
+            )
+            if f"PERSIAN_PACKAGE_SMOKE_OK:{locale}" not in output:
+                raise ValueError(f"Runtime locale/RTL/font probe did not complete for {locale}")
+
+        runtime_probe("fa")
+
+        # User choices must survive the portable _sc_ startup presets.
+        settings = settings_file.read_text(encoding="utf-8")
+        name = "interface/editor/localization/editor_language"
+        settings, replacements = re.subn(
+            rf"^{re.escape(name)}\s*=\s*.+$", f'{name} = "en"', settings, flags=re.MULTILINE
+        )
+        if replacements != 1:
+            raise ValueError("Could not set the saved language for the persistence check")
+        settings_file.write_text(settings, encoding="utf-8")
+        runtime_probe("en")
+        print(f"Verified portable package: {archive_path.name}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", type=Path, help="Run the compiled localization regression cases.")
+    parser.add_argument("--archive", type=Path, help="Unpack and launch this native-platform release ZIP.")
+    args = parser.parse_args()
+    if args.binary is None and args.archive is None:
+        parser.error("Provide --binary, --archive, or both")
+    try:
+        if args.binary:
+            check_regressions(args.binary.resolve())
+        if args.archive:
+            check_package(args.archive.resolve())
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
+        if isinstance(error, subprocess.CalledProcessError) and error.stdout:
+            print(error.stdout, file=sys.stderr)
+        print(f"Persian package smoke failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

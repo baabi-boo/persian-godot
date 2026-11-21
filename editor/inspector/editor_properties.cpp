@@ -1723,7 +1723,7 @@ void EditorPropertySignal::_edit_pressed() {
 void EditorPropertySignal::update_property() {
 	Signal signal = get_edited_property_value();
 
-	edit->set_text("Signal: " + signal.get_name());
+	edit->set_text(vformat(TTR("Signal: %s"), signal.get_name()));
 	edit->set_disabled(false);
 	edit->set_button_icon(get_editor_theme_icon(SNAME("Signals")));
 }

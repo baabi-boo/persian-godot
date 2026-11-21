@@ -11,12 +11,19 @@ on:
       - editor/inspector/editor_properties.*
       - editor/inspector/editor_property_name_processor.*
       - editor/scene/rename_dialog.cpp
+      - editor/scene/2d/abstract_polygon_2d_editor.cpp
+      - editor/scene/gui/font_config_plugin.cpp
       - editor/scene/gui/theme_editor_preview.cpp
+      - editor/project_manager/quick_settings_dialog.cpp
       - editor/translations/editor_locale_dialog.cpp
+      - tests/editor/test_property_option_translation.cpp
       - misc/dist/persian/**
       - misc/scripts/package_persian.py
+      - misc/scripts/smoke_persian_package.py
       - misc/scripts/validate_persian_localization.py
       - misc/scripts/persian_l10n/**
+      - misc/scripts/tests/test_persian_*.py
+      - .github/actions/godot-cache-*/**
       - version.py
   workflow_dispatch:
 
@@ -46,6 +53,22 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install polib==1.2.0
       - run: python -m unittest discover -s misc/scripts/tests -p 'test_persian_*.py'
+      - run: python misc/scripts/validate_persian_localization.py
+
+  validate-reference:
+    # Compilation feedback is useful while reference translations are in progress.
+    # Publication still requires this complete-reference gate for the same commit.
+    name: بررسی کامل مرجع فارسی
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install polib==1.2.0
       - run: python misc/scripts/validate_persian_localization.py --require-docs
 
   build:
@@ -80,6 +103,10 @@ jobs:
           architecture: x64
       - name: نصب ابزارهای ساخت
         run: python -m pip install scons==4.11.1 zstandard==0.25.0
+      - name: بازیابی حافظهٔ نهان ساخت
+        uses: ./.github/actions/godot-cache-restore
+        with:
+          cache-name: persian-${{ matrix.platform }}-x86_64-production-tests-v1
       - name: نصب وابستگی‌های لینوکس
         if: matrix.platform == 'linux'
         run: |
@@ -101,20 +128,29 @@ jobs:
           production=yes lto=none debug_symbols=no tests=yes
           module_text_server_adv_enabled=yes accesskit=yes
           extra_suffix=persian ${{ matrix.flags }}
+          "cache_path=${{ github.workspace }}/.scons_cache/"
           -j2
+      - name: ذخیرهٔ حافظهٔ نهان ساخت
+        uses: ./.github/actions/godot-cache-save
+        with:
+          cache-name: persian-${{ matrix.platform }}-x86_64-production-tests-v1
       - name: بررسی اجرای ویرایشگر
         env:
           GODOT_BINARY: ${{ matrix.binary }}
         run: |
           "$GODOT_BINARY" --version
-          "$GODOT_BINARY" --headless --test --test-case='*PropertyOptionTranslation*'
-          "$GODOT_BINARY" --headless --project-manager --language fa --quit
+          python misc/scripts/smoke_persian_package.py --binary "$GODOT_BINARY"
       - name: بسته‌بندی نسخهٔ قابل‌حمل
         run: >-
           python misc/scripts/package_persian.py
           --platform ${{ matrix.platform }}
           --output-dir dist/persian
           --require-clean
+      - name: بررسی بستهٔ بازشده و تنظیمات نخستین اجرا
+        run: |
+          archives=(dist/persian/*.zip)
+          test "${#archives[@]}" -eq 1
+          python misc/scripts/smoke_persian_package.py --archive "${archives[0]}"
       - name: بارگذاری بستهٔ ساخته‌شده
         uses: actions/upload-artifact@v7
         with:
@@ -126,7 +162,7 @@ jobs:
 
   release:
     name: انتشار نسخهٔ قابل دریافت
-    needs: [validate, build]
+    needs: [validate, validate-reference, build]
     if: github.repository == 'baabi-boo/godot' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 15

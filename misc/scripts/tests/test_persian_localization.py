@@ -47,6 +47,23 @@ class FormattingTests(unittest.TestCase):
     def test_direction_override_rejected(self):
         self.assertTrue(validator.translation_errors("Name", "\u202eنام"))
 
+    def test_nonempty_english_prose_is_not_a_translation(self):
+        self.assertTrue(validator.language_errors("Save", "Save"))
+        self.assertTrue(validator.language_errors("Open the project.", "Load the project."))
+        self.assertFalse(validator.language_errors("Open the project.", "پروژه را باز کنید."))
+
+    def test_code_and_reviewed_identifiers_need_no_persian_prefix(self):
+        self.assertFalse(validator.language_errors("Vulkan", "Vulkan"))
+        self.assertFalse(validator.language_errors("Node", "Node", documentation=True))
+        self.assertFalse(
+            validator.language_errors("[code]get_node()[/code]", "[code]get_node()[/code]", documentation=True)
+        )
+        self.assertTrue(
+            validator.language_errors(
+                "Call [code]get_node()[/code].", "Call [code]get_node()[/code].", documentation=True
+            )
+        )
+
 
 class ExtractionTests(unittest.TestCase):
     def test_class_extractor_preserves_line_number_parser(self):
