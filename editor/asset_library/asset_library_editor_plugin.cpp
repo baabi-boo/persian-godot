@@ -410,7 +410,7 @@ void EditorAssetLibraryItemDescription::_confirmed() {
 void EditorAssetLibraryItemDescription::_version_selected(int p_index) {
 	const String changes = releases[p_index].changes;
 	changelog->clear();
-	changelog->append_text(changes.is_empty() ? TTRC("No changelog provided for this version.") : changes);
+	changelog->append_text(changes.is_empty() ? TTR("No changelog provided for this version.") : changes);
 
 	String compat_min = releases[p_index].compat_min;
 	String compat_max = releases[p_index].compat_max;

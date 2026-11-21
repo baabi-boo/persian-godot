@@ -237,7 +237,7 @@ void SnapshotRefCountedView::_refcounted_selected() {
 	properties_container->add_child(counts);
 
 	if (d->inbound_references.size() > 0) {
-		RichTextLabel *inbound_lbl = memnew(RichTextLabel(TTRC("[center]ObjectDB References[center]")));
+		RichTextLabel *inbound_lbl = memnew(RichTextLabel(TTRC("[center]ObjectDB References[/center]")));
 		inbound_lbl->set_fit_content(true);
 		inbound_lbl->set_use_bbcode(true);
 		properties_container->add_child(inbound_lbl);

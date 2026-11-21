@@ -820,7 +820,7 @@ void GroupsEditor::_show_remove_group_dialog() {
 	bool is_global = !ti->get_meta("__local");
 	remove_check_box->set_visible(is_global);
 	remove_check_box->set_pressed(false);
-	remove_label->set_text(vformat(TTRC("Delete group \"%s\" and all its references?"), ti->get_text(0)));
+	remove_label->set_text(vformat(TTR("Delete group \"%s\" and all its references?"), ti->get_text(0)));
 
 	remove_group_dialog->reset_size();
 	remove_group_dialog->popup_centered();

@@ -160,7 +160,11 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for path, name, executable in files:
                 add_file(archive, path, name, executable)
-            archive.writestr("build-info.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+            manifest_info = zipfile.ZipInfo("build-info.json")
+            manifest_info.create_system = 3
+            manifest_info.external_attr = (stat.S_IFREG | 0o644) << 16
+            manifest_info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(manifest_info, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         with zipfile.ZipFile(temporary_path) as archive:
             broken = archive.testzip()
             if broken:

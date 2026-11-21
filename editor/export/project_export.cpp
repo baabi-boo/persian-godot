@@ -42,6 +42,7 @@
 #include "editor/gui/editor_file_dialog.h"
 #include "editor/import/resource_importer_texture_settings.h"
 #include "editor/inspector/editor_properties.h"
+#include "editor/inspector/editor_property_name_processor.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/settings/project_settings_editor.h"
 #include "editor/themes/editor_scale.h"
@@ -1711,7 +1712,7 @@ ProjectExportDialog::ProjectExportDialog() {
 
 	export_path = memnew(EditorPropertyPath);
 	top_settings->add_child(export_path);
-	export_path->set_label(TTRC("Export Path"));
+	export_path->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("export_path", EditorPropertyNameProcessor::get_default_inspector_style()));
 	export_path->set_object_and_property(this, "export_path");
 	export_path->set_save_mode();
 	export_path->connect("property_changed", callable_mp(this, &ProjectExportDialog::_export_path_changed));
@@ -1807,7 +1808,7 @@ ProjectExportDialog::ProjectExportDialog() {
 		}
 		strippable.sort();
 
-		String message = TTRC("\"Strip Visuals\" will replace the following resources with placeholders:") + String(" ");
+		String message = TTR("\"Strip Visuals\" will replace the following resources with placeholders:") + String(" ");
 		message += String(", ").join(strippable);
 		server_strip_message->set_text(message);
 	}

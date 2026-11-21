@@ -179,246 +179,279 @@
       "assignment": 25,
       "task": "w05_reference_19",
       "scope": "reference_shard_19",
-      "status": "running"
+      "status": "completed"
     },
     {
       "wave": 5,
       "assignment": 26,
       "task": "w05_reference_20",
       "scope": "reference_shard_20",
-      "status": "running"
+      "status": "completed"
     },
     {
       "wave": 5,
       "assignment": 27,
       "task": "w05_reference_21",
       "scope": "reference_shard_21",
-      "status": "running"
+      "status": "completed"
     },
     {
       "wave": 5,
       "assignment": 28,
       "task": "w05_reference_22",
       "scope": "reference_shard_22",
-      "status": "planned"
+      "status": "completed",
+      "source_notes": [
+        "Reference message 21175 describes height, then says width is represented by the Y axis; source wording retained."
+      ]
     },
     {
       "wave": 5,
       "assignment": 29,
       "task": "w05_reference_23",
       "scope": "reference_shard_23",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 5,
       "assignment": 30,
       "task": "w05_reference_24",
       "scope": "reference_shard_24",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 6,
       "assignment": 31,
       "task": "w06_reference_25",
       "scope": "reference_shard_25",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 6,
       "assignment": 32,
       "task": "w06_reference_26",
       "scope": "reference_shard_26",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 6,
       "assignment": 33,
       "task": "w06_reference_27",
       "scope": "reference_shard_27",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 6,
       "assignment": 34,
       "task": "w06_reference_28",
       "scope": "reference_shard_28",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 6,
       "assignment": 35,
       "task": "w06_reference_29",
       "scope": "reference_shard_29",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 6,
       "assignment": 36,
       "task": "w06_reference_30",
       "scope": "reference_shard_30",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 7,
       "assignment": 37,
       "task": "w07_reference_31",
       "scope": "reference_shard_31",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 7,
       "assignment": 38,
       "task": "w07_reference_32",
       "scope": "reference_shard_32",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 7,
       "assignment": 39,
       "task": "w07_reference_33",
       "scope": "reference_shard_33",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 7,
       "assignment": 40,
       "task": "w07_reference_34",
       "scope": "reference_shard_34",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 7,
       "assignment": 41,
       "task": "w07_reference_35",
       "scope": "reference_shard_35",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 7,
       "assignment": 42,
       "task": "w07_reference_36",
       "scope": "reference_shard_36",
-      "status": "planned"
+      "status": "completed",
+      "source_notes": [
+        "Reference message 22793 says playback updates while both _is_paused and _is_playing return true; source wording retained."
+      ]
     },
     {
       "wave": 8,
       "assignment": 43,
       "task": "w08_reference_37",
       "scope": "reference_shard_37",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 8,
       "assignment": 44,
       "task": "w08_reference_38",
       "scope": "reference_shard_38",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 8,
       "assignment": 45,
       "task": "w08_reference_39",
       "scope": "reference_shard_39",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 8,
       "assignment": 46,
       "task": "w08_reference_40",
       "scope": "reference_shard_40",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 8,
       "assignment": 47,
       "task": "w08_reference_41",
       "scope": "reference_shard_41",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 8,
       "assignment": 48,
       "task": "w08_reference_42",
       "scope": "reference_shard_42",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 9,
       "assignment": 49,
       "task": "w09_reference_43",
       "scope": "reference_shard_43",
-      "status": "planned"
+      "status": "completed",
+      "source_notes": [
+        "Reference message 23874 describes an input buffer for outbound packets; source wording retained.",
+        "Reference message 23888 repeats the squeezestart signal; source reference list retained."
+      ]
     },
     {
       "wave": 9,
       "assignment": 50,
       "task": "w09_reference_44",
       "scope": "reference_shard_44",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 9,
       "assignment": 51,
       "task": "w09_reference_45",
       "scope": "reference_shard_45",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 9,
       "assignment": 52,
       "task": "w09_reference_46",
       "scope": "reference_shard_46",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 9,
       "assignment": 53,
       "task": "w09_reference_47",
       "scope": "reference_shard_47",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 9,
       "assignment": 54,
       "task": "w09_reference_48",
       "scope": "reference_shard_48",
-      "status": "planned"
+      "status": "completed",
+      "source_notes": [
+        "Reference message 24594 says original and transform; malformed source wording conservatively preserved."
+      ]
     },
     {
       "wave": 10,
       "assignment": 55,
       "task": "w10_semantic_review_a",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 10,
       "assignment": 56,
       "task": "w10_semantic_review_b",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 10,
       "assignment": 57,
       "task": "w10_runtime_review",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 10,
       "assignment": 58,
       "task": "w10_release_docs",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 10,
       "assignment": 59,
       "task": "w10_catalog_gate",
-      "status": "planned"
+      "status": "completed"
     },
     {
       "wave": 10,
       "assignment": 60,
       "task": "w10_package_review",
-      "status": "planned"
+      "status": "completed"
     }
+  ],
+  "completed_agents": 60,
+  "completed_waves": 10,
+  "new_reference_messages_translated": 6252,
+  "review_summary": {
+    "semantic_sample_messages": 177,
+    "additional_context_messages_reviewed": 3,
+    "semantic_corrections_integrated": 6,
+    "negative_value_clarifications": 3,
+    "source_markup_repairs": 1,
+    "scope": "Targeted independent semantic and source reviews; full structural validation applies to all required catalogs.",
+    "independent_source_audit_call_sites_corrected": 24
+  },
+  "validation_report": "validation-report.json",
+  "publication_gates": [
+    "fresh complete UI and reference extraction",
+    "native Linux and Windows compilation",
+    "23 native localization regression cases per platform",
+    "unpacked package locale, RTL, shaping and compiled-catalog checks",
+    "archive integrity and SHA-256 sidecars"
   ]
 }

@@ -6124,7 +6124,7 @@ void EditorNode::progress_add_task(const String &p_task, const String &p_label, 
 	if (!singleton) {
 		return;
 	} else if (singleton->cmdline_mode) {
-		print_line_rich(vformat("[   0%% ] [color=gray][b]%s[/b] | Started %s (%d steps)[/color]", p_task, p_label, p_steps));
+		print_line_rich(vformat("[   0%% ] [color=gray][b]%s[/b] | %s[/color]", p_task, vformat(TTR("Started %s (%d steps)"), p_label, p_steps)));
 		progress_total_steps[p_task] = p_steps;
 	} else if (singleton->progress_dialog) {
 		singleton->progress_dialog->add_task(p_task, p_label, p_steps, p_can_cancel);
@@ -6160,7 +6160,7 @@ void EditorNode::progress_end_task(const String &p_task) {
 		return;
 	} else if (singleton->cmdline_mode) {
 		progress_total_steps.erase(p_task);
-		print_line_rich(vformat("[color=green][ DONE ][/color] [b]%s[/b]\n", p_task));
+		print_line_rich(vformat("[color=green][ %s ][/color] [b]%s[/b]\n", TTR("DONE"), p_task));
 	} else if (singleton->progress_dialog) {
 		singleton->progress_dialog->end_task(p_task);
 	}

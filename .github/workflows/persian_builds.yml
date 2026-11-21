@@ -8,6 +8,9 @@ on:
       - editor/translations/**/fa.po
       - doc/translations/fa.po
       - editor/settings/editor_settings.cpp
+      - editor/editor_node.cpp
+      - editor/animation/animation_track_editor.cpp
+      - editor/docks/groups_editor.cpp
       - editor/doc/editor_help.cpp
       - editor/doc/editor_help_search.cpp
       - editor/inspector/editor_properties.*
@@ -15,6 +18,8 @@ on:
       - editor/scene/rename_dialog.cpp
       - editor/scene/editor_scene_tabs.cpp
       - editor/scene/2d/abstract_polygon_2d_editor.cpp
+      - editor/scene/3d/bone_map_editor_plugin.cpp
+      - editor/scene/3d/skeleton_3d_editor_plugin.cpp
       - editor/scene/gui/font_config_plugin.cpp
       - editor/scene/gui/theme_editor_preview.cpp
       - core/math/expression.cpp
@@ -24,11 +29,13 @@ on:
       - editor/debugger/editor_debugger_server.cpp
       - editor/debugger/debug_adapter/debug_adapter_server.cpp
       - editor/export/editor_export_platform.cpp
+      - editor/export/project_export.cpp
       - editor/gui/editor_quick_open_dialog.cpp
       - editor/shader/**
       - modules/gdscript/gdscript_*
       - modules/gdscript/language_server/gdscript_language_server.cpp
       - modules/objectdb_profiler/editor/objectdb_profiler_panel.cpp
+      - modules/objectdb_profiler/editor/data_viewers/refcounted_view.cpp
       - modules/websocket/editor/editor_debugger_server_websocket.cpp
       - platform/android/java/editor/src/main/res/values-fa/strings.xml
       - servers/rendering/shader_*
@@ -38,6 +45,7 @@ on:
       - modules/navigation_3d/3d/nav_mesh_generator_3d.cpp
       - modules/navigation_3d/editor/navigation_region_3d_editor_plugin.cpp
       - modules/tilemap/editor/tile_map_layer_editor.cpp
+      - modules/tilemap/editor/tile_data_editors.cpp
       - modules/tilemap/editor/tile_set_scenes_collection_source_editor.cpp
       - modules/visual_shader/editor/visual_shader_editor_plugin.cpp
       - modules/openxr/editor/openxr_action_editor.cpp
@@ -168,6 +176,9 @@ jobs:
         run: |
           "$GODOT_BINARY" --version
           python misc/scripts/smoke_persian_package.py --binary "$GODOT_BINARY"
+      - name: بررسی کتابخانهٔ گرافیکی همراه ویندوز
+        if: matrix.platform == 'windows'
+        run: test -f bin/D3D12Core.dll
       - name: بسته‌بندی نسخهٔ قابل‌حمل
         run: >-
           python misc/scripts/package_persian.py
@@ -210,6 +221,8 @@ jobs:
         run: |
           test -f godot-persian-4.8-beta-linux-x86_64.zip
           test -f godot-persian-4.8-beta-windows-x86_64.zip
+          test -f godot-persian-4.8-beta-linux-x86_64.zip.sha256
+          test -f godot-persian-4.8-beta-windows-x86_64.zip.sha256
           sha256sum --check --strict *.sha256
       - name: انتشار پیش‌نسخه با شناسهٔ ثابت سورس
         env:

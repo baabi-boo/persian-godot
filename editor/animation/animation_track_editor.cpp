@@ -46,6 +46,7 @@
 #include "editor/editor_undo_redo_manager.h"
 #include "editor/gui/editor_spin_slider.h"
 #include "editor/gui/editor_validation_panel.h"
+#include "editor/inspector/editor_property_name_processor.h"
 #include "editor/inspector/multi_node_edit.h"
 #include "editor/scene/scene_tree_editor.h"
 #include "editor/script/script_editor_plugin.h"
@@ -8876,7 +8877,7 @@ AnimationTrackKeyEditEditor::AnimationTrackKeyEditEditor(Ref<Animation> p_animat
 	key_ofs = p_key_ofs;
 	use_fps = p_use_fps;
 
-	set_label("Time");
+	set_label(EditorPropertyNameProcessor::get_singleton()->process_name("time", EditorPropertyNameProcessor::get_default_inspector_style()));
 
 	spinner = memnew(EditorSpinSlider);
 	spinner->set_focus_mode(Control::FOCUS_CLICK);
@@ -10053,7 +10054,7 @@ AnimationMarkerKeyEditEditor::AnimationMarkerKeyEditEditor(Ref<Animation> p_anim
 	use_fps = p_use_fps;
 	marker_name = p_name;
 
-	set_label("Time");
+	set_label(EditorPropertyNameProcessor::get_singleton()->process_name("time", EditorPropertyNameProcessor::get_default_inspector_style()));
 
 	spinner = memnew(EditorSpinSlider);
 	spinner->set_focus_mode(Control::FOCUS_CLICK);

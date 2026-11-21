@@ -22837,8 +22837,8 @@ msgid "Cycles detected in the ObjectDB"
 msgstr "چرخه‌های شناسایی‌شده در ObjectDB"
 
 #: modules/objectdb_profiler/editor/data_viewers/refcounted_view.cpp
-msgid "[center]ObjectDB References[center]"
-msgstr "[center]ارجاع‌های ObjectDB[center]"
+msgid "[center]ObjectDB References[/center]"
+msgstr "[center]ارجاع‌های ObjectDB[/center]"
 
 #: modules/objectdb_profiler/editor/data_viewers/refcounted_view.cpp
 msgid ""
@@ -33637,3 +33637,15 @@ msgstr "تنظیم‌کننده"
 #: editor/doc/editor_help_search.cpp
 msgid "getter"
 msgstr "گیرنده"
+
+#: editor/editor_node.cpp
+msgid "Started %s (%d steps)"
+msgstr "آغاز شد: %s (%d مرحله)"
+
+#: editor/editor_node.cpp
+msgid "DONE"
+msgstr "انجام شد"
+
+#: editor/scene/3d/skeleton_3d_editor_plugin.cpp
+msgid "Pose Enabled"
+msgstr "فعال‌بودن ژست"

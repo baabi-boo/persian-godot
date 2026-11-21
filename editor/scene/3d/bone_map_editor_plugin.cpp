@@ -37,6 +37,7 @@
 #include "editor/import/3d/post_import_plugin_skeleton_rest_fixer.h"
 #include "editor/import/3d/post_import_plugin_skeleton_track_organizer.h"
 #include "editor/import/3d/scene_import_settings.h"
+#include "editor/inspector/editor_property_name_processor.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
 #include "editor/themes/editor_theme_manager.h"
@@ -270,7 +271,7 @@ void BoneMapper::create_editor() {
 
 	profile_selector = memnew(EditorPropertyResource);
 	profile_selector->setup(bone_map.ptr(), "profile", "SkeletonProfile");
-	profile_selector->set_label("Profile");
+	profile_selector->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("profile", EditorPropertyNameProcessor::get_default_inspector_style()));
 	profile_selector->set_selectable(false);
 	profile_selector->set_object_and_property(bone_map.ptr(), "profile");
 	profile_selector->update_property();
@@ -282,7 +283,7 @@ void BoneMapper::create_editor() {
 	add_child(group_hbox);
 
 	profile_group_selector = memnew(EditorPropertyEnum);
-	profile_group_selector->set_label("Group");
+	profile_group_selector->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("group", EditorPropertyNameProcessor::get_default_inspector_style()));
 	profile_group_selector->set_selectable(false);
 	profile_group_selector->set_h_size_flags(SIZE_EXPAND_FILL);
 	profile_group_selector->set_object_and_property(this, "current_group_idx");

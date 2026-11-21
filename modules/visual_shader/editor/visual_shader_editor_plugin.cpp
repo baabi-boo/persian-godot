@@ -7678,7 +7678,7 @@ void VisualShaderEditor::_update_preview() {
 			preview_text->set_line_background_color(err_line - 1, error_line_color);
 			error_panel->show();
 
-			error_label->set_text("error(" + file + ":" + itos(err_line) + "): " + error_pp);
+			error_label->set_text(TTR("Error") + "(" + file + ":" + itos(err_line) + "): " + error_pp);
 			shader_error = true;
 			return;
 		}

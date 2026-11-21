@@ -40,6 +40,7 @@
 #include "editor/editor_undo_redo_manager.h"
 #include "editor/inspector/editor_properties.h"
 #include "editor/inspector/editor_properties_vector.h"
+#include "editor/inspector/editor_property_name_processor.h"
 #include "editor/scene/3d/node_3d_editor_plugin.h"
 #include "editor/settings/editor_settings.h"
 #include "editor/themes/editor_scale.h"
@@ -61,7 +62,7 @@ void BonePropertiesEditor::create_editors() {
 	add_child(section);
 
 	enabled_checkbox = memnew(EditorPropertyCheck());
-	enabled_checkbox->set_label("Pose Enabled");
+	enabled_checkbox->set_label(TTR("Pose Enabled"));
 	enabled_checkbox->set_selectable(false);
 	enabled_checkbox->connect("property_changed", callable_mp(this, &BonePropertiesEditor::_value_changed));
 	section->get_vbox()->add_child(enabled_checkbox);
@@ -74,7 +75,7 @@ void BonePropertiesEditor::create_editors() {
 
 	position_property = memnew(EditorPropertyVector3());
 	position_property->setup(large_range_hint);
-	position_property->set_label("Position");
+	position_property->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("position", EditorPropertyNameProcessor::get_default_inspector_style()));
 	position_property->set_selectable(false);
 	position_property->connect("property_changed", callable_mp(this, &BonePropertiesEditor::_value_changed));
 	position_property->connect("property_keyed", callable_mp(this, &BonePropertiesEditor::_property_keyed));
@@ -94,7 +95,7 @@ void BonePropertiesEditor::create_editors() {
 	quaternion_range_hint.max = 1.0;
 	quaternion_range_hint.step = QUATERNION_STEP;
 	rotation_property->setup(quaternion_range_hint);
-	rotation_property->set_label("Rotation");
+	rotation_property->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("rotation", EditorPropertyNameProcessor::get_default_inspector_style()));
 	rotation_property->set_selectable(false);
 	rotation_property->connect("property_changed", callable_mp(this, &BonePropertiesEditor::_value_changed));
 	rotation_property->connect("property_keyed", callable_mp(this, &BonePropertiesEditor::_property_keyed));
@@ -103,7 +104,7 @@ void BonePropertiesEditor::create_editors() {
 	// Scale property.
 	scale_property = memnew(EditorPropertyVector3());
 	scale_property->setup(large_range_hint, true);
-	scale_property->set_label("Scale");
+	scale_property->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("scale", EditorPropertyNameProcessor::get_default_inspector_style()));
 	scale_property->set_selectable(false);
 	scale_property->connect("property_changed", callable_mp(this, &BonePropertiesEditor::_value_changed));
 	scale_property->connect("property_keyed", callable_mp(this, &BonePropertiesEditor::_property_keyed));
@@ -111,25 +112,25 @@ void BonePropertiesEditor::create_editors() {
 
 	// Transform/Matrix section.
 	rest_section = memnew(EditorInspectorSection);
-	rest_section->setup("trf_properties_transform", "Rest", this, Color(0.0f, 0.0f, 0.0f), true);
+	rest_section->setup("trf_properties_transform", EditorPropertyNameProcessor::get_singleton()->translate_group_name("Rest"), this, Color(0.0f, 0.0f, 0.0f), true);
 	section->get_vbox()->add_child(rest_section);
 
 	// Transform/Matrix property.
 	rest_matrix = memnew(EditorPropertyTransform3D());
 	rest_matrix->setup(large_range_hint);
-	rest_matrix->set_label("Transform");
+	rest_matrix->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("transform", EditorPropertyNameProcessor::get_default_inspector_style()));
 	rest_matrix->set_selectable(false);
 	rest_section->get_vbox()->add_child(rest_matrix);
 
 	// Skin section.
 	skin_section = memnew(EditorInspectorSection);
-	skin_section->setup("trf_properties_skin", "Skin", this, Color(0.0f, 0.0f, 0.0f), true);
+	skin_section->setup("trf_properties_skin", EditorPropertyNameProcessor::get_singleton()->translate_group_name("Skin"), this, Color(0.0f, 0.0f, 0.0f), true);
 	section->get_vbox()->add_child(skin_section);
 
 	// Skin scale property.
 	skin_scale_property = memnew(EditorPropertyVector3());
 	skin_scale_property->setup(large_range_hint, true);
-	skin_scale_property->set_label("Scale");
+	skin_scale_property->set_label(EditorPropertyNameProcessor::get_singleton()->process_name("scale", EditorPropertyNameProcessor::get_default_inspector_style()));
 	skin_scale_property->set_selectable(false);
 	skin_scale_property->connect("property_changed", callable_mp(this, &BonePropertiesEditor::_value_changed));
 	skin_section->get_vbox()->add_child(skin_scale_property);
@@ -1230,7 +1231,7 @@ void Skeleton3DEditor::create_editors() {
 
 	// Bone tree.
 	bones_section = memnew(EditorInspectorSection);
-	bones_section->setup("bones", "Bones", skeleton, Color(0.0f, 0.0, 0.0f), true);
+	bones_section->setup("bones", TTR("Bones"), skeleton, Color(0.0f, 0.0, 0.0f), true);
 	add_child(bones_section);
 	bones_section->unfold();
 
