@@ -8267,8 +8267,8 @@ VisualShaderEditor::VisualShaderEditor() {
 
 		varying_mode = memnew(OptionButton);
 		hb->add_child(varying_mode);
-		varying_mode->add_item(U"Vertex → [Fragment, Light]");
-		varying_mode->add_item(U"Fragment → Light");
+		varying_mode->add_item(TTR(U"Vertex → [Fragment, Light]"));
+		varying_mode->add_item(TTR(U"Fragment → Light"));
 		varying_mode->set_accessibility_name(TTRC("Varying Mode"));
 		varying_mode->connect(SceneStringName(item_selected), callable_mp(this, &VisualShaderEditor::_varying_mode_changed));
 

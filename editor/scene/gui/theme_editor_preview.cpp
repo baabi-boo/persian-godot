@@ -458,7 +458,7 @@ DefaultThemeEditorPreview::DefaultThemeEditorPreview() {
 	test_tree->set_custom_minimum_size(Size2(0, 175));
 
 	TreeItem *item = test_tree->create_item();
-	item->set_text(0, "Tree");
+	item->set_text(0, TTRC("Tree"));
 	item = test_tree->create_item(test_tree->get_root());
 	item->set_text(0, "Item");
 	item = test_tree->create_item(test_tree->get_root());

@@ -52,18 +52,18 @@ LocalVector<NavMeshGeometryParser3D *> NavMeshGenerator3D::generator_parsers;
 
 static const char *_navmesh_bake_state_msgs[(size_t)NavMeshGenerator3D::NavMeshBakeState::BAKE_STATE_MAX] = {
 	"",
-	"Setting up configuration...",
-	"Calculating grid size...",
-	"Creating heightfield...",
-	"Marking walkable triangles...",
-	"Constructing compact heightfield...", // step 5
-	"Eroding walkable area...",
-	"Sample partitioning...",
-	"Creating contours...",
-	"Creating polymesh...",
-	"Converting to native navigation mesh...", // step 10
-	"Baking cleanup...",
-	"Baking finished.",
+	TTRC("Setting up configuration..."),
+	TTRC("Calculating grid size..."),
+	TTRC("Creating heightfield..."),
+	TTRC("Marking walkable triangles..."),
+	TTRC("Constructing compact heightfield..."), // step 5
+	TTRC("Eroding walkable area..."),
+	TTRC("Sample partitioning..."),
+	TTRC("Creating contours..."),
+	TTRC("Creating polymesh..."),
+	TTRC("Converting to native navigation mesh..."), // step 10
+	TTRC("Baking cleanup..."),
+	TTRC("Baking finished."),
 };
 
 NavMeshGenerator3D *NavMeshGenerator3D::get_singleton() {

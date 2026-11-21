@@ -163,7 +163,7 @@ OpenXRActionEditor::OpenXRActionEditor(const Ref<OpenXRAction> &p_action) {
 
 	action_type_button = memnew(OptionButton);
 	action_type_button->set_tooltip_text(TTR("Type of the action"));
-	action_type_button->add_item("Bool", OpenXRAction::OPENXR_ACTION_BOOL);
+	action_type_button->add_item(TTR("Bool"), OpenXRAction::OPENXR_ACTION_BOOL);
 	action_type_button->add_item("Float", OpenXRAction::OPENXR_ACTION_FLOAT);
 	action_type_button->add_item("Vector2", OpenXRAction::OPENXR_ACTION_VECTOR2);
 	action_type_button->add_item("Pose", OpenXRAction::OPENXR_ACTION_POSE);

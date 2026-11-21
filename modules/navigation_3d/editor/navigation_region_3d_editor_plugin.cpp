@@ -68,7 +68,7 @@ void NavigationRegion3DEditor::_notification(int p_what) {
 		case NOTIFICATION_PROCESS: {
 			if (currently_baking_region) {
 				const String bake_state_msg = NavigationServer3D::get_singleton()->get_baking_navigation_mesh_state_msg(currently_baking_region->get_navigation_mesh());
-				multibake_dialog->set_text(itos(processed_regions_to_bake_count) + " / " + itos(processed_regions_to_bake_count_max) + " - Baking navmesh from region '" + currently_baking_region->get_name() + "'.\n\nBake state: " + bake_state_msg + "\n\nDo NOT change nodes by any means while the baking is parsing the SceneTree.");
+				multibake_dialog->set_text(vformat(TTR("%d / %d - Baking navmesh from region '%s'.\n\nBake state: %s\n\nDo NOT change nodes by any means while the baking is parsing the SceneTree."), processed_regions_to_bake_count, processed_regions_to_bake_count_max, currently_baking_region->get_name(), TTR(bake_state_msg)));
 			} else {
 				multibake_dialog->set_text("");
 			}
@@ -141,7 +141,7 @@ void NavigationRegion3DEditor::_bake_pressed() {
 	if (!regions_with_navmesh_to_bake.is_empty()) {
 		multibake_dialog->set_ok_button_text(TTR("Bake"));
 		multibake_dialog->get_ok_button()->set_disabled(false);
-		multibake_dialog->set_text("Attempting to bake " + itos(regions_with_navmesh_to_bake.size()) + " unique navmesh(es) from " + itos(regions_to_bake.size()) + " selected NavigationRegion3D node(s).\n\nThis can take some time and freeze the Editor temporarily.\n\nDo NOT change nodes by any means while the baking is parsing the SceneTree.");
+		multibake_dialog->set_text(vformat(TTR("Attempting to bake %d unique navmesh(es) from %d selected NavigationRegion3D node(s).\n\nThis can take some time and freeze the Editor temporarily.\n\nDo NOT change nodes by any means while the baking is parsing the SceneTree."), regions_with_navmesh_to_bake.size(), regions_to_bake.size()));
 		multibake_dialog->popup_centered();
 		if (regions_with_navmesh_to_bake.size() == 1) {
 			// If we only have a single region start bake immediately.

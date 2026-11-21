@@ -115,6 +115,9 @@ def get_source_files() -> list[str]:
     matches = []
     for root, dirnames, filenames in os.walk("."):
         dirnames[:] = [d for d in dirnames if d not in ["tests", "thirdparty", "bin", ".git"]]
+        # Generated C++ embeds compressed catalogs and fonts, not source UI
+        # messages. Keep extraction independent of whether this tree was built.
+        filenames = [name for name in filenames if not name.endswith((".gen.cpp", ".gen.h"))]
         for filename in fnmatch.filter(filenames, "*.cpp"):
             matches.append(os.path.join(root, filename))
         for filename in fnmatch.filter(filenames, "*.h"):

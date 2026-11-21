@@ -31191,3 +31191,80 @@ msgstr "افزونهٔ من"
 #: editor/plugins/plugin_config_dialog.cpp
 msgid "Godette"
 msgstr "گودت"
+
+msgid "Setting up configuration..."
+msgstr "در حال آماده‌سازی پیکربندی…"
+
+msgid "Calculating grid size..."
+msgstr "در حال محاسبهٔ اندازهٔ شبکه…"
+
+msgid "Creating heightfield..."
+msgstr "در حال ساخت میدان ارتفاع…"
+
+msgid "Marking walkable triangles..."
+msgstr "در حال علامت‌گذاری مثلث‌های قابل پیمایش…"
+
+msgid "Constructing compact heightfield..."
+msgstr "در حال ساخت میدان ارتفاع فشرده…"
+
+msgid "Eroding walkable area..."
+msgstr "در حال فرسایش ناحیهٔ قابل پیمایش…"
+
+msgid "Sample partitioning..."
+msgstr "در حال بخش‌بندی نمونه‌ها…"
+
+msgid "Creating contours..."
+msgstr "در حال ساخت خطوط مرزی…"
+
+msgid "Creating polymesh..."
+msgstr "در حال ساخت مش چندضلعی…"
+
+msgid "Converting to native navigation mesh..."
+msgstr "در حال تبدیل به مش ناوبری بومی…"
+
+msgid "Baking cleanup..."
+msgstr "در حال پاک‌سازی پس از پخت…"
+
+msgid "Baking finished."
+msgstr "پخت به پایان رسید."
+
+msgid ""
+"%d / %d - Baking navmesh from region '%s'.\n"
+"\n"
+"Bake state: %s\n"
+"\n"
+"Do NOT change nodes by any means while the baking is parsing the SceneTree."
+msgstr ""
+"%d / %d — در حال پخت مش ناوبری از ناحیهٔ «%s».\n"
+"\n"
+"وضعیت پخت: %s\n"
+"\n"
+"هنگامی که فرایند پخت در حال تجزیهٔ SceneTree است، گره‌ها را به هیچ روشی تغییر ندهید."
+
+msgid ""
+"Attempting to bake %d unique navmesh(es) from %d selected NavigationRegion3D node(s).\n"
+"\n"
+"This can take some time and freeze the Editor temporarily.\n"
+"\n"
+"Do NOT change nodes by any means while the baking is parsing the SceneTree."
+msgstr ""
+"در حال تلاش برای پخت %d مش ناوبری یکتا از %d گرهٔ انتخاب‌شدهٔ NavigationRegion3D.\n"
+"\n"
+"این کار ممکن است مدتی طول بکشد و ویرایشگر را موقتاً از پاسخ‌گویی بازدارد.\n"
+"\n"
+"هنگامی که فرایند پخت در حال تجزیهٔ SceneTree است، گره‌ها را به هیچ روشی تغییر ندهید."
+
+msgid "Vertex → [Fragment, Light]"
+msgstr "رأس ← [قطعه، نور]"
+
+msgid "Fragment → Light"
+msgstr "قطعه ← نور"
+
+msgid "%s (Path: %s, ID: %d)"
+msgstr "%s (مسیر: %s، شناسه: %d)"
+
+msgid "Tree"
+msgstr "درخت"
+
+msgid "Bool"
+msgstr "منطقی"

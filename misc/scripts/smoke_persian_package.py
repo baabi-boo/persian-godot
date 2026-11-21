@@ -161,10 +161,10 @@ def check_package(archive_path):
             if setting_value(settings, name) != expected:
                 raise ValueError(f"Unexpected first-launch setting: {name}")
 
-        project = workspace / "probe"
+        project = workspace / "پروژه_فارسی"
         project.mkdir()
         (project / "project.godot").write_text(
-            'config_version=5\n[application]\nconfig/name="Persian package verification"\n'
+            'config_version=5\n[application]\nconfig/name="آزمایش نسخهٔ فارسی"\n'
             '[editor_plugins]\nenabled=PackedStringArray("res://addons/persian_probe/plugin.cfg")\n',
             encoding="utf-8",
         )

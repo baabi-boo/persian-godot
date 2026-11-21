@@ -18,6 +18,12 @@ on:
       - editor/project_manager/quick_settings_dialog.cpp
       - editor/plugins/plugin_config_dialog.cpp
       - editor/translations/editor_locale_dialog.cpp
+      - modules/navigation_3d/3d/nav_mesh_generator_3d.cpp
+      - modules/navigation_3d/editor/navigation_region_3d_editor_plugin.cpp
+      - modules/tilemap/editor/tile_map_layer_editor.cpp
+      - modules/tilemap/editor/tile_set_scenes_collection_source_editor.cpp
+      - modules/visual_shader/editor/visual_shader_editor_plugin.cpp
+      - modules/openxr/editor/openxr_action_editor.cpp
       - tests/editor/test_property_option_translation.cpp
       - misc/dist/persian/**
       - misc/scripts/package_persian.py
