@@ -251,127 +251,139 @@
       "wave": 5,
       "agent": 25,
       "task": "wave05_25_reference_part19",
-      "status": "running",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 535,
       "source_prose_words": 12089,
-      "translation_part": 19
+      "translation_part": 19,
+      "valid_translations": 535
     },
     {
       "wave": 5,
       "agent": 26,
       "task": "wave05_26_reference_part20",
-      "status": "running",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 397,
       "source_prose_words": 12130,
-      "translation_part": 20
+      "translation_part": 20,
+      "valid_translations": 397
     },
     {
       "wave": 5,
       "agent": 27,
       "task": "wave05_27_reference_part21",
-      "status": "running",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 354,
       "source_prose_words": 12081,
-      "translation_part": 21
+      "translation_part": 21,
+      "valid_translations": 354
     },
     {
       "wave": 5,
       "agent": 28,
       "task": "wave05_28_reference_part22",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 305,
       "source_prose_words": 12131,
-      "translation_part": 22
+      "translation_part": 22,
+      "valid_translations": 305
     },
     {
       "wave": 5,
       "agent": 29,
       "task": "wave05_29_reference_part23",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 567,
       "source_prose_words": 12086,
-      "translation_part": 23
+      "translation_part": 23,
+      "valid_translations": 567
     },
     {
       "wave": 5,
       "agent": 30,
       "task": "wave05_30_reference_part24",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 415,
       "source_prose_words": 12210,
-      "translation_part": 24
+      "translation_part": 24,
+      "valid_translations": 415
     },
     {
       "wave": 6,
       "agent": 31,
       "task": "wave06_31_reference_part25",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 382,
       "source_prose_words": 12087,
-      "translation_part": 25
+      "translation_part": 25,
+      "valid_translations": 382
     },
     {
       "wave": 6,
       "agent": 32,
       "task": "wave06_32_reference_part26",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 457,
       "source_prose_words": 12083,
-      "translation_part": 26
+      "translation_part": 26,
+      "valid_translations": 457
     },
     {
       "wave": 6,
       "agent": 33,
       "task": "wave06_33_reference_part27",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 610,
       "source_prose_words": 12109,
-      "translation_part": 27
+      "translation_part": 27,
+      "valid_translations": 610
     },
     {
       "wave": 6,
       "agent": 34,
       "task": "wave06_34_reference_part28",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 440,
       "source_prose_words": 12092,
-      "translation_part": 28
+      "translation_part": 28,
+      "valid_translations": 440
     },
     {
       "wave": 6,
       "agent": 35,
       "task": "wave06_35_reference_part29",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 340,
       "source_prose_words": 12103,
-      "translation_part": 29
+      "translation_part": 29,
+      "valid_translations": 340
     },
     {
       "wave": 6,
       "agent": 36,
       "task": "wave06_36_reference_part30",
-      "status": "planned",
+      "status": "completed",
       "scope": "complete built-in class reference translation",
       "source_messages": 375,
       "source_prose_words": 12108,
-      "translation_part": 30
+      "translation_part": 30,
+      "valid_translations": 375
     },
     {
       "wave": 7,
       "agent": 37,
       "task": "wave07_37_reference_part31",
-      "status": "planned",
+      "status": "running",
       "scope": "complete built-in class reference translation",
       "source_messages": 302,
       "source_prose_words": 12074,
@@ -381,7 +393,7 @@
       "wave": 7,
       "agent": 38,
       "task": "wave07_38_reference_part32",
-      "status": "planned",
+      "status": "running",
       "scope": "complete built-in class reference translation",
       "source_messages": 446,
       "source_prose_words": 12090,
@@ -391,7 +403,7 @@
       "wave": 7,
       "agent": 39,
       "task": "wave07_39_reference_part33",
-      "status": "planned",
+      "status": "running",
       "scope": "complete built-in class reference translation",
       "source_messages": 594,
       "source_prose_words": 12065,

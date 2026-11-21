@@ -114,7 +114,7 @@ void QuickSettingsDialog::_update_current_values() {
 
 		for (int i = 0; i < editor_themes.size(); i++) {
 			const String &theme_value = editor_themes[i];
-			theme_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(theme_value) : theme_value);
+			theme_option_button->set_item_text(i, localize ? EditorPropertyNameProcessor::translate_option_name(theme_value, "interface/theme/color_preset") : theme_value);
 			if (current_theme == theme_value) {
 				theme_option_button->select(i);
 

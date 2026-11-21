@@ -181,7 +181,7 @@ protected:
 	void _notification(int p_what);
 
 public:
-	void setup(const Vector<String> &p_options, const Vector<String> &p_option_names = {}, bool p_string_name = false, bool p_loose_mode = false, bool p_translate_options = false);
+	void setup(const Vector<String> &p_options, const Vector<String> &p_option_names = {}, bool p_string_name = false, bool p_loose_mode = false, bool p_translate_options = false, const String &p_property = String());
 	virtual void update_property() override;
 	EditorPropertyTextEnum();
 };
@@ -286,7 +286,7 @@ protected:
 	virtual void _set_read_only(bool p_read_only) override;
 
 public:
-	void setup(const Vector<String> &p_options, bool p_translate_options = false);
+	void setup(const Vector<String> &p_options, bool p_translate_options = false, const String &p_property = String());
 	virtual void update_property() override;
 	void set_option_button_clip(bool p_enable);
 	OptionButton *get_option_button(); // Hack to allow setting icons.

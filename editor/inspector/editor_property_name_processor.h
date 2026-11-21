@@ -66,7 +66,7 @@ public:
 	static bool is_localization_available();
 
 	// Localize a displayed enum/flag label without changing its stored value.
-	static String translate_option_name(const String &p_name);
+	static String translate_option_name(const String &p_name, const String &p_property = String());
 
 	// Turns property path segment into the given style.
 	// `p_class` and `p_property` are only used for `STYLE_LOCALIZED`, associating the name with a translation context.

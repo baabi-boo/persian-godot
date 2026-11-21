@@ -8209,7 +8209,7 @@ msgid "Restart Now"
 msgstr "اکنون بازراه‌اندازی کنید"
 
 msgid "Quick Settings"
-msgstr "تنظیمات تند"
+msgstr "تنظیمات سریع"
 
 msgid "Language"
 msgstr "زبان"
@@ -8227,7 +8227,7 @@ msgid "Check for Updates"
 msgstr "بررسی برای به‌روزرسانی‌ها"
 
 msgid "Directory Naming Convention"
-msgstr "قرارداد نامگذاری پوشه‌دان"
+msgstr "قاعدهٔ نام‌گذاری پوشه‌ها"
 
 msgid ""
 "Settings changed! The project manager must be restarted for changes to take "
@@ -31268,3 +31268,18 @@ msgstr "درخت"
 
 msgid "Bool"
 msgstr "منطقی"
+
+#: editor/inspector/editor_property_name_processor.cpp
+msgctxt "Theme brightness"
+msgid "Light"
+msgstr "روشن"
+
+#: editor/inspector/editor_property_name_processor.cpp
+msgctxt "Font hinting"
+msgid "Light"
+msgstr "سبک"
+
+#: editor/inspector/editor_property_name_processor.cpp
+msgctxt "Font hinting"
+msgid "Light (Except Pixel Fonts)"
+msgstr "سبک (به‌جز قلم‌های پیکسلی)"

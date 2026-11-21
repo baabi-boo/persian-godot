@@ -284,7 +284,7 @@
 			Component that provides the location for an anchor. The corresponding list structure is [code]XrSpatialComponentAnchorListEXT[/code]; the corresponding data structure is [code]XrPosef[/code] (Added by the [code]XR_EXT_spatial_anchor[/code] extension).
 		</constant>
 		<constant name="COMPONENT_TYPE_PERSISTENCE" value="1000763000" enum="ComponentType">
-			Component that provides the persisted UUID for a spatial entity. The corresponding list structure is [code]XrSpatialComponentPersistenceListEXT; the corresponding data structure is [code]XrSpatialPersistenceDataEXT[/code] (Added by the [code]XR_EXT_spatial_persistence[/code] extension).
+			Component that provides the persisted UUID for a spatial entity. The corresponding list structure is [code]XrSpatialComponentPersistenceListEXT[/code]; the corresponding data structure is [code]XrSpatialPersistenceDataEXT[/code] (Added by the [code]XR_EXT_spatial_persistence[/code] extension).
 		</constant>
 		<constant name="TRACKING_UNSUPPORTED_CAPABILITY" value="-3" enum="TrackingState">
 			A capability supplied when creating the spatial context for tracking is unsupported.

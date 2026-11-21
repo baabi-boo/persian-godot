@@ -102,6 +102,8 @@ struct TranslationFixture {
 		labels->add_message("Alias", String(U"نام مستعار"));
 		labels->add_message("Modern", String(U"نوین"));
 		labels->add_message("Custom", String(U"سفارشی"));
+		labels->add_message("Light", String(U"نور"));
+		labels->add_message("Auto (Light)", String(U"خودکار (نور)"));
 		properties->add_translation(labels);
 
 		Ref<Translation> patterns;
@@ -112,6 +114,9 @@ struct TranslationFixture {
 		patterns->add_message("Persian", String(U"فارسی"));
 		patterns->add_message("English", String(U"انگلیسی"));
 		patterns->add_message("Iran", String(U"ایران"));
+		patterns->add_message("Light", String(U"روشن"), "Theme brightness");
+		patterns->add_message("Light", String(U"سبک"), "Font hinting");
+		patterns->add_message("Light (Except Pixel Fonts)", String(U"سبک (به‌جز قلم‌های پیکسلی)"), "Font hinting");
 		editor->add_translation(patterns);
 	}
 
@@ -174,6 +179,36 @@ TEST_CASE("[Editor][PropertyOptionTranslation] Integer aliases preserve explicit
 		}
 	}
 	memdelete(property);
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Light captions follow property meaning") {
+	TranslationFixture fixture;
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Light") == String(U"نور"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Light", "interface/theme/color_preset") == String(U"روشن"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Light", "interface/theme/icon_and_font_color") == String(U"روشن"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Light", "hinting") == String(U"سبک"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Auto (Light)", "interface/editor/fonts/font_hinting") == String(U"خودکار (سبک)"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Light (Except Pixel Fonts)", "hinting") == String(U"سبک (به‌جز قلم‌های پیکسلی)"));
+
+	EditorSettings *settings = EditorSettings::get_singleton();
+	const Variant original_localize = settings->get("interface/editor/localization/localize_settings");
+	settings->set("interface/editor/localization/localize_settings", true);
+	EditorProperty *theme = EditorInspectorDefaultPlugin::get_editor_for_property(settings, Variant::STRING,
+			"interface/theme/color_preset", PROPERTY_HINT_ENUM, "Light", PROPERTY_USAGE_DEFAULT);
+	OptionButton *theme_options = find_option_button(theme);
+	REQUIRE(theme_options != nullptr);
+	CHECK(theme_options->get_item_text(0) == String(U"روشن"));
+	CHECK(String(theme_options->get_item_metadata(0)) == "Light");
+	memdelete(theme);
+
+	EditorProperty *hinting = EditorInspectorDefaultPlugin::get_editor_for_property(settings, Variant::INT,
+			"gui/theme/default_font_hinting", PROPERTY_HINT_ENUM, "Light:1", PROPERTY_USAGE_DEFAULT);
+	OptionButton *hinting_options = find_option_button(hinting);
+	REQUIRE(hinting_options != nullptr);
+	CHECK(hinting_options->get_item_text(0) == String(U"سبک"));
+	CHECK(int64_t(hinting_options->get_item_metadata(0)) == 1);
+	memdelete(hinting);
+	settings->set("interface/editor/localization/localize_settings", original_localize);
 }
 
 TEST_CASE("[Editor][PropertyOptionTranslation] String selection emits original serialized value") {
@@ -274,6 +309,9 @@ TEST_CASE("[Editor][PropertyOptionTranslation] Quick Settings captions preserve 
 	REQUIRE(theme != nullptr);
 	CHECK(theme->get_item_text(index) == String(U"سفارشی"));
 	CHECK(theme->get_text() == String(U"سفارشی"));
+	OptionButton *light_theme = find_option_with_value(dialog, "Light", index);
+	REQUIRE(light_theme == theme);
+	CHECK(light_theme->get_item_text(index) == String(U"روشن"));
 
 	settings->set("interface/editor/localization/localize_settings", false);
 	dialog->notification(Node::NOTIFICATION_TRANSLATION_CHANGED);

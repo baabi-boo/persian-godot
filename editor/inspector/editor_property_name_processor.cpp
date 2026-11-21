@@ -63,10 +63,27 @@ bool EditorPropertyNameProcessor::is_localization_available() {
 	return EditorSettings::get_singleton() && EditorSettings::get_singleton()->get_language() != "en";
 }
 
-String EditorPropertyNameProcessor::translate_option_name(const String &p_name) {
+String EditorPropertyNameProcessor::translate_option_name(const String &p_name, const String &p_property) {
 	TranslationServer *server = TranslationServer::get_singleton();
 	if (!server) {
 		return p_name;
+	}
+
+	// "Light" names illumination elsewhere, but means brightness for themes
+	// and a hinting strength for fonts. Keep those meanings in separate contexts.
+	if (p_name == "Light" && (p_property == "interface/theme/color_preset" || p_property == "interface/theme/icon_and_font_color")) {
+		return TTR("Light", "Theme brightness");
+	}
+	if (p_property == "hinting" || p_property == "font_hinting" || p_property.ends_with("/font_hinting") || p_property.ends_with("/default_font_hinting")) {
+		if (p_name == "Light") {
+			return TTR("Light", "Font hinting");
+		}
+		if (p_name == "Auto (Light)") {
+			return vformat(TTR("Auto (%s)"), TTR("Light", "Font hinting"));
+		}
+		if (p_name == "Light (Except Pixel Fonts)") {
+			return TTR("Light (Except Pixel Fonts)", "Font hinting");
+		}
 	}
 
 	const String translated = server->get_property_domain()->translate(p_name, StringName());
@@ -93,7 +110,7 @@ String EditorPropertyNameProcessor::translate_option_name(const String &p_name) 
 	// cover every screen index, display scale, or automatically chosen option.
 	if (p_name.begins_with("Auto (") && p_name.ends_with(")")) {
 		const String value = p_name.substr(6, p_name.length() - 7);
-		return vformat(TTR("Auto (%s)"), translate_option_name(value));
+		return vformat(TTR("Auto (%s)"), translate_option_name(value, p_property));
 	}
 	if (p_name.begins_with("Screen ")) {
 		const String screen = p_name.substr(7);
@@ -105,14 +122,14 @@ String EditorPropertyNameProcessor::translate_option_name(const String &p_name) 
 	if (p_name.contains(", ")) {
 		Vector<String> parts = p_name.split(", ");
 		for (String &part : parts) {
-			part = translate_option_name(part);
+			part = translate_option_name(part, p_property);
 		}
 		return String(", ").join(parts);
 	}
 	const int bracket = p_name.find(" (");
 	if (bracket > 0 && p_name.ends_with(")")) {
-		return translate_option_name(p_name.substr(0, bracket)) + " (" +
-				translate_option_name(p_name.substr(bracket + 2, p_name.length() - bracket - 3)) + ")";
+		return translate_option_name(p_name.substr(0, bracket), p_property) + " (" +
+				translate_option_name(p_name.substr(bracket + 2, p_name.length() - bracket - 3), p_property) + ")";
 	}
 
 	return p_name;
