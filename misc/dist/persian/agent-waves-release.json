@@ -1,0 +1,429 @@
+{
+  "requested_agents": 60,
+  "requested_waves": 10,
+  "maximum_concurrent_workers": 3,
+  "baseline_commit": "762493866fac59bdccbe4b108a55dcfda2d09662",
+  "purpose": "Complete missing Persian reference messages, review UI terminology, repair native PO loading, and publish validated editor downloads.",
+  "assignments": [
+    {
+      "wave": 1,
+      "assignment": 1,
+      "task": "w01_a01_catalog_audit",
+      "status": "completed",
+      "scope": "catalog_audit"
+    },
+    {
+      "wave": 1,
+      "assignment": 2,
+      "task": "w01_a02_rtl_audit",
+      "status": "completed",
+      "scope": "rtl_audit"
+    },
+    {
+      "wave": 1,
+      "assignment": 3,
+      "task": "w01_a03_package_fix",
+      "status": "completed",
+      "scope": "package_fix"
+    },
+    {
+      "wave": 1,
+      "assignment": 4,
+      "task": "w01_a04_rtl_fixes",
+      "status": "running",
+      "scope": "rtl_fixes"
+    },
+    {
+      "wave": 1,
+      "assignment": 5,
+      "task": "w01_a05_readme_review",
+      "status": "running",
+      "scope": "readme_review"
+    },
+    {
+      "wave": 1,
+      "assignment": 6,
+      "task": "w01_a06_validator_audit",
+      "status": "running",
+      "scope": "validator_audit"
+    },
+    {
+      "wave": 2,
+      "assignment": 7,
+      "task": "w02_a07_reference_part_01",
+      "status": "planned",
+      "scope": "reference_part_01"
+    },
+    {
+      "wave": 2,
+      "assignment": 8,
+      "task": "w02_a08_reference_part_02",
+      "status": "planned",
+      "scope": "reference_part_02"
+    },
+    {
+      "wave": 2,
+      "assignment": 9,
+      "task": "w02_a09_reference_part_03",
+      "status": "planned",
+      "scope": "reference_part_03"
+    },
+    {
+      "wave": 2,
+      "assignment": 10,
+      "task": "w02_a10_reference_part_04",
+      "status": "planned",
+      "scope": "reference_part_04"
+    },
+    {
+      "wave": 2,
+      "assignment": 11,
+      "task": "w02_a11_reference_part_05",
+      "status": "planned",
+      "scope": "reference_part_05"
+    },
+    {
+      "wave": 2,
+      "assignment": 12,
+      "task": "w02_a12_reference_part_06",
+      "status": "planned",
+      "scope": "reference_part_06"
+    },
+    {
+      "wave": 3,
+      "assignment": 13,
+      "task": "w03_a13_reference_part_07",
+      "status": "planned",
+      "scope": "reference_part_07"
+    },
+    {
+      "wave": 3,
+      "assignment": 14,
+      "task": "w03_a14_reference_part_08",
+      "status": "planned",
+      "scope": "reference_part_08"
+    },
+    {
+      "wave": 3,
+      "assignment": 15,
+      "task": "w03_a15_reference_part_09",
+      "status": "planned",
+      "scope": "reference_part_09"
+    },
+    {
+      "wave": 3,
+      "assignment": 16,
+      "task": "w03_a16_reference_part_10",
+      "status": "planned",
+      "scope": "reference_part_10"
+    },
+    {
+      "wave": 3,
+      "assignment": 17,
+      "task": "w03_a17_reference_part_11",
+      "status": "planned",
+      "scope": "reference_part_11"
+    },
+    {
+      "wave": 3,
+      "assignment": 18,
+      "task": "w03_a18_reference_part_12",
+      "status": "planned",
+      "scope": "reference_part_12"
+    },
+    {
+      "wave": 4,
+      "assignment": 19,
+      "task": "w04_a19_reference_part_13",
+      "status": "planned",
+      "scope": "reference_part_13"
+    },
+    {
+      "wave": 4,
+      "assignment": 20,
+      "task": "w04_a20_reference_part_14",
+      "status": "planned",
+      "scope": "reference_part_14"
+    },
+    {
+      "wave": 4,
+      "assignment": 21,
+      "task": "w04_a21_reference_part_15",
+      "status": "planned",
+      "scope": "reference_part_15"
+    },
+    {
+      "wave": 4,
+      "assignment": 22,
+      "task": "w04_a22_reference_part_16",
+      "status": "planned",
+      "scope": "reference_part_16"
+    },
+    {
+      "wave": 4,
+      "assignment": 23,
+      "task": "w04_a23_reference_part_17",
+      "status": "planned",
+      "scope": "reference_part_17"
+    },
+    {
+      "wave": 4,
+      "assignment": 24,
+      "task": "w04_a24_reference_part_18",
+      "status": "planned",
+      "scope": "reference_part_18"
+    },
+    {
+      "wave": 5,
+      "assignment": 25,
+      "task": "w05_a25_reference_part_19",
+      "status": "planned",
+      "scope": "reference_part_19"
+    },
+    {
+      "wave": 5,
+      "assignment": 26,
+      "task": "w05_a26_reference_part_20",
+      "status": "planned",
+      "scope": "reference_part_20"
+    },
+    {
+      "wave": 5,
+      "assignment": 27,
+      "task": "w05_a27_reference_part_21",
+      "status": "planned",
+      "scope": "reference_part_21"
+    },
+    {
+      "wave": 5,
+      "assignment": 28,
+      "task": "w05_a28_reference_part_22",
+      "status": "planned",
+      "scope": "reference_part_22"
+    },
+    {
+      "wave": 5,
+      "assignment": 29,
+      "task": "w05_a29_reference_part_23",
+      "status": "planned",
+      "scope": "reference_part_23"
+    },
+    {
+      "wave": 5,
+      "assignment": 30,
+      "task": "w05_a30_reference_part_24",
+      "status": "planned",
+      "scope": "reference_part_24"
+    },
+    {
+      "wave": 6,
+      "assignment": 31,
+      "task": "w06_a31_reference_part_25",
+      "status": "planned",
+      "scope": "reference_part_25"
+    },
+    {
+      "wave": 6,
+      "assignment": 32,
+      "task": "w06_a32_reference_part_26",
+      "status": "planned",
+      "scope": "reference_part_26"
+    },
+    {
+      "wave": 6,
+      "assignment": 33,
+      "task": "w06_a33_reference_part_27",
+      "status": "planned",
+      "scope": "reference_part_27"
+    },
+    {
+      "wave": 6,
+      "assignment": 34,
+      "task": "w06_a34_reference_part_28",
+      "status": "planned",
+      "scope": "reference_part_28"
+    },
+    {
+      "wave": 6,
+      "assignment": 35,
+      "task": "w06_a35_reference_part_29",
+      "status": "planned",
+      "scope": "reference_part_29"
+    },
+    {
+      "wave": 6,
+      "assignment": 36,
+      "task": "w06_a36_reference_part_30",
+      "status": "planned",
+      "scope": "reference_part_30"
+    },
+    {
+      "wave": 7,
+      "assignment": 37,
+      "task": "w07_a37_reference_part_31",
+      "status": "planned",
+      "scope": "reference_part_31"
+    },
+    {
+      "wave": 7,
+      "assignment": 38,
+      "task": "w07_a38_reference_part_32",
+      "status": "planned",
+      "scope": "reference_part_32"
+    },
+    {
+      "wave": 7,
+      "assignment": 39,
+      "task": "w07_a39_reference_part_33",
+      "status": "planned",
+      "scope": "reference_part_33"
+    },
+    {
+      "wave": 7,
+      "assignment": 40,
+      "task": "w07_a40_reference_part_34",
+      "status": "planned",
+      "scope": "reference_part_34"
+    },
+    {
+      "wave": 7,
+      "assignment": 41,
+      "task": "w07_a41_reference_part_35",
+      "status": "planned",
+      "scope": "reference_part_35"
+    },
+    {
+      "wave": 7,
+      "assignment": 42,
+      "task": "w07_a42_reference_part_36",
+      "status": "planned",
+      "scope": "reference_part_36"
+    },
+    {
+      "wave": 8,
+      "assignment": 43,
+      "task": "w08_a43_editor_review_01",
+      "status": "planned",
+      "scope": "editor_review_01"
+    },
+    {
+      "wave": 8,
+      "assignment": 44,
+      "task": "w08_a44_editor_review_02",
+      "status": "planned",
+      "scope": "editor_review_02"
+    },
+    {
+      "wave": 8,
+      "assignment": 45,
+      "task": "w08_a45_editor_review_03",
+      "status": "planned",
+      "scope": "editor_review_03"
+    },
+    {
+      "wave": 8,
+      "assignment": 46,
+      "task": "w08_a46_editor_review_04",
+      "status": "planned",
+      "scope": "editor_review_04"
+    },
+    {
+      "wave": 8,
+      "assignment": 47,
+      "task": "w08_a47_editor_review_05",
+      "status": "planned",
+      "scope": "editor_review_05"
+    },
+    {
+      "wave": 8,
+      "assignment": 48,
+      "task": "w08_a48_editor_review_06",
+      "status": "planned",
+      "scope": "editor_review_06"
+    },
+    {
+      "wave": 9,
+      "assignment": 49,
+      "task": "w09_a49_properties_review_01",
+      "status": "planned",
+      "scope": "properties_review_01"
+    },
+    {
+      "wave": 9,
+      "assignment": 50,
+      "task": "w09_a50_properties_review_02",
+      "status": "planned",
+      "scope": "properties_review_02"
+    },
+    {
+      "wave": 9,
+      "assignment": 51,
+      "task": "w09_a51_properties_review_03",
+      "status": "planned",
+      "scope": "properties_review_03"
+    },
+    {
+      "wave": 9,
+      "assignment": 52,
+      "task": "w09_a52_properties_review_04",
+      "status": "planned",
+      "scope": "properties_review_04"
+    },
+    {
+      "wave": 9,
+      "assignment": 53,
+      "task": "w09_a53_properties_review_05",
+      "status": "planned",
+      "scope": "properties_review_05"
+    },
+    {
+      "wave": 9,
+      "assignment": 54,
+      "task": "w09_a54_properties_review_06",
+      "status": "planned",
+      "scope": "properties_review_06"
+    },
+    {
+      "wave": 10,
+      "assignment": 55,
+      "task": "w10_a55_native_review",
+      "status": "planned",
+      "scope": "native_review"
+    },
+    {
+      "wave": 10,
+      "assignment": 56,
+      "task": "w10_a56_translation_validation",
+      "status": "planned",
+      "scope": "translation_validation"
+    },
+    {
+      "wave": 10,
+      "assignment": 57,
+      "task": "w10_a57_linux_runtime",
+      "status": "planned",
+      "scope": "linux_runtime"
+    },
+    {
+      "wave": 10,
+      "assignment": 58,
+      "task": "w10_a58_windows_package",
+      "status": "planned",
+      "scope": "windows_package"
+    },
+    {
+      "wave": 10,
+      "assignment": 59,
+      "task": "w10_a59_readme_release",
+      "status": "planned",
+      "scope": "readme_release"
+    },
+    {
+      "wave": 10,
+      "assignment": 60,
+      "task": "w10_a60_final_review",
+      "status": "planned",
+      "scope": "final_review"
+    }
+  ]
+}

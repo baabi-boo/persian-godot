@@ -33,6 +33,60 @@
 #include "core/io/file_access.h"
 #include "core/string/translation.h"
 
+// Decode escapes in a single pass. Replacing each escape separately would
+// reinterpret the second slash of "\\\\n" as a newline and corrupt paths,
+// regular expressions, and code examples in both message keys and translations.
+static String _unescape_po_string(const String &p_string) {
+	if (p_string.find_char('\\') == -1) {
+		return p_string;
+	}
+	String decoded;
+	decoded.resize(p_string.length() + 1);
+	char32_t *write = decoded.ptrw();
+	int length = 0;
+	for (int i = 0; i < p_string.length(); i++) {
+		char32_t character = p_string[i];
+		if (character == '\\' && i + 1 < p_string.length()) {
+			character = p_string[++i];
+			switch (character) {
+				case 'a':
+					character = '\a';
+					break;
+				case 'b':
+					character = '\b';
+					break;
+				case 'f':
+					character = '\f';
+					break;
+				case 'n':
+					character = '\n';
+					break;
+				case 'r':
+					character = '\r';
+					break;
+				case 't':
+					character = '\t';
+					break;
+				case 'v':
+					character = '\v';
+					break;
+				case '\\':
+				case '\'':
+				case '"':
+					break;
+				default:
+					// Preserve unsupported escapes as the previous decoder did.
+					write[length++] = '\\';
+					break;
+			}
+		}
+		write[length++] = character;
+	}
+	write[length] = 0;
+	decoded.resize(length + 1);
+	return decoded;
+}
+
 Ref<Resource> TranslationLoaderPO::load_translation(Ref<FileAccess> r_file, Error *r_error) {
 	if (r_error) {
 		*r_error = ERR_FILE_CORRUPT;
@@ -258,8 +312,15 @@ Ref<Resource> TranslationLoaderPO::load_translation(Ref<FileAccess> r_file, Erro
 			}
 
 			if (l.is_empty() || l.begins_with("#")) {
-				if (l.contains("fuzzy")) {
-					skip_next = true;
+				// Only a comma-prefixed flag comment can mark an entry fuzzy.
+				// Source references (e.g. fuzzy_search.cpp) and translator notes
+				// must never cause an otherwise valid translation to be skipped.
+				if (l.begins_with("#,")) {
+					for (const String &flag : l.substr(2).split(",")) {
+						if (flag.strip_edges() == "fuzzy") {
+							skip_next = true;
+						}
+					}
 				}
 				line++;
 				continue; // Nothing to read or comment.
@@ -290,7 +351,7 @@ Ref<Resource> TranslationLoaderPO::load_translation(Ref<FileAccess> r_file, Erro
 			ERR_FAIL_COND_V_MSG(end_pos == -1, Ref<Resource>(), vformat("Expected '\"' at end of message while parsing: %s:%d.", path, line));
 
 			l = l.substr(0, end_pos);
-			l = l.c_unescape();
+			l = _unescape_po_string(l);
 
 			if (status == STATUS_READING_ID) {
 				msg_id += l;

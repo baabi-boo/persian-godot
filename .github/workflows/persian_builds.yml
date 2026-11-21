@@ -18,6 +18,7 @@ on:
       - editor/scene/gui/font_config_plugin.cpp
       - editor/scene/gui/theme_editor_preview.cpp
       - core/math/expression.cpp
+      - core/io/translation_loader_po.cpp
       - editor/asset_library/asset_library_editor_plugin.cpp
       - editor/audio/editor_audio_buses.cpp
       - editor/debugger/editor_debugger_server.cpp
@@ -42,6 +43,7 @@ on:
       - modules/openxr/editor/openxr_action_editor.cpp
       - tests/editor/test_property_option_translation.cpp
       - tests/editor/test_gdscript_localization.cpp
+      - tests/core/string/test_translation.cpp
       - README.md
       - misc/dist/persian/**
       - misc/scripts/package_persian.py

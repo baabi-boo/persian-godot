@@ -32,7 +32,9 @@
 
 TEST_FORCE_LINK(test_translation)
 
+#include "core/io/file_access_memory.h"
 #include "core/io/resource_loader.h"
+#include "core/io/translation_loader_po.h"
 #include "core/string/optimized_translation.h"
 #include "core/string/plural_rules.h"
 #include "core/string/translation.h"
@@ -45,6 +47,109 @@ TEST_FORCE_LINK(test_translation)
 #include "tests/test_utils.h"
 
 namespace TestTranslation {
+
+static Ref<Translation> load_test_po(const char *p_entries) {
+	const String header = "msgid \"\"\nmsgstr \"\"\n"
+						  "\"Content-Type: text/plain; charset=UTF-8\\n\"\n"
+						  "\"Language: fa\\n\"\n"
+						  "\"Plural-Forms: nplurals=2; plural=(n > 1);\\n\"\n\n";
+	const CharString data = (header + String::utf8(p_entries)).utf8();
+	Ref<FileAccessMemory> file;
+	file.instantiate();
+	file->open_custom(reinterpret_cast<const uint8_t *>(data.get_data()), data.length());
+	Error error = FAILED;
+	Ref<Translation> translation = TranslationLoaderPO::load_translation(file, &error);
+	CHECK(error == OK);
+	return translation;
+}
+
+TEST_CASE("[TranslationLoaderPO] Only exact fuzzy flags suppress entries") {
+	const Ref<Translation> translation = load_test_po(R"po(
+#: core/string/fuzzy_search.cpp
+msgid "Score"
+msgstr "امتیاز"
+
+# Translator note: fuzzy search is the name of the feature.
+#. Keep fuzzy in the source description.
+#| msgid "previous fuzzy name"
+msgid "Search"
+msgstr "جست‌وجو"
+
+#, not-fuzzy, c-format
+msgid "Visible"
+msgstr "نمایان"
+
+#, c-format, fuzzy
+msgid "Pending"
+msgstr "نیازمند بازبینی"
+
+#, fuzzy
+msgctxt "state"
+msgid "Pending"
+msgstr "نیازمند بازبینی"
+
+msgid "Ready"
+msgstr "آماده"
+)po");
+	REQUIRE(translation.is_valid());
+	CHECK(translation->get_message("Score") == String::utf8("امتیاز"));
+	CHECK(translation->get_message("Search") == String::utf8("جست‌وجو"));
+	CHECK(translation->get_message("Visible") == String::utf8("نمایان"));
+	CHECK(translation->get_message("Pending").is_empty());
+	CHECK(translation->get_message("Pending", "state").is_empty());
+	CHECK(translation->get_message("Ready") == String::utf8("آماده"));
+}
+
+TEST_CASE("[TranslationLoaderPO] Escaped backslashes remain literal in keys and translations") {
+	const Ref<Translation> translation = load_test_po(R"po(
+msgid "C:\\tmp\\folder"
+msgstr "مسیر C:\\tmp\\folder"
+
+msgid "Literal \\n and \\t"
+msgstr "نویسه‌های \\n و \\t"
+
+msgid "A quoted \\\"value\\\""
+msgstr "مقدار \\\"value\\\""
+
+msgid "Unknown \\u1234"
+msgstr "ناشناخته \\u1234"
+)po");
+	REQUIRE(translation.is_valid());
+	CHECK(translation->get_message("C:\\tmp\\folder") == String::utf8("مسیر C:\\tmp\\folder"));
+	CHECK(translation->get_message("Literal \\n and \\t") == String::utf8("نویسه‌های \\n و \\t"));
+	CHECK(translation->get_message("A quoted \\\"value\\\"") == String::utf8("مقدار \\\"value\\\""));
+	CHECK(translation->get_message("Unknown \\u1234") == String::utf8("ناشناخته \\u1234"));
+}
+
+TEST_CASE("[TranslationLoaderPO] Control escapes and multiline strings are decoded once") {
+	const Ref<Translation> translation = load_test_po(R"po(
+msgid ""
+"First\n"
+"Second\t\"quoted\""
+msgstr ""
+"نخست\n"
+"دوم\t\"نقل‌قول\""
+
+msgid "Controls\a\b\f\r\v\'"
+msgstr "کنترل\a\b\f\r\v\'"
+)po");
+	REQUIRE(translation.is_valid());
+	CHECK(translation->get_message("First\nSecond\t\"quoted\"") == String::utf8("نخست\nدوم\t\"نقل‌قول\""));
+	CHECK(translation->get_message("Controls\a\b\f\r\v'") == String::utf8("کنترل\a\b\f\r\v'"));
+}
+
+TEST_CASE("[TranslationLoaderPO] Context and plural forms preserve literal escape sequences") {
+	const Ref<Translation> translation = load_test_po(R"po(
+msgctxt "path\\name"
+msgid "One \\file"
+msgid_plural "Many \\files"
+msgstr[0] "یک \\پرونده"
+msgstr[1] "چند \\پرونده"
+)po");
+	REQUIRE(translation.is_valid());
+	CHECK(translation->get_plural_message("One \\file", "Many \\files", 1, "path\\name") == String::utf8("یک \\پرونده"));
+	CHECK(translation->get_plural_message("One \\file", "Many \\files", 2, "path\\name") == String::utf8("چند \\پرونده"));
+}
 
 TEST_CASE("[Translation] Messages") {
 	Ref<Translation> translation;

@@ -155,6 +155,8 @@ def check_regressions(binary):
         require_test_count(output, minimum=8)
         output = run(binary, "--headless", "--test", "--test-case=*GDScriptLocalization*", "--no-colors", cwd=temp)
         require_test_count(output, minimum=11)
+        output = run(binary, "--headless", "--test", "--test-case=*TranslationLoaderPO*", "--no-colors", cwd=temp)
+        require_test_count(output, minimum=4)
 
 
 def unpack(archive_path, destination):
