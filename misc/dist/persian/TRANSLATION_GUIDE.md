@@ -30,6 +30,7 @@
 | Transform | تبدیل |
 | Position | موقعیت |
 | Pivot | نقطهٔ محوری |
+| Bounding Box | جعبهٔ محصورکننده |
 | Mesh | مش |
 | Texture | بافت |
 | Normal Map | نقشهٔ نرمال |

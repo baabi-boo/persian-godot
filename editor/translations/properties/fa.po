@@ -206,13 +206,13 @@ msgid "Keep Screen On"
 msgstr "روشن نگه‌داشتن صفحه"
 
 msgid "Animation"
-msgstr "انیمیشن"
+msgstr "پویانمایی"
 
 msgid "Warnings"
 msgstr "هشدارها"
 
 msgid "Check Invalid Track Paths"
-msgstr "بررسی مسیرهای نامعتبر ترک"
+msgstr "بررسی مسیرهای نامعتبر نوار"
 
 msgid "Check Angle Interpolation Type Conflicting"
 msgstr "بررسی تضاد نوع درون‌یابی زاویه"
@@ -266,10 +266,10 @@ msgid "Android"
 msgstr "اندروید"
 
 msgid "Enable Frame Pacing"
-msgstr "فعالسازی فاصله گذاری فریم"
+msgstr "فعال‌سازی زمان‌بندی فریم‌ها"
 
 msgid "Swappy Mode"
-msgstr "حالت چرخان"
+msgstr "حالت Swappy"
 
 msgid "Physics"
 msgstr "فیزیک"
@@ -278,7 +278,7 @@ msgid "2D"
 msgstr "دوبعدی"
 
 msgid "Run on Separate Thread"
-msgstr "اجرا روی ریسهٔ جداگانه"
+msgstr "اجرا در رشتهٔ اجرای جداگانه"
 
 msgid "3D"
 msgstr "سه‌بعدی"
@@ -287,7 +287,7 @@ msgid "Stretch"
 msgstr "کشش"
 
 msgid "Aspect"
-msgstr "نما"
+msgstr "نسبت تصویر"
 
 msgid "Scale"
 msgstr "مقیاس"
@@ -308,25 +308,25 @@ msgid "Max Functions"
 msgstr "حداکثر توابع"
 
 msgid "Max Timestamp Query Elements"
-msgstr "بیشینهٔ المان‌های برچسب زمانی جستجو"
+msgstr "بیشینهٔ عناصر پرس‌وجوی برچسب زمانی"
 
 msgid "Compression"
 msgstr "فشرده‌سازی"
 
 msgid "Formats"
-msgstr "چارچوب‌ها"
+msgstr "قالب‌ها"
 
 msgid "Zstd"
 msgstr "Zstd"
 
 msgid "Long Distance Matching"
-msgstr "تطبیق از راه دور"
+msgstr "تطبیق در فاصلهٔ زیاد"
 
 msgid "Compression Level"
 msgstr "میزان فشرده‌سازی"
 
 msgid "Window Log Size"
-msgstr "اندازه پنجره گزارش گیری"
+msgstr "لگاریتم اندازهٔ پنجره"
 
 msgid "Zlib"
 msgstr "Zlib"
@@ -335,7 +335,7 @@ msgid "Gzip"
 msgstr "Gzip"
 
 msgid "Crash Handler"
-msgstr "کنترل کننده سرنگونی"
+msgstr "مدیریت‌کنندهٔ ازکارافتادن برنامه"
 
 msgid "Message"
 msgstr "پیام"
@@ -350,13 +350,13 @@ msgid "BVH Build Quality"
 msgstr "کیفیت ساخت BVH"
 
 msgid "Jitter Projection"
-msgstr "پیش بینی نوسانات"
+msgstr "اعمال لرزش به فرافکنی"
 
 msgid "Internationalization"
 msgstr "بین‌المللی‌سازی"
 
 msgid "Force Right to Left Layout Direction"
-msgstr "راست‌چین کردن اجباری جهت چیدمان"
+msgstr "اجبار جهت چیدمان راست‌به‌چپ"
 
 msgid "Root Node Layout Direction"
 msgstr "جهت چیدمان گره ریشه"
@@ -395,7 +395,7 @@ msgid "Use Oversampling"
 msgstr "استفاده از نمونه‌گیری بیش از حد"
 
 msgid "Rendering Device"
-msgstr "دستگاه نماپردازش"
+msgstr "دستگاه رندر"
 
 msgid "V-Sync"
 msgstr "وی-سینک"
@@ -404,7 +404,7 @@ msgid "Frame Queue Size"
 msgstr "اندازهٔ صف فریم"
 
 msgid "Swapchain Image Count"
-msgstr "مجموع تصاویر قابل پردازش"
+msgstr "تعداد تصاویر زنجیرهٔ تعویض"
 
 msgid "Staging Buffer"
 msgstr "بافر مرحله ای"
@@ -425,13 +425,13 @@ msgid "Pipeline Cache"
 msgstr "کش خط لوله"
 
 msgid "Enable"
-msgstr "راه اندازی"
+msgstr "فعال‌سازی"
 
 msgid "Save Chunk Size (MB)"
 msgstr "اندازه بخش ذخیره سازی (مگابایت)"
 
 msgid "Vulkan"
-msgstr "‌ولکان"
+msgstr "Vulkan"
 
 msgid "Max Descriptors per Pool"
 msgstr "حداکثر توصیف‌گر در هر استخر توصیف‌گر"
@@ -458,13 +458,13 @@ msgid "Collada"
 msgstr "Collada"
 
 msgid "Use Ambient"
-msgstr "استفاده از محیط"
+msgstr "استفاده از نور محیطی"
 
 msgid "Input Devices"
 msgstr "دستگاه‌های ورودی"
 
 msgid "Pointing"
-msgstr "نقطه گذاری"
+msgstr "اشاره‌گری"
 
 msgid "Enable Long Press as Right Click"
 msgstr "درنظرگرفتن فشار طولانی به‌عنوان راست کلیک"
@@ -488,16 +488,16 @@ msgid "Avoidance"
 msgstr "پرهیز"
 
 msgid "Thread Model"
-msgstr "مدل نخ"
+msgstr "مدل رشته‌های اجرا"
 
 msgid "Avoidance Use High Priority Threads"
-msgstr "اجتناب با استفاده از نخ‌های با اولویت بالا"
+msgstr "استفاده از رشته‌های اجرا با اولویت بالا برای پرهیز"
 
 msgid "Pathfinding"
 msgstr "مسیریابی"
 
 msgid "Max Threads"
-msgstr "بیشینه‌‌ی ریسه‌ها"
+msgstr "بیشینهٔ رشته‌های اجرا"
 
 msgid "Baking"
 msgstr "پخت"
@@ -506,7 +506,7 @@ msgid "Use Crash Prevention Checks"
 msgstr "استفاده از بررسی‌های پیشگیری از ازکارافتادن برنامه"
 
 msgid "Baking Use High Priority Threads"
-msgstr "استفاده از رشته‌های دارای اولویت بالا برای پخت"
+msgstr "استفاده از رشته‌های اجرا با اولویت بالا برای پخت"
 
 msgid "Low Processor Usage Mode"
 msgstr "حالت کاربرد کم پردازنده"
@@ -659,10 +659,10 @@ msgid "Channel"
 msgstr "کانال"
 
 msgid "Pitch"
-msgstr "پیچ"
+msgstr "زیر و بمی"
 
 msgid "Instrument"
-msgstr "ابزار"
+msgstr "ساز"
 
 msgid "Controller Number"
 msgstr "شماره کنترلر"
@@ -677,10 +677,10 @@ msgid "Events"
 msgstr "رویدادها"
 
 msgid "Include Navigational"
-msgstr "دربرگیری ناوبری‌وار"
+msgstr "دربرگیری پوشه‌های ناوبری"
 
 msgid "Include Hidden"
-msgstr "دربرگیری پنهان‌شده"
+msgstr "دربرگیری پرونده‌های پنهان"
 
 msgid "Big Endian"
 msgstr "اندیان بزرگ"
@@ -701,16 +701,16 @@ msgid "Object ID"
 msgstr "شناسهٔ شیء"
 
 msgid "Encode Buffer Max Size"
-msgstr "رمزگذاری حداکثر اندازه بافر"
+msgstr "بیشینهٔ اندازهٔ بافر رمزگذاری"
 
 msgid "Input Buffer Max Size"
-msgstr "اندازهٔ بیشینهٔ درونداد بافر"
+msgstr "بیشینهٔ اندازهٔ بافر ورودی"
 
 msgid "Output Buffer Max Size"
-msgstr "اندازهٔ بیشینهٔ برونداد بافر"
+msgstr "بیشینهٔ اندازهٔ بافر خروجی"
 
 msgid "Resource"
-msgstr "بنمایه"
+msgstr "منبع"
 
 msgid "Local to Scene"
 msgstr "بومی صحنه"
@@ -722,13 +722,13 @@ msgid "Data Array"
 msgstr "آرایه داده"
 
 msgid "Max Pending Connections"
-msgstr "بیشینه‌‌ی اتصالات در دست انجام"
+msgstr "بیشینهٔ اتصال‌های در انتظار"
 
 msgid "Region"
 msgstr "دامنه"
 
 msgid "Offset"
-msgstr "بازه از مبدا"
+msgstr "جابه‌جایی"
 
 msgid "Cell Size"
 msgstr "اندازه سلول"
@@ -737,7 +737,7 @@ msgid "Jumping Enabled"
 msgstr "پرش بکارافتاده"
 
 msgid "Diagonal Mode"
-msgstr "حالت قطر"
+msgstr "حالت قطری"
 
 msgid "Seed"
 msgstr "دانه"
@@ -761,28 +761,28 @@ msgid "Network"
 msgstr "شبکه"
 
 msgid "TCP"
-msgstr "تی‌سی‌پی"
+msgstr "TCP"
 
 msgid "Max Buffer (Power of 2)"
 msgstr "بیشترین بافر (توانی از ۲)"
 
 msgid "TLS"
-msgstr "تی.ال.اس"
+msgstr "TLS"
 
 msgid "Threading"
-msgstr "ریسه‌بندی"
+msgstr "چندرشته‌ای"
 
 msgid "Worker Pool"
 msgstr "خزینهٔ کارگر"
 
 msgid "Low Priority Thread Ratio"
-msgstr "نسبت ریسهٔ اولویت پایین"
+msgstr "نسبت رشته‌های اجرای کم‌اولویت"
 
 msgid "Target"
 msgstr "هدف"
 
 msgid "Start Offset"
-msgstr "انحراف آغازین"
+msgstr "جابه‌جایی آغازین"
 
 msgid "Max Results"
 msgstr "نتایج بیشینه‌"
@@ -794,13 +794,13 @@ msgid "Strings"
 msgstr "رشته‌ها"
 
 msgid "Locale"
-msgstr "بومی"
+msgstr "زبان و منطقه"
 
 msgid "Test"
 msgstr "آزمایش"
 
 msgid "Fallback"
-msgstr "بازگشت"
+msgstr "جایگزین"
 
 msgid "Pseudolocalization"
 msgstr "بومی‌سازی نمایشی"
@@ -809,7 +809,7 @@ msgid "Use Pseudolocalization"
 msgstr "به‌کارگیری بومی‌سازی نمایشی"
 
 msgid "Double Vowels"
-msgstr "جفت واکه‌ها"
+msgstr "دوبرابرکردن واکه‌ها"
 
 msgid "Override"
 msgstr "بازنویسی"
@@ -827,7 +827,7 @@ msgid "Rotation"
 msgstr "چرخش"
 
 msgid "Value"
-msgstr "ارزش"
+msgstr "مقدار"
 
 msgid "Arg Count"
 msgstr "تعداد آرگومان‌ها"
@@ -836,16 +836,16 @@ msgid "Type"
 msgstr "گونه"
 
 msgid "In Handle"
-msgstr "در دسته"
+msgstr "دستهٔ ورودی"
 
 msgid "Out Handle"
-msgstr "دسته بیرون"
+msgstr "دستهٔ خروجی"
 
 msgid "Stream"
 msgstr "استریم"
 
 msgid "Request Timeout"
-msgstr "درخواست وقفه"
+msgstr "مهلت درخواست"
 
 msgid "Title"
 msgstr "عنوان"
@@ -887,10 +887,10 @@ msgid "Icons"
 msgstr "آیکون‌ها"
 
 msgid "Binary Format"
-msgstr "چارچوب باینری"
+msgstr "قالب دودویی"
 
 msgid "Embed PCK"
-msgstr "نهادینه‌سازی پی.سی.کی"
+msgstr "جاسازی PCK"
 
 msgid "Texture Format"
 msgstr "قالب بافت"
@@ -902,7 +902,7 @@ msgid "Label"
 msgstr "برچسب"
 
 msgid "Read Only"
-msgstr "فقط مطالعه"
+msgstr "فقط‌خواندنی"
 
 msgid "Bone Renamer"
 msgstr "بازنامگذار استخوان"
@@ -917,7 +917,7 @@ msgid "Make Unique"
 msgstr "یکتا سازی"
 
 msgid "Apply Node Transforms"
-msgstr "بکاربستن ترادیسی‌های گره"
+msgstr "اعمال تبدیل‌های گره"
 
 msgid "Filter"
 msgstr "پالایش"
@@ -926,7 +926,7 @@ msgid "Threshold"
 msgstr "آستانه"
 
 msgid "Offset Mesh"
-msgstr "مش بازه از مبدا"
+msgstr "جابه‌جایی مش"
 
 msgid "Node"
 msgstr "گره"
@@ -935,13 +935,13 @@ msgid "Script"
 msgstr "اسکریپت"
 
 msgid "Import"
-msgstr "درون‌برد"
+msgstr "درون‌ریزی"
 
 msgid "Skip Import"
-msgstr "جست زدن درون‌برد"
+msgstr "صرف‌نظر از درون‌ریزی"
 
 msgid "Body Type"
-msgstr "گونه بدن"
+msgstr "نوع جسم"
 
 msgid "Physics Material Override"
 msgstr "بازنویسی جنس فیزیکی"
@@ -968,7 +968,7 @@ msgid "Visibility Range End"
 msgstr "پایان برد پدیداری"
 
 msgid "Visibility Range End Margin"
-msgstr "لبهٔ پایانی برد پدیداری"
+msgstr "حاشیهٔ پایان محدودهٔ دید"
 
 msgid "Visibility Range Fade Mode"
 msgstr "حالت محوشدن در محدودهٔ دید"
@@ -977,7 +977,7 @@ msgid "Advanced"
 msgstr "پیشرفته"
 
 msgid "Min Volume per Convex Hull"
-msgstr "گنجایش کمینه بر بدنهٔ کوژ"
+msgstr "کمینهٔ حجم هر پوش محدب"
 
 msgid "Height"
 msgstr "بلندا"
@@ -1019,7 +1019,7 @@ msgid "Root Scale"
 msgstr "مقیاس ریشه"
 
 msgid "Import as Skeleton Bones"
-msgstr "درون‌برد به‌عنوان استخوان‌های استخوان‌بندی"
+msgstr "درون‌ریزی به‌عنوان استخوان‌های اسکلت"
 
 msgid "Meshes"
 msgstr "مش‌ها"
@@ -1031,22 +1031,22 @@ msgid "FPS"
 msgstr "فریم بر ثانیه"
 
 msgid "Trimming"
-msgstr "در حال تراشیدن"
+msgstr "برش"
 
 msgid "Import Script"
-msgstr "درون‌برد اسکریپت"
+msgstr "اسکریپت درون‌ریزی"
 
 msgid "Materials"
-msgstr "جنس"
+msgstr "جنس‌ها"
 
 msgid "Antialiasing"
 msgstr "نادندانگی"
 
 msgid "Multichannel Signed Distance Field"
-msgstr "میدان فاصله امضا شده چند کاناله"
+msgstr "میدان فاصلهٔ علامت‌دار چندکاناله"
 
 msgid "Hinting"
-msgstr "اشاره"
+msgstr "هینتینگ قلم"
 
 msgid "Oversampling"
 msgstr "بیش‌نمونه‌گیری"
@@ -1058,7 +1058,7 @@ msgid "Language Support"
 msgstr "پشتیبانی زبان"
 
 msgid "Script Support"
-msgstr "پشتیبانی از اسکریپت"
+msgstr "پشتیبانی از خط‌های نوشتاری"
 
 msgid "Language"
 msgstr "زبان"
@@ -1070,7 +1070,7 @@ msgid "Variation"
 msgstr "گوناگونی"
 
 msgid "Transform"
-msgstr "ترادیسی"
+msgstr "تبدیل"
 
 msgid "Columns"
 msgstr "ستون‌ها"
@@ -1079,10 +1079,10 @@ msgid "Rows"
 msgstr "ردیف‌ها"
 
 msgid "Image Margin"
-msgstr "لبهٔ تصویر"
+msgstr "حاشیهٔ تصویر"
 
 msgid "Character Margin"
-msgstr "لبهٔ نویسه"
+msgstr "حاشیهٔ نویسه"
 
 msgid "Limit"
 msgstr "محدودیت"
@@ -1109,10 +1109,10 @@ msgid "Editor"
 msgstr "ویرایشگر"
 
 msgid "Import Mode"
-msgstr "حالت درون‌برد"
+msgstr "حالت درون‌ریزی"
 
 msgid "Trim Alpha Border From Region"
-msgstr "تراشیدن مرز آلفا از دامنه"
+msgstr "برش حاشیهٔ آلفا از ناحیه"
 
 msgctxt "Enforce"
 msgid "Force"
@@ -1140,13 +1140,13 @@ msgid "Draw Background"
 msgstr "کشیدن پس‌زمینه"
 
 msgid "Checkable"
-msgstr "قابل بررسی"
+msgstr "قابل علامت‌زدن"
 
 msgid "Checked"
-msgstr "بررسی شده"
+msgstr "علامت‌خورده"
 
 msgid "Draw Warning"
-msgstr "هشدار رسم"
+msgstr "رسم هشدار"
 
 msgid "Keying"
 msgstr "کلیدزدن"
@@ -1161,10 +1161,10 @@ msgid "Base Type"
 msgstr "نوع پایه"
 
 msgid "Editable"
-msgstr "ويرايش‌پذیر"
+msgstr "ویرایش‌پذیر"
 
 msgid "Toggle Mode"
-msgstr "تغییر حالت"
+msgstr "حالت تغییر وضعیت"
 
 msgid "Templates Search Path"
 msgstr "مسیر جستجوی قالب‌ها"
@@ -1173,10 +1173,10 @@ msgid "Naming"
 msgstr "نامگذاری"
 
 msgid "Reimport Missing Imported Files"
-msgstr "دوباره درون‌برد کردن پرونده‌های درون‌بردشدهٔ از جا افتاده"
+msgstr "درون‌ریزی دوبارهٔ پرونده‌های درون‌ریزی‌شدهٔ مفقود"
 
 msgid "Use Multiple Threads"
-msgstr "به‌کارگیری چندین ریسه"
+msgstr "استفاده از چند رشتهٔ اجرا"
 
 msgid "Export"
 msgstr "برون‌بری"
@@ -1188,7 +1188,7 @@ msgid "Plugin Name"
 msgstr "نام افزایه"
 
 msgid "Autoload on Startup"
-msgstr "خودبارکردن هنگام راه‌اندازی"
+msgstr "بارگیری خودکار هنگام راه‌اندازی"
 
 msgid "Editors"
 msgstr "ویرایشگرها"
@@ -1203,13 +1203,13 @@ msgid "Mesh"
 msgstr "مش"
 
 msgid "Mesh Transform"
-msgstr "ترادیسی مش"
+msgstr "تبدیل مش"
 
 msgid "Shapes"
 msgstr "شکل‌ها"
 
 msgid "Navigation Mesh Transform"
-msgstr "ترادیسی مش ناوبری"
+msgstr "تبدیل مش ناوبری"
 
 msgid "Navigation Layers"
 msgstr "لایه‌های ناوبری"
@@ -1227,7 +1227,7 @@ msgid "Editor Language"
 msgstr "زبان ویرایشگر"
 
 msgid "Use Threads"
-msgstr "به‌کارگیری ریسه‌ها"
+msgstr "استفاده از رشته‌های اجرا"
 
 msgid "Available URLs"
 msgstr "URLهای در دسترس"
@@ -1236,7 +1236,7 @@ msgid "Localize Settings"
 msgstr "بومی‌سازی تنظیمات"
 
 msgid "Docks"
-msgstr "لنگرگاه‌ها"
+msgstr "پنل‌ها"
 
 msgid "UI Layout Direction"
 msgstr "سوی چیدمان میانای کاربری"
@@ -1251,16 +1251,16 @@ msgid "Custom Display Scale"
 msgstr "مقیاس نمایشگر سفارشی"
 
 msgid "Editor Screen"
-msgstr "صفحهٔ ویرایشگر"
+msgstr "نمایشگر ویرایشگر"
 
 msgid "Input"
 msgstr "درونداد"
 
 msgid "Project Manager Screen"
-msgstr "صفحه مدیر پروژه"
+msgstr "نمایشگر مدیر پروژه"
 
 msgid "Use Embedded Menu"
-msgstr "به‌کارگیری گزینگان نهادینه‌شده"
+msgstr "استفاده از منوی توکار"
 
 msgid "Main Font Size"
 msgstr "اندازهٔ قلم اصلی"
@@ -1269,7 +1269,7 @@ msgid "Code Font Size"
 msgstr "اندازهٔ قلم کد"
 
 msgid "Code Font Contextual Ligatures"
-msgstr "نویسه‌های پیوندی قلم کد"
+msgstr "نویسه‌های پیوندی وابسته به بافت در قلم کد"
 
 msgid "Font Antialiasing"
 msgstr "نادندانگی قلم"
@@ -1299,10 +1299,10 @@ msgid "Show Update Spinner"
 msgstr "نمایش چرخنده به‌روزرسانی"
 
 msgid "Low Processor Mode Sleep (µsec)"
-msgstr "خواب حالت کم پردازنده (میکروثانیه)"
+msgstr "زمان خواب حالت مصرف کم پردازنده (میکروثانیه)"
 
 msgid "Unfocused Low Processor Mode Sleep (µsec)"
-msgstr "خواب حالت تمرکز نشدهٔ کم پردازنده (میکروثانیه)"
+msgstr "زمان خواب حالت مصرف کم پردازنده هنگام نبود تمرکز (میکروثانیه)"
 
 msgid "Update Continuously"
 msgstr "بروزرسانی مستمر"
@@ -1311,7 +1311,7 @@ msgid "Scene Tree"
 msgstr "درخت صحنه"
 
 msgid "Ask Before Revoking Unique Name"
-msgstr "پیش از ریواندن (معزول کردن) نام یکتا بپرس"
+msgstr "پیش از لغو نام یکتا بپرس"
 
 msgid "Inspector"
 msgstr "بازرس"
@@ -1320,16 +1320,16 @@ msgid "Default Property Name Style"
 msgstr "شیوهٔ نام ویژگی پیشفرض"
 
 msgid "Horizontal Vector2 Editing"
-msgstr "ویرایش Vector2 افقی"
+msgstr "ویرایش افقی Vector2"
 
 msgid "Horizontal Vector Types Editing"
-msgstr "ویرایش گونه‌های بردار افقی"
+msgstr "ویرایش افقی گونه‌های برداری"
 
 msgid "Open Resources in Current Inspector"
-msgstr "گشودن بنمایه‌ها در بازرس کنونی"
+msgstr "گشودن منابع در بازرس کنونی"
 
 msgid "Resources to Open in New Inspector"
-msgstr "گشودن بنمایه‌ها در یک بازرس نو"
+msgstr "منابعی که در بازرس جدید باز می‌شوند"
 
 msgid "Theme"
 msgstr "پوسته"
@@ -1362,7 +1362,7 @@ msgid "Scene Tabs"
 msgstr "زبانه‌های صحنه"
 
 msgid "Display Close Button"
-msgstr "نمایش دکمه خروج"
+msgstr "نمایش دکمهٔ بستن"
 
 msgid "Maximum Width"
 msgstr "پهنای بیشینه"
@@ -1389,7 +1389,7 @@ msgid "Terminal Emulator Flags"
 msgstr "پرچم‌های شبیه‌ساز پایانه"
 
 msgid "Directories"
-msgstr "مسیر ها"
+msgstr "پوشه‌ها"
 
 msgid "Autoscan Project Path"
 msgstr "پویش خودکار مسیر پروژه"
@@ -1413,7 +1413,7 @@ msgid "Show Hidden Files"
 msgstr "نمایش پرونده‌های پنهان شده"
 
 msgid "Display Mode"
-msgstr "حالت نمایشگر"
+msgstr "حالت نمایش"
 
 msgid "Show Search Highlight"
 msgstr "نمایش برجسته‌های جستجو"
@@ -1422,10 +1422,10 @@ msgid "Include Addons"
 msgstr "دربرگیری برافزاها"
 
 msgid "Default Display Mode"
-msgstr "حالت پیش‌فرض نمایشگر"
+msgstr "حالت نمایش پیش‌فرض"
 
 msgid "Blender"
-msgstr "درآمیزی"
+msgstr "Blender"
 
 msgid "Blender Path"
 msgstr "مسیر بلندر"
@@ -1470,7 +1470,7 @@ msgid "Warning List"
 msgstr "فهرست هشدارها"
 
 msgid "Caret"
-msgstr "هشتک"
+msgstr "نشانگر درج متن"
 
 msgid "Highlight Current Line"
 msgstr "برجسته‌سازی خط کنونی"
@@ -1482,7 +1482,7 @@ msgid "Lines"
 msgstr "خطوط"
 
 msgid "Autowrap Mode"
-msgstr "حالت پوشانیدن خودکار"
+msgstr "حالت شکستن خودکار خط"
 
 msgid "Draw Spaces"
 msgstr "کشیدن فاصله‌ها"
@@ -1491,7 +1491,7 @@ msgid "Line Spacing"
 msgstr "فاصله خطوط"
 
 msgid "Move Caret on Right Click"
-msgstr "جابه‌جایی هشتک هنگام راست‌کلیک"
+msgstr "جابه‌جایی نشانگر درج متن با راست‌کلیک"
 
 msgid "Smooth Scrolling"
 msgstr "پیمایش یکنواخت"
@@ -1533,7 +1533,7 @@ msgid "Auto Reload Scripts on External Change"
 msgstr "بازبارکردن خودکار اسکریپت‌ها هنگام دگرش بیرونی"
 
 msgid "Open Dominant Script on Scene Change"
-msgstr "گشودن اسکریپت چیره بر دگرگونی صحنه"
+msgstr "گشودن اسکریپت اصلی هنگام تغییر صحنه"
 
 msgid "Enable Tooltips"
 msgstr "به‌کاراندازی پندابزار"
@@ -1548,7 +1548,7 @@ msgid "Show Members Overview"
 msgstr "نمایش نمای کلی اعضا"
 
 msgid "Sort Members Outline Alphabetically"
-msgstr "چینش پیراخط عضوها بر پایهٔ الفبا"
+msgstr "مرتب‌سازی فهرست اعضا بر پایهٔ الفبا"
 
 msgid "Script Temperature Enabled"
 msgstr "فعال‌بودن نمایش حرارت اسکریپت"
@@ -1560,7 +1560,7 @@ msgid "Highlight Scene Scripts"
 msgstr "برجسته‌سازی اسکریپت‌های صحنه"
 
 msgid "Group Help Pages"
-msgstr "گروه‌بندی صفحات کمکی"
+msgstr "گروه‌بندی صفحه‌های راهنما"
 
 msgid "Sort Scripts By"
 msgstr "چینش اسکریپت‌ها بر پایهٔ"
@@ -1584,7 +1584,7 @@ msgid "Help"
 msgstr "راهنما"
 
 msgid "Show Help Index"
-msgstr "نمایش اندیس راهنما"
+msgstr "نمایش فهرست راهنما"
 
 msgid "Sort Functions Alphabetically"
 msgstr "چینش تابع‌ها بر پایهٔ الفبا"
@@ -1596,25 +1596,25 @@ msgid "Joint"
 msgstr "مفصل"
 
 msgid "AABB"
-msgstr "ای‌ای‌بی‌بی"
+msgstr "AABB"
 
 msgid "Decal"
 msgstr "برگردان"
 
 msgid "Fog Volume"
-msgstr "گنجایش مه"
+msgstr "حجم مه"
 
 msgid "Particles"
 msgstr "ذرات"
 
 msgid "Particle Collision"
-msgstr "برخوردگاه ذرات"
+msgstr "برخورد ذرات"
 
 msgid "Joint Body A"
-msgstr "مفصل بدن A"
+msgstr "جسم A متصل به مفصل"
 
 msgid "Joint Body B"
-msgstr "مفصل بدن B"
+msgstr "جسم B متصل به مفصل"
 
 msgid "Reflection Probe"
 msgstr "کاوَند بازتاب"
@@ -1626,7 +1626,7 @@ msgid "Selected Bone"
 msgstr "استخوان برگزیده"
 
 msgid "CSG"
-msgstr "سی.اس.جی"
+msgstr "CSG"
 
 msgid "Bone Shape"
 msgstr "شکل استخوان"
@@ -1635,10 +1635,10 @@ msgid "Translation Sensitivity"
 msgstr "حساسیت انتقال"
 
 msgid "Translation Inertia"
-msgstr "ماندگری انتقال"
+msgstr "لختی انتقال"
 
 msgid "Zoom Inertia"
-msgstr "بزرگنمایی ماندگری"
+msgstr "لختی بزرگ‌نمایی"
 
 msgid "Grid Color"
 msgstr "رنگ توری"
@@ -1656,7 +1656,7 @@ msgid "Bone Color 2"
 msgstr "رنگ استخوان ۲"
 
 msgid "Bone Selected Color"
-msgstr "رنگ برگزیدهٔ استخوان"
+msgstr "رنگ استخوان برگزیده"
 
 msgid "Bone IK Color"
 msgstr "رنگ IK استخوان"
@@ -1674,7 +1674,7 @@ msgid "Unset"
 msgstr "تنظیم نشده"
 
 msgid "Set"
-msgstr "نشاندن"
+msgstr "تنظیم‌شده"
 
 msgid "Error"
 msgstr "خطا"
@@ -1716,7 +1716,7 @@ msgid "Restore Shaders on Load"
 msgstr "برگرداندن سایه‌زن‌ها هنگام بارکردن"
 
 msgid "Visual Editors"
-msgstr "ویراشگر‌های بصری"
+msgstr "ویرایشگرهای دیداری"
 
 msgid "Grid Pattern"
 msgstr "الگوی توری"
@@ -1725,7 +1725,7 @@ msgid "Visual Shader"
 msgstr "سایه‌زن دیداری"
 
 msgid "SSH"
-msgstr "اس‌اس‌اچ"
+msgstr "SSH"
 
 msgid "Window Placement"
 msgstr "قرار دادن پنجره"
@@ -1743,7 +1743,7 @@ msgid "Save Before Running"
 msgstr "ذخیره پیش از اجرا"
 
 msgid "Bottom Panel"
-msgstr "پهنهٔ پایینی"
+msgstr "پنل پایینی"
 
 msgid "Output"
 msgstr "برونداد"
@@ -1752,7 +1752,7 @@ msgid "Font Size"
 msgstr "اندازهٔ قلم"
 
 msgid "Always Clear Output on Play"
-msgstr "همیشه هنگام پخش برونداد را پاک کن"
+msgstr "پاک‌کردن همیشگی خروجی هنگام اجرا"
 
 msgid "Max Lines"
 msgstr "خط‌های بیشینه‌"
@@ -1761,22 +1761,22 @@ msgid "Platforms"
 msgstr "سکوها"
 
 msgid "HTTP Proxy"
-msgstr "پروکسی اچ.تی.تی.پی"
+msgstr "پروکسی HTTP"
 
 msgid "Host"
 msgstr "میزبان"
 
 msgid "Editor TLS Certificates"
-msgstr "گواهی‌های تی.ال.اس ویرایشگر"
+msgstr "گواهی‌های TLS ویرایشگر"
 
 msgid "Enable TLS V 1"
-msgstr "به‌کاراندازی تی.ال.اس نسخهٔ ۱"
+msgstr "فعال‌سازی TLS نسخهٔ ۱"
 
 msgid "Language Server"
 msgstr "سرور زبان"
 
 msgid "Use Thread"
-msgstr "به‌کارگیری ریسه"
+msgstr "استفاده از رشتهٔ اجرا"
 
 msgid "Debugger"
 msgstr "اشکال‌زدا"
@@ -1785,10 +1785,10 @@ msgid "Username"
 msgstr "نام کاربری"
 
 msgid "SSH Public Key Path"
-msgstr "مسیر کلید عمومی اس‌اس‌اچ"
+msgstr "مسیر کلید عمومی SSH"
 
 msgid "SSH Private Key Path"
-msgstr "مسیر کلید خصوصی اس‌اس‌اچ"
+msgstr "مسیر کلید خصوصی SSH"
 
 msgid "Project Manager"
 msgstr "مدیر پروژه"
@@ -1797,7 +1797,7 @@ msgid "Connection Colors"
 msgstr "رنگ‌های اتصال"
 
 msgid "Transform Color"
-msgstr "رنگ ترادیسی"
+msgstr "رنگ تبدیل"
 
 msgid "Output Color"
 msgstr "رنگ برونداد"
@@ -1809,13 +1809,13 @@ msgid "Textures Color"
 msgstr "رنگ بافت‌ها"
 
 msgid "Low Processor Mode"
-msgstr "حالت کم پردازنده"
+msgstr "حالت مصرف کم پردازنده"
 
 msgid "Print FPS"
 msgstr "چاپ FPS"
 
 msgid "Print GPU Profile"
-msgstr "چاپ نمایهٔ کارت گرفیک"
+msgstr "چاپ گزارش کارایی GPU"
 
 msgid "Physics Interpolation"
 msgstr "میان‌یابی فیزیکی"
@@ -1830,22 +1830,22 @@ msgid "Driver"
 msgstr "درایور"
 
 msgid "GL Compatibility"
-msgstr "سازگاری با جی.ال"
+msgstr "سازگاری با GL"
 
 msgid "Renderer"
-msgstr "نماپرداز"
+msgstr "رندرکننده"
 
 msgid "Rendering Method"
-msgstr "روش نماپردازش"
+msgstr "روش رندر"
 
 msgid "DPI"
-msgstr "دی‌پی‌آی"
+msgstr "DPI"
 
 msgid "Allowed"
 msgstr "مجاز"
 
 msgid "Threads"
-msgstr "ریسه‌ها"
+msgstr "رشته‌های اجرا"
 
 msgid "Display Server"
 msgstr "سرور نمایشگر"
@@ -1857,7 +1857,7 @@ msgid "Output Latency"
 msgstr "نهفتگی برونداد"
 
 msgid "XR"
-msgstr "اکس‌آر"
+msgstr "XR"
 
 msgid "Extensions"
 msgstr "افزونه‌ها"
@@ -1908,7 +1908,7 @@ msgid "Navigation Process"
 msgstr "فرآیند ناوبری"
 
 msgid "Resources"
-msgstr "بنمایه‌ها"
+msgstr "منابع"
 
 msgid "Video"
 msgstr "ویدیو"
@@ -1938,10 +1938,10 @@ msgid "Operation"
 msgstr "عملیات"
 
 msgid "Collision"
-msgstr "برخوردگاه"
+msgstr "برخورد"
 
 msgid "Use Collision"
-msgstr "به‌کارگیری برخوردگاه"
+msgstr "استفاده از برخورد"
 
 msgid "Collision Layer"
 msgstr "لایهٔ برخورد"
@@ -1950,10 +1950,10 @@ msgid "Collision Mask"
 msgstr "ماسک برخورد"
 
 msgid "Collision Priority"
-msgstr "اولویت برخوردگاه"
+msgstr "اولویت برخورد"
 
 msgid "Material"
-msgstr "ماده"
+msgstr "جنس"
 
 msgid "Sides"
 msgstr "طرفین"
@@ -1971,16 +1971,16 @@ msgid "Depth"
 msgstr "عمق"
 
 msgid "Path Node"
-msgstr "مسیر گره"
+msgstr "گرهٔ مسیر"
 
 msgid "Importer"
-msgstr "درون‌بردگر"
+msgstr "درون‌ریز"
 
 msgid "GDScript"
-msgstr "جی‌دی اسکریپت"
+msgstr "GDScript"
 
 msgid "Bake FPS"
-msgstr "پخت فریم بر ثانیه"
+msgstr "نرخ فریم پخت"
 
 msgid "glTF"
 msgstr "glTF"
@@ -2004,16 +2004,16 @@ msgid "Mesh Index"
 msgstr "اندیس مش"
 
 msgid "Importer Mesh"
-msgstr "درون‌بردگر مش"
+msgstr "مش درون‌ریزی"
 
 msgid "Image Format"
-msgstr "چارچوب تصویر"
+msgstr "قالب تصویر"
 
 msgid "Visibility Mode"
 msgstr "حالت پدیداری"
 
 msgid "Json"
-msgstr "جی‌سان"
+msgstr "JSON"
 
 msgid "Buffers"
 msgstr "بافرها"
@@ -2043,7 +2043,7 @@ msgid "Unique Animation Names"
 msgstr "نام‌های یکتای پویانمایی"
 
 msgid "Skeletons"
-msgstr "استخوان‌بندی‌ها"
+msgstr "اسکلت‌ها"
 
 msgid "Create Animations"
 msgstr "ساخت پویانمایی‌ها"
@@ -2088,13 +2088,13 @@ msgid "Cell"
 msgstr "سلول"
 
 msgid "Priority"
-msgstr "الویت"
+msgstr "اولویت"
 
 msgid "Bake Navigation"
 msgstr "پخت ناوبری"
 
 msgid "Fade Time"
-msgstr "زمان پریدگی"
+msgstr "زمان محوشدن"
 
 msgid "Jolt Physics 3D"
 msgstr "فیزیک جولت سه‌بعدی"
@@ -2106,16 +2106,16 @@ msgid "Region Size"
 msgstr "اندازهٔ دامنه"
 
 msgid "IOD"
-msgstr "آی‌او‌دی"
+msgstr "IOD"
 
 msgid "Display Width"
 msgstr "پهنای نمایشگر"
 
 msgid "Vulkan VRS"
-msgstr "وی.آر.اس وولکان"
+msgstr "VRS در Vulkan"
 
 msgid "Loop Offset"
-msgstr "بازه از مبدای چرخه"
+msgstr "جابه‌جایی چرخه"
 
 msgid "Visibility Update Mode"
 msgstr "حالت به‌روزرسانی پدیداری"
@@ -2154,7 +2154,7 @@ msgid "Border Color"
 msgstr "رنگ مرز"
 
 msgid "Aspect Ratio"
-msgstr "نسبت نما"
+msgstr "نسبت تصویر"
 
 msgid "Central Angle"
 msgstr "زاویهٔ مرکزی"
@@ -2172,7 +2172,7 @@ msgid "Texture"
 msgstr "بافت"
 
 msgid "Margins"
-msgstr "لبه‌ها"
+msgstr "حاشیه‌ها"
 
 msgid "Separation"
 msgstr "جدایی"
@@ -2190,19 +2190,19 @@ msgid "Tile Set"
 msgstr "دسته‌کاشی"
 
 msgid "Collision Animatable"
-msgstr "پویانمایش‌پذیری برخوردگاه"
+msgstr "پویانمایی‌پذیری برخورد"
 
 msgid "Collision Visibility Mode"
-msgstr "حالت پدیداری برخوردگاه"
+msgstr "حالت پدیداری برخورد"
 
 msgid "Navigation Visibility Mode"
 msgstr "حالت پدیداری ناوبری"
 
 msgid "Collision Enabled"
-msgstr "به‌کاراندازی برخوردگاه"
+msgstr "فعال‌بودن برخورد"
 
 msgid "Use Kinematic Bodies"
-msgstr "بکاربردن بدن‌های جنبشی"
+msgstr "استفاده از اجسام جنبشی"
 
 msgid "Right Corner"
 msgstr "گوشهٔ راست"
@@ -2307,7 +2307,7 @@ msgid "Adaptive Background 432 X 432"
 msgstr "پس‌زمینهٔ سازوار ۴۳۲ در ۴۳۲"
 
 msgid "Export Format"
-msgstr "چارچوب برون‌بری"
+msgstr "قالب برون‌بری"
 
 msgid "Debug User"
 msgstr "کاربر اشکال‌زدایی"
@@ -2325,13 +2325,13 @@ msgid "Graphics"
 msgstr "گرافیک"
 
 msgid "Support Small"
-msgstr "پشتیبانی کوچک"
+msgstr "پشتیبانی از نمایشگرهای کوچک"
 
 msgid "Support Normal"
-msgstr "پشتیبانی بهنجار"
+msgstr "پشتیبانی از نمایشگرهای معمولی"
 
 msgid "Support Large"
-msgstr "پشتیبانی بزرگ"
+msgstr "پشتیبانی از نمایشگرهای بزرگ"
 
 msgid "Allow"
 msgstr "اجازه دادن"
@@ -2391,10 +2391,10 @@ msgid "Calendars"
 msgstr "تقویم‌ها"
 
 msgid "Debugging"
-msgstr "در حال اشکال‌زدایی"
+msgstr "اشکال‌زدایی"
 
 msgid "Files Downloads"
-msgstr "بارگیری‌های پرونده‌ها"
+msgstr "پرونده‌های پوشهٔ بارگیری‌ها"
 
 msgid "Apple ID Name"
 msgstr "نام شناسهٔ اپل"
@@ -2403,34 +2403,34 @@ msgid "Apple ID Password"
 msgstr "گذرواژهٔ شناسهٔ اپل"
 
 msgid "API Key"
-msgstr "کلید اِی.پی.آی"
+msgstr "کلید API"
 
 msgid "API Key ID"
-msgstr "شناسهٔ کلید اِی.پی.آی"
+msgstr "شناسهٔ کلید API"
 
 msgid "Web"
 msgstr "وب"
 
 msgid "HTTP Host"
-msgstr "میزبان اچ‌تی‌تی‌پی"
+msgstr "میزبان HTTP"
 
 msgid "Use TLS"
-msgstr "به‌کارگیری تی.ال.اس"
+msgstr "استفاده از TLS"
 
 msgid "TLS Key"
-msgstr "کلید تی.ال.اس"
+msgstr "کلید TLS"
 
 msgid "TLS Certificate"
-msgstr "گواهی تی.ال.اس"
+msgstr "گواهی TLS"
 
 msgid "Extensions Support"
 msgstr "پشتیبانی افزونه‌ها"
 
 msgid "Thread Support"
-msgstr "پشتیبانی ریسه"
+msgstr "پشتیبانی از رشته‌های اجرا"
 
 msgid "VRAM Texture Compression"
-msgstr "فشرده‌سازی بافت با VRAM"
+msgstr "فشرده‌سازی بافت برای VRAM"
 
 msgid "For Desktop"
 msgstr "برای رایانه"
@@ -2475,13 +2475,13 @@ msgid "Attenuation"
 msgstr "کاهانش"
 
 msgid "Panning Strength"
-msgstr "قدرت سراسرنمایی"
+msgstr "شدت پنینگ"
 
 msgid "Bus"
 msgstr "گذرگاه"
 
 msgid "Playback Type"
-msgstr "گونهٔ بازنواخت"
+msgstr "نوع پخش"
 
 msgid "Copy Mode"
 msgstr "حالت کپی"
@@ -2502,22 +2502,22 @@ msgid "Drag"
 msgstr "کشاندن"
 
 msgid "Left Margin"
-msgstr "لبهٔ چپ"
+msgstr "حاشیهٔ چپ"
 
 msgid "Top Margin"
-msgstr "لبهٔ بالا"
+msgstr "حاشیهٔ بالا"
 
 msgid "Right Margin"
-msgstr "لبهٔ راست"
+msgstr "حاشیهٔ راست"
 
 msgid "Bottom Margin"
-msgstr "لبهٔ پایین"
+msgstr "حاشیهٔ پایین"
 
 msgid "Clear Margin"
-msgstr "پاک کردن لبه"
+msgstr "حاشیهٔ پاک‌سازی"
 
 msgid "One Shot"
-msgstr "یک تلاش"
+msgstr "یک‌باره"
 
 msgid "Preprocess"
 msgstr "پیش‌پردازش"
@@ -2610,13 +2610,13 @@ msgid "Speed Curve"
 msgstr "کمانهٔ تندی"
 
 msgid "Offset Min"
-msgstr "کمینهٔ بازه از مبدا"
+msgstr "کمینهٔ جابه‌جایی"
 
 msgid "Offset Max"
-msgstr "بیشینهٔ بازه از مبدا"
+msgstr "بیشینهٔ جابه‌جایی"
 
 msgid "Offset Curve"
-msgstr "کمانهٔ بازه از مبدا"
+msgstr "کمانهٔ جابه‌جایی"
 
 msgid "Interp to End"
 msgstr "میان‌یابی تا پایان"
@@ -2631,7 +2631,7 @@ msgid "Visibility Rect"
 msgstr "مستطیل محدودهٔ دید"
 
 msgid "Process Material"
-msgstr "پردازش جنس"
+msgstr "جنس پردازش"
 
 msgid "Editor Only"
 msgstr "تنها ویرایشگر"
@@ -2640,7 +2640,7 @@ msgid "Energy"
 msgstr "انرژی"
 
 msgid "Blend Mode"
-msgstr "حالت درآمیزی"
+msgstr "حالت آمیختن"
 
 msgid "Z Min"
 msgstr "کمینهٔ Z"
@@ -2658,7 +2658,7 @@ msgid "Shadow"
 msgstr "سایه"
 
 msgid "Filter Smooth"
-msgstr "پالایش یکنواختی"
+msgstr "نرمی فیلتر"
 
 msgid "Texture Scale"
 msgstr "مقیاس بافت"
@@ -2667,10 +2667,10 @@ msgid "Closed"
 msgstr "بسته"
 
 msgid "Cull Mode"
-msgstr "حالت گردآوری"
+msgstr "حالت حذف"
 
 msgid "SDF Collision"
-msgstr "برخوردگاه SDF"
+msgstr "برخورد SDF"
 
 msgid "Width Curve"
 msgstr "کمانهٔ پهنا"
@@ -2706,7 +2706,7 @@ msgid "Simplify Path"
 msgstr "ساده‌سازی مسیر"
 
 msgid "Simplify Epsilon"
-msgstr "ساده‌سازی اپسیلون"
+msgstr "اپسیلون ساده‌سازی"
 
 msgid "Max Neighbors"
 msgstr "بیشینه‌‌ی همسایگان"
@@ -2715,7 +2715,7 @@ msgid "Max Speed"
 msgstr "تندی بیشینه"
 
 msgid "Avoidance Layers"
-msgstr "لایه‌ها پرهیز"
+msgstr "لایه‌های پرهیز"
 
 msgid "Avoidance Mask"
 msgstr "ماسک پرهیز"
@@ -2745,7 +2745,7 @@ msgid "Skew"
 msgstr "کجی"
 
 msgid "Scroll Offset"
-msgstr "بازه از مبدای پیمایش"
+msgstr "جابه‌جایی پیمایش"
 
 msgid "Repeat"
 msgstr "تکرار"
@@ -2766,13 +2766,13 @@ msgid "Ignore Camera Scroll"
 msgstr "نادیده گرفتن پیمایش دوربین"
 
 msgid "Screen Offset"
-msgstr "بازه از مبدا صفحه"
+msgstr "جابه‌جایی صفحه"
 
 msgid "Scroll"
 msgstr "پیمایش"
 
 msgid "Base Offset"
-msgstr "بازه از مبدا پایه"
+msgstr "جابه‌جایی پایه"
 
 msgid "Limit Begin"
 msgstr "کران آغاز"
@@ -2796,10 +2796,10 @@ msgid "Progress Ratio"
 msgstr "نسبت پیشرفت"
 
 msgid "H Offset"
-msgstr "بازه از مبدا H"
+msgstr "جابه‌جایی H"
 
 msgid "V Offset"
-msgstr "بازه از مبدا V"
+msgstr "جابه‌جایی V"
 
 msgid "Rotates"
 msgstr "می‌چرخد"
@@ -2829,7 +2829,7 @@ msgid "Angular Damp"
 msgstr "میرایی زاویه‌ای"
 
 msgid "Audio Bus"
-msgstr "Bus شنیداری"
+msgstr "گذرگاه صوتی"
 
 msgid "Motion Mode"
 msgstr "حالت جنبش"
@@ -2862,13 +2862,13 @@ msgid "Wall Layers"
 msgstr "لایه‌های دیوار"
 
 msgid "Safe Margin"
-msgstr "لبهٔ امن"
+msgstr "حاشیهٔ امن"
 
 msgid "Disable Mode"
 msgstr "حالت ازکاراندازی"
 
 msgid "Pickable"
-msgstr "برداشتنی"
+msgstr "انتخاب‌پذیر"
 
 msgid "Build Mode"
 msgstr "حالت ساخت"
@@ -2877,10 +2877,10 @@ msgid "Disabled"
 msgstr "ازکارانداخته"
 
 msgid "One Way Collision"
-msgstr "برخورد یک‌وری"
+msgstr "برخورد یک‌طرفه"
 
 msgid "Margin"
-msgstr "لبه"
+msgstr "حاشیه"
 
 msgid "Debug Color"
 msgstr "رنگ اشکال‌زدایی"
@@ -2889,7 +2889,7 @@ msgid "Length"
 msgstr "درازا"
 
 msgid "Initial Offset"
-msgstr "بازه از مبدا آغازین"
+msgstr "جابه‌جایی آغازین"
 
 msgid "Node A"
 msgstr "گرهٔ A"
@@ -2898,7 +2898,7 @@ msgid "Node B"
 msgstr "گرهٔ B"
 
 msgid "Disable Collision"
-msgstr "ازکاراندازی برخوردگاه"
+msgstr "ازکاراندازی برخورد"
 
 msgid "Softness"
 msgstr "نرمی"
@@ -2940,13 +2940,13 @@ msgid "Areas"
 msgstr "گستره‌ها"
 
 msgid "Bodies"
-msgstr "بدن‌ها"
+msgstr "اجسام"
 
 msgid "Gravity Scale"
 msgstr "مقیاس گرانش"
 
 msgid "Inertia"
-msgstr "ماندگری"
+msgstr "لختی"
 
 msgid "Deactivation"
 msgstr "ناپویاسازی"
@@ -3010,7 +3010,7 @@ msgid "UV"
 msgstr "UV"
 
 msgid "Vertex Colors"
-msgstr "رنگ‌های راس"
+msgstr "رنگ‌های رأس"
 
 msgid "Internal Vertex Count"
 msgstr "شمار رئوس درونی"
@@ -3040,7 +3040,7 @@ msgid "Degrees"
 msgstr "درجه"
 
 msgid "Filter Attenuation dB"
-msgstr "پالایش dB کاهانش"
+msgstr "کاهانش پالایه (dB)"
 
 msgid "Attenuation Filter"
 msgstr "پالایهٔ کاهانش"
@@ -3052,10 +3052,10 @@ msgid "Bone Name"
 msgstr "نام استخوان"
 
 msgid "Override Pose"
-msgstr "ژست بازنویسی"
+msgstr "بازنویسی ژست"
 
 msgid "Keep Aspect"
-msgstr "نگهداری نما"
+msgstr "حفظ نسبت ابعاد"
 
 msgid "Cull Mask"
 msgstr "ماسک حذف"
@@ -3067,7 +3067,7 @@ msgid "Far"
 msgstr "دور"
 
 msgid "Visibility AABB"
-msgstr "پدیداری AABB"
+msgstr "AABB پدیداری"
 
 msgid "Rotate Y"
 msgstr "چرخش Y"
@@ -3097,7 +3097,7 @@ msgid "Lower Fade"
 msgstr "پریدگی پایینی"
 
 msgid "Transform Align"
-msgstr "تراز ترادیسی"
+msgstr "هم‌ترازی تبدیل"
 
 msgid "Thickness"
 msgstr "کلفتی"
@@ -3109,7 +3109,7 @@ msgid "Update Mode"
 msgstr "حالت به‌روزرسانی"
 
 msgid "Skeleton Path"
-msgstr "مسیر استخوان‌بندی"
+msgstr "مسیر اسکلت"
 
 msgid "Layer Mask"
 msgstr "ماسک لایه"
@@ -3118,10 +3118,10 @@ msgid "Visibility Range"
 msgstr "برد پدیداری"
 
 msgid "Begin Margin"
-msgstr "لبهٔ آغاز"
+msgstr "حاشیهٔ آغاز"
 
 msgid "End Margin"
-msgstr "لبهٔ پایان"
+msgstr "حاشیهٔ پایان"
 
 msgid "Fade Mode"
 msgstr "حالت پریدگی"
@@ -3130,13 +3130,13 @@ msgid "Pixel Size"
 msgstr "اندازهٔ پیکسل"
 
 msgid "Shaded"
-msgstr "سایه زده"
+msgstr "دارای سایه‌زنی"
 
 msgid "Render Priority"
-msgstr "اولویت نماپردازش"
+msgstr "اولویت رندر"
 
 msgid "Outline Render Priority"
-msgstr "اولویت نماپردازش پیراخط"
+msgstr "اولویت رندر پیراخط"
 
 msgid "Text"
 msgstr "نوشتار"
@@ -3163,7 +3163,7 @@ msgid "Temperature"
 msgstr "دما"
 
 msgid "Volumetric Fog Energy"
-msgstr "انرژی مه گنجایشی"
+msgstr "انرژی مه حجمی"
 
 msgid "Negative"
 msgstr "منفی"
@@ -3175,7 +3175,7 @@ msgid "Opacity"
 msgstr "کدری"
 
 msgid "Blur"
-msgstr "بلوری"
+msgstr "تاری"
 
 msgid "Angle Attenuation"
 msgstr "کاهانش زاویه"
@@ -3199,7 +3199,7 @@ msgid "Max Texture Size"
 msgstr "بیشینهٔ اندازهٔ بافت"
 
 msgid "Target Node"
-msgstr "هدف گره"
+msgstr "گرهٔ هدف"
 
 msgid "From"
 msgstr "از"
@@ -3244,7 +3244,7 @@ msgid "Angular Damping"
 msgstr "میرایی زاویه‌ای"
 
 msgid "Body Offset"
-msgstr "بازه از مبدا بدن"
+msgstr "افست جسم"
 
 msgid "Bounce"
 msgstr "واگشت"
@@ -3268,13 +3268,13 @@ msgid "Wheel"
 msgstr "چرخ"
 
 msgid "Travel"
-msgstr "سفر"
+msgstr "دامنهٔ حرکت"
 
 msgid "Max Force"
 msgstr "نیروی بیشینه"
 
 msgid "Blend Distance"
-msgstr "فاصلهٔ درآمیزی"
+msgstr "فاصلهٔ آمیختن"
 
 msgid "Reflection Mask"
 msgstr "ماسک بازتاب"
@@ -3346,7 +3346,7 @@ msgid "Request"
 msgstr "درخواست"
 
 msgid "Blend Amount"
-msgstr "مقدار درآمیزی"
+msgstr "مقدار آمیختن"
 
 msgid "Current Index"
 msgstr "اندیس کنونی"
@@ -3358,7 +3358,7 @@ msgid "Reset on Save"
 msgstr "بازنشانی هنگام ذخیره"
 
 msgid "Root Node"
-msgstr "ریشهٔ گره"
+msgstr "گرهٔ ریشه"
 
 msgid "Track"
 msgstr "نوار"
@@ -3367,7 +3367,7 @@ msgid "Callback Mode"
 msgstr "حالت بازخوانی"
 
 msgid "Method"
-msgstr "روش"
+msgstr "متد"
 
 msgid "Reset"
 msgstr "بازنشانی"
@@ -3379,7 +3379,7 @@ msgid "Playback Options"
 msgstr "گزینه‌های بازنواخت"
 
 msgid "Default Blend Time"
-msgstr "زمان درآمیزی پیش‌فرض"
+msgstr "زمان آمیختن پیش‌فرض"
 
 msgid "Animation Path"
 msgstr "مسیر پویانمایی"
@@ -3433,7 +3433,7 @@ msgid "Anchor Points"
 msgstr "نقطه‌های لنگر"
 
 msgid "Anchor Offsets"
-msgstr "بازه از مبداهای لنگر"
+msgstr "فاصله‌ها از لنگرها"
 
 msgid "Stretch Ratio"
 msgstr "نسبت کشش"
@@ -3448,16 +3448,16 @@ msgid "Focus"
 msgstr "تمرکز"
 
 msgid "Neighbor Left"
-msgstr "چپ همسایه"
+msgstr "همسایهٔ چپ"
 
 msgid "Neighbor Top"
-msgstr "بالای همسایه"
+msgstr "همسایهٔ بالا"
 
 msgid "Neighbor Right"
-msgstr "راست همسایه"
+msgstr "همسایهٔ راست"
 
 msgid "Neighbor Bottom"
-msgstr "پایین همسایه‌"
+msgstr "همسایهٔ پایین"
 
 msgid "Previous"
 msgstr "پیشین"
@@ -3472,7 +3472,7 @@ msgid "Type Variation"
 msgstr "تنوع نوع"
 
 msgid "Autowrap"
-msgstr "پوشاندن خودکار"
+msgstr "شکستن خودکار خطوط"
 
 msgid "File Mode"
 msgstr "حالت پرونده"
@@ -3511,16 +3511,16 @@ msgid "Autoshrink Enabled"
 msgstr "فعال‌بودن کوچک‌سازی خودکار"
 
 msgid "Autoshrink Margin"
-msgstr "لبهٔ تنجش خودکار"
+msgstr "حاشیهٔ کوچک‌سازی خودکار"
 
 msgid "Drag Margin"
-msgstr "لبهٔ کشاندن"
+msgstr "حاشیهٔ کشیدن"
 
 msgid "Ignore Invalid Connection Type"
 msgstr "نادیده‌گیری گونه‌های اتصال نامعتبر"
 
 msgid "Select Mode"
-msgstr "انتخاب حالت"
+msgstr "حالت انتخاب"
 
 msgid "Items"
 msgstr "موارد"
@@ -3535,7 +3535,7 @@ msgid "Visible Characters"
 msgstr "نویسه‌های پدیدار"
 
 msgid "Blink"
-msgstr "پلک"
+msgstr "چشمک‌زدن"
 
 msgid "Underline"
 msgstr "زیرخط"
@@ -3544,13 +3544,13 @@ msgid "Start Index"
 msgstr "اندیس آغازین"
 
 msgid "Axis Stretch"
-msgstr "محور کشش"
+msgstr "کشش محور"
 
 msgid "Show Percentage"
 msgstr "نمایاندن درصد"
 
 msgid "Max Value"
-msgstr "ارزش بیشینه‌"
+msgstr "مقدار بیشینه"
 
 msgid "Page"
 msgstr "صفحه"
@@ -3571,10 +3571,10 @@ msgid "Scroll Active"
 msgstr "پیمایش فعال"
 
 msgid "Tab Size"
-msgstr "اندازهٔ زبانه"
+msgstr "اندازهٔ تب"
 
 msgid "Threaded"
-msgstr "ریسه شده"
+msgstr "پردازش در رشتهٔ پس‌زمینه"
 
 msgid "Progress Bar Delay"
 msgstr "دیرکرد نوار پیشرفت"
@@ -3589,10 +3589,10 @@ msgid "Scrollable"
 msgstr "پیمایش‌پذیر"
 
 msgid "Format"
-msgstr "چارچوب"
+msgstr "قالب"
 
 msgid "Stretch Shrink"
-msgstr "تنجش کشش"
+msgstr "کوچک‌سازی هنگام کشش"
 
 msgid "Scrolling Enabled"
 msgstr "پیمایش بکارافتاده"
@@ -3601,7 +3601,7 @@ msgid "Ignore Texture Size"
 msgstr "نادیده‌گیری اندازهٔ بافت"
 
 msgid "Stretch Margin"
-msgstr "لبهٔ کشش"
+msgstr "حاشیهٔ کشش"
 
 msgid "Under"
 msgstr "زیر"
@@ -3610,7 +3610,7 @@ msgid "Over"
 msgstr "روی"
 
 msgid "Progress Offset"
-msgstr "بازه از مبدای پیشرفت"
+msgstr "جابه‌جایی پیشرفت"
 
 msgid "Expand Mode"
 msgstr "حالت گسترش"
@@ -3628,7 +3628,7 @@ msgid "Expand"
 msgstr "گسترش دادن"
 
 msgid "Self Modulate"
-msgstr "میزان کردن خود"
+msgstr "تعدیل رنگ خود"
 
 msgid "Show Behind Parent"
 msgstr "نمایش از پشت والد"
@@ -3649,31 +3649,31 @@ msgid "Y Sort Enabled"
 msgstr "چینش Y فعال است"
 
 msgid "Use Parent Material"
-msgstr "استفاده از ماده والد"
+msgstr "استفاده از جنس والد"
 
 msgid "NormalMap"
-msgstr "نرمال‌مپ"
+msgstr "نقشهٔ نرمال"
 
 msgid "Download File"
 msgstr "بارگیری پرونده"
 
 msgid "Download Chunk Size"
-msgstr "بارگیری اندازهٔ چانک"
+msgstr "اندازهٔ قطعهٔ بارگیری"
 
 msgid "Body Size Limit"
-msgstr "محدودیت اندازهٔ بدن"
+msgstr "محدودیت اندازهٔ بدنهٔ پاسخ"
 
 msgid "Timeout"
-msgstr "وقفه"
+msgstr "مهلت"
 
 msgid "Transfer Mode"
 msgstr "حالت انتقال"
 
 msgid "Physics Priority"
-msgstr "الویت فیزیک"
+msgstr "اولویت فیزیک"
 
 msgid "Thread Group"
-msgstr "گروه ریسه"
+msgstr "گروه رشتهٔ اجرا"
 
 msgid "Auto Translate"
 msgstr "ترجمهٔ خودکار"
@@ -3703,19 +3703,19 @@ msgid "Snap"
 msgstr "چفت"
 
 msgid "Snap 2D Transforms to Pixel"
-msgstr "چفت ترادیسی‌های دوبعدی به پیکسل"
+msgstr "چفت‌کردن تبدیل‌های دوبعدی به پیکسل"
 
 msgid "Snap 2D Vertices to Pixel"
 msgstr "چفت رأس‌های دوبعدی به پیکسل"
 
 msgid "VRS"
-msgstr "وی.آر.اس"
+msgstr "VRS"
 
 msgid "Lights and Shadows"
 msgstr "نورها و سایه‌ها"
 
 msgid "SDF"
-msgstr "اس‌دی‌اف"
+msgstr "SDF"
 
 msgid "Viewport Path"
 msgstr "مسیر نمای دید"
@@ -3730,7 +3730,7 @@ msgid "Handle Input Locally"
 msgstr "بومی رسیدگی کردن به درونداد"
 
 msgid "Use HDR 2D"
-msgstr "به‌کارگیری اچ.دی.آر دوبعدی"
+msgstr "به‌کارگیری HDR دوبعدی"
 
 msgid "FSR Sharpness"
 msgstr "تیزی FSR"
@@ -3754,7 +3754,7 @@ msgid "Size 2D Override"
 msgstr "بازنویسی اندازهٔ دوبعدی"
 
 msgid "Render Target"
-msgstr "هدف نماپردازش"
+msgstr "هدف رندر"
 
 msgid "Current Screen"
 msgstr "صفحه کنونی"
@@ -3766,10 +3766,10 @@ msgid "Layer Names"
 msgstr "نام لایه‌ها"
 
 msgid "2D Render"
-msgstr "نماپردازش دوبعدی"
+msgstr "رندر دوبعدی"
 
 msgid "3D Render"
-msgstr "نماپردازش سه‌بعدی"
+msgstr "رندر سه‌بعدی"
 
 msgid "2D Physics"
 msgstr "فیزیک دوبعدی"
@@ -3790,7 +3790,7 @@ msgid "A"
 msgstr "A"
 
 msgid "B"
-msgstr "بایت"
+msgstr "B"
 
 msgid "Bone 2D Node"
 msgstr "گرهٔ استخوان دوبعدی"
@@ -3859,7 +3859,7 @@ msgid "Particles Anim Loop"
 msgstr "چرخهٔ پویانمایی ذرات"
 
 msgid "Load Path"
-msgstr "بارکردن مسیر"
+msgstr "مسیر بارگیری"
 
 msgid "Up Vector"
 msgstr "بردار بالایی"
@@ -3925,7 +3925,7 @@ msgid "HDR Threshold"
 msgstr "آستانهٔ HDR"
 
 msgid "HDR Scale"
-msgstr "مقیاس اچ.دی.آر"
+msgstr "مقیاس HDR"
 
 msgid "Fog"
 msgstr "مه"
@@ -3934,7 +3934,7 @@ msgid "Height Density"
 msgstr "چگالی بلندا"
 
 msgid "Volumetric Fog"
-msgstr "مه گنجایشی"
+msgstr "مه حجمی"
 
 msgid "Brightness"
 msgstr "روشنایی"
@@ -3997,16 +3997,16 @@ msgid "Pixel Range"
 msgstr "برد پیکسل"
 
 msgid "Blend Shape Mode"
-msgstr "حالت شکل درآمیزی"
+msgstr "حالت شکل آمیخته"
 
 msgid "Base Texture"
 msgstr "بافت پایه"
 
 msgid "Transform Format"
-msgstr "چارچوب ترادیسی"
+msgstr "قالب تبدیل"
 
 msgid "Baking AABB"
-msgstr "پخت ای.ای.بی.بی"
+msgstr "AABB پخت"
 
 msgid "Damping as Friction"
 msgstr "میرایی به‌عنوان اصطکاک"
@@ -4033,7 +4033,7 @@ msgid "Process Mode"
 msgstr "حالت پردازش"
 
 msgid "Blend"
-msgstr "درآمیزی"
+msgstr "آمیختن"
 
 msgid "Top Left"
 msgstr "چپ بالا"
@@ -4048,7 +4048,7 @@ msgid "Bottom Left"
 msgstr "چپ پایین"
 
 msgid "Texture Margins"
-msgstr "لبه‌های بافت"
+msgstr "حاشیه‌های بافت"
 
 msgid "Sub-Region"
 msgstr "زیردامنه"
@@ -4075,7 +4075,7 @@ msgid "Arrow"
 msgstr "پیکان"
 
 msgid "Arrow Margin"
-msgstr "لبهٔ پیکان"
+msgstr "حاشیهٔ پیکان"
 
 msgid "Unchecked"
 msgstr "انتخاب‌نشده"
@@ -4087,7 +4087,7 @@ msgid "Minimum Character Width"
 msgstr "کمینهٔ پهنای نویسه"
 
 msgid "Caret Width"
-msgstr "پهنای هشتک"
+msgstr "پهنای مکان‌نمای متن"
 
 msgid "Clear"
 msgstr "پاک کردن"
@@ -4108,7 +4108,7 @@ msgid "Line Number Color"
 msgstr "رنگ شمارهٔ خط"
 
 msgid "Grabber"
-msgstr "رباینده"
+msgstr "دستگیره"
 
 msgid "Tick"
 msgstr "تیک"
@@ -4117,16 +4117,16 @@ msgid "Updown"
 msgstr "بالاپایین"
 
 msgid "Scrollbar Margin Left"
-msgstr "لبهٔ چپ نوار پیمایش"
+msgstr "حاشیهٔ چپ نوار پیمایش"
 
 msgid "Scrollbar Margin Top"
-msgstr "لبهٔ بالای نوار پیمایش"
+msgstr "حاشیهٔ بالای نوار پیمایش"
 
 msgid "Scrollbar Margin Right"
-msgstr "لبهٔ راست نوار پیمایش"
+msgstr "حاشیهٔ راست نوار پیمایش"
 
 msgid "Scrollbar Margin Bottom"
-msgstr "لبهٔ پایین نوار پیمایش"
+msgstr "حاشیهٔ پایین نوار پیمایش"
 
 msgid "Embedded Border"
 msgstr "مرز نهادینه‌شده"
@@ -4150,10 +4150,10 @@ msgid "Submenu"
 msgstr "زیر‌گزینگان"
 
 msgid "Font Separator"
-msgstr "جداگر قلم"
+msgstr "قلم جداگر"
 
 msgid "Font Separator Outline Color"
-msgstr "رنگ پیراخط جداگر قلم"
+msgstr "رنگ پیراخط قلم جداگر"
 
 msgid "Separator Outline Size"
 msgstr "اندازهٔ پیراخط جداگر"
@@ -4162,10 +4162,10 @@ msgid "Slot"
 msgstr "شکاف"
 
 msgid "Item Margin"
-msgstr "لبهٔ مورد"
+msgstr "حاشیهٔ مورد"
 
 msgid "Button Margin"
-msgstr "لبهٔ دکمه"
+msgstr "حاشیهٔ دکمه"
 
 msgid "Scroll Border"
 msgstr "مرز پیمایش"
@@ -4180,19 +4180,19 @@ msgid "Scrollbar V Separation"
 msgstr "جدایی عمودی نوار پیمایش"
 
 msgid "Icon Margin"
-msgstr "لبهٔ آیکن"
+msgstr "حاشیهٔ آیکن"
 
 msgid "Margin Left"
-msgstr "چپ لبه"
+msgstr "حاشیهٔ چپ"
 
 msgid "Margin Top"
-msgstr "بالای لبه"
+msgstr "حاشیهٔ بالا"
 
 msgid "Margin Right"
-msgstr "راست لبه"
+msgstr "حاشیهٔ راست"
 
 msgid "Margin Bottom"
-msgstr "پایین لبه"
+msgstr "حاشیهٔ پایین"
 
 msgid "Autohide"
 msgstr "پنهان‌سازی خودکار"
@@ -4237,7 +4237,7 @@ msgid "Level dB"
 msgstr "سطح دسی‌بل"
 
 msgid "Pan"
-msgstr "پیمایش"
+msgstr "موقعیت استریو"
 
 msgid "Sidechain"
 msgstr "زنجیره‌جانبی"
@@ -4258,10 +4258,10 @@ msgid "Threshold dB"
 msgstr "آستانه dB"
 
 msgid "Soft Clip dB"
-msgstr "پایگاه داده سافت کلیپ"
+msgstr "برش نرم (dB)"
 
 msgid "Soft Clip Ratio"
-msgstr "نرخ سافت کلیپ"
+msgstr "نسبت برش نرم"
 
 msgid "Predelay"
 msgstr "پیش‌دیرکرد"
@@ -4276,16 +4276,16 @@ msgid "Metadata Flags"
 msgstr "پرچم‌های فراداده"
 
 msgid "Default Link Connection Radius"
-msgstr "شعاع پیش‌فرض پیوند اتصال"
+msgstr "شعاع پیش‌فرض اتصال پیوند"
 
 msgid "Link Connection Color"
-msgstr "رنگ پیوند اتصال"
+msgstr "رنگ اتصال پیوند"
 
 msgid "Enable Link Connections"
-msgstr "به‌کاراندازی پیوند اتصالات"
+msgstr "به‌کاراندازی اتصال‌های پیوند"
 
 msgid "Inverse Inertia"
-msgstr "ماندگری وارونه"
+msgstr "لختی معکوس"
 
 msgid "Default Gravity"
 msgstr "گرانش پیش‌فرض"
@@ -4312,10 +4312,10 @@ msgid "Physics Engine"
 msgstr "موتور فیزیک"
 
 msgid "Max Collisions"
-msgstr "بیشینهٔ برخوردگاه‌ها"
+msgstr "بیشینهٔ برخوردها"
 
 msgid "Canvas Instance ID"
-msgstr "شناسهٔ بوم نمونه"
+msgstr "شناسهٔ نمونهٔ بوم"
 
 msgid "Vertex"
 msgstr "رأس"
@@ -4360,7 +4360,7 @@ msgid "Use Half Resolution"
 msgstr "استفاده از وضوح نیمه"
 
 msgid "Overrides"
-msgstr "بازنویسی می‌کند"
+msgstr "بازنویسی‌ها"
 
 msgid "Default Filters"
 msgstr "پالایه‌های پیش‌فرض"
@@ -4372,7 +4372,7 @@ msgid "Adaptive Target"
 msgstr "هدف سازوار"
 
 msgid "HDR 2D"
-msgstr "اچ.دی.آر دوبعدی"
+msgstr "HDR دوبعدی"
 
 msgid "Decals"
 msgstr "برگردان‌ها"
@@ -4384,16 +4384,16 @@ msgid "Global Shader Variables"
 msgstr "متغیر‌های جهانی سایه‌زن"
 
 msgid "Volume Size"
-msgstr "اندازهٔ گنجایش"
+msgstr "اندازهٔ حجم"
 
 msgid "Volume Depth"
-msgstr "ژرفای گنجایش"
+msgstr "ژرفای حجم"
 
 msgid "OpenGL"
 msgstr "OpenGL"
 
 msgid "Max Renderable Lights"
-msgstr "بیشینهٔ نورهای نماپرداختنی"
+msgstr "بیشینهٔ نورهای قابل رندر"
 
 msgid "Shaders"
 msgstr "سایه‌زن‌ها"
@@ -4405,10 +4405,10 @@ msgid "Treat Warnings as Errors"
 msgstr "رفتار کردن با هشدارها به‌عنوان خطا"
 
 msgid "Cull"
-msgstr "گردآوری"
+msgstr "حذف وجه‌ها"
 
 msgid "Unshaded"
-msgstr "سایه‌نخورده"
+msgstr "بدون سایه‌زنی"
 
 msgid "Keep Data"
 msgstr "نگهداشتن داده"
@@ -4423,7 +4423,7 @@ msgid "Body Flags"
 msgstr "پرچم‌های بدن"
 
 msgid "Blend Shapes"
-msgstr "شکل‌های درآمیزی"
+msgstr "شکل‌های آمیخته"
 
 msgid "Hand Tracking Source"
 msgstr "سرچشمهٔ ردیابی دست"
@@ -4435,10 +4435,10 @@ msgid "Primary Interface"
 msgstr "میانای اصلی"
 
 msgid "VRS Min Radius"
-msgstr "کمینهٔ شعاع وی.آر.اس"
+msgstr "کمینهٔ شعاع VRS"
 
 msgid "VRS Strength"
-msgstr "قدرت وی.آر.اس"
+msgstr "قدرت VRS"
 
 #: core/config/project_settings.cpp
 msgid "Accessibility Driver"
@@ -4923,7 +4923,7 @@ msgstr "اصلاح‌گر حالت استراحت"
 
 #: editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp
 msgid "Normalize Position Tracks"
-msgstr "نرمال‌سازی مسیرهای موقعیت"
+msgstr "نرمال‌سازی نوارهای موقعیت"
 
 #: editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp
 msgid "Reset All Bone Poses After Import"
@@ -4961,7 +4961,7 @@ msgstr "تنظیم ارتفاع پایه"
 
 #: editor/import/3d/post_import_plugin_skeleton_track_organizer.cpp
 msgid "Remove Tracks"
-msgstr "حذف مسیرها"
+msgstr "حذف نوارها"
 
 #: editor/import/3d/post_import_plugin_skeleton_track_organizer.cpp
 msgid "Except Bone Transform"
@@ -5113,7 +5113,7 @@ msgstr "استفاده از منبع خارجی"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Keep Custom Tracks"
-msgstr "حفظ مسیرهای سفارشی"
+msgstr "حفظ نوارهای سفارشی"
 
 #: editor/import/3d/resource_importer_scene.cpp
 #: editor/import/resource_importer_layered_texture.cpp
@@ -5138,7 +5138,7 @@ msgstr "بیشینهٔ خطای دقت"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Import Tracks"
-msgstr "درون‌ریزی مسیرها"
+msgstr "درون‌ریزی نوارها"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Rest Pose"
@@ -5218,7 +5218,7 @@ msgstr "استفاده از پوست‌های نام‌گذاری‌شده"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Remove Immutable Tracks"
-msgstr "حذف مسیرهای تغییرناپذیر"
+msgstr "حذف نوارهای تغییرناپذیر"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Import Rest as Reset"
@@ -5422,7 +5422,7 @@ msgstr "آرایش"
 #: editor/import/resource_importer_streamed_texture.cpp
 #: editor/import/resource_importer_texture.cpp scene/resources/material.cpp
 msgid "Normal Map"
-msgstr "نقشهٔ بردارهای عمود"
+msgstr "نقشهٔ نرمال"
 
 #: editor/import/resource_importer_streamed_texture.cpp
 #: editor/import/resource_importer_texture.cpp scene/resources/material.cpp
@@ -5432,7 +5432,7 @@ msgstr "زبری"
 #: editor/import/resource_importer_streamed_texture.cpp
 #: editor/import/resource_importer_texture.cpp
 msgid "Src Normal"
-msgstr "منبع بردارهای عمود"
+msgstr "نقشهٔ نرمال مبدأ"
 
 #: editor/import/resource_importer_streamed_texture.cpp
 #: modules/texture_streaming/texture_streaming.cpp
@@ -5495,7 +5495,7 @@ msgstr "آلفا"
 
 #: editor/import/resource_importer_texture.cpp
 msgid "Normal Map Invert Y"
-msgstr "وارونه‌کردن Y در نقشهٔ بردارهای عمود"
+msgstr "وارونه‌کردن Y در نقشهٔ نرمال"
 
 #: editor/import/resource_importer_texture.cpp
 msgid "HDR Clamp Exposure"
@@ -5820,7 +5820,7 @@ msgstr "رسم خطوط ارتباط"
 
 #: editor/settings/editor_settings.cpp
 msgid "Relationship Line Opacity"
-msgstr "تیرگی خطوط ارتباط"
+msgstr "کدری خطوط ارتباط"
 
 #: editor/settings/editor_settings.cpp
 msgid "Base Spacing"
@@ -5928,7 +5928,7 @@ msgstr "مسیر نویززدایی OIDN"
 
 #: editor/settings/editor_settings.cpp
 msgid "Ask Before Deleting Related Animation Tracks"
-msgstr "پرسش پیش از حذف مسیرهای پویانمایی مرتبط"
+msgstr "پرسش پیش از حذف نوارهای پویانمایی مرتبط"
 
 #: editor/settings/editor_settings.cpp
 msgid "Start Create Dialog Fully Expanded"
@@ -6497,15 +6497,15 @@ msgstr "سازگاری پیش‌فرض فریم بر ثانیه"
 
 #: editor/settings/editor_settings.cpp
 msgid "Confirm Insert Track"
-msgstr "تأیید درج مسیر"
+msgstr "تأیید درج نوار"
 
 #: editor/settings/editor_settings.cpp
 msgid "Default Create Bezier Tracks"
-msgstr "ایجاد پیش‌فرض مسیرهای بزیه"
+msgstr "ایجاد پیش‌فرض نوارهای بزیه"
 
 #: editor/settings/editor_settings.cpp
 msgid "Default Create Reset Tracks"
-msgstr "ایجاد پیش‌فرض مسیرهای بازنشانی"
+msgstr "ایجاد پیش‌فرض نوارهای بازنشانی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Insert at Current Time"
@@ -6521,7 +6521,7 @@ msgstr "رنگ لایه‌های پیازی آینده"
 
 #: editor/settings/editor_settings.cpp
 msgid "Audio Buses"
-msgstr "گذرگاه‌های صدا"
+msgstr "گذرگاه‌های صوتی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Active Max dB Color"
@@ -7750,7 +7750,7 @@ msgstr "وزن‌های آمیختن"
 
 #: modules/gltf/structures/gltf_mesh.cpp
 msgid "Instance Materials"
-msgstr "مواد نمونه"
+msgstr "جنس‌های نمونه"
 
 #: modules/gltf/structures/gltf_node.cpp
 msgid "Xform"
@@ -8260,7 +8260,7 @@ msgstr "وارونه‌کردن"
 
 #: modules/noise/noise_texture_2d.cpp
 msgid "As Normal Map"
-msgstr "به‌صورت نقشهٔ بردارهای عمود"
+msgstr "به‌صورت نقشهٔ نرمال"
 
 #: modules/noise/noise_texture_2d.cpp modules/noise/noise_texture_3d.cpp
 msgid "Seamless Blend Skirt"
@@ -8863,7 +8863,7 @@ msgstr "WebRTC"
 
 #: modules/webrtc/register_types.cpp
 msgid "Max Channel in Buffer (KB)"
-msgstr "حداکثر بافر هر کانال (کیلوبایت)"
+msgstr "حداکثر بافر ورودی هر کانال (کیلوبایت)"
 
 #: modules/websocket/websocket_multiplayer_peer.cpp
 #: modules/websocket/websocket_peer.cpp
@@ -9494,15 +9494,15 @@ msgstr "توضیح استفاده از درایوهای شبکه"
 
 #: platform/macos/export/export_plugin.cpp
 msgid "Network Volumes Usage Description Localized"
-msgstr "توضیح بومی‌شدهٔ استفاده از حجم‌های شبکه"
+msgstr "توضیح بومی‌شدهٔ استفاده از درایوهای شبکه"
 
 #: platform/macos/export/export_plugin.cpp
 msgid "Removable Volumes Usage Description"
-msgstr "توضیح استفاده از حجم‌های جداشدنی"
+msgstr "توضیح استفاده از درایوهای جداشدنی"
 
 #: platform/macos/export/export_plugin.cpp
 msgid "Removable Volumes Usage Description Localized"
-msgstr "توضیح بومی‌شدهٔ استفاده از حجم‌های جداشدنی"
+msgstr "توضیح بومی‌شدهٔ استفاده از درایوهای جداشدنی"
 
 #: platform/visionos/export/export_plugin.cpp
 msgid "Min visionOS Version"
@@ -10289,7 +10289,7 @@ msgstr "ترکیب‌کننده"
 
 #: scene/3d/camera_3d.cpp
 msgid "Projection"
-msgstr "تصویرسازی"
+msgstr "فرافکنی"
 
 #: scene/3d/camera_3d.cpp
 msgid "Frustum Offset"
@@ -10669,7 +10669,7 @@ msgstr "درون‌یابی بر پایهٔ زمان"
 
 #: scene/3d/look_at_modifier_3d.cpp
 msgid "Ease Type"
-msgstr "نوع تسهیل حرکت"
+msgstr "نوع نرم‌سازی"
 
 #: scene/3d/look_at_modifier_3d.cpp
 msgid "Angle Limitation"
@@ -10737,7 +10737,7 @@ msgstr "آستانهٔ میرایی منفی ثانویه"
 
 #: scene/3d/mesh_instance_3d.cpp
 msgid "Surface Material Override"
-msgstr "جایگزین مادهٔ سطح"
+msgstr "جایگزین جنس سطح"
 
 #: scene/3d/navigation/navigation_agent_3d.cpp
 msgid "Path Height Offset"
@@ -11162,7 +11162,7 @@ msgstr "جابه‌جایی مبدأ"
 
 #: scene/3d/reflection_probe.cpp
 msgid "Box Projection"
-msgstr "تصویرسازی جعبه‌ای"
+msgstr "فرافکنی جعبه‌ای"
 
 #: scene/3d/reflection_probe.cpp
 msgid "Enable Shadows"
@@ -11199,7 +11199,7 @@ msgstr "اصلاحگر"
 
 #: scene/3d/skeleton_3d.cpp
 msgid "Callback Mode Process"
-msgstr "پردازش حالت فراخوان برگشتی"
+msgstr "حالت پردازش فراخوان برگشتی"
 
 #: scene/3d/skeleton_3d.cpp
 msgid "Animate Physical Bones"
@@ -11252,7 +11252,7 @@ msgstr "هم‌راستایی مش"
 
 #: scene/3d/trail_3d.cpp
 msgid "Material Mode"
-msgstr "حالت ماده"
+msgstr "حالت جنس"
 
 #: scene/3d/trail_3d.cpp
 msgid "Tiling Mode"
@@ -11276,11 +11276,11 @@ msgstr "مرتب‌سازی"
 
 #: scene/3d/visual_instance_3d.cpp
 msgid "Material Override"
-msgstr "جایگزین ماده"
+msgstr "جایگزین جنس"
 
 #: scene/3d/visual_instance_3d.cpp
 msgid "Material Overlay"
-msgstr "مادهٔ پوشاننده"
+msgstr "جنس پوشاننده"
 
 #: scene/3d/visual_instance_3d.cpp scene/resources/material.cpp
 msgid "Transparency"
@@ -11451,11 +11451,11 @@ msgstr "نوع گذار ثبت خودکار"
 
 #: scene/animation/animation_player.cpp
 msgid "Auto Capture Ease Type"
-msgstr "نوع تسهیل ثبت خودکار"
+msgstr "نوع نرم‌سازی ثبت خودکار"
 
 #: scene/animation/animation_player.cpp
 msgid "Movie Quit on Finish"
-msgstr "خروج از حالت فیلم پس از پایان"
+msgstr "خروج از موتور پس از پایان در حالت فیلم‌سازی"
 
 #: scene/animation/animation_player.cpp
 msgid "Clear Cache on Stop"
@@ -11690,11 +11690,11 @@ msgstr "جهت رشد"
 
 #: scene/gui/control.cpp
 msgid "Pivot Offset"
-msgstr "جابه‌جایی محور چرخش"
+msgstr "جابه‌جایی نقطهٔ محوری"
 
 #: scene/gui/control.cpp
 msgid "Pivot Offset Ratio"
-msgstr "نسبت جابه‌جایی محور چرخش"
+msgstr "نسبت جابه‌جایی نقطهٔ محوری"
 
 #: scene/gui/control.cpp
 msgid "Container Sizing"
@@ -11710,11 +11710,11 @@ msgstr "نسبت موقعیت"
 
 #: scene/gui/control.cpp scene/theme/default_theme.cpp
 msgid "Pivot"
-msgstr "محور چرخش"
+msgstr "نقطهٔ محوری"
 
 #: scene/gui/control.cpp
 msgid "Pivot Ratio"
-msgstr "نسبت محور چرخش"
+msgstr "نسبت نقطهٔ محوری"
 
 #: scene/gui/control.cpp
 msgid "Visual Only"
@@ -13494,7 +13494,7 @@ msgstr "فریم‌های عمودی پویانمایی ذرات"
 
 #: scene/resources/compositor.cpp
 msgid "Effect Callback Type"
-msgstr "نوع فراخوان بازگشتی جلوه"
+msgstr "نوع فراخوان برگشتی جلوه"
 
 #: scene/resources/compositor.cpp
 msgid "Access Resolved Color"
@@ -13514,7 +13514,7 @@ msgstr "نیاز به نرمال و زبری"
 
 #: scene/resources/compositor.cpp
 msgid "Needs Separate Specular"
-msgstr "نیاز به بازتاب براق مجزا"
+msgstr "نیاز به بازتاب آینه‌ای مجزا"
 
 #: scene/resources/compositor.cpp
 msgid "Compositor Effects"
@@ -13602,15 +13602,15 @@ msgstr "وضوح لبه‌ها"
 
 #: scene/resources/environment.cpp scene/resources/material.cpp
 msgid "Light Affect"
-msgstr "تأثیر نور"
+msgstr "تأثیر بر نور"
 
 #: scene/resources/environment.cpp
 msgid "AO Channel Affect"
-msgstr "تأثیر کانال AO"
+msgstr "تأثیر بر کانال AO"
 
 #: scene/resources/environment.cpp
 msgid "Normal Rejection"
-msgstr "رد نرمال"
+msgstr "رد بر پایهٔ نرمال"
 
 #: scene/resources/environment.cpp
 msgid "Use Occlusion"
@@ -14156,7 +14156,7 @@ msgstr "نسبت به‌ارث‌بردن سرعت"
 
 #: scene/resources/particle_process_material.cpp
 msgid "Velocity Pivot"
-msgstr "محور اتکای سرعت"
+msgstr "نقطهٔ محوری سرعت"
 
 #: scene/resources/particle_process_material.cpp
 msgid "Animated Velocity"
@@ -14288,7 +14288,7 @@ msgstr "اندازهٔ استخوان"
 
 #: scene/resources/sky.cpp
 msgid "Sky Material"
-msgstr "مادهٔ آسمان"
+msgstr "جنس آسمان"
 
 #: scene/resources/sky.cpp
 msgid "Radiance Size"
@@ -16423,7 +16423,7 @@ msgstr "پروژکتورهای نور"
 
 #: servers/rendering/rendering_server.cpp
 msgid "Occlusion Rays per Thread"
-msgstr "تعداد پرتوهای انسداد در هر رشته"
+msgstr "تعداد پرتوهای انسداد در هر رشتهٔ اجرا"
 
 #: servers/rendering/rendering_server.cpp
 msgid "Upscale Mode"
@@ -16819,7 +16819,7 @@ msgstr "پخش و ضبط"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp
 msgid "Playback"
-msgstr "بازپخش"
+msgstr "پخش"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp
@@ -16980,7 +16980,7 @@ msgstr "زیاد"
 #: core/config/project_settings.cpp editor/settings/editor_settings.cpp
 #: scene/gui/control.cpp
 msgid "Based on Application Locale"
-msgstr "بر اساس زبان برنامه"
+msgstr "بر اساس زبان و منطقهٔ برنامه"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp editor/settings/editor_settings.cpp
@@ -17006,7 +17006,7 @@ msgstr "راست‌به‌چپ"
 #: core/config/project_settings.cpp editor/settings/editor_settings.cpp
 #: scene/gui/control.cpp
 msgid "Based on System Locale"
-msgstr "بر اساس زبان سیستم"
+msgstr "بر اساس زبان و منطقهٔ سیستم"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp core/math/a_star_grid_2d.cpp
@@ -17300,7 +17300,7 @@ msgstr "لانچوس"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/export/editor_export_platform_apple_embedded.cpp
 msgid "Production"
-msgstr "محصول نهایی"
+msgstr "عملیاتی"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/export/editor_export_platform_apple_embedded.cpp
@@ -17583,7 +17583,7 @@ msgstr "دودویی (*.res)"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Material (*.material)"
-msgstr "ماده (*.material)"
+msgstr "جنس (*.material)"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/import/dynamic_font_import_settings.cpp
@@ -19031,22 +19031,22 @@ msgstr "فاصلهٔ دوم"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/noise/fastnoise_lite.cpp
 msgid "Distance2Add"
-msgstr "جمع فاصلهٔ دوم"
+msgstr "جمع فاصله‌های اول و دوم"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/noise/fastnoise_lite.cpp
 msgid "Distance2Sub"
-msgstr "تفریق فاصلهٔ دوم"
+msgstr "فاصلهٔ دوم منهای اول"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/noise/fastnoise_lite.cpp
 msgid "Distance2Mul"
-msgstr "ضرب فاصلهٔ دوم"
+msgstr "ضرب فاصله‌های اول و دوم"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/noise/fastnoise_lite.cpp
 msgid "Distance2Div"
-msgstr "تقسیم فاصلهٔ دوم"
+msgstr "فاصلهٔ اول تقسیم بر دوم"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/noise/fastnoise_lite.cpp
@@ -19623,7 +19623,7 @@ msgstr "آرک‌تانژانت هذلولوی"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/visual_shader/vs_nodes/visual_shader_nodes.cpp
 msgid "Exp2"
-msgstr "توانِ دو"
+msgstr "تابع نمایی با پایهٔ دو"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/visual_shader/vs_nodes/visual_shader_nodes.cpp
@@ -19648,7 +19648,7 @@ msgstr "معکوس"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/visual_shader/vs_nodes/visual_shader_nodes.cpp
 msgid "RoundEven"
-msgstr "گرد کردن به عدد زوج"
+msgstr "گرد کردن با ترجیح زوج در تساوی"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: modules/visual_shader/vs_nodes/visual_shader_nodes.cpp
@@ -20181,7 +20181,7 @@ msgstr "داخلی (فقط امضای موردی)"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
 msgid "Xcode codesign"
-msgstr "امضای کد با Xcode"
+msgstr "ابزار codesign در Xcode"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
@@ -20196,7 +20196,7 @@ msgstr "خواندن و نوشتن"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
 msgid "Xcode notarytool"
-msgstr "ابزار تأیید Xcode"
+msgstr "ابزار notarytool در Xcode"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/visionos/export/export_plugin.cpp
@@ -20769,22 +20769,22 @@ msgstr "فنری"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/3d/look_at_modifier_3d.cpp scene/animation/animation_player.cpp
 msgid "In"
-msgstr "ورودی"
+msgstr "نرم‌سازی در آغاز"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/3d/look_at_modifier_3d.cpp scene/animation/animation_player.cpp
 msgid "Out"
-msgstr "خروجی"
+msgstr "نرم‌سازی در پایان"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/3d/look_at_modifier_3d.cpp scene/animation/animation_player.cpp
 msgid "InOut"
-msgstr "ورودی-خروجی"
+msgstr "نرم‌سازی در آغاز و پایان"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/3d/look_at_modifier_3d.cpp scene/animation/animation_player.cpp
 msgid "OutIn"
-msgstr "خروجی-ورودی"
+msgstr "نرم‌سازی در میانه"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/3d/node_3d.cpp
@@ -21387,7 +21387,7 @@ msgstr "منوی راهنما"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/gui/popup_menu.cpp
 msgid "Dock"
-msgstr "پنل کناری"
+msgstr "داک"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/gui/popup_menu.cpp
@@ -21647,12 +21647,12 @@ msgstr "قابل مکث"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/node.cpp
 msgid "Main Thread"
-msgstr "رشتهٔ اصلی"
+msgstr "رشتهٔ اجرای اصلی"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/node.cpp
 msgid "Sub Thread"
-msgstr "رشتهٔ فرعی"
+msgstr "رشتهٔ اجرای فرعی"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/scene_tree.cpp scene/main/viewport.cpp

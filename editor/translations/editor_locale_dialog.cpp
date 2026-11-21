@@ -343,7 +343,16 @@ void EditorLocaleDialog::_update_tree() {
 	Vector<String> countries = TranslationServer::get_singleton()->get_all_countries();
 	for (const String &E : countries) {
 		if (is_edit_mode || (filter == SHOW_ALL_LOCALES) || f_cnt_all.has(E) || f_cnt_all.is_empty()) {
-			const String cnt = TTR(TranslationServer::get_singleton()->get_country_name(E));
+			String cnt;
+			// These English names are shared by a language and a country, but
+			// their localized country names can differ from the language names.
+			if (E == "NR") {
+				cnt = TTR("Nauru", "Locale country");
+			} else if (E == "TV") {
+				cnt = TTR("Tuvalu", "Locale country");
+			} else {
+				cnt = TTR(TranslationServer::get_singleton()->get_country_name(E));
+			}
 			TreeItem *t = cnt_list->create_item(c_root);
 			if (is_edit_mode) {
 				t->set_cell_mode(0, TreeItem::CELL_MODE_CHECK);
