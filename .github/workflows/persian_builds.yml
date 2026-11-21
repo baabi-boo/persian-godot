@@ -11,10 +11,12 @@ on:
       - editor/inspector/editor_properties.*
       - editor/inspector/editor_property_name_processor.*
       - editor/scene/rename_dialog.cpp
+      - editor/scene/editor_scene_tabs.cpp
       - editor/scene/2d/abstract_polygon_2d_editor.cpp
       - editor/scene/gui/font_config_plugin.cpp
       - editor/scene/gui/theme_editor_preview.cpp
       - editor/project_manager/quick_settings_dialog.cpp
+      - editor/plugins/plugin_config_dialog.cpp
       - editor/translations/editor_locale_dialog.cpp
       - tests/editor/test_property_option_translation.cpp
       - misc/dist/persian/**

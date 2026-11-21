@@ -20,14 +20,16 @@ from pathlib import Path, PurePosixPath
 from package_persian import file_sha256
 
 PROBE = """@tool
-extends SceneTree
+extends EditorPlugin
 
-func _initialize() -> void:
+func _enter_tree() -> void:
 	call_deferred("_verify")
 
 func _verify() -> void:
-	await process_frame
-	await process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	while EditorInterface.get_resource_filesystem().is_scanning():
+		await get_tree().process_frame
 	var expected := OS.get_cmdline_user_args()[0]
 	var settings := EditorInterface.get_editor_settings()
 	var base := EditorInterface.get_base_control()
@@ -52,10 +54,10 @@ func _verify() -> void:
 			failures.append("Persian text measurement")
 	if not failures.is_empty():
 		push_error("Persian package smoke failed: " + ", ".join(failures))
-		quit(1)
+		get_tree().quit(1)
 		return
 	print("PERSIAN_PACKAGE_SMOKE_OK:", expected)
-	quit()
+	get_tree().quit()
 """
 
 
@@ -162,9 +164,18 @@ def check_package(archive_path):
         project = workspace / "probe"
         project.mkdir()
         (project / "project.godot").write_text(
-            'config_version=5\n[application]\nconfig/name="Persian package verification"\n', encoding="utf-8"
+            'config_version=5\n[application]\nconfig/name="Persian package verification"\n'
+            '[editor_plugins]\nenabled=PackedStringArray("res://addons/persian_probe/plugin.cfg")\n',
+            encoding="utf-8",
         )
-        probe = project / "probe.gd"
+        plugin = project / "addons/persian_probe"
+        plugin.mkdir(parents=True)
+        (plugin / "plugin.cfg").write_text(
+            '[plugin]\nname="Persian package probe"\ndescription="Verify editor locale and text support"\n'
+            'author="Godot Persian"\nversion="1.0"\nscript="probe.gd"\n',
+            encoding="utf-8",
+        )
+        probe = plugin / "probe.gd"
         probe.write_text(PROBE, encoding="utf-8")
 
         def runtime_probe(locale):
@@ -174,10 +185,6 @@ def check_package(archive_path):
                 "--editor",
                 "--path",
                 str(project),
-                "--script",
-                str(probe),
-                "--quit-after",
-                "300",
                 "--",
                 locale,
                 cwd=workspace,

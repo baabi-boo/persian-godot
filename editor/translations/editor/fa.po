@@ -4540,7 +4540,7 @@ msgid "[empty]"
 msgstr "[پوچ]"
 
 msgid "[unsaved]"
-msgstr "[ذخیره نشده]"
+msgstr "[ذخیره‌نشده]"
 
 msgid "Creating Mesh Previews"
 msgstr "در حال ساخت پیش‌نمایش‌های مش"
@@ -31183,3 +31183,11 @@ msgstr "تزئینی"
 
 msgid "Cursive"
 msgstr "دست‌نویس"
+
+#: editor/plugins/plugin_config_dialog.cpp
+msgid "MyPlugin"
+msgstr "افزونهٔ من"
+
+#: editor/plugins/plugin_config_dialog.cpp
+msgid "Godette"
+msgstr "گودت"

@@ -227,7 +227,7 @@ PluginConfigDialog::PluginConfigDialog() {
 	grid->add_child(name_lb);
 
 	name_edit = memnew(LineEdit);
-	name_edit->set_placeholder("MyPlugin");
+	name_edit->set_placeholder(TTR("MyPlugin"));
 	name_edit->set_tooltip_text(TTR("Required. This name will be displayed in the list of plugins."));
 	name_edit->set_accessibility_name(TTRC("Plugin Name:"));
 	name_edit->set_h_size_flags(Control::SIZE_EXPAND_FILL);
@@ -270,7 +270,7 @@ PluginConfigDialog::PluginConfigDialog() {
 	grid->add_child(author_lb);
 
 	author_edit = memnew(LineEdit);
-	author_edit->set_placeholder("Godette");
+	author_edit->set_placeholder(TTR("Godette"));
 	author_edit->set_accessibility_name(TTRC("Author:"));
 	author_edit->set_tooltip_text(TTR("Optional. The author's username, full name, or organization name."));
 	author_edit->set_h_size_flags(Control::SIZE_EXPAND_FILL);

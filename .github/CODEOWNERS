@@ -514,10 +514,12 @@
 
 # Tests
 
+/misc/scripts/tests/                          @godotengine/tests @godotengine/buildsystem
 /tests/                                       @godotengine/tests
 /tests/**/*.py                                @godotengine/tests @godotengine/buildsystem
 /tests/**/SConstruct                          @godotengine/tests @godotengine/buildsystem
 /tests/**/SCsub                               @godotengine/tests @godotengine/buildsystem
+/tests/editor/test_property_option_translation.cpp @godotengine/tests @godotengine/editor
 
 # Thirdparty
 
