@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="text_error_title">خطا!</string>
+	<string name="error_engine_setup_message">راه‌اندازی موتور گودوت امکان‌پذیر نیست! اجرا متوقف می‌شود…</string>
+	<string name="error_missing_vulkan_requirements_message">هشدار — این دستگاه شرایط لازم برای پشتیبانی از Vulkan را ندارد</string>
+	<string name="dialog_ok">تأیید</string>
+	<string name="dialog_cancel">لغو</string>
+	<string name="dialog_download">دریافت</string>
+	<string name="gabe_connection_error_message">اتصال به محیط ساخت اندروید گودوت (GABE) امکان‌پذیر نیست. مطمئن شوید که روی دستگاه شما نصب شده است.</string>
+	<string name="gabe_connection_error_title">اتصال ناموفق بود!</string>
+</resources>

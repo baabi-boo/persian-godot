@@ -7,6 +7,13 @@
 | English | فارسی |
 | --- | --- |
 | Project | پروژه |
+| Editor | ویرایشگر |
+| Editor Settings | تنظیمات ویرایشگر |
+| Project Settings | تنظیمات پروژه |
+| File (menu) | پرونده |
+| View (menu) | نمایش |
+| Run (menu) | اجرا |
+| Theme | پوسته |
 | Scene | صحنه |
 | Node | گره |
 | Resource | منبع |

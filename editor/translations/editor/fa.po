@@ -1976,13 +1976,13 @@ msgid "Warning: AnimationPlayer is inactive"
 msgstr "هشدار: AnimationPlayer نافعال است"
 
 msgid "Toggle between the bezier curve editor and track editor."
-msgstr "میان ویراستار کمانهٔ بزیه و ویراستار نوار جابه‌جا شوید."
+msgstr "میان ویرایشگر کمانهٔ بزیه و ویرایشگر نوار جابه‌جا شوید."
 
 msgid "Toggle method names"
 msgstr "تغییر حالت اسم روش ها"
 
 msgid "Toggle function names in the track editor."
-msgstr "تغییر حالت‌ نام تابع‌ها در ویراستار نوار."
+msgstr "تغییر حالت‌ نام تابع‌ها در ویرایشگر نوار."
 
 msgid "Only show tracks from nodes selected in tree."
 msgstr "تنها نوارهای گره‌های برگزیدهٔ درون درخت را نمایش بده."
@@ -2200,7 +2200,7 @@ msgid ""
 "names are all unique."
 msgstr ""
 "تنها راه برای دگرگون کردن نام نشان‌گذارها راست‌کلیک کردن روی آنها در "
-"ویراستار پویانمایی و گزینش «بازنامگذاری نشان‌گذار» است، تا از یکتا بودن همهٔ"
+"ویرایشگر پویانمایی و گزینش «بازنامگذاری نشان‌گذار» است، تا از یکتا بودن همهٔ"
 " نام‌هایشان مطمئن باشیم."
 
 msgid "Insert Marker..."
@@ -2694,7 +2694,7 @@ msgid "Continue"
 msgstr "ادامه"
 
 msgid "Debug with External Editor"
-msgstr "اشکال‌زدایی با ویراستار خارجی"
+msgstr "اشکال‌زدایی با ویرایشگر خارجی"
 
 msgid "Deploy with Remote Debug"
 msgstr "به‌کارگیری با اشکال‌زدایی از راه دور"
@@ -2759,7 +2759,7 @@ msgid ""
 "When this option is enabled, any changes made to the scene in the editor will be replicated in the running project.\n"
 "When used remotely on a device, this is more efficient when the network filesystem option is enabled."
 msgstr ""
-"هنگامی که این گزینه به‌کارافتاده باشد، هر تغییری که روی صحنه در ویراستار انجام شود، در پروژهٔ در حال اجرا شبیه‌سازی خواهد شد.\n"
+"هنگامی که این گزینه به‌کارافتاده باشد، هر تغییری که روی صحنه در ویرایشگر انجام شود، در پروژهٔ در حال اجرا شبیه‌سازی خواهد شد.\n"
 "هنگامی که از راه دور بر روی دستگاه استفاده شود، این روش زمانی که گزینهٔ سامانهٔ پروندهٔ شبکه به‌کارافتاده باشد، بهینه‌تر خواهد بود."
 
 msgid "Synchronize Script Changes"
@@ -2779,8 +2779,8 @@ msgid ""
 "When this option is enabled, the editor debug server will stay open and "
 "listen for new sessions started outside of the editor itself."
 msgstr ""
-"هنگامی که این گزینه فعال باشد، سرور اشکال‌زدایی ویراستار گشوده خواهد ماند و "
-"منتظر نشست‌های نویی که بیرون از خود ویراستار آغاز شده باشند می‌ماند."
+"هنگامی که این گزینه فعال باشد، سرور اشکال‌زدایی ویرایشگر گشوده خواهد ماند و "
+"منتظر نشست‌های نویی که بیرون از خود ویرایشگر آغاز شده باشند می‌ماند."
 
 msgid "Customize Run Instances..."
 msgstr "سفارشی‌سازی نمونه‌های اجرا..."
@@ -2837,7 +2837,7 @@ msgid ""
 msgstr ""
 "این گره از یک پرونده صحنهٔ بسته‌بندی شده(PackedScene) نمونه‌سازی شده است:\n"
 "%s\n"
-"کلیک کنید تا پرونده اصلی در ویراستار باز شود."
+"کلیک کنید تا پرونده اصلی در ویرایشگر باز شود."
 
 msgid "Toggle Visibility"
 msgstr "روشن/خاموش کردن پدیداری"
@@ -3061,7 +3061,7 @@ msgid "Refresh Video RAM"
 msgstr "نوگردانی حافظهٔ ویدیویی"
 
 msgid "Export list to a CSV file"
-msgstr "برون‌برد فهرست به یک پروندهٔ CSV"
+msgstr "برون‌بری فهرست به یک پروندهٔ CSV"
 
 msgid "Video RAM"
 msgstr "ویدئو رم"
@@ -3100,7 +3100,7 @@ msgid "Set From Tree"
 msgstr "تنظیم از درخت"
 
 msgid "Export measures as CSV"
-msgstr "برون‌برد اندازه‌ها به‌عنوان CSV"
+msgstr "برون‌بری اندازه‌ها به‌عنوان CSV"
 
 msgid "This method supports a variable number of arguments."
 msgstr "این روش از تعداد متغیری از آرگومان ها پشتیبانی می‌کند."
@@ -3260,7 +3260,7 @@ msgid "property:"
 msgstr "ویژگی:"
 
 msgid "Theme Properties"
-msgstr "ویژگی‌های زمینه"
+msgstr "ویژگی‌های پوسته"
 
 msgid "Colors"
 msgstr "رنگ‌ها"
@@ -3281,17 +3281,17 @@ msgid "Styles"
 msgstr "استایل‌ها"
 
 msgid "This theme property may be changed or removed in future versions."
-msgstr "این ویژگی زمینه شاید در نسخه‌های آینده برچیده یا دگرگون شود."
+msgstr "این ویژگی پوسته ممکن است در نسخه‌های آینده تغییر کند یا حذف شود."
 
 msgid "There is currently no description for this theme property."
-msgstr "هم‌اکنون شرحی برای این ویژگی زمینه نیست."
+msgstr "در حال حاضر توضیحی برای این ویژگی پوسته وجود ندارد."
 
 msgid ""
 "There is currently no description for this theme property. Please help us by"
 " [color=$color][url=$url]contributing one[/url][/color]!"
 msgstr ""
-"هم‌اکنون شرحی برای این ویژگی زمینه نیست. لطفا به ما در "
-"[color=$color][url=$url]مشارکت در یک [/url][/color] کمک کنید!"
+"در حال حاضر توضیحی برای این ویژگی پوسته وجود ندارد. لطفاً با "
+"[color=$color][url=$url]نوشتن توضیحی برای آن[/url][/color] به ما کمک کنید!"
 
 msgid "Signals"
 msgstr "سیگنال‌ها"
@@ -3358,7 +3358,7 @@ msgstr ""
 "بشود, مقدار ویژگی‌های اصلی را تغییر نمیدهذ. برای ریزنکته‌ها به [%s] بروید."
 
 msgid "Editor"
-msgstr "ویراستار"
+msgstr "ویرایشگر"
 
 msgid "Click to copy."
 msgstr "برای کپی کردن کلیک کنید."
@@ -3403,7 +3403,7 @@ msgid "Internal Property"
 msgstr "ویژگی درونی"
 
 msgid "Theme Property"
-msgstr "ویژگی زمینه"
+msgstr "ویژگی پوسته"
 
 msgid "Method"
 msgstr "متد"
@@ -3518,7 +3518,7 @@ msgid "Properties Only"
 msgstr "تنها ویژگی‌ها"
 
 msgid "Theme Properties Only"
-msgstr "تنها ویژگی‌های زمینه"
+msgstr "فقط ویژگی‌های پوسته"
 
 msgid "Search Results"
 msgstr "نتیجه‌های جستجو"
@@ -3664,7 +3664,7 @@ msgid ""
 "Check `filesystem/external_programs/terminal_emulator` and `filesystem/external_programs/terminal_emulator_flags` in the Editor Settings."
 msgstr ""
 "ناتوانی در اجرای برنامهٔ خارجی پایانه (کد خطا: %d): %s %s\n"
-"تنظیمات `filesystem/external_programs/terminal_emulator` و `filesystem/external_programs/terminal_emulator_flags` را در تنظیمات ویراستار بررسی کنید."
+"تنظیمات `filesystem/external_programs/terminal_emulator` و `filesystem/external_programs/terminal_emulator_flags` را در تنظیمات ویرایشگر بررسی کنید."
 
 msgid "Duplicating file:"
 msgstr "فایل تکراری:"
@@ -3981,10 +3981,10 @@ msgid "Scene"
 msgstr "صحنه"
 
 msgid "Keep File (exported as is)"
-msgstr "نگهداشتن پرونده (برون‌برد به همین گونه)"
+msgstr "نگهداشتن پرونده (برون‌بری به همین گونه)"
 
 msgid "Skip File (not exported)"
-msgstr "پرش از پرونده (برون‌بردنشده)"
+msgstr "پرش از پرونده (برون‌بری‌نشده)"
 
 msgid "%d Files"
 msgstr "پرونده‌های %d"
@@ -4360,7 +4360,7 @@ msgid "Access as Unique Name"
 msgstr "دسترسی به‌عنوان نام یکتا"
 
 msgid "Open in Editor"
-msgstr "گشودن در ویراستار"
+msgstr "گشودن در ویرایشگر"
 
 msgid "Auto Expand to Selected"
 msgstr "گسترش خودکار تا برگزیده‌شده"
@@ -4584,17 +4584,17 @@ msgid "Toggle visibility of warnings."
 msgstr "روشن/خاموش کردن پدیداری هشدار‌ها."
 
 msgid "Editor Messages"
-msgstr "پیام‌های ویراستار"
+msgstr "پیام‌های ویرایشگر"
 
 msgid "Toggle visibility of editor messages."
-msgstr "روشن/خاموش کردن پدیداری پیام‌های ویراستار."
+msgstr "روشن/خاموش کردن پدیداری پیام‌های ویرایشگر."
 
 msgid ""
 "This will set up your project for gradle Android builds by installing the source template to \"%s\".\n"
 "Note that in order to make gradle builds instead of using pre-built APKs, the \"Use Gradle Build\" option should be enabled in the Android export preset."
 msgstr ""
 "این عملیات، پروژه شما را برای ساخت‌های اندروید با گریدل آماده می‌کند و قالب منبع را در «%s» نصب خواهد کرد.\n"
-"توجه داشته باشید که برای ساخت با گریدل به‌جای استفاده از ای‌پی‌کی‌های از پیش ساخته‌شده، گزینه «استفاده از ساخت گریدل» باید در پیش‌تنظیم برون‌برد اندروید فعال شود."
+"توجه داشته باشید که برای ساخت با گریدل به‌جای استفاده از ای‌پی‌کی‌های از پیش ساخته‌شده، گزینه «استفاده از ساخت گریدل» باید در پیش‌تنظیم برون‌بری اندروید فعال شود."
 
 msgid "Unnamed Project"
 msgstr "پروژه بی‌نام"
@@ -4603,17 +4603,17 @@ msgid "%s (Overridden)"
 msgstr "%s (لغو شده)"
 
 msgid "Recovery Mode is enabled. Editor functionality has been restricted."
-msgstr "حالت بازیابی به‌کارافتاده است. کارایی ویراستار محدود شد."
+msgstr "حالت بازیابی به‌کارافتاده است. کارایی ویرایشگر محدود شد."
 
 msgid ""
 "Spins when the editor window redraws.\n"
 "Update Continuously is enabled, which can increase power usage. Click to disable it."
 msgstr ""
-"هنگام نوگردانی پنجرهٔ ویراستار می‌چرخد.\n"
+"هنگام نوگردانی پنجرهٔ ویرایشگر می‌چرخد.\n"
 "به‌روزرسانی پیوسته بکارافتاده است، که می‌تواند مصرف برق را بیفزاید. برای ازکاراندازی کلیک کنید."
 
 msgid "Spins when the editor window redraws."
-msgstr "هنگامی که پنجرهٔ ویراستار دوباره کشیده می‌شود می‌چرخد."
+msgstr "هنگامی که پنجرهٔ ویرایشگر دوباره کشیده می‌شود می‌چرخد."
 
 msgid ""
 "Cannot save resource at path \"%s\", as it is imported.\n"
@@ -4738,14 +4738,14 @@ msgid ""
 "An error occurred while trying to save the editor layout.\n"
 "Make sure the editor's user data path is writable."
 msgstr ""
-"هنگام کوشش برای ذخیرهٔ چیدمان ویراستار خطایی رخ داد.\n"
-"مطمئن شوید که مسیر دادهٔ کاربر در ویراستار نوشتنی است."
+"هنگام کوشش برای ذخیرهٔ چیدمان ویرایشگر خطایی رخ داد.\n"
+"مطمئن شوید که مسیر دادهٔ کاربر در ویرایشگر نوشتنی است."
 
 msgid ""
 "Default editor layout overridden.\n"
 "To restore the Default layout to its base settings, use the Delete Layout option and delete the Default layout."
 msgstr ""
-"چیدمان پیش‌فرض ویراستار بازنویسی شد.\n"
+"چیدمان پیش‌فرض ویرایشگر بازنویسی شد.\n"
 "برای بازیابی چیدمان پیش‌فرض به تنظیمات پایه‌اش، گزینهٔ زدایش چیدمان را بکاربرده و چیدمان پیش‌فرض را بزدایید."
 
 msgid "Layout name not found!"
@@ -4870,7 +4870,7 @@ msgid "Stop & Reload"
 msgstr "ایست و دوباره بار کردن"
 
 msgid "Stop running project before exiting the editor?"
-msgstr "ایستاندن پروژهٔ در حال اجرا پیش از خروج از ویراستار؟"
+msgstr "ایستاندن پروژهٔ در حال اجرا پیش از خروج از ویرایشگر؟"
 
 msgid "Stop & Quit"
 msgstr "ایست و خروج"
@@ -4907,7 +4907,7 @@ msgid "This operation can't be done without a scene."
 msgstr "این عملیات بدون صحنه نمی انجامد."
 
 msgid "Export Mesh Library"
-msgstr "برون‌برد کتابخانهٔ مش"
+msgstr "برون‌بری کتابخانهٔ مش"
 
 msgid "All scenes are already saved."
 msgstr "همهٔ صحنه‌ها هم‌اکنون ذخیره‌شده‌اند."
@@ -4966,7 +4966,7 @@ msgid ""
 "line argument was used to start the editor."
 msgstr ""
 "پشتیبانی از چندپنجرگی در دسترس نیست زیرا آرگومان خط فرمان `--single-window` "
-"برای آغاز ویراستار بکار رفت."
+"برای آغاز ویرایشگر بکار رفت."
 
 msgid ""
 "Multi-window support is not available because the current platform doesn't "
@@ -4979,15 +4979,15 @@ msgid ""
 "Multi-window support is not available because Interface > Editor > Single "
 "Window Mode is enabled in the editor settings."
 msgstr ""
-"پشتیبانی از چندپنجرگی در دسترس نیست زیرا در تنظیمات ویراستار «میانا > "
-"ویراستار > حالت تک‌پنجره» به‌کارافتاده است."
+"پشتیبانی از چندپنجرگی در دسترس نیست زیرا در تنظیمات ویرایشگر «میانا > "
+"ویرایشگر > حالت تک‌پنجره» به‌کارافتاده است."
 
 msgid ""
 "Multi-window support is not available because Interface > Multi Window > "
 "Enable is disabled in the editor settings."
 msgstr ""
 "پشتیبانی از چندپنجرگی در دسترس نیست زیرا میانا > چندپنجرگی > به‌کاراندازی در"
-" تنظیمات ویراستار ازکارافتاده است."
+" تنظیمات ویرایشگر ازکارافتاده است."
 
 msgid "No Recent Scenes"
 msgstr "صحنهٔ اخیری نیست"
@@ -4999,10 +4999,10 @@ msgid "There is no defined scene to run."
 msgstr "صحنهٔ تعریف شده‌ای برای اجرا نیست."
 
 msgid "Loading editor"
-msgstr "در حال بار کردن ویراستار"
+msgstr "در حال بار کردن ویرایشگر"
 
 msgid "Loading editor layout..."
-msgstr "در حال بار کردن چیدمان ویراستار..."
+msgstr "در حال بار کردن چیدمان ویرایشگر..."
 
 msgid "Loading docks..."
 msgstr "در حال بار کردن لنگرگاه‌ها..."
@@ -5011,13 +5011,13 @@ msgid "Reopening scenes..."
 msgstr "در حال بازگشودن صحنه‌ها..."
 
 msgid "Loading central editor layout..."
-msgstr "در حال بار کردن چیدمان مرکزی ویراستار..."
+msgstr "در حال بار کردن چیدمان مرکزی ویرایشگر..."
 
 msgid "Loading plugin window layout..."
 msgstr "در حال بار کردن افزایهٔ چیدمان پنجره..."
 
 msgid "Editor layout ready."
-msgstr "چیدمان ویراستار آماده است."
+msgstr "چیدمان ویرایشگر آماده است."
 
 msgid ""
 "No main scene has ever been defined. Select one?\n"
@@ -5152,7 +5152,7 @@ msgid "Open Recent"
 msgstr "گشودن اخیر"
 
 msgid "Export As..."
-msgstr "برون‌برد به‌عنوان..."
+msgstr "برون‌بری به‌عنوان..."
 
 msgid "Version Control"
 msgstr "کنترل نسخه"
@@ -5173,28 +5173,28 @@ msgid "Tools"
 msgstr "ابزارها"
 
 msgid "Editor Docks"
-msgstr "لنگرگاه‌های ویراستار"
+msgstr "لنگرگاه‌های ویرایشگر"
 
 msgid "Editor Layout"
-msgstr "چیدمان ویراستار"
+msgstr "چیدمان ویرایشگر"
 
 msgid "Screenshots are stored in the user data folder (\"user://\")."
 msgstr "نماگرفت‌ها در پوشه داده‌های کاربر (\"user://\") ذخیره می‌شوند."
 
 msgid "Open Editor Data/Settings Folder"
-msgstr "گشودن پوشهٔ داده‌ها/تنظیمات ویراستار"
+msgstr "گشودن پوشهٔ داده‌ها/تنظیمات ویرایشگر"
 
 msgid "Open Editor Data Folder"
-msgstr "گشودن پوشهٔ دادهٔ ویراستار"
+msgstr "گشودن پوشهٔ دادهٔ ویرایشگر"
 
 msgid "Open Editor Settings Folder"
-msgstr "گشودن پوشهٔ تنظیمات ویراستار"
+msgstr "گشودن پوشهٔ تنظیمات ویرایشگر"
 
 msgid "Manage Editor Features..."
-msgstr "مدیریت ویژگی‌های ویراستار..."
+msgstr "مدیریت ویژگی‌های ویرایشگر..."
 
 msgid "Manage Export Templates..."
-msgstr "مدیریت برون‌برد قالب‌ها..."
+msgstr "مدیریت قالب‌های برون‌بری..."
 
 msgid "Configure FBX Importer..."
 msgstr "پیکربندی درون‌بردگر FBX..."
@@ -5285,7 +5285,7 @@ msgid "Close All Scenes"
 msgstr "بستن تمام صحنه‌ها"
 
 msgid "Editor Settings..."
-msgstr "تنظیمات ویراستار…"
+msgstr "تنظیمات ویرایشگر…"
 
 msgid "Quit"
 msgstr "برونرفت"
@@ -5303,16 +5303,16 @@ msgid "Replace in Files..."
 msgstr "جایگزینی در پرونده‌ها..."
 
 msgid "Export..."
-msgstr "برون‌برد..."
+msgstr "برون‌بری..."
 
 msgid "Export"
-msgstr "برون‌برد"
+msgstr "برون‌بری"
 
 msgid "Orphan Resource Explorer..."
 msgstr "کاوشگر بنمایه‌های بی‌سرپرست..."
 
 msgid "Engine Compilation Configuration Editor..."
-msgstr "ویراستار پیکربندی کامپایل موتور..."
+msgstr "ویرایشگر پیکربندی کامپایل موتور..."
 
 msgid "Upgrade Project Files..."
 msgstr "ارتقای پرونده‌های پروژه..."
@@ -5360,16 +5360,16 @@ msgid "Support Godot Development"
 msgstr "از توسعهٔ گودوت پشتیبانی کنید"
 
 msgid "Open Script Editor"
-msgstr "گشودن ویراستار اسکریپت"
+msgstr "گشودن ویرایشگر اسکریپت"
 
 msgid "Open Game View"
 msgstr "گشودن نمای بازی"
 
 msgid "Open the next Editor"
-msgstr "گشودن ویراستار بعدی"
+msgstr "گشودن ویرایشگر بعدی"
 
 msgid "Open the previous Editor"
-msgstr "گشودن ویراستار پیشین"
+msgstr "گشودن ویرایشگر پیشین"
 
 msgid "Project"
 msgstr "پروژه"
@@ -5421,7 +5421,7 @@ msgid "Template Package"
 msgstr "بستهٔ قالب"
 
 msgid "Export Library"
-msgstr "برون‌برد کتابخانه"
+msgstr "برون‌بری کتابخانه"
 
 msgid "Files have been modified outside Godot"
 msgstr "پرونده‌ها بیرون از گودوت دگرگون شده‌اند"
@@ -5440,7 +5440,7 @@ msgstr "نادیده‌گیری دگرش‌های بیرونی"
 
 msgid "Project data folder (.godot) is missing. Please restart editor."
 msgstr ""
-"پوشهٔ دادهٔ پروژه (.godot) گمشده است. لطفاً ویراستار را بازراه‌اندازی کنید."
+"پوشهٔ دادهٔ پروژه (.godot) گمشده است. لطفاً ویرایشگر را بازراه‌اندازی کنید."
 
 msgid "Restart"
 msgstr "راه‌اندازی مجدد"
@@ -5464,10 +5464,10 @@ msgid "Warning!"
 msgstr "هشدار!"
 
 msgid "Invalid Java SDK path in Editor Settings."
-msgstr "مسیر نامعتبر برای اس‌دی‌کی جاوا در تنظیمات ویراستار."
+msgstr "مسیر نامعتبر برای اس‌دی‌کی جاوا در تنظیمات ویرایشگر."
 
 msgid "Invalid Android SDK path in Editor Settings."
-msgstr "مسیر نامعتبر برای اس‌دی‌کی اندروید در تنظیمات ویراستار."
+msgstr "مسیر نامعتبر برای اس‌دی‌کی اندروید در تنظیمات ویرایشگر."
 
 msgid "Can't get filesystem access."
 msgstr "نمی‌تواند به سامانهٔ پرونده دسترسی بگیرد."
@@ -5524,7 +5524,7 @@ msgid "Unknown object type."
 msgstr "گونهٔ شیء ناشناخته."
 
 msgid "Project export for platform:"
-msgstr "برون‌برد پروژه برای سکو:"
+msgstr "برون‌بری پروژه برای سکو:"
 
 msgid "Completed with warnings."
 msgstr "با هشدار تکمیل شد."
@@ -5539,7 +5539,7 @@ msgid "Unknown Error"
 msgstr "خطای ناشناخته"
 
 msgid "Export failed with error code %d."
-msgstr "ناکامی در برون‌برد با کد خطای %d."
+msgstr "ناکامی در برون‌بری با کد خطای %d."
 
 msgid "Patch Creation"
 msgstr "ساخت پَچ"
@@ -5554,29 +5554,29 @@ msgid "Storing File:"
 msgstr "ذخیره‌سازی پرونده:"
 
 msgid "No export template found at the expected path:"
-msgstr "هیچ قالب برون‌بردی در مسیر مورد انتظار یافت نشد:"
+msgstr "هیچ قالب برون‌بری‌ای در مسیر مورد انتظار یافت نشد:"
 
 msgid ""
 "Using user provided text server data, text display in the exported project "
 "might be broken if export template was built with different ICU version!"
 msgstr ""
 "با به‌کارگیری دادهٔ سِرور نوشتاری فراهم‌شده به دست کاربران، اگر قالب "
-"برون‌برد با نسخهٔ آی.سی.یوی متفاوتی ساخته شده باشد، ممکن است نمایش نوشتار در"
-" پروژهٔ برون‌بردشده خراب باشد!"
+"برون‌بری با نسخهٔ آی.سی.یوی متفاوتی ساخته شده باشد، ممکن است نمایش نوشتار در"
+" پروژهٔ برون‌بری‌شده خراب باشد!"
 
 msgid ""
 "Using editor embedded text server data, text display in the exported project"
 " might be broken if export template was built with different ICU version!"
 msgstr ""
-"با به‌کارگیری دادهٔ سِرور نوشتار ویراستار نهادینه‌شده، اگر قالب برون‌برد با "
+"با به‌کارگیری دادهٔ سِرور نوشتار ویرایشگر نهادینه‌شده، اگر قالب برون‌بری با "
 "نسخهٔ آی.سی.یوی متفاوتی ساخته شده باشد، ممکن است نمایش نوشتار در پروژهٔ "
-"برون‌بردشده خراب باشد!"
+"برون‌بری‌شده خراب باشد!"
 
 msgid ""
 "Missing text server data, text display in the exported project might be "
 "broken!"
 msgstr ""
-"داده‌های کارساز (سرور) متن یافت نشد، نمایش متن در پروژهٔ برون‌بردشده شاید "
+"داده‌های کارساز (سرور) متن یافت نشد، نمایش متن در پروژهٔ برون‌بری‌شده شاید "
 "دچار مشکل شود!"
 
 msgid "ZIP Creation"
@@ -5598,10 +5598,10 @@ msgid "Can't open file for reading-writing at path \"%s\"."
 msgstr "نمی‌توان پرونده را برای خواندن-نوشتن در مسیر \"%s\" گشود."
 
 msgid "Failed to export project files."
-msgstr "ناکامی در برون‌بردن پرونده‌های پروژه."
+msgstr "ناکامی در برون‌بری پرونده‌های پروژه."
 
 msgid "No files or changes to export."
-msgstr "هیچ دگرش یا پرونده‌ای برای برون‌برد نیست."
+msgstr "هیچ دگرش یا پرونده‌ای برای برون‌بری نیست."
 
 msgid "Can't create encrypted file."
 msgstr "نمی توان پروندهٔ رمزبندی شده ساخت."
@@ -5646,13 +5646,13 @@ msgid "Prepare Templates"
 msgstr "آماده‌سازی قالب‌ها"
 
 msgid "Export template not found."
-msgstr "قالب برون‌برد پیدا نشد."
+msgstr "قالب برون‌بری پیدا نشد."
 
 msgid ""
 "Unexpected files found in the export destination directory \"%s.xcodeproj\","
 " delete it manually or select another destination."
 msgstr ""
-"فایل‌های غیرمنتظره‌ای در دایرکتوری مقصد برون‌برد «%s.xcodeproj» پیدا شدند، "
+"فایل‌های غیرمنتظره‌ای در دایرکتوری مقصد برون‌بری «%s.xcodeproj» پیدا شدند، "
 "آن را به‌صورت دستی حذف کنید یا مقصد دیگری انتخاب کنید."
 
 msgid ""
@@ -5704,7 +5704,7 @@ msgid "Code Signing"
 msgstr "امضای کد"
 
 msgid "Code signing failed, see editor log for details."
-msgstr "ناکامی در امضای کد، برای جزئیات لاگ ویراستار را بررسی کنید."
+msgstr "ناکامی در امضای کد، برای جزئیات لاگ ویرایشگر را بررسی کنید."
 
 msgid "Xcode Build"
 msgstr "ساخت اکس‌‌کد"
@@ -5713,10 +5713,10 @@ msgid "Failed to run xcodebuild with code %d"
 msgstr "ناکامی در اجرای xcodebuild با کد %d"
 
 msgid "Xcode project build failed, see editor log for details."
-msgstr "ناکامی در ساخت پروژهٔ ایکس‌کد، جزئیات را در لاگ ویراستار بررسی کنید."
+msgstr "ناکامی در ساخت پروژهٔ ایکس‌کد، جزئیات را در لاگ ویرایشگر بررسی کنید."
 
 msgid ".ipa export failed, see editor log for details."
-msgstr "ناکامی در برون‌برد .ipa، جزئیات را در لاگ ویراستار بررسی کنید."
+msgstr "ناکامی در برون‌بری .ipa، جزئیات را در لاگ ویرایشگر بررسی کنید."
 
 msgid ""
 ".ipa can only be built on macOS. Leaving Xcode project without building the "
@@ -5768,13 +5768,13 @@ msgid "Could not start ios-deploy executable."
 msgstr "نتوانست فایل اجرایی ios-deploy را شروع کند."
 
 msgid "Installation/running failed, see editor log for details."
-msgstr "نصب/اجرا شکست خورد، برای جزئیات به لاگ ویراستار مراجعه کنید."
+msgstr "نصب/اجرا شکست خورد، برای جزئیات به لاگ ویرایشگر مراجعه کنید."
 
 msgid "Installation failed, see editor log for details."
-msgstr "نصب شکست خورد، برای جزئیات به لاگ ویراستار مراجعه کنید."
+msgstr "نصب شکست خورد، برای جزئیات به لاگ ویرایشگر مراجعه کنید."
 
 msgid "Running failed, see editor log for details."
-msgstr "اجرار شکست خورد، برای جزئیات به لاگ ویراستار مراجعه کنید."
+msgstr "اجرار شکست خورد، برای جزئیات به لاگ ویرایشگر مراجعه کنید."
 
 msgid "\"Shader Baker\" is not supported when using the Compatibility renderer."
 msgstr ""
@@ -5784,28 +5784,28 @@ msgid ""
 "A texture format must be selected to export the project. Please select at "
 "least one texture format."
 msgstr ""
-"یک چارچوب بافت باید برای برون‌برد پروژه برگزیده باشد. لطفا دست کم یک چارچوب "
+"یک چارچوب بافت باید برای برون‌بری پروژه برگزیده باشد. لطفا دست کم یک چارچوب "
 "بافت را برگزینید."
 
 msgid "Prepare Template"
 msgstr "آماده‌سازی قالب"
 
 msgid "The given export path doesn't exist."
-msgstr "مسیر داده شدهٔ برون‌برد وجود ندارد."
+msgstr "مسیر داده شدهٔ برون‌بری وجود ندارد."
 
 msgid "Template file not found: \"%s\"."
 msgstr "پروندهٔ قالب یافت نشد: «%s»."
 
 msgid "Failed to copy export template."
-msgstr "ناکامی در روگرفتن قالب برون‌برد."
+msgstr "ناکامی در روگرفتن قالب برون‌بری."
 
 msgid "PCK Embedding"
 msgstr "نهادینه‌سازی پی.سی.کی"
 
 msgid "On 32-bit exports the embedded PCK cannot be bigger than 4 GiB."
 msgstr ""
-"در برون‌بردهای ۳۲ بیتی پی.سی.کی نهادینه‌شده نمی‌تواند بزرگتر از ۴ گیبی‌بایت "
-"باشد."
+"در برون‌بری‌های ۳۲ بیتی پی.سی.کی نهادینه‌شده نمی‌تواند بزرگتر از ۴ گیبی‌بایت"
+" باشد."
 
 msgid "GDExtension"
 msgstr "جی.دی.اِکستِنشِن"
@@ -5817,11 +5817,11 @@ msgid "Plugin \"%s\" is not supported on \"%s\""
 msgstr "افزایهٔ \"%s\" روی \"%s\" پشتیبانی‌شده نیست"
 
 msgid "Official export templates aren't available for development builds."
-msgstr "قالب‌های برون‌برد رسمی برای ساخت‌های توسعه در دسترس نیستند."
+msgstr "قالب‌های برون‌بری رسمی برای ساخت‌های توسعه در دسترس نیستند."
 
 msgid ""
 "Official export templates aren't available for double-precision builds."
-msgstr "قالب‌های برون‌برد رسمی برای ساخت‌های با دقت مضاعف دردسترس نیستند."
+msgstr "قالب‌های برون‌بری رسمی برای ساخت‌های با دقت مضاعف دردسترس نیستند."
 
 msgid "Template downloading is disabled in offline mode."
 msgstr "بارگیری قالب در حالت آفلاین ازکارافتاده است."
@@ -5835,19 +5835,19 @@ msgstr ""
 "دهید!"
 
 msgid "Can't open the export templates file."
-msgstr "نمی‌توان پروندهٔ قالب‌های برون‌برد را گشود."
+msgstr "نمی‌توان پروندهٔ قالب‌های برون‌بری را گشود."
 
 msgid "Invalid version.txt format inside the export templates file: %s."
-msgstr "چارچوب نامعتبر version.txt در پروندهٔ قالب‌های برون‌برد: %s."
+msgstr "چارچوب نامعتبر version.txt در پروندهٔ قالب‌های برون‌بری: %s."
 
 msgid "No version.txt found inside the export templates file."
-msgstr "هیچ version.txt درون پروندهٔ قالب‌های برون‌برد پیدا نشد."
+msgstr "هیچ version.txt درون پروندهٔ قالب‌های برون‌بری پیدا نشد."
 
 msgid "Error creating path for extracting templates:"
 msgstr "خطا در ساخت مسیر برای استخراج الگوها:"
 
 msgid "Extracting Export Templates"
-msgstr "در حال استخراج قالب‌های برون‌برد"
+msgstr "در حال استخراج قالب‌های برون‌بری"
 
 msgid "Importing:"
 msgstr "در حال درون‌برد:"
@@ -5866,7 +5866,7 @@ msgid "Uncompressing Android Build Sources"
 msgstr "استخراج منابع ساخت اندروید"
 
 msgid "Export Template Manager"
-msgstr "برون‌برد مدیر قالب"
+msgstr "برون‌بری مدیر قالب"
 
 msgid "Download from:"
 msgstr "بارگیری از:"
@@ -5881,7 +5881,7 @@ msgid "Select Template File"
 msgstr "گزینش پروندهٔ قالب"
 
 msgid "Godot Export Templates"
-msgstr "قالب‌های برون‌برد گودوت"
+msgstr "قالب‌های برون‌بری گودوت"
 
 msgid "Response code: %d"
 msgstr "کد پاسخ: %d"
@@ -5916,17 +5916,17 @@ msgid "Invalid Encryption Key (must be 64 hexadecimal characters long)"
 msgstr "کلید رمزبندی نامعتبر است (باید به بلندی ۶۴ نویسهٔ شانزدهی باشد)"
 
 msgid "Export templates for this platform are missing:"
-msgstr "قالب‌های برون‌برد برای این سکو از جا افتاده است:"
+msgstr "قالب‌های برون‌بری برای این سکو از جا افتاده است:"
 
 msgid "Runnable"
 msgstr "قابل اجرا"
 
 msgid "Export the project for all the presets defined."
-msgstr "پروژه را برای همهٔ پیش‌نشانده‌های تعریف شده برون‌برد کن."
+msgstr "پروژه را برای همهٔ پیش‌نشانده‌های تعریف شده برون‌بری کن."
 
 msgid "All presets must have an export path defined for Export All to work."
 msgstr ""
-"همهٔ پیش‌نشانده‌ها باید مسیر برون‌برد تعریف‌شده‌ای داشته باشند تا «برون‌برد "
+"همهٔ پیش‌نشانده‌ها باید مسیر برون‌بری تعریف‌شده‌ای داشته باشند تا «برون‌بری "
 "همه» کار کند."
 
 msgid "Advanced settings are always shown when searching."
@@ -5939,10 +5939,10 @@ msgid "Resources to exclude:"
 msgstr "بنمایه‌ها برای استثناشده کردن:"
 
 msgid "Resources to override export behavior:"
-msgstr "بنمایه‌ها برای بازنویسی رفتار برون‌برد:"
+msgstr "بنمایه‌ها برای بازنویسی رفتار برون‌بری:"
 
 msgid "Resources to export:"
-msgstr "بنمایه‌های برای برون‌برد:"
+msgstr "بنمایه‌های برای برون‌بری:"
 
 msgid "(Inherited)"
 msgstr "(وارث)"
@@ -5951,19 +5951,19 @@ msgid "Delete patch '%s' from list?"
 msgstr "زدایش پَچ «%s» از فهرست؟"
 
 msgid "Export With Debug"
-msgstr "برون‌برد با اشکال‌زدا"
+msgstr "برون‌بری با اشکال‌زدا"
 
 msgid "Export As Patch"
-msgstr "برون‌برد به‌عنوان پَچ"
+msgstr "برون‌بری به‌عنوان پَچ"
 
 msgid "%s Export"
-msgstr "برون‌برد %s"
+msgstr "برون‌بری %s"
 
 msgid "Release"
 msgstr "انتشار"
 
 msgid "Exporting All"
-msgstr "در حال برون‌برد همه"
+msgstr "در حال برون‌بری همه"
 
 msgid "Presets"
 msgstr "پیش فرض ها"
@@ -5978,7 +5978,7 @@ msgid "If checked, the advanced options will be shown."
 msgstr "اگر بررسی شده باشد، گزینه‌های پیشرفته نشان داده خواهند شد."
 
 msgid "Export Path"
-msgstr "مسیر برون‌برد"
+msgstr "مسیر برون‌بری"
 
 msgid "Options"
 msgstr "گزینه‌ها"
@@ -5987,25 +5987,25 @@ msgid "Resources"
 msgstr "بنمایه‌ها"
 
 msgid "Export Mode"
-msgstr "حالت برون‌برد"
+msgstr "حالت برون‌بری"
 
 msgid "Export all resources in the project"
-msgstr "برون‌برد همهٔ بنمایه‌های درون پروژه"
+msgstr "برون‌بری همهٔ بنمایه‌های درون پروژه"
 
 msgid "Export selected scenes (and dependencies)"
-msgstr "برون‌برد صحنه‌های برگزیده (و وابستگی‌ها)"
+msgstr "برون‌بری صحنه‌های برگزیده (و وابستگی‌ها)"
 
 msgid "Export selected resources (and dependencies)"
-msgstr "برون‌برد بنمایه‌های برگزیده (و وابستگی‌ها)"
+msgstr "برون‌بری بنمایه‌های برگزیده (و وابستگی‌ها)"
 
 msgid "Export all resources in the project except resources checked below"
-msgstr "برون‌برد همهٔ بنمایه‌های پروژه جدا از بنمایه‌های بررسی شدهٔ زیر"
+msgstr "برون‌بری همهٔ بنمایه‌های پروژه جدا از بنمایه‌های بررسی شدهٔ زیر"
 
 msgid "Export as dedicated server"
-msgstr "برون‌برد به عنوان سرور اختصاصی"
+msgstr "برون‌بری به عنوان سرور اختصاصی"
 
 msgid "Export Mode:"
-msgstr "حالت برون‌برد:"
+msgstr "حالت برون‌بری:"
 
 msgid "\"Strip Visuals\" will replace the following resources with placeholders:"
 msgstr ""
@@ -6045,7 +6045,7 @@ msgid "Encryption"
 msgstr "رمزبندی"
 
 msgid "Encrypt Exported PCK"
-msgstr "رمزبندی PCK برون‌برد شده"
+msgstr "رمزبندی PCK برون‌بری‌شده"
 
 msgid "Encrypt Index (File Names and Info)"
 msgstr "اندیس رمزبندی (نام پرونده‌ها و اطلاعات)"
@@ -6075,7 +6075,7 @@ msgid ""
 "you need to build the export templates from source."
 msgstr ""
 "بدانید: کلید رمزبندی باید در باینری انبار شود،\n"
-"نیاز دارید قالب برون‌برد را از منبع بسازید."
+"نیاز دارید قالب برون‌بری را از منبع بسازید."
 
 msgid "More Info..."
 msgstr "اطلاعات بیشتر..."
@@ -6084,7 +6084,7 @@ msgid "Scripts"
 msgstr "اسکریپت‌ها"
 
 msgid "GDScript Export Mode:"
-msgstr "حالت برون‌برد جی‌دی‌اسکریپت:"
+msgstr "حالت برون‌بری جی‌دی‌اسکریپت:"
 
 msgid "Text (easier debugging)"
 msgstr "نوشتار (اشکال‌زدایی آسانتر)"
@@ -6103,42 +6103,42 @@ msgstr ""
 "یکی بسازید تا بتوان پارامترهایش را اینجا ویرایش کرد."
 
 msgid "Export PCK/ZIP..."
-msgstr "برون‌برد PCK/ZIP..."
+msgstr "برون‌بری PCK/ZIP..."
 
 msgid ""
 "Export the project resources as a PCK or ZIP package. This is not a playable"
 " build, only the project data without a Godot executable."
 msgstr ""
-"برون‌برد بنمایه‌های پروژه به‌عنوان بستهٔ PCK یا ZIP. این ساخت تنها دادهٔ "
+"برون‌بری بنمایه‌های پروژه به‌عنوان بستهٔ PCK یا ZIP. این ساخت تنها دادهٔ "
 "پروژه بدون پروندهٔ اجراپذیر گودوت می‌باشد و بازی‌شدنی نیست."
 
 msgid "Export Project..."
-msgstr "برون‌برد پروژه..."
+msgstr "برون‌بری پروژه..."
 
 msgid ""
 "Export the project as a playable build (Godot executable and project data) "
 "for the selected preset."
 msgstr ""
 "پروژه را به‌عنوان یک ساخت بازی‌شدنی (اجراپذیر گودوت و دادهٔ پروژه) برای "
-"پیش‌نشانده‌های برگزیده برون‌برد کن."
+"پیش‌نشانده‌های برگزیده برون‌بری کن."
 
 msgid "Export All"
-msgstr "برون‌برد همه"
+msgstr "برون‌بری همه"
 
 msgid "Choose an export mode:"
-msgstr "گزینش یک حالت برون‌برد:"
+msgstr "گزینش یک حالت برون‌بری:"
 
 msgid "Export All..."
-msgstr "برون‌برد همه..."
+msgstr "برون‌بری همه..."
 
 msgid "ZIP File"
 msgstr "پروندهٔ ZIP"
 
 msgid "Project Export"
-msgstr "برون‌برد پروژه"
+msgstr "برون‌بری پروژه"
 
 msgid "Manage Export Templates"
-msgstr "مدیریت قالب‌های برون‌برد"
+msgstr "مدیریت قالب‌های برون‌بری"
 
 msgid "Baking shaders"
 msgstr "در حال پخت سایه‌زن‌ها"
@@ -6168,7 +6168,7 @@ msgid "Fix Broken"
 msgstr "(بستگی) معیوب را تعمیر کن"
 
 msgid "Dependency Editor"
-msgstr "ویراستار وابستگی"
+msgstr "ویرایشگر وابستگی"
 
 msgid "Owners of: %s (Total: %d)"
 msgstr "صاحبان: %s (کل: %d)"
@@ -6262,7 +6262,7 @@ msgid "Scanning actions..."
 msgstr "در حال پویش کنش‌ها..."
 
 msgid "Some extensions need the editor to restart to take effect."
-msgstr "برخی افزونه‌ها برای اثرگذاری به بازراه‌اندازی ویراستار نیاز دارند."
+msgstr "برخی افزونه‌ها برای اثرگذاری به بازراه‌اندازی ویرایشگر نیاز دارند."
 
 msgid "ScanSources"
 msgstr "سرچشمه‌های پویش"
@@ -6376,7 +6376,7 @@ msgid "Script path: %s"
 msgstr "مسیر اسکریپت: %s"
 
 msgid "The script will run in the editor."
-msgstr "اسکریپت درون ویراستار اجرا خواهد شد."
+msgstr "اسکریپت درون ویرایشگر اجرا خواهد شد."
 
 msgid "The selected class can't be instantiated."
 msgstr "کلاس برگزیده نمی‌تواند نمونه‌سازی شود."
@@ -6724,7 +6724,7 @@ msgid ""
 "Please name it or ensure it is exported with an unique ID."
 msgstr ""
 "جنس هیچ گونه نام یا راهی برای شناسایی پس از درون‌برد دوباره ندارد.\n"
-"لطفا آن را نامگذاری کنید یا مطمعن شوید که با یک شناسهٔ یکتا برون‌برد می‌شود."
+"لطفا آن را نامگذاری کنید یا مطمعن شوید که با یک شناسهٔ یکتا برون‌بری می‌شود."
 
 msgid "Extract Materials to Resource Files"
 msgstr "استخراج جنس‌ها به پرونده‌های بنمایه"
@@ -6752,7 +6752,7 @@ msgid ""
 "Please name it or ensure it is exported with an unique ID."
 msgstr ""
 "مش هیچ گونه نام یا راهی برای شناسایی پس از درون‌برد دوباره ندارد.\n"
-"لطفا آن را نامگذاری کنید یا مطمعن شوید که با یک شناسهٔ یکتا برون‌برد می‌شود."
+"لطفا آن را نامگذاری کنید یا مطمعن شوید که با یک شناسهٔ یکتا برون‌بری می‌شود."
 
 msgid "Set paths to save meshes as resource files on Reimport"
 msgstr ""
@@ -6964,7 +6964,7 @@ msgstr ""
 "لغو کردن این گفتار درون‌بردگر FBX2glTF را از کار انداخته و درون‌بردگر یو.اف.بی.ایکس را به کار خواهد برد.\n"
 "می‌توانید FBX2glTF را در تنظیمات پروژه زیر «سامانهٔ پرونده > درون‌برد > اف.بی.ایکس > به‌کارافتاده» دوباره به کار بیندازید.\n"
 "\n"
-"از جایی که درون‌بردگرها هنگام راه‌اندازی ویراستار ثبت می‌شوند ویراستار بازراه‌اندازی خواهد شد."
+"از جایی که درون‌بردگرها هنگام راه‌اندازی ویرایشگر ثبت می‌شوند ویرایشگر بازراه‌اندازی خواهد شد."
 
 msgid "Path to FBX2glTF executable is empty."
 msgstr "مسیر به اجراپذیر FBX2glTF تهی است."
@@ -7078,7 +7078,7 @@ msgstr "فراداده با نام \"%s\" هم اکنون وجود دارد."
 
 msgid "Names starting with _ are reserved for editor-only metadata."
 msgstr ""
-"نام‌هایی که با _ آغاز می‌شوند برای فراداده‌های ویژهٔ ویراستار رزرو شده‌اند."
+"نام‌هایی که با _ آغاز می‌شوند برای فراداده‌های ویژهٔ ویرایشگر رزرو شده‌اند."
 
 msgid "Property: %s"
 msgstr "ویژگی: %s"
@@ -7106,7 +7106,7 @@ msgid "Pin Value"
 msgstr "سنجاق کردن ارزش"
 
 msgid "Pin Value [Disabled because '%s' is editor-only]"
-msgstr "سنجاق کردن ارزش [ ازکارانداخته زیرا %s تنها برای ویراستار است]"
+msgstr "سنجاق کردن ارزش [ ازکارانداخته زیرا %s تنها برای ویرایشگر است]"
 
 msgid ""
 "Pinning a value forces it to be saved even if it's equal to the default."
@@ -7895,7 +7895,7 @@ msgid ""
 "Failed to start the editor."
 msgstr ""
 "نمی‌توان پروژه را در '%s' گشود.\n"
-"ناکامی در آغاز کردن ویراستار."
+"ناکامی در آغاز کردن ویرایشگر."
 
 msgid ""
 "You requested to open %d projects in parallel. Do you confirm?\n"
@@ -8054,7 +8054,7 @@ msgid "Tool scripts"
 msgstr "اسکریپت‌های ابزار"
 
 msgid "Editor plugins"
-msgstr "افزایه‌های ویراستار"
+msgstr "افزایه‌های ویرایشگر"
 
 msgid "GDExtension addons"
 msgstr "برافزاهای جی.دی.اکستنشن"
@@ -8279,7 +8279,7 @@ msgid ""
 "specifying the path to a movie file that will be used when recording that scene."
 msgstr ""
 "حالت فیلم‌ساز به‌کارافتاده است، ولی مسیر پروندهٔ فیلم تعیین نشده است.\n"
-"مسیر پروندهٔ فیلم پیش‌فرض می‌تواند در تنظیمات پروژه زیر دسته‌بندی «ویراستار > فیلم‌نویس» تعیین شود.\n"
+"مسیر پروندهٔ فیلم پیش‌فرض می‌تواند در تنظیمات پروژه زیر دسته‌بندی «ویرایشگر > فیلم‌نویس» تعیین شود.\n"
 "دگرگزینانه، برای اجرای تنها یک صحنه، فرادادهٔ رشتهٔ `movie_file` می‌تواند به گرهٔ ریشه افزوده شود،\n"
 "که مسیر را به پروندهٔ فیلمی که هنگام ضبط آن صحنه به کار خواهد رفت تعیین می‌کند."
 
@@ -8388,15 +8388,15 @@ msgid ""
 "No runnable export preset found for this platform.\n"
 "Please add a runnable preset in the Export menu or define an existing preset as runnable."
 msgstr ""
-"هیچ پیش‌نشاندهٔ برون‌برد اجراشدنی‌ای برای این سکو یافت نشد.\n"
-"لطفا یک پیش‌نشاندهٔ اجراشدنی را در فهرست برون‌برد بیفزایید یا یک پیش‌نشاندهٔ موجود را به‌عنوان اجراشدنی تعریف کنید."
+"هیچ پیش‌نشاندهٔ برون‌بری اجراشدنی‌ای برای این سکو یافت نشد.\n"
+"لطفا یک پیش‌نشاندهٔ اجراشدنی را در فهرست برون‌بری بیفزایید یا یک پیش‌نشاندهٔ موجود را به‌عنوان اجراشدنی تعریف کنید."
 
 msgid ""
 "Warning: The CPU architecture \"%s\" is not active in your export preset.\n"
 "\n"
 "Run \"Remote Deploy\" anyway?"
 msgstr ""
-"هشدار: معماری پردازندهٔ «%s» در پیش‌نشاندهٔ برون‌بردتان فعال نیست.\n"
+"هشدار: معماری پردازندهٔ «%s» در پیش‌نشاندهٔ برون‌بری‌تان فعال نیست.\n"
 "\n"
 "با این همه، «به‌کارگیری از راه دور» اجرا شود؟"
 
@@ -8438,7 +8438,7 @@ msgid ""
 "Display Server can be modified in the Project Settings (Display > Display Server > Driver)."
 msgstr ""
 "نهادینه‌سازی بازی برای سِرور نمایشگر در دسترس نیست: «%s».\n"
-"سرور نمایشگر می‌تواند در تنظیمات ویراستار (نمایش > سرور نمایشگر > دِرایوِر) دگرگون شود."
+"سرور نمایشگر می‌تواند در تنظیمات ویرایشگر (نمایش > سرور نمایشگر > دِرایوِر) دگرگون شود."
 
 msgid "Game embedding not available when the game starts minimized."
 msgstr ""
@@ -8521,7 +8521,7 @@ msgid "Manipulate In-Game"
 msgstr "دستکاری درون بازی"
 
 msgid "Manipulate From Editors"
-msgstr "دستکاری از ویراستارها"
+msgstr "دستکاری از ویرایشگرها"
 
 msgid "Keep the aspect ratio of the embedded game."
 msgstr "نسبت نمای بازی نهادینه‌شده را نگه دارید."
@@ -9122,7 +9122,7 @@ msgstr ""
 "قابل نوشتن است."
 
 msgid "No editor scene root found."
-msgstr "ریشهٔ صحنهٔ هیچ ویراستاری پیدا نشد."
+msgstr "ریشهٔ صحنهٔ هیچ ویرایشگری پیدا نشد."
 
 msgid "Lightmap data is not local to the scene."
 msgstr "داده‌های نورنگاشت محلی به صحنه نیستند."
@@ -9722,7 +9722,7 @@ msgid "Snap Object to Floor"
 msgstr "چفتاندن شیء به زمین"
 
 msgid "View"
-msgstr "دیدن"
+msgstr "نمایش"
 
 msgid "1 Viewport"
 msgstr "۱ دیدگستره"
@@ -9770,7 +9770,7 @@ msgid ""
 "FOV is defined as a vertical value, as the editor camera always uses the "
 "Keep Height aspect mode."
 msgstr ""
-"میدان دید به‌عنوان ارزشی عمودی تعریف شده است، زیرا دوربین ویراستار همیشه "
+"میدان دید به‌عنوان ارزشی عمودی تعریف شده است، زیرا دوربین ویرایشگر همیشه "
 "حالت نگهداری نمای ارتفاع را به کار می‌برد."
 
 msgid "View Z-Near:"
@@ -10328,7 +10328,7 @@ msgstr ""
 "برون‌بری کرد."
 
 msgid "Export Skeleton Profile As..."
-msgstr "برون‌برد نمایهٔ استخوان‌بندی به‌عنوان..."
+msgstr "برون‌بری نمایهٔ استخوان‌بندی به‌عنوان..."
 
 msgid "Set Bone Parentage"
 msgstr "نشاندن درصد استخوان"
@@ -10346,7 +10346,7 @@ msgid "Apply Selected Poses to Rests"
 msgstr "‍اعمال حالت‌های انتخاب‌شده به استراحت‌ها"
 
 msgid "Export Skeleton Profile"
-msgstr "برون‌برد نمایهٔ استخوان‌بندی"
+msgstr "برون‌بری نمایهٔ استخوان‌بندی"
 
 msgid ""
 "Edit Mode\n"
@@ -10582,16 +10582,16 @@ msgid "Preview Canvas Scale"
 msgstr "مقیاس پیش‌نمایش بوم"
 
 msgid "Project theme"
-msgstr "زمینهٔ پروژه"
+msgstr "پوستهٔ پروژه"
 
 msgid "Editor theme"
-msgstr "زمینهٔ ویراستار"
+msgstr "پوستهٔ ویرایشگر"
 
 msgid "Default theme"
-msgstr "زمینهٔ پیش‌فرض"
+msgstr "پوستهٔ پیش‌فرض"
 
 msgid "Preview Theme"
-msgstr "زمینهٔ پیش‌نمایش"
+msgstr "پیش‌نمایش پوسته"
 
 msgid "Insert keys (based on mask)."
 msgstr "جایگذاری کلیدها (بر پایه ماسک)."
@@ -11091,16 +11091,16 @@ msgid "Nothing was selected for the import."
 msgstr "چیزی برای درون‌برد برگزیده نبود."
 
 msgid "Importing Theme Items"
-msgstr "در حال درون‌برد موارد زمینه"
+msgstr "در حال درون‌ریزی موارد پوسته"
 
 msgid "Importing items {n}/{n}"
 msgstr "در حال درون‌برد موارد {n}/{n}"
 
 msgid "Updating the editor"
-msgstr "در حال به‌روزرسانی ویراستار"
+msgstr "در حال به‌روزرسانی ویرایشگر"
 
 msgid "Import Theme Items"
-msgstr "درون‌برد موارد زمینه"
+msgstr "درون‌ریزی موارد پوسته"
 
 msgid "Filter Items"
 msgstr "پالایش موارد"
@@ -11172,8 +11172,8 @@ msgid ""
 "Caution: Adding icon data may considerably increase the size of your Theme "
 "resource."
 msgstr ""
-"احتیاط: افزودن داده‌های آیکون شاید اندازهٔ بنمایهٔ زمینهٔ شما را به اندازهٔ "
-"چشمگیری افزایش دهد."
+"احتیاط: افزودن داده‌های آیکون ممکن است حجم منبع پوستهٔ شما را به‌طور چشمگیری"
+" افزایش دهد."
 
 msgid "Collapse types."
 msgstr "بستن گونه‌ها."
@@ -11182,7 +11182,7 @@ msgid "Expand types."
 msgstr "گسترش گونه‌ها."
 
 msgid "Select all Theme items."
-msgstr "گزینش همهٔ موارد زمینه."
+msgstr "انتخاب همهٔ موارد پوسته."
 
 msgid "Select With Data"
 msgstr "گزینش با داده"
@@ -11194,7 +11194,7 @@ msgid "Deselect All"
 msgstr "لغو انتخاب همه"
 
 msgid "Deselect all Theme items."
-msgstr "واگزینش همهٔ موارد زمینه."
+msgstr "لغو انتخاب همهٔ موارد پوسته."
 
 msgid "Import Selected"
 msgstr "درون‌برد برگزیده"
@@ -11213,8 +11213,8 @@ msgid ""
 "Select a theme type from the list to edit its items.\n"
 "You can add a custom type or import a type with its items from another theme."
 msgstr ""
-"برای ویرایش موارد زمینه، یک گونهٔ زمینه برای آن از فهرست برگزینید.\n"
-"شما می‌توانید یک گونهٔ سفارشی بیفزایید یا گونه‌ای را با موارد آن از زمینهٔ دیگری درون‌برد کنید."
+"برای ویرایش موارد یک نوع پوسته، آن را از فهرست انتخاب کنید.\n"
+"می‌توانید یک نوع سفارشی اضافه کنید یا یک نوع را همراه با موارد آن از پوسته‌ای دیگر درون‌ریزی کنید."
 
 msgid "Remove All Color Items"
 msgstr "برچیدن همهٔ موارد رنگ"
@@ -11238,32 +11238,32 @@ msgid ""
 "This theme type is empty.\n"
 "Add more items to it manually or by importing from another theme."
 msgstr ""
-"این گونهٔ زمینه تهی است.\n"
-"موارد بیشتری را دستی به آن بیفزایید یا از زمینهٔ دیگری درون‌برد کنید."
+"این نوع پوسته خالی است.\n"
+"موارد بیشتری را به‌صورت دستی یا با درون‌ریزی از پوسته‌ای دیگر به آن اضافه کنید."
 
 msgid "Remove Theme Item"
-msgstr "برچیدن مورد زمینه"
+msgstr "حذف مورد پوسته"
 
 msgid "Add Theme Type"
-msgstr "افزودن گونهٔ زمینه"
+msgstr "افزودن نوع پوسته"
 
 msgid "Create Theme Item"
-msgstr "ساخت مورد زمینه"
+msgstr "ایجاد مورد پوسته"
 
 msgid "Remove Theme Type"
-msgstr "برچیدن گونهٔ زمینه"
+msgstr "حذف نوع پوسته"
 
 msgid "Remove Data Type Items From Theme"
-msgstr "برچیدن موارد گونهٔ داده از زمینه"
+msgstr "حذف موارد نوع داده از پوسته"
 
 msgid "Remove Class Items From Theme"
-msgstr "برچیدن موارد کلاس از زمینه"
+msgstr "حذف موارد کلاس از پوسته"
 
 msgid "Remove Custom Items From Theme"
-msgstr "برچیدن موارد سفارشی از زمینه"
+msgstr "حذف موارد سفارشی از پوسته"
 
 msgid "Remove All Items From Theme"
-msgstr "برچیدن همهٔ موارد از زمینه"
+msgstr "حذف همهٔ موارد از پوسته"
 
 msgid "Add Color Item"
 msgstr "افزودن مورد رنگ"
@@ -11296,16 +11296,16 @@ msgid "Rename Icon Item"
 msgstr "بازنامگذاری مورد آیکن"
 
 msgid "Rename Theme Item"
-msgstr "بازنامگداری مورد زمینه"
+msgstr "تغییر نام مورد پوسته"
 
 msgid "Invalid file, not a Theme resource."
-msgstr "پروندهٔ نامعتبر، بنمایهٔ زمینه نیست."
+msgstr "پرونده نامعتبر است؛ منبع پوسته نیست."
 
 msgid "Invalid file, same as the edited Theme resource."
-msgstr "پرونده نامعتبر، با بنمایهٔ زمینهٔ ویراسته یکسان است."
+msgstr "پرونده نامعتبر است؛ با منبع پوستهٔ در حال ویرایش یکسان است."
 
 msgid "Manage Theme Items"
-msgstr "مدیریت موارد زمینه"
+msgstr "مدیریت موارد پوسته"
 
 msgid "Edit Items"
 msgstr "ویرایش موارد"
@@ -11332,7 +11332,7 @@ msgid "Remove All Items"
 msgstr "برچیدن همهٔ موارد"
 
 msgid "Add Theme Item"
-msgstr "افزودن مورد زمینه"
+msgstr "افزودن مورد پوسته"
 
 msgid "Old Name:"
 msgstr "نام قدیمی:"
@@ -11341,19 +11341,19 @@ msgid "Import Items"
 msgstr "درون‌برد موارد"
 
 msgid "Default Theme"
-msgstr "زمینهٔ پیش‌فرض"
+msgstr "پوستهٔ پیش‌فرض"
 
 msgid "Editor Theme"
-msgstr "زمینهٔ ویراستار"
+msgstr "پوستهٔ ویرایشگر"
 
 msgid "Select Another Theme Resource:"
-msgstr "گزینش بنمایهٔ زمینه‌ای دیگر:"
+msgstr "انتخاب یک منبع پوستهٔ دیگر:"
 
 msgid "Theme Resource"
-msgstr "بنمایهٔ زمینه"
+msgstr "منبع پوسته"
 
 msgid "Another Theme"
-msgstr "زمینه‌ای دیگر"
+msgstr "پوستهٔ دیگر"
 
 msgid "Filter the list of types or create a new custom type:"
 msgstr "فهرست گونه‌ها را پالایش کن یا یک گونهٔ سفارشی نو بساز:"
@@ -11391,31 +11391,31 @@ msgid "Add Type"
 msgstr "افزودن گونه"
 
 msgid "Override All Default Theme Items"
-msgstr "بازنویسی همه موارد پیش‌فرض زمینه"
+msgstr "بازنویسی همهٔ موارد پیش‌فرض پوسته"
 
 msgid "Override Theme Item"
-msgstr "بازنویسی مورد زمینه"
+msgstr "بازنویسی مورد پوسته"
 
 msgid "Set Color Item in Theme"
-msgstr "تعیین رنگ مورد در زمینه"
+msgstr "تعیین مورد رنگ در پوسته"
 
 msgid "Set Constant Item in Theme"
-msgstr "تعیین رنگ مورد ثابت در زمینه"
+msgstr "تعیین مورد ثابت در پوسته"
 
 msgid "Set Font Size Item in Theme"
-msgstr "نشاندن اندازهٔ مورد قلم در زمینه"
+msgstr "تعیین مورد اندازهٔ قلم در پوسته"
 
 msgid "Set Font Item in Theme"
-msgstr "نشاندن مورد قلم در زمینه"
+msgstr "تعیین مورد قلم در پوسته"
 
 msgid "Set Icon Item in Theme"
-msgstr "نشاندن مورد آیکن در زمینه"
+msgstr "تعیین مورد آیکون در پوسته"
 
 msgid "Unpin Stylebox"
 msgstr "استایل‌باکس را از پین خارج کنید"
 
 msgid "Set Theme Type Variation"
-msgstr "نشاندن گوناگونی گونهٔ زمینه"
+msgstr "تعیین گونهٔ نوع پوسته"
 
 msgid "Set Base Type"
 msgstr "نشاندن گونهٔ پایه"
@@ -11449,10 +11449,10 @@ msgstr ""
 "علامت‌گذاری شود."
 
 msgid "Theme"
-msgstr "زمینه"
+msgstr "پوسته"
 
 msgid "Theme:"
-msgstr "زمینه:"
+msgstr "پوسته:"
 
 msgid "Manage Items..."
 msgstr "مدیریت موارد..."
@@ -11741,11 +11741,11 @@ msgid ""
 "This script can run in the editor.\n"
 "It is currently disabled due to recovery mode."
 msgstr ""
-"این اسکریپت می‌تواند درون ویراستار اجرا شود.\n"
+"این اسکریپت می‌تواند درون ویرایشگر اجرا شود.\n"
 "هم‌اکنون به‌خاطر حالت بازیابی ازکارافتاده است."
 
 msgid "This script is currently running in the editor."
-msgstr "این اسکریپت هم‌اکنون در حال اجرا درون ویراستار است."
+msgstr "این اسکریپت هم‌اکنون در حال اجرا درون ویرایشگر است."
 
 msgid "This script is a custom type."
 msgstr "این اسکریپت یک گونهٔ سفارشی است."
@@ -11809,7 +11809,7 @@ msgid ""
 "This dialog can also be enabled/disabled in the Editor Settings: Docks > "
 "Scene Tree > Ask Before Revoking Unique Name."
 msgstr ""
-"این گفتار هم می‌تواند در تنظیمات ویراستار به‌کاراندازی/ازکاراندازی شود: "
+"این گفتار هم می‌تواند در تنظیمات ویرایشگر به‌کاراندازی/ازکاراندازی شود: "
 "لنگرگاه‌ها > درخت صحنه > پیش از ریواندن (معزول کردن) نام یکتا بپرس."
 
 msgid "Allowed:"
@@ -11990,7 +11990,7 @@ msgid "Set Region Rect"
 msgstr "تنظیم مستطیل ناحیه"
 
 msgid "Region Editor"
-msgstr "ویراستار دامنه"
+msgstr "ویرایشگر دامنه"
 
 msgid "Snap Mode:"
 msgstr "حالت چفت:"
@@ -12100,7 +12100,7 @@ msgid ""
 "external editor."
 msgstr ""
 "بدانید: اسکریپت‌های درون‌ساخته محدودیت‌هایی دارند و نمی‌توانند با "
-"ویراستارهای بیرونی ویراسته شوند."
+"ویرایشگرهای بیرونی ویراسته شوند."
 
 msgid ""
 "Warning: Having the script name be the same as a built-in type is usually "
@@ -12198,10 +12198,10 @@ msgid "Cannot run the edited file because it's not a script."
 msgstr "نمی‌توان پروندهٔ ویراسته را اجرا کرد چون اسکریپت نیست."
 
 msgid "Import Theme"
-msgstr "درون‌برد زمینه"
+msgstr "درون‌ریزی پوسته"
 
 msgid "Save Theme As..."
-msgstr "ذخیره زمینه به‌عنوان..."
+msgstr "ذخیرهٔ پوسته با نام..."
 
 msgid "Open '%s' in Godot online documentation."
 msgstr "گشودن '%s' در مستندات آنلاین گودوت."
@@ -12255,10 +12255,10 @@ msgid "Toggle Files Panel"
 msgstr "روشن/خاموش کردن پهنهٔ پرونده‌ها"
 
 msgid "Import Theme..."
-msgstr "درون‌برد زمینه..."
+msgstr "درون‌ریزی پوسته..."
 
 msgid "Reload Theme"
-msgstr "بازبارکردن زمینه"
+msgstr "بارگذاری دوبارهٔ پوسته"
 
 msgid "Open..."
 msgstr "بار کردن..."
@@ -12763,7 +12763,7 @@ msgid "Load Profile"
 msgstr "بار کردن نمایه"
 
 msgid "Export Profile"
-msgstr "برون‌برد نمایه"
+msgstr "برون‌بری نمایه"
 
 msgid "Forced Classes on Detect:"
 msgstr "کلاس‌های اجبارشده هنگام شناسایی:"
@@ -12791,10 +12791,10 @@ msgid "Clear all search filters."
 msgstr "پاک کردن همهٔ پالایه‌های جستجو."
 
 msgid "3D Editor"
-msgstr "ویراستار سه‌بعدی"
+msgstr "ویرایشگر سه‌بعدی"
 
 msgid "Script Editor"
-msgstr "ویراستار اسکریپت"
+msgstr "ویرایشگر اسکریپت"
 
 msgid "Scene Tree Editing"
 msgstr "ویرایش درخت صحنه"
@@ -12815,7 +12815,7 @@ msgid "Allows to view and edit 3D scenes."
 msgstr "اجازه دیدن و ویرایش صحنه‌های سه‌بعدی را می‌دهد."
 
 msgid "Allows to edit scripts using the integrated script editor."
-msgstr "اجازهٔ ویرایش اسکریپت‌ها با ویراستار اسکریپت درونی را می‌دهد."
+msgstr "اجازهٔ ویرایش اسکریپت‌ها با ویرایشگر اسکریپت درونی را می‌دهد."
 
 msgid "Allows editing the node hierarchy in the Scene dock."
 msgstr "اجازهٔ ویرایش سلسله‌مراتب گره‌ در لنگرگاه صحنه را می‌دهد."
@@ -12839,7 +12839,7 @@ msgstr ""
 
 msgid "Provides an overview of the editor's and each scene's undo history."
 msgstr ""
-"یک دیدگاه کلی از تاریخچهٔ بازگردانی هر صحنه و ویراستار را فراهم میکند."
+"یک دیدگاه کلی از تاریخچهٔ بازگردانی هر صحنه و ویرایشگر را فراهم میکند."
 
 msgid "Provides tools for selecting and debugging nodes at runtime."
 msgstr "برای گزینش و اشکال‌زدایی گره‌ها هنگام زمان اجرا ابزار فراهم می‌کند."
@@ -12860,19 +12860,19 @@ msgid "Profile with this name already exists."
 msgstr "نمایه با این نام در حال حاضر وجود دارد."
 
 msgid "(Editor Disabled, Properties Disabled)"
-msgstr "(ویراستار ازکارافتاده است، ویژگی‌ها ازکارافتاده اند)"
+msgstr "(ویرایشگر ازکارافتاده است، ویژگی‌ها ازکارافتاده اند)"
 
 msgid "(Properties Disabled)"
 msgstr "(ویژگی‌های غیرفعال شده)"
 
 msgid "(Editor Disabled)"
-msgstr "(ویراستار ازکارافتاده است)"
+msgstr "(ویرایشگر ازکارافتاده است)"
 
 msgid "Class Options:"
 msgstr "گزینه‌های کلاس:"
 
 msgid "Enable Contextual Editor"
-msgstr "به‌کاراندازی ویراستار بافتاری"
+msgstr "به‌کاراندازی ویرایشگر بافتاری"
 
 msgid "Class Properties:"
 msgstr "دارایی‌های کلاس:"
@@ -12925,7 +12925,7 @@ msgid "Import Profile(s)"
 msgstr "درون‌برد نمایه(ها)"
 
 msgid "Manage Editor Feature Profiles"
-msgstr "مدیریت ویژگی نمایه‌های ویراستار"
+msgstr "مدیریت ویژگی نمایه‌های ویرایشگر"
 
 msgid "Save Layout"
 msgstr "ذخیره چیدمان"
@@ -12949,7 +12949,7 @@ msgid "Event %d"
 msgstr "رویداد %d"
 
 msgid "Editor Settings"
-msgstr "تنظیمات ویراستار"
+msgstr "تنظیمات ویرایشگر"
 
 msgid "General"
 msgstr "عمومی"
@@ -12958,7 +12958,7 @@ msgid "Filter Settings"
 msgstr "تنظیمات پالایه"
 
 msgid "The editor must be restarted for changes to take effect."
-msgstr "برای اثرگذاری دگرش‌ها ویراستار باید بازراه‌اندازی شود."
+msgstr "برای اثرگذاری دگرش‌ها ویرایشگر باید بازراه‌اندازی شود."
 
 msgid "Shortcuts"
 msgstr "میانبر‌‌ها"
@@ -13138,7 +13138,7 @@ msgid "Feature"
 msgstr "ویژگی"
 
 msgid "Changed settings will be applied to the editor after restarting."
-msgstr "تنظیمات دگرگون‌شده پس از بازراه‌اندازی ویراستار به کار بسته خواهد شد."
+msgstr "تنظیمات دگرگون‌شده پس از بازراه‌اندازی ویرایشگر به کار بسته خواهد شد."
 
 msgid "Input Map"
 msgstr "نقشهٔ درونداد"
@@ -13181,7 +13181,7 @@ msgstr "گشودن سایه‌زن/ گزینش محل"
 
 msgid "Note: Built-in shaders can't be edited using an external editor."
 msgstr ""
-"بدانید: سایه‌زن‌های درون‌ساخته نمی‌توانند با ویراستارهای بیرونی ویراسته "
+"بدانید: سایه‌زن‌های درون‌ساخته نمی‌توانند با ویرایشگرهای بیرونی ویراسته "
 "شوند."
 
 msgid "Will load an existing shader file."
@@ -13200,7 +13200,7 @@ msgid "Create Shader"
 msgstr "ساخت سایه‌زن"
 
 msgid "Shader Editor"
-msgstr "ویراستار سایه‌زن"
+msgstr "ویرایشگر سایه‌زن"
 
 msgid "No valid shader stages found."
 msgstr "هیچ مرحله‌ی سایه‌زنی معتبری یافت نشد."
@@ -13338,7 +13338,7 @@ msgstr ""
 "رشته‌هایی از مولفه‌های درون‌ساخته‌ای مانند گره‌های کنترل معینی را بیفزایید."
 
 msgid "Open in editor"
-msgstr "گشودن در ویراستار"
+msgstr "گشودن در ویرایشگر"
 
 msgid "Discard changes"
 msgstr "دور انداختن دگرش‌ها"
@@ -13463,7 +13463,7 @@ msgstr ""
 "هر لبه باید دقیقاً عضو دو وجه باشد."
 
 msgid "Export Scene to glTF 2.0 File"
-msgstr "برون‌برد صحنه به پروندهٔ glTF 2.0"
+msgstr "برون‌بری صحنه به پروندهٔ glTF 2.0"
 
 msgid "glTF 2.0 Scene..."
 msgstr "صحنهٔ glTF 2.0..."
@@ -14059,7 +14059,7 @@ msgid "Edit Polygons"
 msgstr "ویرایش چندضلعی‌ها"
 
 msgid "Expand editor"
-msgstr "گسترش ویراستار"
+msgstr "گسترش ویرایشگر"
 
 msgid "Add polygon tool"
 msgstr "افزودن ابزار چندضلعی"
@@ -14445,7 +14445,7 @@ msgstr ""
 "درون بازرس، بنمایهٔ دسته‌کاشی لایه‌های داده‌های سفارشی را بساز و سفارشی کن."
 
 msgid "Select a property editor"
-msgstr "گزینش یک ویراستار ویژگی"
+msgstr "گزینش یک ویرایشگر ویژگی"
 
 msgid ""
 "TileSet is in read-only mode. Make the resource unique to edit TileSet "
@@ -15717,7 +15717,7 @@ msgstr ""
 
 msgid "\"Export AAB\" is only valid when \"Use Gradle Build\" is enabled."
 msgstr ""
-"گزینه «برون‌برد ای‌ای‌بی» تنها زمانی معتبر است که «استفاده از ساخت گریدل» "
+"گزینه «برون‌بری ای‌ای‌بی» تنها زمانی معتبر است که «استفاده از ساخت گریدل» "
 "فعال باشد."
 
 msgid "\"Min SDK\" can only be overridden when \"Use Gradle Build\" is enabled."
@@ -15753,7 +15753,7 @@ msgstr ""
 
 msgid "\"Use Gradle Build\" is required to add custom theme attributes."
 msgstr ""
-"گزینه «استفاده از ساخت گریدل» برای افزودن ویژگی‌های سفارشی تم لازم است."
+"برای افزودن ویژگی‌های سفارشی پوسته، گزینهٔ «استفاده از ساخت گریدل» لازم است."
 
 msgid "\"Use Gradle Build\" must be enabled to enable \"Show In Android Tv\"."
 msgstr ""
@@ -15771,7 +15771,7 @@ msgstr ""
 "فعال باشد."
 
 msgid "Exporting APK..."
-msgstr "در حال برون‌برد APK..."
+msgstr "در حال برون‌بری APK..."
 
 msgid "Uninstalling..."
 msgstr "در حال حذف نصب..."
@@ -15795,18 +15795,18 @@ msgid ""
 " using gradle builds instead."
 msgstr ""
 "امکان تعیین تی‌اف‌ام پروژه سی‌شارپ وجود ندارد، ممکن است ناسازگار باشد. قالب "
-"برون‌برد تنها از «%s» پشتیبانی می‌کند. اطمینان حاصل کنید که پروژه هدف «%s» "
+"برون‌بری تنها از «%s» پشتیبانی می‌کند. اطمینان حاصل کنید که پروژه هدف «%s» "
 "را دنبال می‌کند یا به استفاده از ساخت‌های گریدل فکر کنید."
 
 msgid ""
 "C# project targets '%s' but the export template only supports '%s'. Consider"
 " using gradle builds instead."
 msgstr ""
-"پروژهٔ سی.شارپ «%s» را هدف می‌گیرد ولی قالب برون‌برد تنها از «%s» پشتیبانی "
+"پروژهٔ سی.شارپ «%s» را هدف می‌گیرد ولی قالب برون‌بری تنها از «%s» پشتیبانی "
 "می‌کند. به‌جای آن به‌کارگیری ساخت‌های گِرِیدِل را در نظر بگیرید."
 
 msgid "Exporting to Android when using C#/.NET is experimental."
-msgstr "برون‌برد به اندروید هنگام استفاده از سی‌شارپ/دات‌نت آزمایشی است."
+msgstr "برون‌بری به اندروید هنگام استفاده از سی‌شارپ/دات‌نت آزمایشی است."
 
 msgid ""
 "Either Debug Keystore, Debug User AND Debug Password settings must be "
@@ -15818,7 +15818,7 @@ msgstr ""
 msgid ""
 "Debug keystore not configured in the Editor Settings nor in the preset."
 msgstr ""
-"کلید ذخیره اشکال‌زدایی در تنظیمات ویراستار یا در پیش‌تنظیم پیکربندی نشده "
+"کلید ذخیره اشکال‌زدایی در تنظیمات ویرایشگر یا در پیش‌تنظیم پیکربندی نشده "
 "است."
 
 msgid ""
@@ -15829,7 +15829,7 @@ msgstr ""
 "پیکربندی شوند، یا هیچ‌کدام از آن‌ها نباید پیکربندی شده باشند."
 
 msgid "Release keystore incorrectly configured in the export preset."
-msgstr "کلید ذخیره انتشار به‌درستی در پیش‌تنظیم برون‌برد پیکربندی نشده است."
+msgstr "کلید ذخیره انتشار به‌درستی در پیش‌تنظیم برون‌بری پیکربندی نشده است."
 
 msgid "Unable to find Android SDK build-tools' apksigner command."
 msgstr ""
@@ -15837,7 +15837,7 @@ msgstr ""
 
 msgid ""
 "Please check in the Android SDK directory specified in Editor Settings."
-msgstr "لطفاً در شاخه Android SDK مشخص‌شده در تنظیمات ویراستار بررسی کنید."
+msgstr "لطفاً در شاخه Android SDK مشخص‌شده در تنظیمات ویرایشگر بررسی کنید."
 
 msgid "\"Use Gradle Build\" is required for transparent background on Android"
 msgstr "«استفاده از ساخت گریدل» برای پس‌زمینه شفاف در اندروید لازم است"
@@ -15899,7 +15899,7 @@ msgid "'apksigner' verification of APK failed."
 msgstr "تأیید «apksigner» برای ای‌پی‌کی شکست خورد."
 
 msgid "Exporting for Android"
-msgstr "در حال برون‌برد برای اندروید"
+msgstr "در حال برون‌بری برای اندروید"
 
 msgid "Invalid filename! Android App Bundle requires the *.aab extension."
 msgstr ""
@@ -15909,7 +15909,7 @@ msgid "Invalid filename! Android APK requires the *.apk extension."
 msgstr "نام پرونده نامعتبر است! ای‌پی‌کی اندروید نیاز به پسوند *.apk دارد."
 
 msgid "Unsupported export format!"
-msgstr "چارچوب پشتیبانی نشدهٔ برون‌برد!"
+msgstr "چارچوب پشتیبانی نشدهٔ برون‌بری!"
 
 msgid "Unable to overwrite res/*.xml files with project name."
 msgstr "امکان بازنویسی پرونده‌های res/*.xml با نام پروژه وجود ندارد."
@@ -15921,34 +15921,34 @@ msgid "Moving output"
 msgstr "در حال جابجایی خروجی"
 
 msgid "Unable to copy and rename export file:"
-msgstr "ناتوانی در روگرفتن و بازنامگذاری پروندهٔ برون‌برد:"
+msgstr "ناتوانی در روگرفتن و بازنامگذاری پروندهٔ برون‌بری:"
 
 msgid "Debug export template not found: \"%s\"."
-msgstr "الگوی برون‌برد اشکال‌زدایی یافت نشد: «%s»."
+msgstr "الگوی برون‌بری اشکال‌زدایی یافت نشد: «%s»."
 
 msgid "Release export template not found: \"%s\"."
-msgstr "الگوی برون‌برد انتشار یافت نشد: «%s»."
+msgstr "الگوی برون‌بری انتشار یافت نشد: «%s»."
 
 msgid "Creating APK..."
 msgstr "ساختن APK..."
 
 msgid "Could not find template APK to export: \"%s\"."
-msgstr "ناتوانی در پیدا کردن قالب APK برای برون‌برد: \"%s\"."
+msgstr "ناتوانی در پیدا کردن قالب APK برای برون‌بری: \"%s\"."
 
 msgid ""
 "Missing libraries in the export template for the selected architectures: %s."
 " Please build a template with all required libraries, or uncheck the missing"
 " architectures in the export preset."
 msgstr ""
-"کتابخانه‌هایی برای قالب برون‌برد مربوط به معماری‌های انتخاب‌شده وجود ندارند:"
+"کتابخانه‌هایی برای قالب برون‌بری مربوط به معماری‌های انتخاب‌شده وجود ندارند:"
 " %s. لطفاً قالبی با تمام کتابخانه‌های موردنیاز بسازید، یا معماری‌های ناقص را"
-" در پیش‌تنظیم برون‌برد از حالت انتخاب خارج کنید."
+" در پیش‌تنظیم برون‌بری از حالت انتخاب خارج کنید."
 
 msgid "Adding files..."
 msgstr "افزودن فایل‌ها..."
 
 msgid "Could not export project files."
-msgstr "ناتوانی در برون‌بردن پرونده‌های پروژه."
+msgstr "ناتوانی در برون‌بری پرونده‌های پروژه."
 
 msgid "Aligning APK..."
 msgstr "در حال تراز کردن APK..."
@@ -15960,7 +15960,7 @@ msgid "Metal renderer require iOS 14+."
 msgstr "رندرگر متال به آی‌او‌اس ۱۴ یا بالاتر نیاز دارد."
 
 msgid "Debug Script Export"
-msgstr "برون‌برد اسکریپت اشکال‌زدایی"
+msgstr "برون‌بری اسکریپت اشکال‌زدایی"
 
 msgid "Could not open file \"%s\"."
 msgstr "نمی‌توان پروندهٔ \"%s\" را گشود."
@@ -15969,24 +15969,24 @@ msgid ""
 "Mismatching custom export template executable architecture: found \"%s\", "
 "expected \"%s\"."
 msgstr ""
-"معماری اجرایی الگوی برون‌برد سفارشی مغایر است: «%s» پیدا شد، «%s» مورد "
+"معماری اجرایی الگوی برون‌بری سفارشی مغایر است: «%s» پیدا شد، «%s» مورد "
 "انتظار بود."
 
 msgid "Debug Console Export"
-msgstr "برون‌برد کنسول اشکال‌زدایی"
+msgstr "برون‌بری کنسول اشکال‌زدایی"
 
 msgid ""
 "Mismatching custom debug export template executable architecture: found "
 "\"%s\", expected \"%s\"."
 msgstr ""
-"معماری اجرایی الگوی برون‌برد اشکال‌زدایی سفارشی همخوانی ندارد: «%s» یافت شد،"
+"معماری اجرایی الگوی برون‌بری اشکال‌زدایی سفارشی همخوانی ندارد: «%s» یافت شد،"
 " «%s» مورد انتظار بود."
 
 msgid ""
 "Mismatching custom release export template executable architecture: found "
 "\"%s\", expected \"%s\"."
 msgstr ""
-"معماری اجرایی الگوی برون‌برد سفارشی ناسازگار: «%s» پیدا شد، «%s» مورد انتظار"
+"معماری اجرایی الگوی برون‌بری سفارشی ناسازگار: «%s» پیدا شد، «%s» مورد انتظار"
 " بود."
 
 msgid "Failed to open executable file \"%s\"."
@@ -16010,13 +16010,13 @@ msgid "Stop and uninstall running project from the remote system"
 msgstr "توقف و لغو نصب پروژه‌ی در حال اجرا از سامانه‌ی راه دور"
 
 msgid "Run exported project on remote Linux/BSD system"
-msgstr "اجرای پروژه‌ی برون‌برده‌شده روی سامانه‌ی راه دور لینوکس/بی‌اس‌دی"
+msgstr "اجرای پروژه‌ی برون‌بری‌شده روی سامانه‌ی راه دور لینوکس/بی‌اس‌دی"
 
 msgid "Running..."
 msgstr "در حال اجرا..."
 
 msgid "Exporting project..."
-msgstr "در حال برون‌برد پروژه..."
+msgstr "در حال برون‌بری پروژه..."
 
 msgid "Creating temporary directory..."
 msgstr "ساخت پوشه‌دان موقت..."
@@ -16117,11 +16117,11 @@ msgid ""
 "rcodesign path is not set. Configure rcodesign path in the Editor Settings "
 "(Export > macOS > rcodesign)."
 msgstr ""
-"مسیر rcodesign نشانده نشده است. مسیر rcodesign را در تنظیمات ویراستار "
-"(برون‌برد > مک‌اواس > rcodesign) پیکربندی کنید."
+"مسیر rcodesign نشانده نشده است. مسیر rcodesign را در تنظیمات ویرایشگر "
+"(برون‌بری > مک‌اواس > rcodesign) پیکربندی کنید."
 
 msgid "Notarization failed, see editor log for details."
-msgstr "ناکامی در یادداشت‌گذاری، جزئیات را در لاگ ویراستار بررسی کنید."
+msgstr "ناکامی در یادداشت‌گذاری، جزئیات را در لاگ ویرایشگر بررسی کنید."
 
 msgid "Notarization request UUID: \"%s\""
 msgstr "شناسه UUID درخواست یادداشت‌گذاری: «%s»"
@@ -16146,8 +16146,8 @@ msgid ""
 "Xrcodesign path is not set. Configure rcodesign path in the Editor Settings "
 "(Export > macOS > rcodesign)."
 msgstr ""
-"مسیر rcodesign نشانده نشده است. مسیر rcodesign را در تنظیمات ویراستار "
-"(برون‌برد > مک‌او‌اس > rcodesign) پیکربندی کنید."
+"مسیر rcodesign نشانده نشده است. مسیر rcodesign را در تنظیمات ویرایشگر "
+"(برون‌بری > مک‌او‌اس > rcodesign) پیکربندی کنید."
 
 msgid ""
 "Could not start codesign executable, make sure Xcode command line tools are "
@@ -16164,7 +16164,7 @@ msgstr "نمی‌توان \"%s\" را گشود."
 
 msgid "Relative symlinks are not supported, exported \"%s\" might be broken!"
 msgstr ""
-"پیوندهای نمادین نسبی پشتیبانی نمی‌شوند، فایل برون‌برد شده «%s» ممکن است خراب"
+"پیوندهای نمادین نسبی پشتیبانی نمی‌شوند، فایل برون‌بری‌شده «%s» ممکن است خراب"
 " باشد!"
 
 msgid "\"%s\": Info.plist missing or invalid, new Info.plist generated."
@@ -16192,23 +16192,23 @@ msgid "Could not create directory: \"%s\"."
 msgstr "ناتوانی در ساخت پوشه‌دان: «%s»."
 
 msgid "Exporting for macOS"
-msgstr "در حال برون‌برد برای macOS"
+msgstr "در حال برون‌بری برای macOS"
 
 msgid "Creating app bundle"
 msgstr "درحال ایجاد بسته برنامه"
 
 msgid "Could not find template app to export: \"%s\"."
-msgstr "ناتوانی در یافتن قالب برنامه برای برون‌برد:‌ \"%s\"."
+msgstr "ناتوانی در یافتن قالب برنامه برای برون‌بری:‌ \"%s\"."
 
 msgid "Invalid export format."
-msgstr "چارجوب برون‌برد نامعتبر است."
+msgstr "چارجوب برون‌بری نامعتبر است."
 
 msgid ""
 "Relative symlinks are not supported on this OS, the exported project might "
 "be broken!"
 msgstr ""
 "پیوندهای نمادین نسبی در این سیستم‌عامل پشتیبانی نمی‌شوند، ممکن است پروژه "
-"برون‌برد شده خراب باشد!"
+"برون‌بری‌شده خراب باشد!"
 
 msgid ""
 "Requested template binary \"%s\" not found. It might be missing from your "
@@ -16251,7 +16251,7 @@ msgid ""
 "export format instead."
 msgstr ""
 "فرآیند تأیید نیازمند آن است که ابتدا برنامه آرشیو شود، بنابراین فرمت "
-"برون‌برد DMG یا ZIP را انتخاب کنید."
+"برون‌بری DMG یا ZIP را انتخاب کنید."
 
 msgid "Sending archive for notarization"
 msgstr "ارسال آرشیو برای تأیید"
@@ -16273,13 +16273,13 @@ msgid "Run on remote macOS system"
 msgstr "اجرای روی سیستم مک‌او‌اس راه دور"
 
 msgid "Run exported project on remote macOS system"
-msgstr "اجرای پروژه برون‌برد شده روی دستگاه macOS از دور"
+msgstr "اجرای پروژه برون‌بری‌شده روی دستگاه macOS از دور"
 
 msgid "Could not open template for export: \"%s\"."
-msgstr "ناتوانی در گشودن قالب برای برون‌برد: \"%s\"."
+msgstr "ناتوانی در گشودن قالب برای برون‌بری: \"%s\"."
 
 msgid "Invalid export template: \"%s\"."
-msgstr "قالب برون‌برد نامعتبر است: \"%s\"."
+msgstr "قالب برون‌بری نامعتبر است: \"%s\"."
 
 msgid "Could not write file: \"%s\"."
 msgstr "ناتوانی در نوشتن پرونده: \"%s\"."
@@ -16291,33 +16291,33 @@ msgid ""
 "Exporting to Web is currently not supported in Godot 4 when using C#/.NET. "
 "Use Godot 3 to target Web with C#/Mono instead."
 msgstr ""
-"هم اکنون در گودوت ۴ هنگام بکاربردن #C یا NET. برون‌برد به Web پشتیبانی "
+"هم اکنون در گودوت ۴ هنگام بکاربردن #C یا NET. برون‌بری به Web پشتیبانی "
 "نمی‌شود. به جای آن گودوت ۳ همراه با #C یا Mono را برای Web بکارببرید."
 
 msgid ""
 "If this project does not use C#, use a non-C# editor build to export the "
 "project."
 msgstr ""
-"اگر این پروژه از سی‌شارپ استفاده نمی‌کند، از نسخهٔ ویراستار ناسی‌شارپ برای "
-"برون‌برد پروژه استفاده کنید."
+"اگر این پروژه از سی‌شارپ استفاده نمی‌کند، از نسخهٔ ویرایشگر ناسی‌شارپ برای "
+"برون‌بری پروژه استفاده کنید."
 
 msgid "Run in Browser"
 msgstr "اجرا در مرورگر"
 
 msgid "Re-export Project"
-msgstr "بازبرون‌برد پروژه"
+msgstr "برون‌بری دوبارهٔ پروژه"
 
 msgid "Stop HTTP Server"
 msgstr "سرور ‌اچ‌تی‌تی‌پی را متوقف کنید"
 
 msgid "Run exported HTML in the system's default browser."
-msgstr "اچ‌تی‌ام‌ال برون‌برد شده را در مرورگر پیش‌فرض سامانه اجرا کنید."
+msgstr "اچ‌تی‌ام‌ال برون‌بری‌شده را در مرورگر پیش‌فرض سامانه اجرا کنید."
 
 msgid "Start the HTTP server."
 msgstr "سرور اچ‌تی‌تی‌پی را راه‌اندازی کنید."
 
 msgid "Export project again to account for updates."
-msgstr "پروژه را دوباره برون‌برد کنید تا به‌روزرسانی‌ها در نظر گرفته شوند."
+msgstr "پروژه را دوباره برون‌بری کنید تا به‌روزرسانی‌ها در نظر گرفته شوند."
 
 msgid "Stop the HTTP server."
 msgstr "سرور اچ‌تی‌تی‌پی را متوقف کنید."
@@ -16363,9 +16363,9 @@ msgid ""
 "Settings (Export > Windows > signtool), or disable \"Codesign\" in the "
 "export preset."
 msgstr ""
-"ناتوانی در آغاز اجرای signtool. مسیر signtool را در تنظیمات ویراستار "
-"(برون‌برد > ویندوز > signtool) پیکربندی کنید، یا گزینهٔ «Codesign» را در "
-"پیش‌نشاندهٔ برون‌برد از کار بیندازید."
+"ناتوانی در آغاز اجرای signtool. مسیر signtool را در تنظیمات ویرایشگر "
+"(برون‌بری > ویندوز > signtool) پیکربندی کنید، یا گزینهٔ «Codesign» را در "
+"پیش‌نشاندهٔ برون‌بری از کار بیندازید."
 
 msgid "Failed to remove temporary file \"%s\"."
 msgstr "ناکامی در برچیدن پروندهٔ موقت «%s»."
@@ -16378,7 +16378,7 @@ msgid "Run on remote Windows system"
 msgstr "اجرای بر روی سامانه ویندوز از راه دور"
 
 msgid "Run exported project on remote Windows system"
-msgstr "اجرای پروژهٔ برون‌برد شده روی دستگاه ویندوز از دور"
+msgstr "اجرای پروژهٔ برون‌بری‌شده روی دستگاه ویندوز از دور"
 
 msgid ""
 "A SpriteFrames resource must be created or set in the \"Sprite Frames\" "

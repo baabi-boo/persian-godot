@@ -47,6 +47,22 @@ func _verify() -> void:
 	if expected == "fa":
 		if base.tr("File") == "File":
 			failures.append("editor translation loading")
+		var catalogs := {
+			"godot.editor": {
+				"Baking finished.": "پخت به پایان رسید.",
+				"Copy": "کپی",
+			},
+			"godot.properties": {"Position": "موقعیت"},
+			"godot.documentation": {"Base class for audio streams.": "کلاس پایهٔ جریان‌های صوتی."},
+		}
+		for domain_name in catalogs:
+			if not TranslationServer.has_domain(domain_name):
+				failures.append("missing translation domain: " + domain_name)
+				continue
+			var domain := TranslationServer.get_or_add_domain(domain_name)
+			for source in catalogs[domain_name]:
+				if domain.translate(source) != catalogs[domain_name][source]:
+					failures.append("compiled translation catalog: " + domain_name + ": " + source)
 		for character in "فارسی":
 			if not font.has_char(character.unicode_at(0)):
 				failures.append("Persian font coverage")

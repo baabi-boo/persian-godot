@@ -896,7 +896,7 @@ msgid "Texture Format"
 msgstr "چارچوب بافت"
 
 msgid "Export Path"
-msgstr "مسیر برون‌برد"
+msgstr "مسیر برون‌بری"
 
 msgid "Label"
 msgstr "برچسب"
@@ -1106,7 +1106,7 @@ msgid "SVG"
 msgstr "SVG"
 
 msgid "Editor"
-msgstr "ویراستار"
+msgstr "ویرایشگر"
 
 msgid "Import Mode"
 msgstr "حالت درون‌برد"
@@ -1179,7 +1179,7 @@ msgid "Use Multiple Threads"
 msgstr "به‌کارگیری چندین ریسه"
 
 msgid "Export"
-msgstr "برون‌برد"
+msgstr "برون‌بری"
 
 msgid "Version Control"
 msgstr "کنترل نسخه"
@@ -1191,7 +1191,7 @@ msgid "Autoload on Startup"
 msgstr "خودبارکردن هنگام راه‌اندازی"
 
 msgid "Editors"
-msgstr "ویراستارها"
+msgstr "ویرایشگرها"
 
 msgid "3D Gizmos"
 msgstr "گیزمو‌های سه‌بعدی"
@@ -1224,7 +1224,7 @@ msgid "Localization"
 msgstr "بومی‌سازی"
 
 msgid "Editor Language"
-msgstr "زبان ویراستار"
+msgstr "زبان ویرایشگر"
 
 msgid "Use Threads"
 msgstr "به‌کارگیری ریسه‌ها"
@@ -1251,7 +1251,7 @@ msgid "Custom Display Scale"
 msgstr "مقیاس نمایشگر سفارشی"
 
 msgid "Editor Screen"
-msgstr "صفحهٔ ویراستار"
+msgstr "صفحهٔ ویرایشگر"
 
 msgid "Input"
 msgstr "درونداد"
@@ -1332,7 +1332,7 @@ msgid "Resources to Open in New Inspector"
 msgstr "گشودن بنمایه‌ها در یک بازرس نو"
 
 msgid "Theme"
-msgstr "زمینه"
+msgstr "پوسته"
 
 msgid "Icon and Font Color"
 msgstr "رنگ آیکن و قلم"
@@ -1353,7 +1353,7 @@ msgid "Additional Spacing"
 msgstr "فضای افزوده"
 
 msgid "Custom Theme"
-msgstr "زمینهٔ سفارشی"
+msgstr "پوستهٔ سفارشی"
 
 msgid "Touchscreen"
 msgstr "صفحه لمسی"
@@ -1455,16 +1455,16 @@ msgid "TextFile Extensions"
 msgstr "پسوند‌های پرونده متنی"
 
 msgid "Property Editor"
-msgstr "ویراستار ویژگی"
+msgstr "ویرایشگر ویژگی"
 
 msgid "Auto Refresh Interval"
 msgstr "بازهٔ نوگردانی خودکار"
 
 msgid "Text Editor"
-msgstr "ویراستار متن"
+msgstr "ویرایشگر متن"
 
 msgid "Color Theme"
-msgstr "رنگ زمینه"
+msgstr "پوستهٔ رنگی"
 
 msgid "Warning List"
 msgstr "فهرست هشدارها"
@@ -1503,7 +1503,7 @@ msgid "Drag and Drop Selection"
 msgstr "کشاندن و انداختن برگزیده"
 
 msgid "Stay in Script Editor on Node Selected"
-msgstr "ماندن درون ویراستار اسکریپت هنگام گزینش گره"
+msgstr "ماندن درون ویرایشگر اسکریپت هنگام گزینش گره"
 
 msgid "Use Default Word Separators"
 msgstr "به‌کارگیری جداگرهای واژه پیش‌فرض"
@@ -1578,7 +1578,7 @@ msgid "Completion"
 msgstr "تکمیل"
 
 msgid "Use External Editor"
-msgstr "به‌کارگیری ویراستار خارجی"
+msgstr "به‌کارگیری ویرایشگر خارجی"
 
 msgid "Help"
 msgstr "راهنما"
@@ -1686,10 +1686,10 @@ msgid "Simple Panning"
 msgstr "سراسرنمایی ساده"
 
 msgid "2D Editor Pan Speed"
-msgstr "تندی سراسرنمایی ویراستار دوبعدی"
+msgstr "تندی سراسرنمایی ویرایشگر دوبعدی"
 
 msgid "Tiles Editor"
-msgstr "ویراستار کاشی‌ها"
+msgstr "ویرایشگر کاشی‌ها"
 
 msgid "Display Grid"
 msgstr "نمایش توری"
@@ -1698,7 +1698,7 @@ msgid "Highlight Selected Layer"
 msgstr "برجسته‌سازی لایهٔ برگزیده"
 
 msgid "Polygon Editor"
-msgstr "ویراستار چندضلعی"
+msgstr "ویرایشگر چندضلعی"
 
 msgid "Show Previous Outline"
 msgstr "نمایش پیراخط پیشین"
@@ -1710,7 +1710,7 @@ msgid "Autorename Animation Tracks"
 msgstr "بازنامگذاری خودکار نوارهای پویانمایی"
 
 msgid "Shader Editor"
-msgstr "ویراستار سایه‌زن"
+msgstr "ویرایشگر سایه‌زن"
 
 msgid "Restore Shaders on Load"
 msgstr "برگرداندن سایه‌زن‌ها هنگام بارکردن"
@@ -1767,7 +1767,7 @@ msgid "Host"
 msgstr "میزبان"
 
 msgid "Editor TLS Certificates"
-msgstr "گواهی‌های تی.ال.اس ویراستار"
+msgstr "گواهی‌های تی.ال.اس ویرایشگر"
 
 msgid "Enable TLS V 1"
 msgstr "به‌کاراندازی تی.ال.اس نسخهٔ ۱"
@@ -2307,7 +2307,7 @@ msgid "Adaptive Background 432 X 432"
 msgstr "پس‌زمینهٔ سازوار ۴۳۲ در ۴۳۲"
 
 msgid "Export Format"
-msgstr "چارچوب برون‌برد"
+msgstr "چارچوب برون‌بری"
 
 msgid "Debug User"
 msgstr "کاربر اشکال‌زدایی"
@@ -2634,7 +2634,7 @@ msgid "Process Material"
 msgstr "پردازش جنس"
 
 msgid "Editor Only"
-msgstr "تنها ویراستار"
+msgstr "تنها ویرایشگر"
 
 msgid "Energy"
 msgstr "انرژی"
@@ -3025,7 +3025,7 @@ msgid "Bone Angle"
 msgstr "زاویهٔ استخوان"
 
 msgid "Editor Settings"
-msgstr "تنظیمات ویراستار"
+msgstr "تنظیمات ویرایشگر"
 
 msgid "Node Path"
 msgstr "مسیر گره"
@@ -3415,7 +3415,7 @@ msgid "Color Mode"
 msgstr "حالت رنگ"
 
 msgid "Theme Overrides"
-msgstr "زمینه بازنویسی می‌کند"
+msgstr "بازنویسی‌های پوسته"
 
 msgid "Constants"
 msgstr "ثابت‌ها"
@@ -3679,7 +3679,7 @@ msgid "Auto Translate"
 msgstr "ترجمهٔ خودکار"
 
 msgid "Editor Description"
-msgstr "شرح ویراستار"
+msgstr "شرح ویرایشگر"
 
 msgid "Time Left"
 msgstr "زمان بازمانده"
@@ -4204,7 +4204,7 @@ msgid "Grid Major"
 msgstr "توری مهاد"
 
 msgid "Default Theme Scale"
-msgstr "مقیاس پیش‌فرض زمینه"
+msgstr "مقیاس پیش‌فرض پوسته"
 
 msgid "Custom"
 msgstr "سفارشی"
