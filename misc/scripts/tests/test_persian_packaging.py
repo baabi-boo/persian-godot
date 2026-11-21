@@ -51,6 +51,38 @@ class BinaryProvenanceTests(unittest.TestCase):
 
 
 class PackagedContentTests(unittest.TestCase):
+    def test_cache_manifest_can_stay_outside_source_checkout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            checkout = root / "checkout"
+            checkout.mkdir()
+            cache = root / "cache/00"
+            cache.mkdir(parents=True)
+            redundant = cache / "old-object"
+            redundant.write_bytes(b"obsolete cached object")
+            retained = cache / "current-object"
+            retained.write_bytes(b"object still needed")
+            # A stale default manifest must not override the explicit runner path.
+            (checkout / "redundant.txt").write_text(str(retained) + "\n", encoding="utf-8")
+            manifest = root / "runner-temporary-list.txt"
+            manifest.write_text(str(redundant) + "\n", encoding="utf-8")
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "purge_cache.py"),
+                    "0",
+                    str(cache.parent),
+                    "--redundant-file",
+                    str(manifest),
+                ],
+                cwd=checkout,
+                check=True,
+                capture_output=True,
+            )
+            self.assertFalse(redundant.exists())
+            self.assertTrue(retained.exists())
+            self.assertEqual(sorted(path.name for path in checkout.iterdir()), ["redundant.txt"])
+
     def test_round_trip_hashes_permissions_and_clean_profile(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

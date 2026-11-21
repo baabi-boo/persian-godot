@@ -12,13 +12,13 @@ def main():
     parser = argparse.ArgumentParser(description="Cleanup old cache files")
     parser.add_argument("timestamp", type=int, help="Unix timestamp cutoff")
     parser.add_argument("directory", help="Path to cache directory")
+    parser.add_argument("--redundant-file", default="redundant.txt", help="Path to the restored-cache file list")
     args = parser.parse_args()
 
     ret = 0
 
-    # TODO: Convert to non-hardcoded path
-    if os.path.exists("redundant.txt"):
-        with open("redundant.txt") as redundant:
+    if os.path.exists(args.redundant_file):
+        with open(args.redundant_file) as redundant:
             for item in map(str.strip, redundant):
                 if os.path.isfile(item):
                     try:

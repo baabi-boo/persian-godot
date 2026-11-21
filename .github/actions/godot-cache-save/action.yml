@@ -13,7 +13,7 @@ runs:
   steps:
     - name: Purge files before timestamp
       shell: sh
-      run: misc/scripts/purge_cache.py ${{ env.CACHE_TIMESTAMP }} "${{ inputs.scons-cache }}"
+      run: misc/scripts/purge_cache.py ${{ env.CACHE_TIMESTAMP }} "${{ inputs.scons-cache }}" --redundant-file "${{ runner.temp }}/godot-redundant-cache.txt"
 
     - name: Save SCons cache directory
       uses: actions/cache/save@v6

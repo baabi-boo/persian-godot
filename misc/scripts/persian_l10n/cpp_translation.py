@@ -60,8 +60,10 @@ def _tokens(source: str) -> list[Token]:
     line = 1
     for match in TOKEN.finditer(source):
         value = match.group()
-        if match.lastgroup != "space":
-            tokens.append(Token(match.lastgroup, value, line))
+        kind = match.lastgroup
+        assert kind is not None  # Every branch of TOKEN has a named outer group.
+        if kind != "space":
+            tokens.append(Token(kind, value, line))
         line += value.count("\n")
     return tokens
 
@@ -73,7 +75,7 @@ def _decode_string(token: Token) -> str:
         return token.value[opening + 1 : -(len(delimiter) + 2)]
     body = token.value[token.value.index('"') + 1 : -1]
 
-    def replace(match: re.Match) -> str:
+    def replace(match: re.Match[str]) -> str:
         escape = match.group()[1:]
         if escape in ("\n", "\r\n"):
             return ""
@@ -96,9 +98,9 @@ def _literal(tokens: list[Token]) -> str | None:
 
 
 def _arguments(tokens: list[Token], opening: int) -> list[list[Token]]:
-    arguments = []
-    segment = []
-    stack = []
+    arguments: list[list[Token]] = []
+    segment: list[Token] = []
+    stack: list[str] = []
     closes = {"(": ")", "[": "]", "{": "}"}
     for index in range(opening + 1, len(tokens)):
         token = tokens[index]

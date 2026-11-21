@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  test_gdscript_vm_localization.cpp                                      */
+/*  test_gdscript_vm_localization.cpp                                     */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
