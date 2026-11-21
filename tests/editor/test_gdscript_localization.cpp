@@ -36,6 +36,7 @@ TEST_FORCE_LINK(test_gdscript_localization)
 
 #if defined(MODULE_GDSCRIPT_ENABLED) && defined(TOOLS_ENABLED) && defined(DEBUG_ENABLED)
 
+#include "core/config/engine.h"
 #include "core/config/project_settings.h"
 #include "core/io/dir_access.h"
 #include "core/io/file_access.h"
@@ -46,6 +47,7 @@ TEST_FORCE_LINK(test_gdscript_localization)
 #include "modules/gdscript/editor/gdscript_editor_language.h"
 #include "modules/gdscript/gdscript_analyzer.h"
 #include "modules/gdscript/gdscript_cache.h"
+#include "modules/gdscript/gdscript_compiler.h"
 #include "modules/gdscript/gdscript_linter.h"
 #include "modules/gdscript/gdscript_parser.h"
 #include "modules/gdscript/gdscript_tokenizer.h"
@@ -108,6 +110,8 @@ struct TranslationFixture {
 		translation->add_message("constant", String(U"ثابت"));
 		translation->add_message("Identifier", String(U"شناسه"));
 		translation->add_message("identifier \"%s\"", String(U"شناسهٔ «%s»"));
+		translation->add_message("The class \"%s\" shadows a native class", String(U"کلاس «%s» یک کلاس بومی هم‌نام را می‌پوشاند"));
+		translation->add_message("Node", String(U"گره‌کد"));
 		// These deliberately collide with source tokens: they must not affect code.
 		translation->add_message("var", String(U"متغیرکد"));
 		translation->add_message("if", String(U"اگرکد"));
@@ -206,6 +210,45 @@ TEST_CASE("[GDScriptLocalization] Analyzer formats translated templates with ori
 	CHECK(source.get_errors().front()->get().message == "Cannot return a value of type \"String\" as \"int\".");
 	CHECK(localized.get_errors().front()->get().message == String(U"بازگرداندن مقداری از نوع «String» به‌عنوان «int» ممکن نیست."));
 	check_same_location(source.get_errors().front()->get(), localized.get_errors().front()->get());
+}
+
+TEST_CASE("[GDScriptLocalization] Compiler preserves class names and runtime diagnostics") {
+	TranslationFixture fixture;
+	struct EditorHintScope {
+		bool original = Engine::get_singleton()->is_editor_hint();
+		~EditorHintScope() { Engine::get_singleton()->set_editor_hint(original); }
+	} editor_hint;
+
+	struct Mode {
+		bool editor;
+		bool localized_parser;
+	};
+	const Mode modes[] = { { false, false }, { false, true }, { true, false } };
+	for (const Mode &mode : modes) {
+		Engine::get_singleton()->set_editor_hint(mode.editor);
+		GDScriptParser parser;
+		REQUIRE(parser.parse("class_name CompilerLocalizationProbe\nextends RefCounted\n", "res://compiler_localization.gd", false, true, mode.localized_parser) == OK);
+		GDScriptAnalyzer analyzer(&parser);
+		REQUIRE(analyzer.analyze() == OK);
+
+		// Simulate a native-class collision arising after analysis so that this
+		// exercises the compiler's diagnostic, rather than the analyzer's check.
+		GDScriptParser::ClassNode *root = parser.get_tree();
+		REQUIRE(root->identifier != nullptr);
+		root->identifier->name = "Node";
+		Ref<GDScript> script;
+		script.instantiate();
+		GDScriptCompiler compiler;
+		REQUIRE(compiler.compile(&parser, script.ptr()) == ERR_ALREADY_EXISTS);
+		const String expected = mode.editor || mode.localized_parser
+				? String(U"کلاس «Node» یک کلاس بومی هم‌نام را می‌پوشاند")
+				: String("The class \"Node\" shadows a native class");
+		CHECK(compiler.get_error() == expected);
+		CHECK(compiler.get_error_line() == root->start_line);
+		CHECK(compiler.get_error_column() == root->start_column);
+		CHECK(root->identifier->name == "Node");
+		CHECK(parser.is_localizing_errors() == mode.localized_parser);
+	}
 }
 
 TEST_CASE("[GDScriptLocalization] Tokenizer diagnostics preserve lexical error positions") {

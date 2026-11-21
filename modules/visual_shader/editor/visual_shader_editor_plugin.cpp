@@ -53,6 +53,7 @@
 #include "editor/gui/editor_toaster.h"
 #include "editor/gui/filter_line_edit.h"
 #include "editor/inspector/editor_properties_vector.h"
+#include "editor/inspector/editor_property_name_processor.h"
 #include "editor/scene/curve_editor_plugin.h"
 #include "editor/scene/material_editor_plugin.h"
 #include "editor/script/script_editor_plugin.h"
@@ -112,6 +113,44 @@ static FloatConstantDef float_constant_defs[] = {
 static const String vector_expanded_name[4] = { "red", "green", "blue", "alpha" };
 
 constexpr int MAX_FLOAT_CONST_DEFS = std_size(float_constant_defs);
+
+static String _translate_visual_shader_label(const String &p_name) {
+	if (p_name == "Normal") {
+		return TTR("Normal", "Visual Shader normal");
+	}
+	return TTR(p_name);
+}
+
+// Translate only display text. The resource captions are also used in generated
+// shader code, and custom node/frame/group names belong to the user's project.
+static String _get_visual_shader_display_caption(const Ref<VisualShaderNode> &p_node) {
+	const String caption = p_node->get_caption();
+	const Ref<Script> script = p_node->get_script();
+	const Ref<VisualShaderNodeGroup> group = p_node;
+	if (script.is_valid() || Object::cast_to<VisualShaderNodeCustom>(p_node.ptr()) || Object::cast_to<VisualShaderNodeFrame>(p_node.ptr()) || (group.is_valid() && group->get_group().is_valid())) {
+		return caption;
+	}
+	return _translate_visual_shader_label(caption);
+}
+
+static String _get_visual_shader_display_port(const Ref<VisualShaderNode> &p_node, const String &p_name) {
+	const Ref<Script> script = p_node->get_script();
+	if (script.is_valid() || Object::cast_to<VisualShaderNodeCustom>(p_node.ptr()) || Object::cast_to<VisualShaderNodeGroupBase>(p_node.ptr()) || Object::cast_to<VisualShaderNodeGroup>(p_node.ptr()) || Object::cast_to<VisualShaderNodeGroupInput>(p_node.ptr()) || Object::cast_to<VisualShaderNodeGroupOutput>(p_node.ptr())) {
+		return p_name;
+	}
+	// Component symbols, mathematical operands, and shader type names are
+	// identifiers, not descriptive captions. Keep them recognizable in the graph.
+	if (p_name.length() <= 1) {
+		return p_name;
+	}
+	static const char *const identifiers[] = { "Nref", "a < b", "a == b", "a > b", "b(*)", "c(+)", "false", "true", "rgb", "uv", "uv2", "uvw", "UV", "UV2", "sampler2D", "sampler2DArray", "sampler3D", "samplerCube" };
+	for (const char *identifier : identifiers) {
+		if (p_name == identifier) {
+			return p_name;
+		}
+	}
+	return _translate_visual_shader_label(p_name);
+}
 
 ///////////////////
 
@@ -1048,9 +1087,11 @@ void VisualShaderGraphPlugin::add_node(VisualShader::Type p_type, int p_id, bool
 	}
 
 	GraphElement *node;
+	HBoxContainer *node_titlebar = nullptr;
 	if (is_frame) {
 		GraphFrame *frame = memnew(GraphFrame);
 		frame->set_title(vsnode->get_caption());
+		node_titlebar = frame->get_titlebar_hbox();
 		node = frame;
 	} else if (is_reroute) {
 		VSRerouteNode *reroute_gnode = memnew(VSRerouteNode);
@@ -1058,7 +1099,8 @@ void VisualShaderGraphPlugin::add_node(VisualShader::Type p_type, int p_id, bool
 		node = reroute_gnode;
 	} else {
 		VSGraphNode *gnode = memnew(VSGraphNode);
-		gnode->set_title(vsnode->get_caption());
+		gnode->set_title(_get_visual_shader_display_caption(vsnode));
+		node_titlebar = gnode->get_titlebar_hbox();
 		node = gnode;
 
 		if (is_group) {
@@ -1086,6 +1128,15 @@ void VisualShaderGraphPlugin::add_node(VisualShader::Type p_type, int p_id, bool
 				if (!group->is_connected(CoreStringName(changed), callback)) {
 					group->connect_changed(callback);
 				}
+			}
+		}
+	}
+	if (node_titlebar) {
+		for (Node *child : node_titlebar->iterate_children()) {
+			if (Label *title_label = Object::cast_to<Label>(child)) {
+				// Built-in titles are translated explicitly; user titles must not
+				// be translated just because they match an editor message.
+				title_label->set_auto_translate_mode(Node::AUTO_TRANSLATE_MODE_DISABLED);
 			}
 		}
 	}
@@ -1552,8 +1603,9 @@ void VisualShaderGraphPlugin::add_node(VisualShader::Type p_type, int p_id, bool
 				} else {
 					Label *label = memnew(Label);
 					label->set_focus_mode(Control::FOCUS_ACCESSIBILITY);
-					label->set_auto_translate_mode(Node::AUTO_TRANSLATE_MODE_DISABLED); // TODO: Implement proper translation switch.
-					label->set_text(name_left);
+					label->set_auto_translate_mode(Node::AUTO_TRANSLATE_MODE_DISABLED);
+					label->set_text(_get_visual_shader_display_port(vsnode, name_left));
+					label->set_tooltip_text(name_left);
 					label->add_theme_style_override(CoreStringName(normal), editor->get_theme_stylebox(SNAME("label_style"), SNAME("VShaderEditor")));
 					hb->add_child(label);
 
@@ -1604,8 +1656,9 @@ void VisualShaderGraphPlugin::add_node(VisualShader::Type p_type, int p_id, bool
 				} else {
 					Label *label = memnew(Label);
 					label->set_focus_mode(Control::FOCUS_ACCESSIBILITY);
-					label->set_auto_translate_mode(Node::AUTO_TRANSLATE_MODE_DISABLED); // TODO: Implement proper translation switch.
-					label->set_text(name_right);
+					label->set_auto_translate_mode(Node::AUTO_TRANSLATE_MODE_DISABLED);
+					label->set_text(_get_visual_shader_display_port(vsnode, name_right));
+					label->set_tooltip_text(name_right);
 					label->add_theme_style_override(CoreStringName(normal), editor->get_theme_stylebox(SNAME("label_style"), SNAME("VShaderEditor"))); //more compact
 					hb->add_child(label);
 				}
@@ -2921,7 +2974,7 @@ void VisualShaderEditor::_update_options_menu() {
 	}
 
 	for (int i = 0; i < add_options.size(); i++) {
-		if (!use_filter || add_options[i].name.containsn(filter)) {
+		if (!use_filter || add_options[i].name.containsn(filter) || (!add_options[i].is_custom && _translate_visual_shader_label(add_options[i].name).containsn(filter))) {
 			// Port type filtering.
 			if (members_output_port_type != VisualShaderNode::PORT_TYPE_MAX || members_input_port_type != VisualShaderNode::PORT_TYPE_MAX) {
 				Ref<VisualShaderNode> vsn;
@@ -3043,7 +3096,7 @@ void VisualShaderEditor::_update_options_menu() {
 					category = members->create_item(category);
 					category->set_selectable(0, false);
 					category->set_collapsed(!use_filter);
-					category->set_text(0, subfolders[j]);
+					category->set_text(0, !options[i].is_custom || (j == 0 && subfolders[j] == "Addons") ? _translate_visual_shader_label(subfolders[j]) : subfolders[j]);
 					folders.insert(path_temp, category);
 				} else {
 					category = folders[path_temp];
@@ -3059,7 +3112,8 @@ void VisualShaderEditor::_update_options_menu() {
 		} else if (options[i].highend) {
 			item->set_custom_color(0, supported_color);
 		}
-		item->set_text(0, options[i].name);
+		item->set_text(0, options[i].is_custom ? options[i].name : _translate_visual_shader_label(options[i].name));
+		item->set_tooltip_text(0, options[i].name);
 		if (is_first_item && use_filter) {
 			item->select(0);
 			node_desc->set_text(options[i].description);
@@ -6073,6 +6127,9 @@ void VisualShaderEditor::_notification(int p_what) {
 				graph->get_panner()->setup((ViewPanner::ControlScheme)EDITOR_GET("editors/panning/sub_editors_panning_scheme").operator int(), ED_GET_SHORTCUT("canvas_item_editor/pan_view"), bool(EDITOR_GET("editors/panning/simple_panning")));
 				graph->set_warped_panning(EDITOR_GET("editors/panning/warped_mouse_panning"));
 			}
+			if (EditorSettings::get_singleton()->check_changed_settings_in_group("interface/inspector")) {
+				_update_graph();
+			}
 			if (EditorSettings::get_singleton()->check_changed_settings_in_group("editors/visual_editors")) {
 				graph->set_minimap_opacity(EDITOR_GET("editors/visual_editors/minimap_opacity"));
 				graph->set_grid_pattern((GraphEdit::GridPattern) int(EDITOR_GET("editors/visual_editors/grid_pattern")));
@@ -6611,7 +6668,7 @@ String VisualShaderEditor::_gather_group_build_data(GroupBuildData &r_build_data
 		}
 
 		if (!_is_type_groupable(vsnode->get_class_name())) {
-			const String caption = vsnode->get_caption();
+			const String caption = _get_visual_shader_display_caption(vsnode);
 			if (!unsupported_nodes_captions.has(caption)) {
 				unsupported_nodes_captions.push_back(caption);
 			}
@@ -8186,7 +8243,7 @@ VisualShaderEditor::VisualShaderEditor() {
 	node_filter->set_forward_control(members);
 	members_vb->add_child(members);
 	SET_DRAG_FORWARDING_GCD(members, VisualShaderEditor);
-	members->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED); // TODO: Implement proper translation switch.
+	members->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED); // Only built-in captions are translated explicitly.
 	members->set_h_size_flags(SIZE_EXPAND_FILL);
 	members->set_v_size_flags(SIZE_EXPAND_FILL);
 	members->set_hide_root(true);
@@ -8460,7 +8517,7 @@ VisualShaderEditor::VisualShaderEditor() {
 	const String input_param_for_texture_blit_shader_mode = TTR("'%s' input parameter for blit shader mode.") + translation_gdsl;
 	const String input_param_for_light_shader_mode = TTR("'%s' input parameter for light shader mode.") + translation_gdsl;
 	const String input_param_for_vertex_shader_mode = TTR("'%s' input parameter for vertex shader mode.") + translation_gdsl;
-	const String input_param_for_collide_shader_mode = TTR("'%s' input parameter for collide shader mode." + translation_gdsl);
+	const String input_param_for_collide_shader_mode = TTR("'%s' input parameter for collide shader mode.") + translation_gdsl;
 	// TODO: Check if we are missing registrations for these.
 	// const String input_param_for_start_shader_mode = TTR("'%s' input parameter for start shader mode.") + translation_gdsl;
 	// const String input_param_for_process_shader_mode = TTR("'%s' input parameter for process shader mode.") + translation_gdsl;
@@ -9379,14 +9436,15 @@ public:
 
 			Label *prop_name = memnew(Label);
 			prop_name->set_focus_mode(Control::FOCUS_ACCESSIBILITY);
-			String prop_name_str = p_names[i];
+			String prop_name_str;
 			if (p_overrided_names.has(p_names[i])) {
-				prop_name_str = p_overrided_names[p_names[i]] + ":";
+				// Node-specific overrides are already translated by the node.
+				prop_name_str = p_overrided_names[p_names[i]];
 			} else {
-				prop_name_str = prop_name_str.capitalize() + ":";
+				prop_name_str = EditorPropertyNameProcessor::get_singleton()->process_name(p_names[i], EditorPropertyNameProcessor::get_default_inspector_style(), p_names[i], p_node->get_class_name());
 			}
-			prop_name->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED); // TODO: Implement proper translation switch.
-			prop_name->set_text(prop_name_str);
+			prop_name->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED);
+			prop_name->set_text(prop_name_str + ":");
 			prop_name->set_visible(false);
 			hbox->add_child(prop_name);
 			prop_names.push_back(prop_name);
@@ -9581,7 +9639,7 @@ void EditorPropertyVisualShaderMode::update_property() {
 
 void EditorPropertyVisualShaderMode::setup(const Vector<String> &p_options) {
 	for (int i = 0; i < p_options.size(); i++) {
-		options->add_item(p_options[i], i);
+		options->add_item(EditorPropertyNameProcessor::translate_option_name(p_options[i], "mode"), i);
 	}
 }
 

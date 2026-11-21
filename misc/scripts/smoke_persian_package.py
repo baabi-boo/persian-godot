@@ -232,7 +232,7 @@ def check_regressions(binary):
         output = run(binary, "--headless", "--test", "--test-case=*PropertyOptionTranslation*", "--no-colors", cwd=temp)
         require_test_count(output, minimum=8)
         output = run(binary, "--headless", "--test", "--test-case=*GDScriptLocalization*", "--no-colors", cwd=temp)
-        require_test_count(output, minimum=11)
+        require_test_count(output, minimum=15)
         output = run(binary, "--headless", "--test", "--test-case=*TranslationLoaderPO*", "--no-colors", cwd=temp)
         require_test_count(output, minimum=4)
 

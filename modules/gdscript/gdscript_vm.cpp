@@ -33,11 +33,24 @@
 #include "gdscript_helper.h"
 #include "gdscript_lambda_callable.h"
 
+#include "core/config/engine.h"
 #include "core/object/class_db.h"
 #include "core/os/os.h"
 #include "core/profiling/profiling.h"
+#include "core/string/translation_server.h"
 
 #ifdef DEBUG_ENABLED
+
+// Tool scripts use the editor language; game diagnostics retain their source text.
+// Translate only engine-owned templates, before inserting code or user messages.
+static String localize_vm_error(const String &p_message) {
+#ifdef TOOLS_ENABLED
+	if (Engine::get_singleton()->is_editor_hint()) {
+		return TTR(p_message);
+	}
+#endif
+	return p_message;
+}
 
 static bool _profile_count_as_native(const Object *p_base_obj, const StringName &p_methodname) {
 	if (!p_base_obj) {
@@ -68,9 +81,9 @@ static String _get_var_type(const Variant *p_var) {
 		Object *bobj = p_var->get_validated_object_with_check(was_freed);
 		if (!bobj) {
 			if (was_freed) {
-				basestr = "previously freed";
+				basestr = localize_vm_error(TTRC("previously freed"));
 			} else {
-				basestr = "null instance";
+				basestr = localize_vm_error(TTRC("null instance"));
 			}
 		} else {
 			if (bobj->is_class_ptr(GDScriptNativeClass::get_class_ptr_static())) {
@@ -125,32 +138,32 @@ String GDScriptFunction::_get_call_error(const String &p_where, const Variant **
 			return String();
 		case Callable::CallError::CALL_ERROR_INVALID_METHOD:
 			if (p_ret.get_type() == Variant::STRING && !p_ret.operator String().is_empty()) {
-				return "Invalid call " + p_where + ": " + p_ret.operator String();
+				return vformat(localize_vm_error(TTRC("Invalid call %s: %s")), p_where, p_ret.operator String());
 			}
-			return "Invalid call. Nonexistent " + p_where + ".";
+			return vformat(localize_vm_error(TTRC("Invalid call. Nonexistent %s.")), p_where);
 		case Callable::CallError::CALL_ERROR_INVALID_ARGUMENT:
-			ERR_FAIL_INDEX_V_MSG(p_err.argument, p_argcount, "Bug: Invalid call error argument index.", "Bug: Invalid call error argument index.");
-			ERR_FAIL_NULL_V_MSG(p_argptrs[p_err.argument], "Bug: Argument is null pointer.", "Bug: Argument is null pointer.");
+			ERR_FAIL_INDEX_V_MSG(p_err.argument, p_argcount, localize_vm_error(TTRC("Bug: Invalid call error argument index.")), localize_vm_error(TTRC("Bug: Invalid call error argument index.")));
+			ERR_FAIL_NULL_V_MSG(p_argptrs[p_err.argument], localize_vm_error(TTRC("Bug: Argument is null pointer.")), localize_vm_error(TTRC("Bug: Argument is null pointer.")));
 			// Handle the Object to Object case separately as we don't have further class details.
 			if (p_err.expected == Variant::OBJECT && p_argptrs[p_err.argument]->get_type() == p_err.expected) {
-				return "Invalid type in " + p_where + ". The Object-derived class of argument " + itos(p_err.argument + 1) + " (" + _get_var_type(p_argptrs[p_err.argument]) + ") is not a subclass of the expected argument class.";
+				return vformat(localize_vm_error(TTRC("Invalid type in %s. The Object-derived class of argument %s (%s) is not a subclass of the expected argument class.")), p_where, itos(p_err.argument + 1), _get_var_type(p_argptrs[p_err.argument]));
 			}
 			if (p_err.expected == Variant::ARRAY && p_argptrs[p_err.argument]->get_type() == p_err.expected) {
-				return "Invalid type in " + p_where + ". The array of argument " + itos(p_err.argument + 1) + " (" + _get_var_type(p_argptrs[p_err.argument]) + ") does not have the same element type as the expected typed array argument.";
+				return vformat(localize_vm_error(TTRC("Invalid type in %s. The array of argument %s (%s) does not have the same element type as the expected typed array argument.")), p_where, itos(p_err.argument + 1), _get_var_type(p_argptrs[p_err.argument]));
 			}
 			if (p_err.expected == Variant::DICTIONARY && p_argptrs[p_err.argument]->get_type() == p_err.expected) {
-				return "Invalid type in " + p_where + ". The dictionary of argument " + itos(p_err.argument + 1) + " (" + _get_var_type(p_argptrs[p_err.argument]) + ") does not have the same element type as the expected typed dictionary argument.";
+				return vformat(localize_vm_error(TTRC("Invalid type in %s. The dictionary of argument %s (%s) does not have the same element type as the expected typed dictionary argument.")), p_where, itos(p_err.argument + 1), _get_var_type(p_argptrs[p_err.argument]));
 			}
-			return "Invalid type in " + p_where + ". Cannot convert argument " + itos(p_err.argument + 1) + " from " + Variant::get_type_name(p_argptrs[p_err.argument]->get_type()) + " to " + Variant::get_type_name(Variant::Type(p_err.expected)) + ".";
+			return vformat(localize_vm_error(TTRC("Invalid type in %s. Cannot convert argument %s from %s to %s.")), p_where, itos(p_err.argument + 1), Variant::get_type_name(p_argptrs[p_err.argument]->get_type()), Variant::get_type_name(Variant::Type(p_err.expected)));
 		case Callable::CallError::CALL_ERROR_TOO_MANY_ARGUMENTS:
 		case Callable::CallError::CALL_ERROR_TOO_FEW_ARGUMENTS:
-			return "Invalid call to " + p_where + ". Expected " + itos(p_err.expected) + " argument(s).";
+			return vformat(localize_vm_error(TTRC("Invalid call to %s. Expected %s argument(s).")), p_where, itos(p_err.expected));
 		case Callable::CallError::CALL_ERROR_INSTANCE_IS_NULL:
-			return "Attempt to call " + p_where + " on a null instance.";
+			return vformat(localize_vm_error(TTRC("Attempt to call %s on a null instance.")), p_where);
 		case Callable::CallError::CALL_ERROR_METHOD_NOT_CONST:
-			return "Attempt to call " + p_where + " on a const instance.";
+			return vformat(localize_vm_error(TTRC("Attempt to call %s on a const instance.")), p_where);
 	}
-	return "Bug: Invalid call error code " + itos(p_err.error) + ".";
+	return vformat(localize_vm_error(TTRC("Bug: Invalid call error code %s.")), itos(p_err.error));
 }
 
 String GDScriptFunction::_get_callable_call_error(const String &p_where, const Callable &p_callable, const Variant **p_argptrs, int p_argcount, const Variant &p_ret, const Callable::CallError &p_err) const {
@@ -160,7 +173,7 @@ String GDScriptFunction::_get_callable_call_error(const String &p_where, const C
 	int args_unbound = p_callable.get_unbound_arguments_count();
 
 	if (p_argcount - args_unbound < 0) {
-		return "Callable unbinds " + itos(args_unbound) + " arguments, but called with " + itos(p_argcount);
+		return vformat(localize_vm_error(TTRC("Callable unbinds %s arguments, but called with %s")), itos(args_unbound), itos(p_argcount));
 	} else {
 		Vector<const Variant *> argptrs;
 		argptrs.resize(p_argcount - args_unbound + binds.size());
@@ -459,8 +472,8 @@ void (*type_init_function_table[])(Variant *) = {
 #define OP_GET_BASIS get_basis
 #define OP_GET_RID get_rid
 
-#define METHOD_CALL_ON_NULL_VALUE_ERROR(method_pointer) "Cannot call method '" + (method_pointer)->get_name() + "' on a null value."
-#define METHOD_CALL_ON_FREED_INSTANCE_ERROR(method_pointer) "Cannot call method '" + (method_pointer)->get_name() + "' on a previously freed instance."
+#define METHOD_CALL_ON_NULL_VALUE_ERROR(method_pointer) vformat(localize_vm_error(TTRC("Cannot call method '%s' on a null value.")), (method_pointer)->get_name())
+#define METHOD_CALL_ON_FREED_INSTANCE_ERROR(method_pointer) vformat(localize_vm_error(TTRC("Cannot call method '%s' on a previously freed instance.")), (method_pointer)->get_name())
 
 Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_args, int p_argcount, Callable::CallError &r_err, CallState *p_state) {
 	GodotProfileZoneScript(this, source, name, name, _initial_line);
@@ -486,8 +499,8 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 			err_func = _script->local_name.string() + "." + err_func;
 		}
 		int err_line = _initial_line;
-		const char *err_text = "Stack overflow. Check for infinite recursion in your script.";
-		_err_print_error(err_func.utf8().get_data(), err_file.utf8().get_data(), err_line, err_text, false, ERR_HANDLER_SCRIPT);
+		const String err_text = localize_vm_error(TTRC("Stack overflow. Check for infinite recursion in your script."));
+		_err_print_error(err_func.utf8().get_data(), err_file.utf8().get_data(), err_line, err_text.utf8().get_data(), false, ERR_HANDLER_SCRIPT);
 		GDScriptLanguage::get_singleton()->debug_break(err_text, false);
 #endif
 		return GDScriptHelper::construct_empty_value_for_data_type(return_type);
@@ -653,15 +666,15 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 		int address = _code_ptr[ip + 1 + (m_code_ofs)]; \
 		int address_type = (address & ADDR_TYPE_MASK) >> ADDR_BITS; \
 		if (unlikely(address_type < 0 || address_type >= ADDR_TYPE_MAX)) { \
-			err_text = "Bad address type."; \
+			err_text = localize_vm_error(TTRC("Bad address type.")); \
 			OPCODE_BREAK; \
 		} \
 		int address_index = address & ADDR_MASK; \
 		if (unlikely(address_index < 0 || address_index >= variant_address_limits[address_type])) { \
 			if (address_type == ADDR_TYPE_MEMBER && !p_instance) { \
-				err_text = "Cannot access member without instance."; \
+				err_text = localize_vm_error(TTRC("Cannot access member without instance.")); \
 			} else { \
-				err_text = "Bad address index."; \
+				err_text = localize_vm_error(TTRC("Bad address index.")); \
 			} \
 			OPCODE_BREAK; \
 		} \
@@ -755,7 +768,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 					if (unlikely(!op_func)) {
 #ifdef DEBUG_ENABLED
-						err_text = "Invalid operands '" + Variant::get_type_name(a->get_type()) + "' and '" + Variant::get_type_name(b->get_type()) + "' in operator '" + Variant::get_operator_name(op) + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Invalid operands '%s' and '%s' in operator '%s'.")), Variant::get_type_name(a->get_type()), Variant::get_type_name(b->get_type()), Variant::get_operator_name(op));
 #endif
 						initializer_mutex.unlock();
 						OPCODE_BREAK;
@@ -795,9 +808,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 						if (ret.get_type() == Variant::STRING) {
 							//return a string when invalid with the error
 							err_text = ret;
-							err_text += " in operator '" + Variant::get_operator_name(op) + "'.";
+							err_text += vformat(localize_vm_error(TTRC(" in operator '%s'.")), Variant::get_operator_name(op));
 						} else {
-							err_text = "Invalid operands '" + Variant::get_type_name(a->get_type()) + "' and '" + Variant::get_type_name(b->get_type()) + "' in operator '" + Variant::get_operator_name(op) + "'.";
+							err_text = vformat(localize_vm_error(TTRC("Invalid operands '%s' and '%s' in operator '%s'.")), Variant::get_type_name(a->get_type()), Variant::get_type_name(b->get_type()), Variant::get_operator_name(op));
 						}
 						OPCODE_BREAK;
 					}
@@ -906,7 +919,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				Object *object = value->get_validated_object_with_check(was_freed);
 				if (was_freed) {
 #ifdef DEBUG_ENABLED
-					err_text = "Left operand of 'is' is a previously freed instance.";
+					err_text = localize_vm_error(TTRC("Left operand of 'is' is a previously freed instance."));
 #endif
 					OPCODE_BREAK;
 				}
@@ -930,7 +943,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				Object *object = value->get_validated_object_with_check(was_freed);
 				if (was_freed) {
 #ifdef DEBUG_ENABLED
-					err_text = "Left operand of 'is' is a previously freed instance.";
+					err_text = localize_vm_error(TTRC("Left operand of 'is' is a previously freed instance."));
 #endif
 					OPCODE_BREAK;
 				}
@@ -969,7 +982,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #ifdef DEBUG_ENABLED
 				if (!valid) {
 					if (dst->is_read_only()) {
-						err_text = "Invalid assignment on read-only value (on base: '" + _get_var_type(dst) + "').";
+						err_text = vformat(localize_vm_error(TTRC("Invalid assignment on read-only value (on base: '%s').")), _get_var_type(dst));
 					} else {
 						Object *obj = dst->get_validated_object();
 						String v = index->operator String();
@@ -978,16 +991,16 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 							read_only_property = ClassDB::has_property(obj->get_class_name(), v) && (ClassDB::get_property_setter(obj->get_class_name(), v) == StringName());
 						}
 						if (read_only_property) {
-							err_text = vformat(R"(Cannot set value into property "%s" (on base "%s") because it is read-only.)", v, _get_var_type(dst));
+							err_text = vformat(localize_vm_error(TTRC("Cannot set value into property \"%s\" (on base \"%s\") because it is read-only.")), v, _get_var_type(dst));
 						} else {
 							if (!v.is_empty()) {
 								v = "'" + v + "'";
 							} else {
-								v = "of type '" + _get_var_type(index) + "'";
+								v = vformat(localize_vm_error(TTRC("of type '%s'")), _get_var_type(index));
 							}
-							err_text = "Invalid assignment of property or key " + v + " with value of type '" + _get_var_type(value) + "' on a base object of type '" + _get_var_type(dst) + "'.";
+							err_text = vformat(localize_vm_error(TTRC("Invalid assignment of property or key %s with value of type '%s' on a base object of type '%s'.")), v, _get_var_type(value), _get_var_type(dst));
 							if (err_code == Variant::VariantSetError::SET_INDEXED_ERR) {
-								err_text = "Invalid assignment of index " + v + " (on base: '" + _get_var_type(dst) + "') with value of type '" + _get_var_type(value) + "'.";
+								err_text = vformat(localize_vm_error(TTRC("Invalid assignment of index %s (on base: '%s') with value of type '%s'.")), v, _get_var_type(dst), _get_var_type(value));
 							}
 						}
 					}
@@ -1015,15 +1028,15 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #ifdef DEBUG_ENABLED
 				if (!valid) {
 					if (dst->is_read_only()) {
-						err_text = "Invalid assignment on read-only value (on base: '" + _get_var_type(dst) + "').";
+						err_text = vformat(localize_vm_error(TTRC("Invalid assignment on read-only value (on base: '%s').")), _get_var_type(dst));
 					} else {
 						String v = index->operator String();
 						if (!v.is_empty()) {
 							v = "'" + v + "'";
 						} else {
-							v = "of type '" + _get_var_type(index) + "'";
+							v = vformat(localize_vm_error(TTRC("of type '%s'")), _get_var_type(index));
 						}
-						err_text = "Invalid assignment of property or key " + v + " with value of type '" + _get_var_type(value) + "' on a base object of type '" + _get_var_type(dst) + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Invalid assignment of property or key %s with value of type '%s' on a base object of type '%s'.")), v, _get_var_type(value), _get_var_type(dst));
 					}
 					OPCODE_BREAK;
 				}
@@ -1051,15 +1064,15 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #ifdef DEBUG_ENABLED
 				if (oob) {
 					if (dst->is_read_only()) {
-						err_text = "Invalid assignment on read-only value (on base: '" + _get_var_type(dst) + "').";
+						err_text = vformat(localize_vm_error(TTRC("Invalid assignment on read-only value (on base: '%s').")), _get_var_type(dst));
 					} else {
 						String v = index->operator String();
 						if (!v.is_empty()) {
 							v = "'" + v + "'";
 						} else {
-							v = "of type '" + _get_var_type(index) + "'";
+							v = vformat(localize_vm_error(TTRC("of type '%s'")), _get_var_type(index));
 						}
-						err_text = "Out of bounds set index " + v + " (on base: '" + _get_var_type(dst) + "')";
+						err_text = vformat(localize_vm_error(TTRC("Out of bounds set index %s (on base: '%s')")), v, _get_var_type(dst));
 					}
 					OPCODE_BREAK;
 				}
@@ -1090,11 +1103,11 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					if (!v.is_empty()) {
 						v = "'" + v + "'";
 					} else {
-						v = "of type '" + _get_var_type(index) + "'";
+						v = vformat(localize_vm_error(TTRC("of type '%s'")), _get_var_type(index));
 					}
-					err_text = "Invalid access to property or key " + v + " on a base object of type '" + _get_var_type(src) + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Invalid access to property or key %s on a base object of type '%s'.")), v, _get_var_type(src));
 					if (err_code == Variant::VariantGetError::GET_INDEXED_ERR) {
-						err_text = "Invalid access of index " + v + " on a base object of type: '" + _get_var_type(src) + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Invalid access of index %s on a base object of type: '%s'.")), v, _get_var_type(src));
 					}
 					OPCODE_BREAK;
 				}
@@ -1129,9 +1142,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					if (!v.is_empty()) {
 						v = "'" + v + "'";
 					} else {
-						v = "of type '" + _get_var_type(key) + "'";
+						v = vformat(localize_vm_error(TTRC("of type '%s'")), _get_var_type(key));
 					}
-					err_text = "Invalid access to property or key " + v + " on a base object of type '" + _get_var_type(src) + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Invalid access to property or key %s on a base object of type '%s'.")), v, _get_var_type(src));
 					OPCODE_BREAK;
 				}
 				*dst = ret;
@@ -1162,9 +1175,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					if (!v.is_empty()) {
 						v = "'" + v + "'";
 					} else {
-						v = "of type '" + _get_var_type(index) + "'";
+						v = vformat(localize_vm_error(TTRC("of type '%s'")), _get_var_type(index));
 					}
-					err_text = "Out of bounds get index " + v + " (on base: '" + _get_var_type(src) + "')";
+					err_text = vformat(localize_vm_error(TTRC("Out of bounds get index %s (on base: '%s')")), v, _get_var_type(src));
 					OPCODE_BREAK;
 				}
 #endif
@@ -1189,7 +1202,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #ifdef DEBUG_ENABLED
 				if (!valid) {
 					if (dst->is_read_only()) {
-						err_text = "Invalid assignment on read-only value (on base: '" + _get_var_type(dst) + "').";
+						err_text = vformat(localize_vm_error(TTRC("Invalid assignment on read-only value (on base: '%s').")), _get_var_type(dst));
 					} else {
 						Object *obj = dst->get_validated_object();
 						bool read_only_property = false;
@@ -1197,9 +1210,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 							read_only_property = ClassDB::has_property(obj->get_class_name(), *index) && (ClassDB::get_property_setter(obj->get_class_name(), *index) == StringName());
 						}
 						if (read_only_property) {
-							err_text = vformat(R"(Cannot set value into property "%s" (on base "%s") because it is read-only.)", String(*index), _get_var_type(dst));
+							err_text = vformat(localize_vm_error(TTRC("Cannot set value into property \"%s\" (on base \"%s\") because it is read-only.")), String(*index), _get_var_type(dst));
 						} else {
-							err_text = "Invalid assignment of property or key '" + String(*index) + "' with value of type '" + _get_var_type(value) + "' on a base object of type '" + _get_var_type(dst) + "'.";
+							err_text = vformat(localize_vm_error(TTRC("Invalid assignment of property or key '%s' with value of type '%s' on a base object of type '%s'.")), String(*index), _get_var_type(value), _get_var_type(dst));
 						}
 					}
 					OPCODE_BREAK;
@@ -1245,7 +1258,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #endif
 #ifdef DEBUG_ENABLED
 				if (!valid) {
-					err_text = "Invalid access to property or key '" + index->string() + "' on a base object of type '" + _get_var_type(src) + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Invalid access to property or key '%s' on a base object of type '%s'.")), index->string(), _get_var_type(src));
 					OPCODE_BREAK;
 				}
 				*dst = ret;
@@ -1282,10 +1295,10 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #else
 				bool ok = ClassDB::set_property(p_instance->owner, *index, *src, &valid);
 				if (!ok) {
-					err_text = "Internal error setting property: " + String(*index);
+					err_text = vformat(localize_vm_error(TTRC("Internal error setting property: %s")), String(*index));
 					OPCODE_BREAK;
 				} else if (!valid) {
-					err_text = "Error setting property '" + String(*index) + "' with value of type " + Variant::get_type_name(src->get_type()) + ".";
+					err_text = vformat(localize_vm_error(TTRC("Error setting property '%s' with value of type %s.")), String(*index), Variant::get_type_name(src->get_type()));
 					OPCODE_BREAK;
 				}
 #endif
@@ -1304,7 +1317,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #else
 				bool ok = ClassDB::get_property(p_instance->owner, *index, *dst);
 				if (!ok) {
-					err_text = "Internal error getting property: " + String(*index);
+					err_text = vformat(localize_vm_error(TTRC("Internal error getting property: %s")), String(*index));
 					OPCODE_BREAK;
 				}
 #endif
@@ -1326,7 +1339,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #ifdef DEBUG_ENABLED
 					if (GDScriptLanguage::get_singleton()->finishing) {
 						// Just assume it's SIOF. There is a tiny possibility that something else is causing this (e.g. bug, reload).
-						err_text = vformat("Static variable does not exist anymore. Since the order in which static variables are destructed is arbitrary, consider emptying objects from them in a well-defined order manually before shutdown.");
+						err_text = vformat(localize_vm_error(TTRC("Static variable does not exist anymore. Since the order in which static variables are destructed is arbitrary, consider emptying objects from them in a well-defined order manually before shutdown.")));
 					} else {
 						_err_print_error(FUNCTION_STR, __FILE__, __LINE__, "Condition 'index < 0 || index >= gdscript->static_variables.size()' is true. Breaking..:");
 					}
@@ -1355,7 +1368,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #ifdef DEBUG_ENABLED
 					if (GDScriptLanguage::get_singleton()->finishing) {
 						// Just assume it's SIOF. There is a tiny possibility that something else is causing this (e.g. bug, reload).
-						err_text = vformat("Static variable does not exist anymore. Since the order in which static variables are destructed is arbitrary, consider emptying objects from them in a well-defined order manually before shutdown.");
+						err_text = vformat(localize_vm_error(TTRC("Static variable does not exist anymore. Since the order in which static variables are destructed is arbitrary, consider emptying objects from them in a well-defined order manually before shutdown.")));
 					} else {
 						_err_print_error(FUNCTION_STR, __FILE__, __LINE__, "Condition 'index < 0 || index >= gdscript->static_variables.size()' is true. Breaking..:");
 					}
@@ -1426,8 +1439,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 						Variant::construct(var_type, *dst, const_cast<const Variant **>(&src), 1, ce);
 					} else {
 #ifdef DEBUG_ENABLED
-						err_text = "Trying to assign value of type '" + Variant::get_type_name(src->get_type()) +
-								"' to a variable of type '" + Variant::get_type_name(var_type) + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Trying to assign value of type '%s' to a variable of type '%s'.")), Variant::get_type_name(src->get_type()), Variant::get_type_name(var_type));
 						OPCODE_BREAK;
 					}
 				} else {
@@ -1452,7 +1464,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (src->get_type() != Variant::ARRAY) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to assign a value of type "%s" to a variable of type "Array[%s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign a value of type \"%s\" to a variable of type \"Array[%s]\".")),
 							_get_var_type(src), _get_element_type(builtin_type, native_type, *script_type));
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -1462,7 +1474,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (array->get_typed_builtin() != ((uint32_t)builtin_type) || array->get_typed_class_name() != native_type || array->get_typed_script() != *script_type) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to assign an array of type "%s" to a variable of type "Array[%s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign an array of type \"%s\" to a variable of type \"Array[%s]\".")),
 							_get_var_type(src), _get_element_type(builtin_type, native_type, *script_type));
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -1493,7 +1505,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (src->get_type() != Variant::DICTIONARY) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to assign a value of type "%s" to a variable of type "Dictionary[%s, %s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign a value of type \"%s\" to a variable of type \"Dictionary[%s, %s]\".")),
 							_get_var_type(src), _get_element_type(key_builtin_type, key_native_type, *key_script_type),
 							_get_element_type(value_builtin_type, value_native_type, *value_script_type));
 #endif // DEBUG_ENABLED
@@ -1505,7 +1517,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				if (dictionary->get_typed_key_builtin() != ((uint32_t)key_builtin_type) || dictionary->get_typed_key_class_name() != key_native_type || dictionary->get_typed_key_script() != *key_script_type ||
 						dictionary->get_typed_value_builtin() != ((uint32_t)value_builtin_type) || dictionary->get_typed_value_class_name() != value_native_type || dictionary->get_typed_value_script() != *value_script_type) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to assign a dictionary of type "%s" to a variable of type "Dictionary[%s, %s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign a dictionary of type \"%s\" to a variable of type \"Dictionary[%s, %s]\".")),
 							_get_var_type(src), _get_element_type(key_builtin_type, key_native_type, *key_script_type),
 							_get_element_type(value_builtin_type, value_native_type, *value_script_type));
 #endif // DEBUG_ENABLED
@@ -1528,8 +1540,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				GDScriptNativeClass *nc = Object::cast_to<GDScriptNativeClass>(type->operator Object *());
 				GD_ERR_BREAK(!nc);
 				if (src->get_type() != Variant::OBJECT && src->get_type() != Variant::NIL) {
-					err_text = "Trying to assign value of type '" + Variant::get_type_name(src->get_type()) +
-							"' to a variable of type '" + nc->get_name() + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign value of type '%s' to a variable of type '%s'.")), Variant::get_type_name(src->get_type()), nc->get_name());
 					OPCODE_BREAK;
 				}
 
@@ -1537,13 +1548,12 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					bool was_freed = false;
 					Object *src_obj = src->get_validated_object_with_check(was_freed);
 					if (!src_obj && was_freed) {
-						err_text = "Trying to assign invalid previously freed instance.";
+						err_text = localize_vm_error(TTRC("Trying to assign invalid previously freed instance."));
 						OPCODE_BREAK;
 					}
 
 					if (src_obj && !src_obj->is_class(nc->get_name())) {
-						err_text = "Trying to assign value of type '" + src_obj->get_class_name() +
-								"' to a variable of type '" + nc->get_name() + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Trying to assign value of type '%s' to a variable of type '%s'.")), src_obj->get_class_name(), nc->get_name());
 						OPCODE_BREAK;
 					}
 				}
@@ -1566,7 +1576,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				GD_ERR_BREAK(!base_type);
 
 				if (src->get_type() != Variant::OBJECT && src->get_type() != Variant::NIL) {
-					err_text = "Trying to assign a non-object value to a variable of type '" + base_type->get_path().get_file() + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign a non-object value to a variable of type '%s'.")), base_type->get_path().get_file());
 					OPCODE_BREAK;
 				}
 
@@ -1574,15 +1584,14 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					bool was_freed = false;
 					Object *val_obj = src->get_validated_object_with_check(was_freed);
 					if (!val_obj && was_freed) {
-						err_text = "Trying to assign invalid previously freed instance.";
+						err_text = localize_vm_error(TTRC("Trying to assign invalid previously freed instance."));
 						OPCODE_BREAK;
 					}
 
 					if (val_obj) { // src is not null
 						ScriptInstance *scr_inst = val_obj->get_script_instance();
 						if (!scr_inst) {
-							err_text = "Trying to assign value of type '" + val_obj->get_class_name() +
-									"' to a variable of type '" + base_type->get_path().get_file() + "'.";
+							err_text = vformat(localize_vm_error(TTRC("Trying to assign value of type '%s' to a variable of type '%s'.")), val_obj->get_class_name(), base_type->get_path().get_file());
 							OPCODE_BREAK;
 						}
 
@@ -1598,8 +1607,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 						}
 
 						if (!valid) {
-							err_text = "Trying to assign value of type '" + val_obj->get_script_instance()->get_script()->get_path().get_file() +
-									"' to a variable of type '" + base_type->get_path().get_file() + "'.";
+							err_text = vformat(localize_vm_error(TTRC("Trying to assign value of type '%s' to a variable of type '%s'.")), val_obj->get_script_instance()->get_script()->get_path().get_file(), base_type->get_path().get_file());
 							OPCODE_BREAK;
 						}
 					}
@@ -1622,7 +1630,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (src->operator Object *() && !src->get_validated_object()) {
-					err_text = "Trying to cast a freed object.";
+					err_text = localize_vm_error(TTRC("Trying to cast a freed object."));
 					OPCODE_BREAK;
 				}
 #endif
@@ -1632,7 +1640,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (err.error != Callable::CallError::CALL_OK) {
-					err_text = "Invalid cast: could not convert value to '" + Variant::get_type_name(to_type) + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Invalid cast: could not convert value to '%s'.")), Variant::get_type_name(to_type));
 					OPCODE_BREAK;
 				}
 #endif
@@ -1652,11 +1660,11 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (src->operator Object *() && !src->get_validated_object()) {
-					err_text = "Trying to cast a freed object.";
+					err_text = localize_vm_error(TTRC("Trying to cast a freed object."));
 					OPCODE_BREAK;
 				}
 				if (src->get_type() != Variant::OBJECT && src->get_type() != Variant::NIL) {
-					err_text = "Invalid cast: can't convert a non-object value to an object type.";
+					err_text = localize_vm_error(TTRC("Invalid cast: can't convert a non-object value to an object type."));
 					OPCODE_BREAK;
 				}
 #endif
@@ -1684,11 +1692,11 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (src->operator Object *() && !src->get_validated_object()) {
-					err_text = "Trying to cast a freed object.";
+					err_text = localize_vm_error(TTRC("Trying to cast a freed object."));
 					OPCODE_BREAK;
 				}
 				if (src->get_type() != Variant::OBJECT && src->get_type() != Variant::NIL) {
-					err_text = "Trying to assign a non-object value to a variable of type '" + base_type->get_path().get_file() + "'.";
+					err_text = vformat(localize_vm_error(TTRC("Trying to assign a non-object value to a variable of type '%s'.")), base_type->get_path().get_file());
 					OPCODE_BREAK;
 				}
 #endif
@@ -1740,7 +1748,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (err.error != Callable::CallError::CALL_OK) {
-					err_text = _get_call_error("'" + Variant::get_type_name(t) + "' constructor", (const Variant **)argptrs, argc, *dst, err);
+					err_text = _get_call_error(vformat(localize_vm_error(TTRC("'%s' constructor")), Variant::get_type_name(t)), (const Variant **)argptrs, argc, *dst, err);
 					OPCODE_BREAK;
 				}
 #endif
@@ -1930,19 +1938,19 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					if (ret->get_type() == Variant::NIL) {
 						if (base_type == Variant::OBJECT) {
 							if (*methodname == CoreStringName(free_)) {
-								err_text = R"(Trying to get a return value of a method that returns "void")";
+								err_text = localize_vm_error(TTRC("Trying to get a return value of a method that returns \"void\""));
 								OPCODE_BREAK;
 							}
 							base_obj = base->get_validated_object();
 							if (base_obj) {
 								const MethodBind *method = ClassDB::get_method(base_obj->get_class_name(), *methodname);
 								if (method && !method->has_return()) {
-									err_text = R"(Trying to get a return value of a method that returns "void")";
+									err_text = localize_vm_error(TTRC("Trying to get a return value of a method that returns \"void\""));
 									OPCODE_BREAK;
 								}
 							}
 						} else if (Variant::has_builtin_method(base_type, *methodname) && !Variant::has_builtin_method_return_value(base_type, *methodname)) {
-							err_text = R"(Trying to get a return value of a method that returns "void")";
+							err_text = localize_vm_error(TTRC("Trying to get a return value of a method that returns \"void\""));
 							OPCODE_BREAK;
 						}
 					}
@@ -1953,7 +1961,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 						Object *obj = ret->get_validated_object_with_check(was_freed);
 
 						if (obj && obj->is_class_ptr(GDScriptFunctionState::get_class_ptr_static())) {
-							err_text = R"(Trying to call an async function without "await".)";
+							err_text = localize_vm_error(TTRC("Trying to call an async function without \"await\"."));
 							OPCODE_BREAK;
 						}
 					}
@@ -1990,10 +1998,10 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					} else if (methodstr == "free") {
 						if (err.error == Callable::CallError::CALL_ERROR_INVALID_METHOD) {
 							if (base->is_ref_counted()) {
-								err_text = "Attempted to free a RefCounted object.";
+								err_text = localize_vm_error(TTRC("Attempted to free a RefCounted object."));
 								OPCODE_BREAK;
 							} else if (base->get_type() == Variant::OBJECT) {
-								err_text = "Attempted to free a locked object (calling or emitting).";
+								err_text = localize_vm_error(TTRC("Attempted to free a locked object (calling or emitting)."));
 								OPCODE_BREAK;
 							}
 						}
@@ -2007,9 +2015,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					}
 
 					if (is_callable) {
-						err_text = _get_callable_call_error(vformat("function '%s'", methodstr), *base, (const Variant **)argptrs, argc, temp_ret, err);
+						err_text = _get_callable_call_error(vformat(localize_vm_error(TTRC("function '%s'")), methodstr), *base, (const Variant **)argptrs, argc, temp_ret, err);
 					} else {
-						err_text = _get_call_error(vformat("function '%s' in base '%s'", methodstr, basestr), (const Variant **)argptrs, argc, temp_ret, err);
+						err_text = _get_call_error(vformat(localize_vm_error(TTRC("function '%s' in base '%s'")), methodstr, basestr), (const Variant **)argptrs, argc, temp_ret, err);
 					}
 					OPCODE_BREAK;
 				}
@@ -2090,15 +2098,15 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					} else if (methodstr == "free") {
 						if (err.error == Callable::CallError::CALL_ERROR_INVALID_METHOD) {
 							if (base->is_ref_counted()) {
-								err_text = "Attempted to free a RefCounted object.";
+								err_text = localize_vm_error(TTRC("Attempted to free a RefCounted object."));
 								OPCODE_BREAK;
 							} else if (base->get_type() == Variant::OBJECT) {
-								err_text = "Attempted to free a locked object (calling or emitting).";
+								err_text = localize_vm_error(TTRC("Attempted to free a locked object (calling or emitting)."));
 								OPCODE_BREAK;
 							}
 						}
 					}
-					err_text = _get_call_error("function '" + methodstr + "' in base '" + basestr + "'", (const Variant **)argptrs, argc, temp_ret, err);
+					err_text = _get_call_error(vformat(localize_vm_error(TTRC("function '%s' in base '%s'")), methodstr, basestr), (const Variant **)argptrs, argc, temp_ret, err);
 					OPCODE_BREAK;
 				}
 #endif
@@ -2133,7 +2141,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (err.error != Callable::CallError::CALL_OK) {
-					err_text = _get_call_error("static function '" + methodname->string() + "' in type '" + Variant::get_type_name(builtin_type) + "'", argptrs, argc, *ret, err);
+					err_text = _get_call_error(vformat(localize_vm_error(TTRC("static function '%s' in type '%s'")), methodname->string(), Variant::get_type_name(builtin_type)), argptrs, argc, *ret, err);
 					OPCODE_BREAK;
 				}
 #endif
@@ -2180,7 +2188,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (err.error != Callable::CallError::CALL_OK) {
 #ifdef DEBUG_ENABLED
-					err_text = _get_call_error("static function '" + method->get_name().string() + "' in type '" + method->get_instance_class().string() + "'", argptrs, argc, *ret, err);
+					err_text = _get_call_error(vformat(localize_vm_error(TTRC("static function '%s' in type '%s'")), method->get_name().string(), method->get_instance_class().string()), argptrs, argc, *ret, err);
 #endif
 					OPCODE_BREAK;
 				}
@@ -2418,9 +2426,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					String methodstr = function;
 					if (dst->get_type() == Variant::STRING && !dst->operator String().is_empty()) {
 						// Call provided error string.
-						err_text = vformat(R"*(Error calling utility function "%s()": %s)*", methodstr, *dst);
+						err_text = vformat(localize_vm_error(TTRC("Error calling utility function \"%s()\": %s")), methodstr, *dst);
 					} else {
-						err_text = _get_call_error(vformat(R"*(utility function "%s()")*", methodstr), (const Variant **)argptrs, argc, *dst, err);
+						err_text = _get_call_error(vformat(localize_vm_error(TTRC("utility function \"%s()\"")), methodstr), (const Variant **)argptrs, argc, *dst, err);
 					}
 					OPCODE_BREAK;
 				}
@@ -2475,9 +2483,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					String methodstr = gds_utilities_names[_code_ptr[ip + 2]];
 					if (dst->get_type() == Variant::STRING && !dst->operator String().is_empty()) {
 						// Call provided error string.
-						err_text = vformat(R"*(Error calling GDScript utility function "%s()": %s)*", methodstr, *dst);
+						err_text = vformat(localize_vm_error(TTRC("Error calling GDScript utility function \"%s()\": %s")), methodstr, *dst);
 					} else {
-						err_text = _get_call_error(vformat(R"*(GDScript utility function "%s()")*", methodstr), (const Variant **)argptrs, argc, *dst, err);
+						err_text = _get_call_error(vformat(localize_vm_error(TTRC("GDScript utility function \"%s()\"")), methodstr), (const Variant **)argptrs, argc, *dst, err);
 					}
 					OPCODE_BREAK;
 				}
@@ -2498,7 +2506,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				int self_fun = _code_ptr[ip + 2];
 #ifdef DEBUG_ENABLED
 				if (self_fun < 0 || self_fun >= _global_names_count) {
-					err_text = "compiler bug, function name not found";
+					err_text = localize_vm_error(TTRC("compiler bug, function name not found"));
 					OPCODE_BREAK;
 				}
 #endif
@@ -2547,7 +2555,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				if (err.error != Callable::CallError::CALL_OK) {
 #ifdef DEBUG_ENABLED
 					String methodstr = *methodname;
-					err_text = _get_call_error("function '" + methodstr + "'", (const Variant **)argptrs, argc, *dst, err);
+					err_text = _get_call_error(vformat(localize_vm_error(TTRC("function '%s'")), methodstr), (const Variant **)argptrs, argc, *dst, err);
 #endif
 
 					OPCODE_BREAK;
@@ -2575,7 +2583,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 						if (was_freed) {
 #ifdef DEBUG_ENABLED
-							err_text = "Trying to await on a freed object.";
+							err_text = localize_vm_error(TTRC("Trying to await on a freed object."));
 #endif
 							OPCODE_BREAK;
 						}
@@ -2642,7 +2650,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					Error err = sig.connect(Callable(gdfs.ptr(), "_signal_callback").bind(retvalue), Object::CONNECT_ONE_SHOT);
 					if (err != OK) {
 #ifdef DEBUG_ENABLED
-						err_text = "Error connecting to signal: " + sig.get_name() + " during await.";
+						err_text = vformat(localize_vm_error(TTRC("Error connecting to signal: %s during await.")), sig.get_name());
 #endif
 						OPCODE_BREAK;
 					}
@@ -2661,7 +2669,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				CHECK_SPACE(2);
 #ifdef DEBUG_ENABLED
 				if (!p_state) {
-					err_text = ("Invalid Resume (bug?)");
+					err_text = localize_vm_error(TTRC("Invalid Resume (bug?)"));
 					OPCODE_BREAK;
 				}
 #endif
@@ -2823,7 +2831,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 						Variant::construct(ret_type, retvalue, const_cast<const Variant **>(&r), 1, ce);
 					} else {
 #ifdef DEBUG_ENABLED
-						err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "%s".)",
+						err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"%s\".")),
 								_get_var_type(r), Variant::get_type_name(ret_type));
 #endif // DEBUG_ENABLED
 
@@ -2853,7 +2861,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (r->get_type() != Variant::ARRAY) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "Array[%s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"Array[%s]\".")),
 							_get_var_type(r), Variant::get_type_name(builtin_type));
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -2863,7 +2871,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (array->get_typed_builtin() != ((uint32_t)builtin_type) || array->get_typed_class_name() != native_type || array->get_typed_script() != *script_type) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "Array[%s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"Array[%s]\".")),
 							_get_var_type(r), _get_element_type(builtin_type, native_type, *script_type));
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -2895,7 +2903,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (r->get_type() != Variant::DICTIONARY) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "Dictionary[%s, %s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"Dictionary[%s, %s]\".")),
 							_get_var_type(r), _get_element_type(key_builtin_type, key_native_type, *key_script_type),
 							_get_element_type(value_builtin_type, value_native_type, *value_script_type));
 #endif // DEBUG_ENABLED
@@ -2907,7 +2915,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				if (dictionary->get_typed_key_builtin() != ((uint32_t)key_builtin_type) || dictionary->get_typed_key_class_name() != key_native_type || dictionary->get_typed_key_script() != *key_script_type ||
 						dictionary->get_typed_value_builtin() != ((uint32_t)value_builtin_type) || dictionary->get_typed_value_class_name() != value_native_type || dictionary->get_typed_value_script() != *value_script_type) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "Dictionary[%s, %s]".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"Dictionary[%s, %s]\".")),
 							_get_var_type(r), _get_element_type(key_builtin_type, key_native_type, *key_script_type),
 							_get_element_type(value_builtin_type, value_native_type, *value_script_type));
 #endif // DEBUG_ENABLED
@@ -2932,7 +2940,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (r->get_type() != Variant::OBJECT && r->get_type() != Variant::NIL) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "%s".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"%s\".")),
 							_get_var_type(r), nc->get_name());
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -2943,7 +2951,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				Object *ret_obj = r->get_validated_object_with_check(freed);
 
 				if (freed) {
-					err_text = "Trying to return a previously freed instance.";
+					err_text = localize_vm_error(TTRC("Trying to return a previously freed instance."));
 					OPCODE_BREAK;
 				}
 #else
@@ -2951,7 +2959,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 #endif // DEBUG_ENABLED
 				if (ret_obj && !ret_obj->is_class(nc->get_name())) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "%s".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"%s\".")),
 							_get_var_type(r), nc->get_name());
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -2974,7 +2982,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 				if (r->get_type() != Variant::OBJECT && r->get_type() != Variant::NIL) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "%s".)",
+					err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"%s\".")),
 							_get_var_type(r), GDScript::debug_get_script_name(Ref<Script>(base_type)));
 #endif // DEBUG_ENABLED
 					OPCODE_BREAK;
@@ -2985,7 +2993,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				Object *ret_obj = r->get_validated_object_with_check(freed);
 
 				if (freed) {
-					err_text = "Trying to return a previously freed instance.";
+					err_text = localize_vm_error(TTRC("Trying to return a previously freed instance."));
 					OPCODE_BREAK;
 				}
 #else
@@ -2996,7 +3004,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					ScriptInstance *ret_inst = ret_obj->get_script_instance();
 					if (!ret_inst) {
 #ifdef DEBUG_ENABLED
-						err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "%s".)",
+						err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"%s\".")),
 								_get_var_type(r), GDScript::debug_get_script_name(Ref<GDScript>(base_type)));
 #endif // DEBUG_ENABLED
 						OPCODE_BREAK;
@@ -3015,7 +3023,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 					if (!valid) {
 #ifdef DEBUG_ENABLED
-						err_text = vformat(R"(Trying to return a value of type "%s" from a function whose return type is "%s".)",
+						err_text = vformat(localize_vm_error(TTRC("Trying to return a value of type \"%s\" from a function whose return type is \"%s\".")),
 								_get_var_type(r), GDScript::debug_get_script_name(Ref<GDScript>(base_type)));
 #endif // DEBUG_ENABLED
 						OPCODE_BREAK;
@@ -3041,7 +3049,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				if (!container->iter_init(*counter, valid)) {
 #ifdef DEBUG_ENABLED
 					if (!valid) {
-						err_text = "Unable to iterate on object of type '" + Variant::get_type_name(container->get_type()) + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Unable to iterate on object of type '%s'.")), Variant::get_type_name(container->get_type()));
 						OPCODE_BREAK;
 					}
 #endif
@@ -3054,7 +3062,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					*iterator = container->iter_get(*counter, valid);
 #ifdef DEBUG_ENABLED
 					if (!valid) {
-						err_text = "Unable to obtain iterator object of type '" + Variant::get_type_name(container->get_type()) + "'.";
+						err_text = vformat(localize_vm_error(TTRC("Unable to obtain iterator object of type '%s'.")), Variant::get_type_name(container->get_type()));
 						OPCODE_BREAK;
 					}
 #endif
@@ -3356,10 +3364,10 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				bool freed = false;
 				Object *obj = container->get_validated_object_with_check(freed);
 				if (freed) {
-					err_text = "Trying to iterate on a previously freed object.";
+					err_text = localize_vm_error(TTRC("Trying to iterate on a previously freed object."));
 					OPCODE_BREAK;
 				} else if (!obj) {
-					err_text = "Trying to iterate on a null value.";
+					err_text = localize_vm_error(TTRC("Trying to iterate on a null value."));
 					OPCODE_BREAK;
 				}
 #else
@@ -3375,7 +3383,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (ref.size() != 1 || ce.error != Callable::CallError::CALL_OK) {
-					err_text = vformat(R"(There was an error calling "_iter_next" on iterator object of type "%s".)", GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
+					err_text = vformat(localize_vm_error(TTRC("There was an error calling \"_iter_next\" on iterator object of type \"%s\".")), GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
 					OPCODE_BREAK;
 				}
 #endif
@@ -3390,7 +3398,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					*iterator = obj->callp(CoreStringName(_iter_get), const_cast<const Variant **>(&state_ptr), 1, ce);
 #ifdef DEBUG_ENABLED
 					if (ce.error != Callable::CallError::CALL_OK) {
-						err_text = vformat(R"(There was an error calling "_iter_get" on iterator object of type "%s".)", GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
+						err_text = vformat(localize_vm_error(TTRC("There was an error calling \"_iter_get\" on iterator object of type \"%s\".")), GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
 						OPCODE_BREAK;
 					}
 #endif
@@ -3443,7 +3451,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				if (!container->iter_next(*counter, valid)) {
 #ifdef DEBUG_ENABLED
 					if (!valid) {
-						err_text = "Unable to iterate on object of type '" + Variant::get_type_name(container->get_type()) + "' (type changed since first iteration?).";
+						err_text = vformat(localize_vm_error(TTRC("Unable to iterate on object of type '%s' (type changed since first iteration?).")), Variant::get_type_name(container->get_type()));
 						OPCODE_BREAK;
 					}
 #endif
@@ -3456,7 +3464,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					*iterator = container->iter_get(*counter, valid);
 #ifdef DEBUG_ENABLED
 					if (!valid) {
-						err_text = "Unable to obtain iterator object of type '" + Variant::get_type_name(container->get_type()) + "' (but was obtained on first iteration?).";
+						err_text = vformat(localize_vm_error(TTRC("Unable to obtain iterator object of type '%s' (but was obtained on first iteration?).")), Variant::get_type_name(container->get_type()));
 						OPCODE_BREAK;
 					}
 #endif
@@ -3719,10 +3727,10 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				bool freed = false;
 				Object *obj = container->get_validated_object_with_check(freed);
 				if (freed) {
-					err_text = "Trying to iterate on a previously freed object.";
+					err_text = localize_vm_error(TTRC("Trying to iterate on a previously freed object."));
 					OPCODE_BREAK;
 				} else if (!obj) {
-					err_text = "Trying to iterate on a null value.";
+					err_text = localize_vm_error(TTRC("Trying to iterate on a null value."));
 					OPCODE_BREAK;
 				}
 #else
@@ -3734,7 +3742,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #ifdef DEBUG_ENABLED
 				if (VariantInternal::get_array(state)->size() != 1 || ce.error != Callable::CallError::CALL_OK) {
-					err_text = vformat(R"(There was an error calling "_iter_next" on iterator object of type "%s".)", GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
+					err_text = vformat(localize_vm_error(TTRC("There was an error calling \"_iter_next\" on iterator object of type \"%s\".")), GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
 					OPCODE_BREAK;
 				}
 #endif
@@ -3750,7 +3758,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 					*iterator = obj->callp(CoreStringName(_iter_get), const_cast<const Variant **>(&state_ptr), 1, ce);
 #ifdef DEBUG_ENABLED
 					if (ce.error != Callable::CallError::CALL_OK) {
-						err_text = vformat(R"(There was an error calling "_iter_get" on iterator object of type "%s".)", GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
+						err_text = vformat(localize_vm_error(TTRC("There was an error calling \"_iter_get\" on iterator object of type \"%s\".")), GDScript::debug_get_script_name(obj->get_script_instance()->get_script()));
 						OPCODE_BREAK;
 					}
 #endif
@@ -3806,7 +3814,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 				const StringName *globalname = &_global_names_ptr[globalname_idx];
 				if (unlikely(!GDScriptLanguage::get_singleton()->get_named_globals_map().has(*globalname))) {
 #ifdef DEBUG_ENABLED
-					err_text = vformat(R"(Trying to access non-existent autoload singleton "%s".)", *globalname);
+					err_text = vformat(localize_vm_error(TTRC("Trying to access non-existent autoload singleton \"%s\".")), *globalname);
 #endif
 					OPCODE_BREAK;
 				}
@@ -3883,9 +3891,9 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 						}
 					}
 					if (message_str.is_empty()) {
-						err_text = "Assertion failed.";
+						err_text = localize_vm_error(TTRC("Assertion failed."));
 					} else {
-						err_text = "Assertion failed: " + message_str;
+						err_text = vformat(localize_vm_error(TTRC("Assertion failed: %s")), message_str);
 					}
 					OPCODE_BREAK;
 				}
@@ -3946,7 +3954,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 
 #if 0 // Enable for debugging.
 			default: {
-				err_text = "Illegal opcode " + itos(_code_ptr[ip]) + " at address " + itos(ip);
+				err_text = vformat(localize_vm_error(TTRC("Illegal opcode %s at address %s")), itos(_code_ptr[ip]), itos(ip));
 				OPCODE_BREAK;
 			}
 #endif
@@ -3969,7 +3977,7 @@ Variant GDScriptFunction::call(GDScriptInstance *p_instance, const Variant **p_a
 		}
 		int err_line = line;
 		if (err_text.is_empty()) {
-			err_text = "Internal script error! Opcode: " + itos(last_opcode) + " (please report).";
+			err_text = vformat(localize_vm_error(TTRC("Internal script error! Opcode: %s (please report).")), itos(last_opcode));
 		}
 
 		_err_print_error(err_func.utf8().get_data(), err_file.utf8().get_data(), err_line, err_text.utf8().get_data(), false, ERR_HANDLER_SCRIPT);

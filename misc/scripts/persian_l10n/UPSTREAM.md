@@ -11,3 +11,12 @@ The Persian fork adapts output handling: catalogs are written to an explicit tem
 Install the validation dependency with `python -m pip install polib==1.2.0`.
 
 `enum_hints.py` is a fork addition. It collects built-in enum and flag display labels that upstream does not include, following balanced C++ argument lists and local hint-string initializers. The editor translates these captions separately from the unchanged stored option values.
+
+`cpp_translation.py` replaces the editor extractor's line-based matching with a
+lexical scanner. It joins adjacent C++ literals, reads multiline calls and nested
+plural-count expressions, preserves literal contexts and translator notes, and
+ignores ordinary comments and quoted examples. Deliberate markers for dynamic
+labels must use `TRANSLATORS-EXTRACT: TTR("Label")` inside a comment. The scanner
+decodes string escapes before polib serializes the extracted message, preserving
+runtime message keys and 1-based source locations. It does not evaluate macros
+or preprocess platform branches.

@@ -2,7 +2,8 @@ name: ساخت و انتشار گودوت فارسی
 
 on:
   push:
-    branches: [master]
+    # Review builds publish workflow artifacts; only master can publish a release.
+    branches: [master, codex/persian-ui-completion]
     paths:
       - .github/workflows/persian_builds.yml
       - editor/translations/**/fa.po
@@ -51,6 +52,7 @@ on:
       - modules/openxr/editor/openxr_action_editor.cpp
       - tests/editor/test_property_option_translation.cpp
       - tests/editor/test_gdscript_localization.cpp
+      - tests/editor/test_gdscript_vm_localization.cpp
       - tests/core/string/test_translation.cpp
       - README.md
       - misc/dist/persian/**

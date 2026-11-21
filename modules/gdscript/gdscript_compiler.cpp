@@ -40,6 +40,18 @@
 #include "core/config/project_settings.h"
 #include "core/io/resource_loader.h"
 #include "core/object/class_db.h"
+#include "core/string/translation_server.h"
+
+// Translate templates before substituting script names and source expressions.
+// Exported games and non-editor compilation keep their original diagnostics.
+static String localize_compiler_error(const GDScriptParser *p_parser, const String &p_message) {
+#ifdef TOOLS_ENABLED
+	if (Engine::get_singleton()->is_editor_hint() || (p_parser && p_parser->is_localizing_errors())) {
+		return TTR(p_message);
+	}
+#endif
+	return p_message;
+}
 
 bool GDScriptCompiler::_is_class_member_property(CodeGen &codegen, const StringName &p_name) {
 	if (codegen.function_node && codegen.function_node->is_static) {
@@ -121,7 +133,7 @@ GDScriptDataType GDScriptCompiler::_gdtype_from_datatype(const GDScriptParser::D
 
 #ifdef DEBUG_ENABLED
 			if (unlikely(!GDScriptLanguage::get_singleton()->get_global_map().has(result.native_type))) {
-				_set_error(vformat(R"(GDScript bug (please report): Native class "%s" not found.)", result.native_type), nullptr);
+				_set_error(vformat(localize_compiler_error(parser, TTRC("GDScript bug (please report): Native class \"%s\" not found.")), result.native_type), nullptr);
 				return GDScriptDataType();
 			}
 #endif
@@ -161,7 +173,7 @@ GDScriptDataType GDScriptCompiler::_gdtype_from_datatype(const GDScriptParser::D
 				Error err = OK;
 				script = GDScriptCache::get_shallow_script(p_datatype.script_path, err, p_owner->path);
 				if (err) {
-					_set_error(vformat(R"(Could not find script "%s": %s)", p_datatype.script_path, error_names[err]), nullptr);
+					_set_error(vformat(localize_compiler_error(parser, TTRC("Could not find script \"%s\": %s")), p_datatype.script_path, error_names[err]), nullptr);
 					return GDScriptDataType();
 				}
 			}
@@ -171,7 +183,7 @@ GDScriptDataType GDScriptCompiler::_gdtype_from_datatype(const GDScriptParser::D
 			}
 
 			if (script.is_null()) {
-				_set_error(vformat(R"(Could not find class "%s" in "%s".)", p_datatype.class_type->fqcn, p_datatype.script_path), nullptr);
+				_set_error(vformat(localize_compiler_error(parser, TTRC("Could not find class \"%s\" in \"%s\".")), p_datatype.class_type->fqcn, p_datatype.script_path), nullptr);
 				return GDScriptDataType();
 			} else {
 				// Only hold a strong reference if the owner of the element qualified with this type is not local, to avoid cyclic references (leaks).
@@ -195,7 +207,7 @@ GDScriptDataType GDScriptCompiler::_gdtype_from_datatype(const GDScriptParser::D
 			break;
 		case GDScriptParser::DataType::RESOLVING:
 		case GDScriptParser::DataType::UNRESOLVED: {
-			_set_error("Parser bug (please report): converting unresolved type.", nullptr);
+			_set_error(localize_compiler_error(parser, TTRC("Parser bug (please report): converting unresolved type.")), nullptr);
 			return GDScriptDataType();
 		}
 	}
@@ -451,14 +463,14 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 								// Should not need to pass p_owner since analyzer will already have done it.
 								res = GDScriptCache::get_shallow_script(global_class_path, err);
 								if (err != OK) {
-									_set_error("Can't load global class " + String(identifier), p_expression);
+									_set_error(vformat(localize_compiler_error(parser, TTRC("Can't load global class %s")), identifier), p_expression);
 									r_error = ERR_COMPILATION_FAILED;
 									return GDScriptCodeGenerator::Address();
 								}
 							} else {
 								res = ResourceLoader::load(global_class_path);
 								if (res.is_null()) {
-									_set_error("Can't load global class " + String(identifier) + ", cyclic reference?", p_expression);
+									_set_error(vformat(localize_compiler_error(parser, TTRC("Can't load global class %s, cyclic reference?")), identifier), p_expression);
 									r_error = ERR_COMPILATION_FAILED;
 									return GDScriptCodeGenerator::Address();
 								}
@@ -480,7 +492,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 			}
 
 			// Not found, error.
-			_set_error("Identifier not found: " + String(identifier), p_expression);
+			_set_error(vformat(localize_compiler_error(parser, TTRC("Identifier not found: %s")), identifier), p_expression);
 			r_error = ERR_COMPILATION_FAILED;
 			return GDScriptCodeGenerator::Address();
 		} break;
@@ -493,7 +505,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 		case GDScriptParser::Node::SELF: {
 			//return constant
 			if (codegen.function_node && codegen.function_node->is_static) {
-				_set_error("'self' not present in static function.", p_expression);
+				_set_error(localize_compiler_error(parser, TTRC("'self' not present in static function.")), p_expression);
 				r_error = ERR_COMPILATION_FAILED;
 				return GDScriptCodeGenerator::Address();
 			}
@@ -726,12 +738,12 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 								}
 							}
 						} else {
-							_set_error("Cannot call something that isn't a function.", call->callee);
+							_set_error(localize_compiler_error(parser, TTRC("Cannot call something that isn't a function.")), call->callee);
 							r_error = ERR_COMPILATION_FAILED;
 							return GDScriptCodeGenerator::Address();
 						}
 					} else {
-						_set_error("Compiler bug (please report): incorrect callee type in call node.", call->callee);
+						_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): incorrect callee type in call node.")), call->callee);
 						r_error = ERR_COMPILATION_FAILED;
 						return GDScriptCodeGenerator::Address();
 					}
@@ -805,7 +817,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 #ifdef DEBUG_ENABLED
 					if (MI && MI->value.getter == codegen.function_name) {
 						String n = identifier->name;
-						_set_error("Must use '" + n + "' instead of 'self." + n + "' in getter.", identifier);
+						_set_error(vformat(localize_compiler_error(parser, TTRC("Must use '%s' instead of 'self.%s' in getter.")), n, n), identifier);
 						r_error = ERR_COMPILATION_FAILED;
 						return GDScriptCodeGenerator::Address();
 					}
@@ -994,7 +1006,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 					HashMap<StringName, GDScript::MemberInfo>::Iterator MI = codegen.script->member_indices.find(subscript->attribute->name);
 					if (MI && MI->value.setter == codegen.function_name) {
 						String n = subscript->attribute->name;
-						_set_error("Must use '" + n + "' instead of 'self." + n + "' in setter.", subscript);
+						_set_error(vformat(localize_compiler_error(parser, TTRC("Must use '%s' instead of 'self.%s' in setter.")), n, n), subscript);
 						r_error = ERR_COMPILATION_FAILED;
 						return GDScriptCodeGenerator::Address();
 					}
@@ -1283,7 +1295,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 			} else {
 				// Regular assignment.
 				if (assignment->assignee->type != GDScriptParser::Node::IDENTIFIER) {
-					_set_error("Compiler bug (please report): Expected the assignee to be an identifier here.", assignment->assignee);
+					_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): Expected the assignee to be an identifier here.")), assignment->assignee);
 					r_error = ERR_COMPILATION_FAILED;
 					return GDScriptCodeGenerator::Address();
 				}
@@ -1427,7 +1439,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_expression(CodeGen &code
 			return result;
 		} break;
 		default: {
-			_set_error("Compiler bug (please report): Unexpected node in parse tree while parsing expression.", p_expression); // Unreachable code.
+			_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): Unexpected node in parse tree while parsing expression.")), p_expression); // Unreachable code.
 			r_error = ERR_COMPILATION_FAILED;
 			return GDScriptCodeGenerator::Address();
 		} break;
@@ -1862,7 +1874,7 @@ GDScriptCodeGenerator::Address GDScriptCompiler::_parse_match_pattern(CodeGen &c
 			return p_previous_test;
 	}
 
-	_set_error("Compiler bug (please report): Reaching the end of pattern compilation without matching a pattern.", p_pattern);
+	_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): Reaching the end of pattern compilation without matching a pattern.")), p_pattern);
 	r_error = ERR_COMPILATION_FAILED;
 	return p_previous_test;
 }
@@ -2077,7 +2089,7 @@ Error GDScriptCompiler::_parse_block(CodeGen &codegen, const GDScriptParser::Sui
 							gen->write_for_range_assignment(args[0], args[1], args[2]);
 							break;
 						default:
-							_set_error(R"*(Analyzer bug: Wrong "range()" argument count.)*", range_call);
+							_set_error(localize_compiler_error(parser, TTRC("Analyzer bug: Wrong \"range()\" argument count.")), range_call);
 							return ERR_BUG;
 					}
 
@@ -2248,7 +2260,7 @@ Error GDScriptCompiler::_parse_block(CodeGen &codegen, const GDScriptParser::Sui
 				// Local constants.
 				const GDScriptParser::ConstantNode *lc = static_cast<const GDScriptParser::ConstantNode *>(s);
 				if (!lc->initializer->is_constant) {
-					_set_error("Local constant must have a constant value as initializer.", lc->initializer);
+					_set_error(localize_compiler_error(parser, TTRC("Local constant must have a constant value as initializer.")), lc->initializer);
 					return ERR_PARSE_ERROR;
 				}
 
@@ -2268,7 +2280,7 @@ Error GDScriptCompiler::_parse_block(CodeGen &codegen, const GDScriptParser::Sui
 						codegen.generator->pop_temporary();
 					}
 				} else {
-					_set_error("Compiler bug (please report): unexpected node in parse tree while parsing statement.", s); // Unreachable code.
+					_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): unexpected node in parse tree while parsing statement.")), s); // Unreachable code.
 					return ERR_INVALID_DATA;
 				}
 			} break;
@@ -2706,7 +2718,7 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 
 	if (parsing_classes.has(p_script)) {
 		String class_name = p_class->identifier ? String(p_class->identifier->name) : p_class->fqcn;
-		_set_error(vformat(R"(Cyclic class reference for "%s".)", class_name), p_class);
+		_set_error(vformat(localize_compiler_error(parser, TTRC("Cyclic class reference for \"%s\".")), class_name), p_class);
 		return ERR_PARSE_ERROR;
 	}
 
@@ -2766,7 +2778,7 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 
 	if (p_script->local_name != StringName()) {
 		if (GDScriptAnalyzer::class_exists(p_script->local_name)) {
-			_set_error(vformat(R"(The class "%s" shadows a native class)", p_script->local_name), p_class);
+			_set_error(vformat(localize_compiler_error(parser, TTRC("The class \"%s\" shadows a native class")), p_script->local_name), p_class);
 			return ERR_ALREADY_EXISTS;
 		}
 	}
@@ -2774,7 +2786,7 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 	GDScriptDataType base_type = _gdtype_from_datatype(p_class->base_type, p_script, false);
 
 	if (base_type.native_type == StringName()) {
-		_set_error(vformat(R"(Parser bug (please report): Empty native type in base class "%s")", p_script->path), p_class);
+		_set_error(vformat(localize_compiler_error(parser, TTRC("Parser bug (please report): Empty native type in base class \"%s\"")), p_script->path), p_class);
 		return ERR_BUG;
 	}
 
@@ -2782,7 +2794,7 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 
 	p_script->native = GDScriptLanguage::get_singleton()->get_global_array()[native_idx];
 	if (p_script->native.is_null()) {
-		_set_error("Compiler bug (please report): script native type is null.", nullptr);
+		_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): script native type is null.")), nullptr);
 		return ERR_BUG;
 	}
 
@@ -2794,7 +2806,7 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 		case GDScriptDataType::GDSCRIPT: {
 			Ref<GDScript> base = Ref<GDScript>(base_type.script_type);
 			if (base.is_null()) {
-				_set_error("Compiler bug (please report): base script type is null.", nullptr);
+				_set_error(localize_compiler_error(parser, TTRC("Compiler bug (please report): base script type is null.")), nullptr);
 				return ERR_BUG;
 			}
 
@@ -2807,20 +2819,20 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 				Error err = OK;
 				Ref<GDScript> base_root = GDScriptCache::get_shallow_script(base_path, err, p_script->path);
 				if (err) {
-					_set_error(vformat(R"(Could not parse base class "%s" from "%s": %s)", base_qualified_name, base_path, error_names[err]), nullptr);
+					_set_error(vformat(localize_compiler_error(parser, TTRC("Could not parse base class \"%s\" from \"%s\": %s")), base_qualified_name, base_path, error_names[err]), nullptr);
 					return err;
 				}
 				if (base_root.is_valid()) {
 					base = Ref<GDScript>(base_root->find_class(base_qualified_name));
 				}
 				if (base.is_null()) {
-					_set_error(vformat(R"(Could not find class "%s" in "%s".)", base_qualified_name, base_path), nullptr);
+					_set_error(vformat(localize_compiler_error(parser, TTRC("Could not find class \"%s\" in \"%s\".")), base_qualified_name, base_path), nullptr);
 					return ERR_COMPILATION_FAILED;
 				}
 
 				err = _prepare_compilation(base.ptr(), p_class->base_type.class_type, p_keep_state);
 				if (err) {
-					_set_error(vformat(R"(Could not populate class members of base class "%s" in "%s".)", base_qualified_name, base_path), nullptr);
+					_set_error(vformat(localize_compiler_error(parser, TTRC("Could not populate class members of base class \"%s\" in \"%s\".")), base_qualified_name, base_path), nullptr);
 					return err;
 				}
 			}
@@ -2829,7 +2841,7 @@ Error GDScriptCompiler::_prepare_compilation(GDScript *p_script, const GDScriptP
 			p_script->member_indices = base->member_indices;
 		} break;
 		default: {
-			_set_error("Parser bug (please report): invalid inheritance.", nullptr);
+			_set_error(localize_compiler_error(parser, TTRC("Parser bug (please report): invalid inheritance.")), nullptr);
 			return ERR_BUG;
 		} break;
 	}
@@ -3312,7 +3324,7 @@ Error GDScriptCompiler::compile(const GDScriptParser *p_parser, GDScript *p_scri
 
 	Error err = GDScriptCache::finish_compiling(main_script->path);
 	if (err) {
-		_set_error(R"(Failed to compile depended scripts.)", nullptr);
+		_set_error(localize_compiler_error(parser, TTRC("Failed to compile depended scripts.")), nullptr);
 	}
 	return err;
 }

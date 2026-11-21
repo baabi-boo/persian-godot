@@ -5872,7 +5872,7 @@ msgid "Download request failed: %s."
 msgstr "درخواست بارگیری انجام نشد: %s."
 
 msgid "Uncompressing Android Build Sources"
-msgstr "استخراج منابع ساخت اندروید"
+msgstr "استخراج کدهای منبع ساخت اندروید"
 
 msgid "Export Template Manager"
 msgstr "مدیر قالب‌های برون‌بری"
@@ -6191,7 +6191,7 @@ msgid "Localization remap"
 msgstr "بازنگاشت بومی‌سازی"
 
 msgid "Localization remap for path '%s' and locale '%s'."
-msgstr "بازنگاشت بومی‌سازی برای مسیر '%s' و بوم '%s'."
+msgstr "بازنگاشت بومی‌سازی برای مسیر '%s' و زبان و منطقهٔ '%s'."
 
 msgid ""
 "Remove the selected files from the project? (Cannot be undone.)\n"
@@ -6258,7 +6258,7 @@ msgid "Verifying GDExtensions..."
 msgstr "در حال بررسی افزونه‌های GDExtension..."
 
 msgid "Creating autoload scripts..."
-msgstr "در حال ساخت اسکریپت‌های بارگذاری خودکار..."
+msgstr "در حال ساخت اسکریپت‌های بارگیری خودکار..."
 
 msgid "Initializing plugins..."
 msgstr "در حال راه‌اندازی آغازین افزایه‌ها..."
@@ -33649,3 +33649,1864 @@ msgstr "انجام شد"
 #: editor/scene/3d/skeleton_3d_editor_plugin.cpp
 msgid "Pose Enabled"
 msgstr "فعال‌بودن ژست"
+
+msgid "GDScript bug (please report): Native class \"%s\" not found."
+msgstr "اشکال GDScript (لطفاً گزارش کنید): کلاس بومی «%s» یافت نشد."
+
+msgid "Could not find script \"%s\": %s"
+msgstr "اسکریپت «%s» یافت نشد: %s"
+
+msgid "Could not find class \"%s\" in \"%s\"."
+msgstr "کلاس «%s» در «%s» یافت نشد."
+
+msgid "Cyclic class reference for \"%s\"."
+msgstr "ارجاع چرخه‌ای به کلاس «%s»."
+
+msgid "The class \"%s\" shadows a native class"
+msgstr "کلاس «%s» یک کلاس بومی هم‌نام را می‌پوشاند"
+
+msgid "Parser bug (please report): Empty native type in base class \"%s\""
+msgstr ""
+"اشکال تجزیه‌گر (لطفاً گزارش کنید): نوع بومی در کلاس پایهٔ «%s» خالی است"
+
+msgid "Could not parse base class \"%s\" from \"%s\": %s"
+msgstr "تجزیهٔ کلاس پایهٔ «%s» از «%s» ممکن نشد: %s"
+
+msgid "Could not populate class members of base class \"%s\" in \"%s\"."
+msgstr "افزودن اعضای کلاس پایهٔ «%s» در «%s» ممکن نشد."
+
+msgid "Parser bug (please report): converting unresolved type."
+msgstr "اشکال تجزیه‌گر (لطفاً گزارش کنید): تبدیل نوع حل‌نشده."
+
+msgid "'self' not present in static function."
+msgstr "«self» در تابع ایستا وجود ندارد."
+
+msgid "Cannot call something that isn't a function."
+msgstr "فراخوانی چیزی که تابع نیست ممکن نیست."
+
+msgid "Compiler bug (please report): incorrect callee type in call node."
+msgstr ""
+"اشکال کامپایلر (لطفاً گزارش کنید): نوع فراخوانده‌شونده در گرهٔ فراخوانی "
+"نادرست است."
+
+msgid ""
+"Compiler bug (please report): Expected the assignee to be an identifier "
+"here."
+msgstr ""
+"اشکال کامپایلر (لطفاً گزارش کنید): در اینجا مقصد انتساب باید یک شناسه باشد."
+
+msgid ""
+"Compiler bug (please report): Unexpected node in parse tree while parsing "
+"expression."
+msgstr ""
+"اشکال کامپایلر (لطفاً گزارش کنید): هنگام تجزیهٔ عبارت، گره‌ای غیرمنتظره در "
+"درخت تجزیه پیدا شد."
+
+msgid ""
+"Compiler bug (please report): Reaching the end of pattern compilation "
+"without matching a pattern."
+msgstr ""
+"اشکال کامپایلر (لطفاً گزارش کنید): کامپایل الگو بدون تطبیق با هیچ الگویی به "
+"پایان رسید."
+
+msgid "Local constant must have a constant value as initializer."
+msgstr "مقدار اولیهٔ ثابت محلی باید ثابت باشد."
+
+msgid ""
+"Compiler bug (please report): unexpected node in parse tree while parsing "
+"statement."
+msgstr ""
+"اشکال کامپایلر (لطفاً گزارش کنید): هنگام تجزیهٔ دستور، گره‌ای غیرمنتظره در "
+"درخت تجزیه پیدا شد."
+
+msgid "Compiler bug (please report): script native type is null."
+msgstr "اشکال کامپایلر (لطفاً گزارش کنید): نوع بومی اسکریپت تهی است."
+
+msgid "Compiler bug (please report): base script type is null."
+msgstr "اشکال کامپایلر (لطفاً گزارش کنید): نوع اسکریپت پایه تهی است."
+
+msgid "Parser bug (please report): invalid inheritance."
+msgstr "اشکال تجزیه‌گر (لطفاً گزارش کنید): وراثت نامعتبر است."
+
+msgid "Analyzer bug: Wrong \"range()\" argument count."
+msgstr "اشکال تحلیل‌گر: تعداد آرگومان‌های «range()» نادرست است."
+
+msgid "Failed to compile depended scripts."
+msgstr "کامپایل اسکریپت‌های وابسته ناموفق بود."
+
+msgid "Can't load global class %s"
+msgstr "بارگیری کلاس سراسری %s ممکن نیست"
+
+msgid "Can't load global class %s, cyclic reference?"
+msgstr "بارگیری کلاس سراسری %s ممکن نیست؛ آیا ارجاع چرخه‌ای وجود دارد؟"
+
+msgid "Identifier not found: %s"
+msgstr "شناسه یافت نشد: %s"
+
+msgid "Must use '%s' instead of 'self.%s' in getter."
+msgstr "در دریافت‌کننده باید از «%s» به‌جای «self.%s» استفاده شود."
+
+msgid "Must use '%s' instead of 'self.%s' in setter."
+msgstr "در تنظیم‌کننده باید از «%s» به‌جای «self.%s» استفاده شود."
+
+msgid "Can't open audio bus layout: \"%s\" doesn't exist."
+msgstr "باز کردن چیدمان گذرگاه صوتی ممکن نیست: «%s» وجود ندارد."
+
+msgid "Can't open audio bus layout: \"%s\" is not a valid audio bus layout."
+msgstr ""
+"باز کردن چیدمان گذرگاه صوتی ممکن نیست: «%s» چیدمان گذرگاه صوتی معتبری نیست."
+
+msgid "'%s' input parameter for collide shader mode."
+msgstr "پارامتر ورودی «%s» برای حالت برخورد سایه‌زن."
+
+msgid ""
+"Notice:\n"
+"This tool only reports memory allocations tracked by the engine.\n"
+"Therefore, total VRAM usage is inaccurate compared to what the Monitors tab or external tools can report.\n"
+"Instead, use the monitors tab to obtain more precise VRAM usage.\n"
+"\n"
+"- Buffer Memory (e.g. GPUParticles) is not tracked.\n"
+"- Meshes are not tracked in the Compatibility renderer."
+msgstr ""
+"توجه:\n"
+"این ابزار فقط تخصیص‌های حافظه‌ای را گزارش می‌کند که موتور ردیابی می‌کند.\n"
+"بنابراین، مصرف کل حافظهٔ گرافیکی در مقایسه با گزارش زبانهٔ پایشگرها یا ابزارهای بیرونی دقیق نیست.\n"
+"برای مشاهدهٔ مصرف دقیق‌تر حافظهٔ گرافیکی، از زبانهٔ پایشگرها استفاده کنید.\n"
+"\n"
+"- حافظهٔ بافر (مانند GPUParticles) ردیابی نمی‌شود.\n"
+"- مش‌ها در رندرکنندهٔ سازگاری ردیابی نمی‌شوند."
+
+msgid ""
+"If checked, any change to a file already present in the base packs will be exported as the difference between the old file and the new file.\n"
+"Enabling this comes at the cost of longer export times as well as longer load times for patched resources."
+msgstr ""
+"اگر فعال باشد، هر تغییر در پرونده‌ای که از پیش در بسته‌های پایه وجود دارد، به‌صورت تفاوت میان پروندهٔ قدیمی و پروندهٔ جدید برون‌بری می‌شود.\n"
+"فعال کردن این گزینه، زمان برون‌بری و زمان بارگذاری منابع وصله‌شده را افزایش می‌دهد."
+
+msgid ""
+"The Zstandard compression level to use when generating delta-encoded patches.\n"
+"Higher positive levels will reduce patch sizes, at the cost of longer export time, but do not affect the time it takes to apply patches.\n"
+"Negative levels will reduce the time it takes to apply patches, at the cost of worse compression.\n"
+"Levels above 19 require more memory both during export and when applying patches, usually for very little benefit.\n"
+"Level 0 will cause Zstandard to use its default compression level, which is currently level %d."
+msgstr ""
+"سطح فشرده‌سازی Zstandard برای ساخت وصله‌های کدگذاری‌شده به‌صورت تفاضلی.\n"
+"سطح‌های مثبت بالاتر، اندازهٔ وصله‌ها را کاهش می‌دهند و زمان برون‌بری را افزایش می‌دهند، اما بر زمان اعمال وصله‌ها تأثیری ندارند.\n"
+"سطح‌های منفی، زمان اعمال وصله‌ها را کاهش می‌دهند، اما فشرده‌سازی ضعیف‌تری دارند.\n"
+"سطح‌های بالاتر از 19، هم هنگام برون‌بری و هم هنگام اعمال وصله‌ها، به حافظهٔ بیشتری نیاز دارند و معمولاً سود اندکی دارند.\n"
+"سطح 0 باعث می‌شود Zstandard از سطح فشرده‌سازی پیش‌فرض خود استفاده کند که در حال حاضر سطح %d است."
+
+msgid ""
+"How much smaller, when compared to the new file, a delta-encoded patch needs to be for it to be exported.\n"
+"If the patch is not at least this much smaller, the new file will be exported as-is."
+msgstr ""
+"یک وصلهٔ کدگذاری‌شده به‌صورت تفاضلی باید چه مقدار از پروندهٔ جدید کوچک‌تر باشد تا برون‌بری شود.\n"
+"اگر وصله دست‌کم به این اندازه کوچک‌تر نباشد، پروندهٔ جدید بدون تغییر برون‌بری می‌شود."
+
+msgid "ACos"
+msgstr "کسینوس معکوس"
+
+msgid "ACosH"
+msgstr "کسینوس هذلولوی معکوس"
+
+msgid "AO Light Affect"
+msgstr "تأثیر انسداد محیطی بر نور"
+
+msgid "ASin"
+msgstr "سینوس معکوس"
+
+msgid "ASinH"
+msgstr "سینوس هذلولوی معکوس"
+
+msgid "ATan"
+msgstr "تانژانت معکوس"
+
+msgid "ATan2"
+msgstr "تانژانت معکوس دوآرگومانی"
+
+msgid "ATanH"
+msgstr "تانژانت هذلولوی معکوس"
+
+msgid "Abs"
+msgstr "قدر مطلق"
+
+msgid "Active"
+msgstr "فعال"
+
+msgid "Add (+)"
+msgstr "جمع (+)"
+
+msgid "Albedo"
+msgstr "رنگ پایه"
+
+msgid "Alpha"
+msgstr "آلفا"
+
+msgid "Alpha AA Edge"
+msgstr "آستانهٔ هموارسازی لبهٔ آلفا"
+
+msgid "Alpha Hash Scale"
+msgstr "مقیاس هش آلفا"
+
+msgid "Alpha Scissor Threshold"
+msgstr "آستانهٔ برش آلفا"
+
+msgid "Alpha UV"
+msgstr "مختصات UV آلفا"
+
+msgid "Anisotropy"
+msgstr "ناهمسانگردی"
+
+msgid "Anisotropy Flow"
+msgstr "جهت ناهمسانگردی"
+
+msgid "AtCubeMapPass"
+msgstr "در گذر نقشهٔ مکعبی"
+
+msgid "AtHalfResPass"
+msgstr "در گذر نیم‌وضوح"
+
+msgid "AtLightPass"
+msgstr "در گذر نورپردازی"
+
+msgid "AtQuarterResPass"
+msgstr "در گذر یک‌چهارم وضوح"
+
+msgid "Attenuation"
+msgstr "تضعیف"
+
+msgid "AttractorForce"
+msgstr "نیروی جاذب"
+
+msgid "Backlight"
+msgstr "نور پشت"
+
+msgid "Bent Normal Map"
+msgstr "نقشهٔ نرمال خمیده"
+
+msgid "Binormal"
+msgstr "بردار بینرمال"
+
+msgid "BitwiseAND (&)"
+msgstr "و بیتی (&)"
+
+msgid "BitwiseLeftShift (<<)"
+msgstr "جابه‌جایی بیتی به چپ (<<)"
+
+msgid "BitwiseNOT"
+msgstr "نقیض بیتی"
+
+msgid "BitwiseOR (|)"
+msgstr "یا بیتی (|)"
+
+msgid "BitwiseRightShift (>>)"
+msgstr "جابه‌جایی بیتی به راست (>>)"
+
+msgid "BitwiseXOR (^)"
+msgstr "یای انحصاری بیتی (^)"
+
+msgid "BooleanConstant"
+msgstr "ثابت بولی"
+
+msgid "BooleanParameter"
+msgstr "پارامتر بولی"
+
+msgid "BoxEmitter"
+msgstr "گسیلندهٔ جعبه‌ای"
+
+msgid "Burn"
+msgstr "سوزاندن رنگ"
+
+msgid "CameraDirectionWorld"
+msgstr "جهت دوربین در فضای جهان"
+
+msgid "CameraPositionWorld"
+msgstr "موقعیت دوربین در فضای جهان"
+
+msgid "CameraVisibleLayers"
+msgstr "لایه‌های قابل دید دوربین"
+
+msgid "CanvasMatrix"
+msgstr "ماتریس بوم"
+
+msgid "Ceil"
+msgstr "گرد کردن رو به بالا"
+
+msgid "Clamp"
+msgstr "محدود کردن به بازه"
+
+msgid "Clearcoat"
+msgstr "پوشش شفاف"
+
+msgid "Clearcoat Roughness"
+msgstr "زبری پوشش شفاف"
+
+msgid "ClipSpaceFar"
+msgstr "مقدار دورِ فضای برش"
+
+msgid "CollideOutput"
+msgstr "خروجی برخورد"
+
+msgid "CollisionDepth"
+msgstr "عمق برخورد"
+
+msgid "CollisionNormal"
+msgstr "نرمال برخورد"
+
+msgid "Color"
+msgstr "رنگ"
+
+msgid "Color0"
+msgstr "رنگ ۰"
+
+msgid "Color1"
+msgstr "رنگ ۱"
+
+msgid "Color2"
+msgstr "رنگ ۲"
+
+msgid "Color3"
+msgstr "رنگ ۳"
+
+msgid "ColorConstant"
+msgstr "ثابت رنگ"
+
+msgid "ColorFunc"
+msgstr "تابع رنگ"
+
+msgid "ColorOp"
+msgstr "عملگر رنگ"
+
+msgid "ColorParameter"
+msgstr "پارامتر رنگ"
+
+msgid "Compare"
+msgstr "مقایسه"
+
+msgid "Compare (==)"
+msgstr "مقایسه (==)"
+
+msgid "Composition"
+msgstr "ترکیب"
+
+msgid "Conditional"
+msgstr "شرطی"
+
+msgid "ConeVelocity"
+msgstr "سرعت مخروطی"
+
+msgid "Cos"
+msgstr "کسینوس"
+
+msgid "CosH"
+msgstr "کسینوس هذلولوی"
+
+msgid "Cross"
+msgstr "ضرب برداری"
+
+msgid "CubeMap"
+msgstr "نقشهٔ مکعبی"
+
+msgid "CubeMapParameter"
+msgstr "پارامتر نقشهٔ مکعبی"
+
+msgid "Cubemap"
+msgstr "نقشهٔ مکعبی"
+
+msgid "CubemapParameter"
+msgstr "پارامتر نقشهٔ مکعبی"
+
+msgid "CurveTexture"
+msgstr "بافت منحنی"
+
+msgid "CurveXYZTexture"
+msgstr "بافت منحنی XYZ"
+
+msgid "Custom0"
+msgstr "سفارشی ۰"
+
+msgid "Custom1"
+msgstr "سفارشی ۱"
+
+msgid "Custom2"
+msgstr "سفارشی ۲"
+
+msgid "Custom3"
+msgstr "سفارشی ۳"
+
+msgid "CustomProcessOutput"
+msgstr "خروجی پردازش سفارشی"
+
+msgid "CustomStartOutput"
+msgstr "خروجی آغاز سفارشی"
+
+msgid "DFdX"
+msgstr "مشتق نسبت به X"
+
+msgid "DFdY"
+msgstr "مشتق نسبت به Y"
+
+msgid "Darken"
+msgstr "تیره‌تر کردن"
+
+msgid "Degrees"
+msgstr "درجه"
+
+msgid "Density"
+msgstr "چگالی"
+
+msgid "DerivativeFunc"
+msgstr "تابع مشتق"
+
+msgid "Determinant"
+msgstr "دترمینان"
+
+msgid "Difference"
+msgstr "تفاضل"
+
+msgid "Diffuse"
+msgstr "نور پخشی"
+
+msgid "Distance"
+msgstr "فاصله"
+
+msgid "Distance2D"
+msgstr "فاصلهٔ دوبعدی"
+
+msgid "Distance3D"
+msgstr "فاصلهٔ سه‌بعدی"
+
+msgid "Distance4D"
+msgstr "فاصلهٔ چهاربعدی"
+
+msgid "DistanceFade"
+msgstr "محو شدن با فاصله"
+
+msgid "Divide (/)"
+msgstr "تقسیم (/)"
+
+msgid "Dodge"
+msgstr "روشن‌سازی رنگ"
+
+msgid "Dot"
+msgstr "ضرب داخلی"
+
+msgid "DotProduct"
+msgstr "ضرب داخلی"
+
+msgid "E"
+msgstr "عدد اویلر"
+
+msgid "Emission"
+msgstr "گسیل نور"
+
+msgid "EmissionTransform"
+msgstr "تبدیل گسیل"
+
+msgid "EmitParticle"
+msgstr "گسیل ذره"
+
+msgid "Emitters"
+msgstr "گسیلنده‌ها"
+
+msgid "Epsilon"
+msgstr "اپسیلون"
+
+msgid "Exp"
+msgstr "تابع نمایی پایهٔ e"
+
+msgid "Exp2"
+msgstr "تابع نمایی پایهٔ دو"
+
+msgid "Exposure"
+msgstr "نوردهی"
+
+msgid "Expression"
+msgstr "عبارت"
+
+msgid "EyeDir"
+msgstr "جهت دید"
+
+msgid "EyeOffset"
+msgstr "جابه‌جایی چشم"
+
+msgid "FaceForward"
+msgstr "جهت‌دهی رو به جلو"
+
+msgid "FloatConstant"
+msgstr "ثابت ممیز شناور"
+
+msgid "FloatFunc"
+msgstr "تابع ممیز شناور"
+
+msgid "FloatOp"
+msgstr "عملگر ممیز شناور"
+
+msgid "FloatParameter"
+msgstr "پارامتر ممیز شناور"
+
+msgid "Floor"
+msgstr "گرد کردن رو به پایین"
+
+msgid "Fog Alpha"
+msgstr "آلفای مه"
+
+msgid "Fract"
+msgstr "بخش کسری"
+
+msgid "FragCoord"
+msgstr "مختصات قطعه"
+
+msgid "Fragcoord"
+msgstr "مختصات قطعه"
+
+msgid "Frame"
+msgstr "قاب"
+
+msgid "Fresnel"
+msgstr "فرنل"
+
+msgid "FrontFacing"
+msgstr "سطح روبه‌دوربین"
+
+msgid "GetBillboardMatrix"
+msgstr "دریافت ماتریس روبه‌دوربین"
+
+msgid "GlobalExpression"
+msgstr "عبارت سراسری"
+
+msgid "Grayscale"
+msgstr "خاکستری"
+
+msgid "GreaterThan (>)"
+msgstr "بزرگ‌تر از (>)"
+
+msgid "GreaterThanEqual (>=)"
+msgstr "بزرگ‌تر یا مساوی (>=)"
+
+msgid "Group Input"
+msgstr "ورودی گروه"
+
+msgid "Group Output"
+msgstr "خروجی گروه"
+
+msgid "GroupInput"
+msgstr "ورودی گروه"
+
+msgid "GroupOutput"
+msgstr "خروجی گروه"
+
+msgid "HSV2RGB"
+msgstr "تبدیل HSV به RGB"
+
+msgid "HalfResColor"
+msgstr "رنگ نیم‌وضوح"
+
+msgid "HardLight"
+msgstr "نور سخت"
+
+msgid "If"
+msgstr "اگر"
+
+msgid "InShadowPass"
+msgstr "در گذر سایه"
+
+msgid "InstanceCustom"
+msgstr "دادهٔ سفارشی نمونه"
+
+msgid "InstanceId"
+msgstr "شناسهٔ نمونه"
+
+msgid "IntConstant"
+msgstr "ثابت عدد صحیح"
+
+msgid "IntFunc"
+msgstr "تابع عدد صحیح"
+
+msgid "IntOp"
+msgstr "عملگر عدد صحیح"
+
+msgid "IntParameter"
+msgstr "پارامتر عدد صحیح"
+
+msgid "InvProjectionMatrix"
+msgstr "ماتریس تصویرسازی معکوس"
+
+msgid "InvViewMatrix"
+msgstr "ماتریس دید معکوس"
+
+msgid "Inverse"
+msgstr "معکوس"
+
+msgid "InverseSqrt"
+msgstr "معکوس ریشهٔ دوم"
+
+msgid "Is"
+msgstr "تشخیص مقدار ویژه"
+
+msgid "IsInf"
+msgstr "تشخیص بی‌نهایت"
+
+msgid "IsNaN"
+msgstr "تشخیص ناعدد"
+
+msgid "Length2D"
+msgstr "طول بردار دوبعدی"
+
+msgid "Length3D"
+msgstr "طول بردار سه‌بعدی"
+
+msgid "Length4D"
+msgstr "طول بردار چهاربعدی"
+
+msgid "LessThan (<)"
+msgstr "کوچک‌تر از (<)"
+
+msgid "LessThanEqual (<=)"
+msgstr "کوچک‌تر یا مساوی (<=)"
+
+msgid "LifeTime"
+msgstr "طول عمر"
+
+msgid "Light Alpha"
+msgstr "آلفای نور"
+
+msgid "Light Vertex"
+msgstr "رأس نورپردازی"
+
+msgid "Light0Color"
+msgstr "رنگ نور ۰"
+
+msgid "Light0Direction"
+msgstr "جهت نور ۰"
+
+msgid "Light0Enabled"
+msgstr "فعال بودن نور ۰"
+
+msgid "Light0Energy"
+msgstr "انرژی نور ۰"
+
+msgid "Light1Color"
+msgstr "رنگ نور ۱"
+
+msgid "Light1Direction"
+msgstr "جهت نور ۱"
+
+msgid "Light1Enabled"
+msgstr "فعال بودن نور ۱"
+
+msgid "Light1Energy"
+msgstr "انرژی نور ۱"
+
+msgid "Light2Color"
+msgstr "رنگ نور ۲"
+
+msgid "Light2Direction"
+msgstr "جهت نور ۲"
+
+msgid "Light2Enabled"
+msgstr "فعال بودن نور ۲"
+
+msgid "Light2Energy"
+msgstr "انرژی نور ۲"
+
+msgid "Light3Color"
+msgstr "رنگ نور ۳"
+
+msgid "Light3Direction"
+msgstr "جهت نور ۳"
+
+msgid "Light3Enabled"
+msgstr "فعال بودن نور ۳"
+
+msgid "Light3Energy"
+msgstr "انرژی نور ۳"
+
+msgid "LightColor"
+msgstr "رنگ نور"
+
+msgid "LightDirection"
+msgstr "جهت نور"
+
+msgid "LightEnergy"
+msgstr "انرژی نور"
+
+msgid "LightIsDirectional"
+msgstr "جهت‌دار بودن نور"
+
+msgid "LightPosition"
+msgstr "موقعیت نور"
+
+msgid "LightVertex"
+msgstr "رأس نورپردازی"
+
+msgid "Lighten"
+msgstr "روشن‌تر کردن"
+
+msgid "LinearSceneDepth"
+msgstr "عمق خطی صحنه"
+
+msgid "LinearToSRGB"
+msgstr "تبدیل خطی به sRGB"
+
+msgid "Log"
+msgstr "لگاریتم طبیعی"
+
+msgid "Log2"
+msgstr "لگاریتم پایهٔ دو"
+
+msgid "MeshEmitter"
+msgstr "گسیلندهٔ مش"
+
+msgid "Metallic"
+msgstr "فلزی بودن"
+
+msgid "Mix"
+msgstr "درون‌یابی خطی"
+
+msgid "MixS"
+msgstr "درون‌یابی با وزن نرده‌ای"
+
+msgid "Model View Matrix"
+msgstr "ماتریس مدل–دید"
+
+msgid "ModelMatrix"
+msgstr "ماتریس مدل"
+
+msgid "ModelViewMatrix"
+msgstr "ماتریس مدل–دید"
+
+msgid "Modulate"
+msgstr "تعدیل رنگ"
+
+msgid "Multiply (*)"
+msgstr "ضرب (*)"
+
+msgid "MultiplyAdd"
+msgstr "ضرب و جمع"
+
+msgid "MultiplyAdd (a * b + c)"
+msgstr "ضرب و جمع (a * b + c)"
+
+msgid "MultiplyByAxisAngle"
+msgstr "ضرب در چرخش محور–زاویه"
+
+msgid "MultiplyByAxisAngle (*)"
+msgstr "ضرب در چرخش محور–زاویه (*)"
+
+msgid "MultiplyComp (*)"
+msgstr "ضرب مؤلفه‌به‌مؤلفه (*)"
+
+msgid "Negate (*-1)"
+msgstr "قرینه کردن (*-1)"
+
+msgid "NodeGroup"
+msgstr "گروه گره‌ها"
+
+msgid "NodePositionView"
+msgstr "موقعیت گره در فضای دید"
+
+msgid "NodePositionWorld"
+msgstr "موقعیت گره در فضای جهان"
+
+msgid "Normal"
+msgstr "عادی"
+
+msgid "Normal Map"
+msgstr "نقشهٔ نرمال"
+
+msgid "Normal Map Depth"
+msgstr "عمق نقشهٔ نرمال"
+
+msgid "NormalTexture"
+msgstr "بافت نرمال"
+
+msgid "Normalize"
+msgstr "نرمال‌سازی"
+
+msgid "NotEqual (!=)"
+msgstr "نامساوی (!=)"
+
+msgid "Number"
+msgstr "شمارهٔ ذره"
+
+msgid "ObjectPosition"
+msgstr "موقعیت شیء"
+
+msgid "OneMinus (1-)"
+msgstr "یک منهای ورودی (1-)"
+
+msgid "OuterProduct"
+msgstr "ضرب خارجی"
+
+msgid "OutputIsSRGB"
+msgstr "خروجی در فضای sRGB"
+
+msgid "Overlay"
+msgstr "روگذاری"
+
+msgid "ParameterRef"
+msgstr "ارجاع به پارامتر"
+
+msgid "ParticleAccelerator"
+msgstr "شتاب‌دهندهٔ ذرات"
+
+msgid "ParticleRandomness"
+msgstr "تصادفی‌بودن ذرات"
+
+msgid "Phi"
+msgstr "عدد فی"
+
+msgid "Pi"
+msgstr "عدد پی"
+
+msgid "Pi/2"
+msgstr "پی/2"
+
+msgid "Pi/4"
+msgstr "پی/4"
+
+msgid "Point Size"
+msgstr "اندازهٔ نقطه"
+
+msgid "PointCoord"
+msgstr "مختصات نقطه"
+
+msgid "PointSize"
+msgstr "اندازهٔ نقطه"
+
+msgid "Pow"
+msgstr "توان"
+
+msgid "Pow (^)"
+msgstr "توان (^)"
+
+msgid "ProcessOutput"
+msgstr "خروجی پردازش"
+
+msgid "Projection Matrix"
+msgstr "ماتریس تصویر"
+
+msgid "ProjectionMatrix"
+msgstr "ماتریس تصویر"
+
+msgid "ProximityFade"
+msgstr "محو مجاورتی"
+
+msgid "QuarterResColor"
+msgstr "رنگ با یک‌چهارم وضوح"
+
+msgid "RGB2HSV"
+msgstr "تبدیل RGB به HSV"
+
+msgid "Radiance"
+msgstr "تابندگی"
+
+msgid "Radians"
+msgstr "رادیان"
+
+msgid "RandomRange"
+msgstr "مقدار تصادفی در بازه"
+
+msgid "RandomSeed"
+msgstr "بذر تصادفی"
+
+msgid "Reciprocal"
+msgstr "معکوس ضربی"
+
+msgid "Reflect"
+msgstr "بازتاب"
+
+msgid "Refract"
+msgstr "شکست نور"
+
+msgid "RegionRect"
+msgstr "مستطیل ناحیه"
+
+msgid "Remainder (%)"
+msgstr "باقی‌مانده (%)"
+
+msgid "Remap"
+msgstr "بازنگاشت"
+
+msgid "RemapS"
+msgstr "بازنگاشت با بازهٔ نرده‌ای"
+
+msgid "Reroute"
+msgstr "تغییر مسیر اتصال"
+
+msgid "Rim"
+msgstr "حاشیهٔ روشن"
+
+msgid "Rim Tint"
+msgstr "ته‌رنگ حاشیهٔ روشن"
+
+msgid "RingEmitter"
+msgstr "گسیلگر حلقه‌ای"
+
+msgid "RotationByAxis"
+msgstr "چرخش حول محور"
+
+msgid "Roughness"
+msgstr "زبری"
+
+msgid "Round"
+msgstr "گرد کردن"
+
+msgid "RoundEven"
+msgstr "گرد کردن با ترجیح عدد زوج"
+
+msgid "SDF"
+msgstr "میدان فاصلهٔ علامت‌دار"
+
+msgid "SDFRaymarch"
+msgstr "پیمایش پرتو در SDF"
+
+msgid "SDFToScreenUV"
+msgstr "تبدیل SDF به UV صفحه"
+
+msgid "SRGBToLinear"
+msgstr "تبدیل sRGB به فضای خطی"
+
+msgid "Saturate"
+msgstr "محدودسازی به بازهٔ صفر تا یک"
+
+msgid "Scalar"
+msgstr "نرده‌ای"
+
+msgid "Screen"
+msgstr "آمیختن اسکرین"
+
+msgid "ScreenMatrix"
+msgstr "ماتریس صفحه"
+
+msgid "ScreenNormalWorldSpace"
+msgstr "نرمال صفحه در فضای جهانی"
+
+msgid "ScreenPixelSize"
+msgstr "اندازهٔ پیکسل صفحه"
+
+msgid "ScreenUV"
+msgstr "مختصات UV صفحه"
+
+msgid "ScreenUVToSDF"
+msgstr "تبدیل UV صفحه به SDF"
+
+msgid "Sepia"
+msgstr "رنگ سپیا"
+
+msgid "Shadow"
+msgstr "سایه"
+
+msgid "Shadow Modulate"
+msgstr "تعدیل رنگ سایه"
+
+msgid "Shadow Vertex"
+msgstr "رأس سایه"
+
+msgid "Sign"
+msgstr "علامت"
+
+msgid "Sin"
+msgstr "سینوس"
+
+msgid "SinH"
+msgstr "سینوس هذلولوی"
+
+msgid "SkyCoords"
+msgstr "مختصات آسمان"
+
+msgid "SmoothStep"
+msgstr "تابع پلهٔ هموار"
+
+msgid "SmoothStepS"
+msgstr "پلهٔ هموار با مرزهای نرده‌ای"
+
+msgid "SoftLight"
+msgstr "نور ملایم"
+
+msgid "Source Texture"
+msgstr "بافت مبدأ"
+
+msgid "Source Texture 2"
+msgstr "بافت مبدأ 2"
+
+msgid "Source Texture 3"
+msgstr "بافت مبدأ 3"
+
+msgid "Source Texture 4"
+msgstr "بافت مبدأ 4"
+
+msgid "Special"
+msgstr "ویژه"
+
+msgid "Specular"
+msgstr "بازتاب آینه‌ای"
+
+msgid "SpecularAmount"
+msgstr "مقدار بازتاب آینه‌ای"
+
+msgid "SpecularShininess"
+msgstr "بازتاب آینه‌ای و براقیت"
+
+msgid "SpecularShininessTexture"
+msgstr "بافت بازتاب آینه‌ای و براقیت"
+
+msgid "SphereEmitter"
+msgstr "گسیلگر کروی"
+
+msgid "Sqrt"
+msgstr "ریشهٔ دوم"
+
+msgid "Sqrt2"
+msgstr "ریشهٔ دوم 2"
+
+msgid "StartOutput"
+msgstr "خروجی آغاز"
+
+msgid "StepS"
+msgstr "تابع پله با مرز نرده‌ای"
+
+msgid "Subsurf Scatter"
+msgstr "پراکندگی زیرسطحی"
+
+msgid "Subtract (-)"
+msgstr "تفریق (-)"
+
+msgid "Sum"
+msgstr "جمع"
+
+msgid "Sum (+)"
+msgstr "جمع (+)"
+
+msgid "Switch"
+msgstr "گزینش شرطی"
+
+msgid "SwitchBool (==)"
+msgstr "گزینش مقدار منطقی (==)"
+
+msgid "SwitchFloat (==)"
+msgstr "گزینش عدد ممیز شناور (==)"
+
+msgid "SwitchInt (==)"
+msgstr "گزینش عدد صحیح (==)"
+
+msgid "SwitchTransform (==)"
+msgstr "گزینش تبدیل (==)"
+
+msgid "SwitchUInt (==)"
+msgstr "گزینش عدد صحیح بدون علامت (==)"
+
+msgid "SwitchVector2D (==)"
+msgstr "گزینش بردار دوبعدی (==)"
+
+msgid "SwitchVector3D (==)"
+msgstr "گزینش بردار سه‌بعدی (==)"
+
+msgid "SwitchVector4D (==)"
+msgstr "گزینش بردار چهاربعدی (==)"
+
+msgid "Tan"
+msgstr "تانژانت"
+
+msgid "TanH"
+msgstr "تانژانت هذلولوی"
+
+msgid "Tangent"
+msgstr "بردار مماس"
+
+msgid "Tau"
+msgstr "ثابت تاو"
+
+msgid "Texture2D"
+msgstr "بافت دوبعدی"
+
+msgid "Texture2DArray"
+msgstr "آرایهٔ بافت‌های دوبعدی"
+
+msgid "Texture2DArrayParameter"
+msgstr "پارامتر آرایهٔ بافت‌های دوبعدی"
+
+msgid "Texture2DParameter"
+msgstr "پارامتر بافت دوبعدی"
+
+msgid "Texture3D"
+msgstr "بافت سه‌بعدی"
+
+msgid "Texture3DParameter"
+msgstr "پارامتر بافت سه‌بعدی"
+
+msgid "TextureBlit"
+msgstr "انتقال بافت"
+
+msgid "TextureParameterTriplanar"
+msgstr "پارامتر بافت سه‌صفحه‌ای"
+
+msgid "TexturePixelSize"
+msgstr "اندازهٔ پیکسل بافت"
+
+msgid "TextureSDF"
+msgstr "بافت SDF"
+
+msgid "TextureSDFNormal"
+msgstr "نرمال بافت SDF"
+
+msgid "TransformCompose"
+msgstr "ساخت تبدیل"
+
+msgid "TransformConstant"
+msgstr "تبدیل ثابت"
+
+msgid "TransformDecompose"
+msgstr "تجزیهٔ تبدیل"
+
+msgid "TransformFunc"
+msgstr "تابع تبدیل"
+
+msgid "TransformOp"
+msgstr "عملگر تبدیل"
+
+msgid "TransformParameter"
+msgstr "پارامتر تبدیل"
+
+msgid "TransformVectorMult"
+msgstr "ضرب تبدیل در بردار"
+
+msgid "TransformVectorMult (*)"
+msgstr "ضرب تبدیل در بردار (*)"
+
+msgid "Transpose"
+msgstr "ترانهاده"
+
+msgid "Trunc"
+msgstr "حذف بخش اعشاری"
+
+msgid "UIntConstant"
+msgstr "ثابت عدد صحیح بدون علامت"
+
+msgid "UIntFunc"
+msgstr "تابع عدد صحیح بدون علامت"
+
+msgid "UIntOp"
+msgstr "عملگر عدد صحیح بدون علامت"
+
+msgid "UIntParameter"
+msgstr "پارامتر عدد صحیح بدون علامت"
+
+msgid "UV2"
+msgstr "مختصات UV2"
+
+msgid "UVFunc"
+msgstr "تابع مختصات UV"
+
+msgid "UVPanning"
+msgstr "جابه‌جایی مختصات UV"
+
+msgid "UVPolarCoord"
+msgstr "مختصات قطبی UV"
+
+msgid "UVScaling"
+msgstr "مقیاس‌دهی مختصات UV"
+
+msgid "UVW"
+msgstr "مختصات UVW"
+
+msgid "Utility"
+msgstr "ابزارهای کمکی"
+
+msgid "Variables"
+msgstr "متغیرها"
+
+msgid "VaryingGetter"
+msgstr "خواندن متغیر بین‌مرحله‌ای"
+
+msgid "VaryingSetter"
+msgstr "نوشتن متغیر بین‌مرحله‌ای"
+
+msgid "Vector"
+msgstr "بردار"
+
+msgid "Vector2Compose"
+msgstr "ساخت بردار دوبعدی"
+
+msgid "Vector2Constant"
+msgstr "بردار ثابت دوبعدی"
+
+msgid "Vector2Decompose"
+msgstr "تجزیهٔ بردار دوبعدی"
+
+msgid "Vector2Parameter"
+msgstr "پارامتر بردار دوبعدی"
+
+msgid "Vector3Compose"
+msgstr "ساخت بردار سه‌بعدی"
+
+msgid "Vector3Constant"
+msgstr "بردار ثابت سه‌بعدی"
+
+msgid "Vector3Decompose"
+msgstr "تجزیهٔ بردار سه‌بعدی"
+
+msgid "Vector3Parameter"
+msgstr "پارامتر بردار سه‌بعدی"
+
+msgid "Vector4Compose"
+msgstr "ساخت بردار چهاربعدی"
+
+msgid "Vector4Constant"
+msgstr "بردار ثابت چهاربعدی"
+
+msgid "Vector4Decompose"
+msgstr "تجزیهٔ بردار چهاربعدی"
+
+msgid "Vector4Parameter"
+msgstr "پارامتر بردار چهاربعدی"
+
+msgid "VectorCompose"
+msgstr "ساخت بردار"
+
+msgid "VectorDecompose"
+msgstr "تجزیهٔ بردار"
+
+msgid "VectorFunc"
+msgstr "تابع بردار"
+
+msgid "VectorLen"
+msgstr "طول بردار"
+
+msgid "VectorOp"
+msgstr "عملگر بردار"
+
+msgid "Velocity"
+msgstr "سرعت برداری"
+
+msgid "VertexId"
+msgstr "شناسهٔ رأس"
+
+msgid "ViewIndex"
+msgstr "شاخص نما"
+
+msgid "ViewMatrix"
+msgstr "ماتریس دید"
+
+msgid "ViewMonoLeft"
+msgstr "نمای تک‌چشمی یا چپ"
+
+msgid "ViewRight"
+msgstr "نمای چشم راست"
+
+msgid "ViewportSize"
+msgstr "اندازهٔ نمای دید"
+
+msgid "WorldPosition"
+msgstr "موقعیت در فضای جهانی"
+
+msgid "WorldPositionFromDepth"
+msgstr "موقعیت جهانی از عمق"
+
+msgid "alpha"
+msgstr "آلفا"
+
+msgid "amount"
+msgstr "مقدار"
+
+msgid "angle"
+msgstr "زاویه"
+
+msgid "angle (degrees)"
+msgstr "زاویه (درجه)"
+
+msgid "angle (radians)"
+msgstr "زاویه (رادیان)"
+
+msgid "axis"
+msgstr "محور"
+
+msgid "blue"
+msgstr "آبی"
+
+msgid "color"
+msgstr "رنگ"
+
+msgid "condition"
+msgstr "شرط"
+
+msgid "custom"
+msgstr "سفارشی"
+
+msgid "custom_alpha"
+msgstr "آلفای سفارشی"
+
+msgid "direction"
+msgstr "جهت"
+
+msgid "distance"
+msgstr "فاصله"
+
+msgid "dot"
+msgstr "ضرب داخلی"
+
+msgid "edge"
+msgstr "مرز"
+
+msgid "edge0"
+msgstr "مرز 0"
+
+msgid "edge1"
+msgstr "مرز 1"
+
+msgid "end_pos"
+msgstr "موقعیت پایان"
+
+msgid "eta"
+msgstr "نسبت ضریب شکست"
+
+msgid "extents"
+msgstr "ابعاد"
+
+msgid "fade"
+msgstr "محو شدن"
+
+msgid "from_pos"
+msgstr "موقعیت مبدأ"
+
+msgid "green"
+msgstr "سبز"
+
+msgid "height"
+msgstr "ارتفاع"
+
+msgid "hit"
+msgstr "برخورد"
+
+msgid "inner_radius"
+msgstr "شعاع داخلی"
+
+msgid "input"
+msgstr "ورودی"
+
+msgid "input max"
+msgstr "بیشینهٔ ورودی"
+
+msgid "input min"
+msgstr "کمینهٔ ورودی"
+
+msgid "invert"
+msgstr "معکوس کردن"
+
+msgid "length"
+msgstr "طول"
+
+msgid "linear depth"
+msgstr "عمق خطی"
+
+msgid "lod"
+msgstr "سطح جزئیات"
+
+msgid "max"
+msgstr "بیشینه"
+
+msgid "min"
+msgstr "کمینه"
+
+msgid "mix"
+msgstr "درون‌یابی خطی"
+
+msgid "model_view_matrix"
+msgstr "ماتریس مدل–دید"
+
+msgid "mult"
+msgstr "ضرب"
+
+msgid "normal"
+msgstr "بردار نرمال سطح"
+
+msgid "offset"
+msgstr "جابه‌جایی"
+
+msgid "op"
+msgstr "عملگر"
+
+msgid "origin"
+msgstr "مبدأ"
+
+msgid "output"
+msgstr "خروجی"
+
+msgid "output max"
+msgstr "بیشینهٔ خروجی"
+
+msgid "output min"
+msgstr "کمینهٔ خروجی"
+
+msgid "pivot"
+msgstr "نقطهٔ محوری"
+
+msgid "pos"
+msgstr "موقعیت"
+
+msgid "position"
+msgstr "موقعیت"
+
+msgid "power"
+msgstr "توان"
+
+msgid "radius"
+msgstr "شعاع"
+
+msgid "random"
+msgstr "تصادفی"
+
+msgid "randomness"
+msgstr "میزان تصادفی بودن"
+
+msgid "red"
+msgstr "قرمز"
+
+msgid "repeat"
+msgstr "تکرار"
+
+msgid "result"
+msgstr "نتیجه"
+
+msgid "rotationMat"
+msgstr "ماتریس چرخش"
+
+msgid "scale"
+msgstr "مقیاس"
+
+msgid "screen normal"
+msgstr "نرمال صفحه"
+
+msgid "screen uv"
+msgstr "مختصات UV صفحه"
+
+msgid "sdf_pos"
+msgstr "موقعیت در SDF"
+
+msgid "seed"
+msgstr "بذر"
+
+msgid "spread(degrees)"
+msgstr "گستردگی (درجه)"
+
+msgid "to_pos"
+msgstr "موقعیت مقصد"
+
+msgid "tolerance"
+msgstr "رواداری"
+
+msgid "transform"
+msgstr "تبدیل"
+
+msgid "value"
+msgstr "مقدار"
+
+msgid "vec"
+msgstr "بردار"
+
+msgid "vector"
+msgstr "بردار"
+
+msgid "velocity"
+msgstr "سرعت برداری"
+
+msgid "view"
+msgstr "بردار دید"
+
+msgid "weight"
+msgstr "وزن"
+
+msgid "weights"
+msgstr "وزن‌ها"
+
+msgid "world position"
+msgstr "موقعیت در فضای جهانی"
+
+msgid "xform"
+msgstr "تبدیل"
+
+msgid "zoom strength"
+msgstr "شدت بزرگ‌نمایی"
+
+msgctxt "Visual Shader normal"
+msgid "Normal"
+msgstr "بردار نرمال سطح"
+
+msgid "previously freed"
+msgstr "پیش‌تر آزادشده"
+
+msgid "null instance"
+msgstr "نمونهٔ تهی"
+
+msgid "Invalid call %s: %s"
+msgstr "فراخوانی نامعتبر %s: %s"
+
+msgid "Invalid call. Nonexistent %s."
+msgstr "فراخوانی نامعتبر است؛ %s وجود ندارد."
+
+msgid "Bug: Invalid call error argument index."
+msgstr "اشکال: اندیس آرگومانِ خطای فراخوانی نامعتبر است."
+
+msgid "Bug: Argument is null pointer."
+msgstr "اشکال: آرگومان یک اشاره‌گر تهی است."
+
+msgid ""
+"Invalid type in %s. The Object-derived class of argument %s (%s) is not a "
+"subclass of the expected argument class."
+msgstr ""
+"نوع نامعتبر در %s. کلاس مشتق‌شده از Object برای آرگومان %s (%s)، زیرکلاسی از"
+" کلاس مورد انتظار آرگومان نیست."
+
+msgid ""
+"Invalid type in %s. The array of argument %s (%s) does not have the same "
+"element type as the expected typed array argument."
+msgstr ""
+"نوع نامعتبر در %s. نوع عناصر آرایهٔ آرگومان %s (%s) با نوع عناصر آرایهٔ "
+"نوع‌دارِ مورد انتظار یکسان نیست."
+
+msgid ""
+"Invalid type in %s. The dictionary of argument %s (%s) does not have the "
+"same element type as the expected typed dictionary argument."
+msgstr ""
+"نوع نامعتبر در %s. نوع عناصر فرهنگِ آرگومان %s (%s) با نوع عناصر فرهنگ "
+"نوع‌دارِ مورد انتظار یکسان نیست."
+
+msgid "Invalid type in %s. Cannot convert argument %s from %s to %s."
+msgstr "نوع نامعتبر در %s. تبدیل آرگومان %s از %s به %s ممکن نیست."
+
+msgid "Invalid call to %s. Expected %s argument(s)."
+msgstr "فراخوانی نامعتبر %s. تعداد آرگومان‌های مورد انتظار: %s."
+
+msgid "Attempt to call %s on a null instance."
+msgstr "تلاش برای فراخوانی %s روی نمونه‌ای تهی."
+
+msgid "Attempt to call %s on a const instance."
+msgstr "تلاش برای فراخوانی %s روی نمونه‌ای ثابت."
+
+msgid "Bug: Invalid call error code %s."
+msgstr "اشکال: کد خطای فراخوانی %s نامعتبر است."
+
+msgid "Callable unbinds %s arguments, but called with %s"
+msgstr ""
+"Callable اتصال %s آرگومان را حذف می‌کند، اما با %s آرگومان فراخوانی شده است"
+
+msgid "Cannot call method '%s' on a null value."
+msgstr "فراخوانی متد «%s» روی مقدار تهی ممکن نیست."
+
+msgid "Cannot call method '%s' on a previously freed instance."
+msgstr "فراخوانی متد «%s» روی نمونه‌ای که پیش‌تر آزاد شده است ممکن نیست."
+
+msgid "Stack overflow. Check for infinite recursion in your script."
+msgstr "سرریز پشته. وجود بازگشت بی‌نهایت در اسکریپت خود را بررسی کنید."
+
+msgid "Bad address type."
+msgstr "نوع نشانی نامعتبر است."
+
+msgid "Cannot access member without instance."
+msgstr "دسترسی به عضو بدون نمونه ممکن نیست."
+
+msgid "Bad address index."
+msgstr "اندیس نشانی نامعتبر است."
+
+msgid "Invalid operands '%s' and '%s' in operator '%s'."
+msgstr "عملوندهای «%s» و «%s» در عملگر «%s» نامعتبرند."
+
+msgid " in operator '%s'."
+msgstr " در عملگر «%s»."
+
+msgid "Left operand of 'is' is a previously freed instance."
+msgstr "عملوند سمت چپ «is» نمونه‌ای است که پیش‌تر آزاد شده است."
+
+msgid "Invalid assignment on read-only value (on base: '%s')."
+msgstr "انتساب نامعتبر به مقدار فقط‌خواندنی (روی پایهٔ «%s»)."
+
+msgid ""
+"Cannot set value into property \"%s\" (on base \"%s\") because it is read-"
+"only."
+msgstr ""
+"تنظیم مقدار ویژگی «%s» (روی پایهٔ «%s») ممکن نیست، زیرا فقط‌خواندنی است."
+
+msgid "of type '%s'"
+msgstr "از نوع «%s»"
+
+msgid ""
+"Invalid assignment of property or key %s with value of type '%s' on a base "
+"object of type '%s'."
+msgstr ""
+"انتساب نامعتبر به ویژگی یا کلید %s با مقداری از نوع «%s» روی شیء پایه‌ای از "
+"نوع «%s»."
+
+msgid ""
+"Invalid assignment of index %s (on base: '%s') with value of type '%s'."
+msgstr "انتساب نامعتبر به اندیس %s (روی پایهٔ «%s») با مقداری از نوع «%s»."
+
+msgid "Out of bounds set index %s (on base: '%s')"
+msgstr "تنظیم اندیس %s خارج از محدوده است (روی پایهٔ «%s»)"
+
+msgid "Invalid access to property or key %s on a base object of type '%s'."
+msgstr "دسترسی نامعتبر به ویژگی یا کلید %s روی شیء پایه‌ای از نوع «%s»."
+
+msgid "Invalid access of index %s on a base object of type: '%s'."
+msgstr "دسترسی نامعتبر به اندیس %s روی شیء پایه‌ای از نوع «%s»."
+
+msgid "Out of bounds get index %s (on base: '%s')"
+msgstr "خواندن اندیس %s خارج از محدوده است (روی پایهٔ «%s»)"
+
+msgid ""
+"Invalid assignment of property or key '%s' with value of type '%s' on a base"
+" object of type '%s'."
+msgstr ""
+"انتساب نامعتبر به ویژگی یا کلید «%s» با مقداری از نوع «%s» روی شیء پایه‌ای "
+"از نوع «%s»."
+
+msgid "Invalid access to property or key '%s' on a base object of type '%s'."
+msgstr "دسترسی نامعتبر به ویژگی یا کلید «%s» روی شیء پایه‌ای از نوع «%s»."
+
+msgid "Internal error setting property: %s"
+msgstr "خطای داخلی هنگام تنظیم ویژگی: %s"
+
+msgid "Error setting property '%s' with value of type %s."
+msgstr "خطا هنگام تنظیم ویژگی «%s» با مقداری از نوع %s."
+
+msgid "Internal error getting property: %s"
+msgstr "خطای داخلی هنگام خواندن ویژگی: %s"
+
+msgid ""
+"Static variable does not exist anymore. Since the order in which static "
+"variables are destructed is arbitrary, consider emptying objects from them "
+"in a well-defined order manually before shutdown."
+msgstr ""
+"متغیر ایستا دیگر وجود ندارد. از آنجا که ترتیب نابودی متغیرهای ایستا مشخص "
+"نیست، بهتر است پیش از خاموش‌شدن، اشیای موجود در آن‌ها را به‌صورت دستی و با "
+"ترتیبی مشخص حذف کنید."
+
+msgid "Trying to assign value of type '%s' to a variable of type '%s'."
+msgstr "تلاش برای انتساب مقداری از نوع «%s» به متغیری از نوع «%s»."
+
+msgid "Trying to assign a value of type \"%s\" to a variable of type \"Array[%s]\"."
+msgstr "تلاش برای انتساب مقداری از نوع «%s» به متغیری از نوع «Array[%s]»."
+
+msgid "Trying to assign an array of type \"%s\" to a variable of type \"Array[%s]\"."
+msgstr "تلاش برای انتساب آرایه‌ای از نوع «%s» به متغیری از نوع «Array[%s]»."
+
+msgid ""
+"Trying to assign a value of type \"%s\" to a variable of type "
+"\"Dictionary[%s, %s]\"."
+msgstr ""
+"تلاش برای انتساب مقداری از نوع «%s» به متغیری از نوع «Dictionary[%s, %s]»."
+
+msgid ""
+"Trying to assign a dictionary of type \"%s\" to a variable of type "
+"\"Dictionary[%s, %s]\"."
+msgstr ""
+"تلاش برای انتساب فرهنگی از نوع «%s» به متغیری از نوع «Dictionary[%s, %s]»."
+
+msgid "Trying to assign invalid previously freed instance."
+msgstr "تلاش برای انتساب نمونهٔ نامعتبری که پیش‌تر آزاد شده است."
+
+msgid "Trying to assign a non-object value to a variable of type '%s'."
+msgstr "تلاش برای انتساب مقداری غیرشیء به متغیری از نوع «%s»."
+
+msgid "Trying to cast a freed object."
+msgstr "تلاش برای تبدیل نوع شیئی آزادشده."
+
+msgid "Invalid cast: could not convert value to '%s'."
+msgstr "تبدیل نوع نامعتبر: تبدیل مقدار به «%s» ممکن نشد."
+
+msgid "Invalid cast: can't convert a non-object value to an object type."
+msgstr "تبدیل نوع نامعتبر: تبدیل مقداری غیرشیء به یک نوع شیء ممکن نیست."
+
+msgid "'%s' constructor"
+msgstr "سازندهٔ «%s»"
+
+msgid "Trying to get a return value of a method that returns \"void\""
+msgstr "تلاش برای دریافت مقدار بازگشتی از متدی که «void» برمی‌گرداند"
+
+msgid "Trying to call an async function without \"await\"."
+msgstr "تلاش برای فراخوانی تابع ناهمگام بدون «await»."
+
+msgid "Attempted to free a RefCounted object."
+msgstr "برای آزادکردن شیئی از نوع RefCounted تلاش شد."
+
+msgid "Attempted to free a locked object (calling or emitting)."
+msgstr "برای آزادکردن شیئی قفل‌شده (در حال فراخوانی یا ارسال سیگنال) تلاش شد."
+
+msgid "function '%s'"
+msgstr "تابع «%s»"
+
+msgid "function '%s' in base '%s'"
+msgstr "تابع «%s» در پایهٔ «%s»"
+
+msgid "static function '%s' in type '%s'"
+msgstr "تابع ایستای «%s» در نوع «%s»"
+
+msgid "Error calling utility function \"%s()\": %s"
+msgstr "خطا هنگام فراخوانی تابع کمکی «%s()»: %s"
+
+msgid "utility function \"%s()\""
+msgstr "تابع کمکی «%s()»"
+
+msgid "Error calling GDScript utility function \"%s()\": %s"
+msgstr "خطا هنگام فراخوانی تابع کمکی GDScript با نام «%s()»: %s"
+
+msgid "GDScript utility function \"%s()\""
+msgstr "تابع کمکی GDScript با نام «%s()»"
+
+msgid "compiler bug, function name not found"
+msgstr "اشکال کامپایلر؛ نام تابع یافت نشد"
+
+msgid "Trying to await on a freed object."
+msgstr "تلاش برای انتظار با await روی شیئی آزادشده."
+
+msgid "Error connecting to signal: %s during await."
+msgstr "خطا هنگام اتصال به سیگنال %s در جریان await."
+
+msgid "Invalid Resume (bug?)"
+msgstr "ازسرگیری نامعتبر است (اشکال؟)"
+
+msgid ""
+"Trying to return a value of type \"%s\" from a function whose return type is"
+" \"%s\"."
+msgstr ""
+"تلاش برای بازگرداندن مقداری از نوع «%s» از تابعی که نوع بازگشتی آن «%s» است."
+
+msgid ""
+"Trying to return a value of type \"%s\" from a function whose return type is"
+" \"Array[%s]\"."
+msgstr ""
+"تلاش برای بازگرداندن مقداری از نوع «%s» از تابعی که نوع بازگشتی آن "
+"«Array[%s]» است."
+
+msgid ""
+"Trying to return a value of type \"%s\" from a function whose return type is"
+" \"Dictionary[%s, %s]\"."
+msgstr ""
+"تلاش برای بازگرداندن مقداری از نوع «%s» از تابعی که نوع بازگشتی آن "
+"«Dictionary[%s, %s]» است."
+
+msgid "Trying to return a previously freed instance."
+msgstr "تلاش برای بازگرداندن نمونه‌ای که پیش‌تر آزاد شده است."
+
+msgid "Unable to iterate on object of type '%s'."
+msgstr "پیمایش شیئی از نوع «%s» ممکن نیست."
+
+msgid "Unable to obtain iterator object of type '%s'."
+msgstr "دریافت شیء پیمایشگر از نوع «%s» ممکن نیست."
+
+msgid "Trying to iterate on a previously freed object."
+msgstr "تلاش برای پیمایش شیئی که پیش‌تر آزاد شده است."
+
+msgid "Trying to iterate on a null value."
+msgstr "تلاش برای پیمایش مقدار تهی."
+
+msgid "There was an error calling \"_iter_next\" on iterator object of type \"%s\"."
+msgstr ""
+"هنگام فراخوانی «_iter_next» روی شیء پیمایشگر از نوع «%s» خطایی رخ داد."
+
+msgid "There was an error calling \"_iter_get\" on iterator object of type \"%s\"."
+msgstr "هنگام فراخوانی «_iter_get» روی شیء پیمایشگر از نوع «%s» خطایی رخ داد."
+
+msgid ""
+"Unable to iterate on object of type '%s' (type changed since first "
+"iteration?)."
+msgstr ""
+"پیمایش شیئی از نوع «%s» ممکن نیست (آیا نوع آن از نخستین تکرار تغییر کرده "
+"است؟)."
+
+msgid ""
+"Unable to obtain iterator object of type '%s' (but was obtained on first "
+"iteration?)."
+msgstr ""
+"دریافت شیء پیمایشگر از نوع «%s» ممکن نیست (در حالی که در نخستین تکرار دریافت"
+" شده بود؟)."
+
+msgid "Trying to access non-existent autoload singleton \"%s\"."
+msgstr "تلاش برای دسترسی به تک‌نمونهٔ بارگیری خودکار «%s» که وجود ندارد."
+
+msgid "Assertion failed."
+msgstr "شرط تأییدی برقرار نیست."
+
+msgid "Assertion failed: %s"
+msgstr "شرط تأییدی برقرار نیست: %s"
+
+msgid "Illegal opcode %s at address %s"
+msgstr "کد عملیات %s در نشانی %s نامعتبر است"
+
+msgid "Internal script error! Opcode: %s (please report)."
+msgstr "خطای داخلی اسکریپت! کد عملیات: %s (لطفاً گزارش کنید)."
+
+msgid "Class type: '%s' is not instantiable."
+msgstr "نوع کلاس «%s» قابل نمونه‌سازی نیست."
+
+msgid "Error constructing a GDScriptInstance: %s"
+msgstr "خطا هنگام ساخت GDScriptInstance: %s"
+
+msgid "Can't instantiate an abstract class."
+msgstr "نمونه‌سازی از یک کلاس انتزاعی ممکن نیست."
+
+msgid "Script is invalid!"
+msgstr "اسکریپت نامعتبر است!"
+
+msgid ""
+"Script inherits from native type '%s', so it can't be assigned to an object "
+"of type: '%s'"
+msgstr ""
+"اسکریپت از نوع بومی «%s» ارث می‌برد؛ بنابراین نمی‌توان آن را به شیئی از نوع "
+"«%s» اختصاص داد"
+
+msgid ""
+"Script inherits from native type '%s', so it can't be assigned to an object "
+"of type '%s'."
+msgstr ""
+"اسکریپت از نوع بومی «%s» ارث می‌برد؛ بنابراین نمی‌توان آن را به شیئی از نوع "
+"«%s» اختصاص داد."
+
+msgid "Cyclic inheritance in script class."
+msgstr "وراثت چرخه‌ای در کلاس اسکریپت."
+
+msgid "Cannot reload script while instances exist."
+msgstr "تا زمانی که نمونه‌ها وجود دارند، بارگذاری دوبارهٔ اسکریپت ممکن نیست."
+
+msgid "Parser Error: %s"
+msgstr "خطای تجزیه‌گر: %s"
+
+msgid "Parse Error: %s"
+msgstr "خطای تجزیه: %s"
+
+msgid "Compile Error: %s"
+msgstr "خطای کامپایل: %s"
+
+msgid "Attempt to open script '%s' resulted in error '%s'."
+msgstr "تلاش برای بازکردن اسکریپت «%s» به خطای «%s» انجامید."
+
+msgid ""
+"Script '%s' contains invalid unicode (UTF-8), so it was not loaded. Please "
+"ensure that scripts are saved in valid UTF-8 unicode."
+msgstr ""
+"اسکریپت «%s» دارای یونیکد نامعتبر (UTF-8) است و بارگذاری نشد. مطمئن شوید "
+"اسکریپت‌ها با یونیکد معتبر UTF-8 ذخیره می‌شوند."
+
+msgid "Wrong type for \"_get_property_list()\", must be \"Array[Dictionary]\"."
+msgstr "نوع «_get_property_list()» نادرست است؛ باید «Array[Dictionary]» باشد."
+
+msgid "Wrong type for \"_get_property_list()\", must be an array of dictionaries."
+msgstr ""
+"نوع «_get_property_list()» نادرست است؛ باید آرایه‌ای از فرهنگ‌ها باشد."
+
+msgid "\"_get_property_list()\" should return \"Array[Dictionary]\", not \"Array%s\"."
+msgstr ""
+"«_get_property_list()» باید «Array[Dictionary]» برگرداند، نه «Array%s»."
+
+msgid ""
+" The old behavior is supported for compatibility and may be removed in the "
+"future."
+msgstr ""
+" رفتار قبلی برای حفظ سازگاری پشتیبانی می‌شود و ممکن است در آینده حذف شود."
+
+msgid ""
+" This message is printed once and will not be repeated for similar errors."
+msgstr " این پیام یک‌بار چاپ می‌شود و برای خطاهای مشابه تکرار نخواهد شد."
+
+msgid "Wrong type for %s, must be a String."
+msgstr "نوع %s نادرست است؛ باید String باشد."

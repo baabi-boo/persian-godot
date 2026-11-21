@@ -3,8 +3,8 @@
   "catalogs": {
     "editor": {
       "catalog": "editor/translations/editor/fa.po",
-      "source_messages": 8285,
-      "valid_translated_messages": 8285,
+      "source_messages": 8863,
+      "valid_translated_messages": 8863,
       "missing_messages": 0,
       "invalid_messages": 0,
       "coverage_percent": 100.0,

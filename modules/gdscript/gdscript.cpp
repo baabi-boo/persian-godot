@@ -42,6 +42,7 @@
 #include "core/io/resource_loader.h"
 #include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
+#include "core/string/translation_server.h"
 #include "core/templates/rb_set.h"
 
 #ifdef TOOLS_ENABLED
@@ -68,6 +69,24 @@
 #endif
 
 ///////////////////////////
+
+// Keep game output stable while translating diagnostics owned by the editor.
+static bool is_localizing_script_errors() {
+#ifdef TOOLS_ENABLED
+	return Engine::get_singleton()->is_editor_hint();
+#else
+	return false;
+#endif
+}
+
+static String localize_script_error(const String &p_message) {
+#ifdef TOOLS_ENABLED
+	if (is_localizing_script_errors()) {
+		return TTR(p_message);
+	}
+#endif
+	return p_message;
+}
 
 GDScriptNativeClass::GDScriptNativeClass(const StringName &p_name) {
 	name = p_name;
@@ -98,7 +117,7 @@ void GDScriptNativeClass::_bind_methods() {
 
 Variant GDScriptNativeClass::_new() {
 	Object *o = instantiate();
-	ERR_FAIL_NULL_V_MSG(o, Variant(), "Class type: '" + String(name) + "' is not instantiable.");
+	ERR_FAIL_NULL_V_MSG(o, Variant(), vformat(localize_script_error(TTRC("Class type: '%s' is not instantiable.")), String(name)));
 
 	RefCounted *rc = Object::cast_to<RefCounted>(o);
 	if (rc) {
@@ -178,7 +197,7 @@ GDScriptInstance *GDScript::_create_instance(const Variant **p_args, int p_argco
 		String error_text = Variant::get_call_error_text(instance->owner, "@implicit_new", nullptr, 0, r_error);
 		instance->script = Ref<GDScript>();
 		instance->owner->set_script_instance(nullptr);
-		ERR_FAIL_V_MSG(nullptr, "Error constructing a GDScriptInstance: " + error_text);
+		ERR_FAIL_V_MSG(nullptr, vformat(localize_script_error(TTRC("Error constructing a GDScriptInstance: %s")), error_text));
 	}
 
 	if (p_argcount < 0) {
@@ -192,7 +211,7 @@ GDScriptInstance *GDScript::_create_instance(const Variant **p_args, int p_argco
 			String error_text = Variant::get_call_error_text(instance->owner, "_init", p_args, p_argcount, r_error);
 			instance->script = Ref<GDScript>();
 			instance->owner->set_script_instance(nullptr);
-			ERR_FAIL_V_MSG(nullptr, "Error constructing a GDScriptInstance: " + error_text);
+			ERR_FAIL_V_MSG(nullptr, vformat(localize_script_error(TTRC("Error constructing a GDScriptInstance: %s")), error_text));
 		}
 	}
 	//@TODO make thread safe
@@ -209,7 +228,7 @@ Variant GDScript::_new(const Variant **p_args, int p_argcount, Callable::CallErr
 	}
 
 	if (_is_abstract) {
-		return "Can't instantiate an abstract class.";
+		return localize_script_error(TTRC("Can't instantiate an abstract class."));
 	}
 
 	Ref<RefCounted> ref;
@@ -405,8 +424,8 @@ bool GDScript::get_property_default_value(const StringName &p_property, Variant 
 }
 
 ScriptInstance *GDScript::instance_create(Object *p_this) {
-	ERR_FAIL_COND_V_MSG(!valid, nullptr, "Script is invalid!");
-	ERR_FAIL_COND_V_MSG(_is_abstract, nullptr, "Can't instantiate an abstract class.");
+	ERR_FAIL_COND_V_MSG(!valid, nullptr, localize_script_error(TTRC("Script is invalid!")));
+	ERR_FAIL_COND_V_MSG(_is_abstract, nullptr, localize_script_error(TTRC("Can't instantiate an abstract class.")));
 
 	GDScript *top = this;
 	while (top->base.ptr()) {
@@ -416,9 +435,9 @@ ScriptInstance *GDScript::instance_create(Object *p_this) {
 	if (top->native.is_valid()) {
 		if (!p_this->is_class(top->native->get_name())) {
 			if (EngineDebugger::is_active()) {
-				GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), 1, "Script inherits from native type '" + String(top->native->get_name()) + "', so it can't be assigned to an object of type: '" + p_this->get_class() + "'");
+				GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), 1, vformat(localize_script_error(TTRC("Script inherits from native type '%s', so it can't be assigned to an object of type: '%s'")), String(top->native->get_name()), p_this->get_class()));
 			}
-			ERR_FAIL_V_MSG(nullptr, "Script inherits from native type '" + String(top->native->get_name()) + "', so it can't be assigned to an object of type '" + p_this->get_class() + "'" + ".");
+			ERR_FAIL_V_MSG(nullptr, vformat(localize_script_error(TTRC("Script inherits from native type '%s', so it can't be assigned to an object of type '%s'.")), String(top->native->get_name()), p_this->get_class()));
 		}
 	}
 
@@ -523,7 +542,7 @@ bool GDScript::_update_exports(bool *r_err, bool p_recursive_call, PlaceHolderSc
 
 		GDScriptParser parser;
 		GDScriptAnalyzer analyzer(&parser);
-		Error err = parser.parse(source, path, false);
+		Error err = parser.parse(source, path, false, true, is_localizing_script_errors());
 
 		if (err == OK && analyzer.analyze() == OK) {
 			const GDScriptParser::ClassNode *c = parser.get_tree();
@@ -593,7 +612,7 @@ bool GDScript::_update_exports(bool *r_err, bool p_recursive_call, PlaceHolderSc
 				base_cache->inheriters_cache.clear(); // to prevent future stackoverflows
 				base_cache.unref();
 				base.unref();
-				ERR_FAIL_V_MSG(false, "Cyclic inheritance in script class.");
+				ERR_FAIL_V_MSG(false, localize_script_error(TTRC("Cyclic inheritance in script class.")));
 			}
 		}
 		if (base_cache->_update_exports(r_err, true)) {
@@ -751,7 +770,7 @@ Error GDScript::reload(bool p_keep_state) {
 	if (!p_keep_state && has_instances) {
 		reloading = false; // Reset flag before returning
 
-		ERR_FAIL_V_MSG(ERR_ALREADY_IN_USE, "Cannot reload script while instances exist.");
+		ERR_FAIL_V_MSG(ERR_ALREADY_IN_USE, localize_script_error(TTRC("Cannot reload script while instances exist.")));
 	}
 
 	String basedir = path;
@@ -814,14 +833,14 @@ Error GDScript::reload(bool p_keep_state) {
 	if (!binary_tokens.is_empty()) {
 		err = parser.parse_binary(binary_tokens, path);
 	} else {
-		err = parser.parse(source, path, false);
+		err = parser.parse(source, path, false, true, is_localizing_script_errors());
 	}
 	if (err) {
 		if (EngineDebugger::is_active()) {
-			GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), parser.get_errors().front()->get().start_line, "Parser Error: " + parser.get_errors().front()->get().message);
+			GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), parser.get_errors().front()->get().start_line, vformat(localize_script_error(TTRC("Parser Error: %s")), parser.get_errors().front()->get().message));
 		}
 		// TODO: Show all error messages.
-		_err_print_error("GDScript::reload", path.is_empty() ? "built-in" : (const char *)path.utf8().get_data(), parser.get_errors().front()->get().start_line, ("Parse Error: " + parser.get_errors().front()->get().message).utf8().get_data(), false, ERR_HANDLER_SCRIPT);
+		_err_print_error("GDScript::reload", path.is_empty() ? "built-in" : (const char *)path.utf8().get_data(), parser.get_errors().front()->get().start_line, (vformat(localize_script_error(TTRC("Parse Error: %s")), parser.get_errors().front()->get().message)).utf8().get_data(), false, ERR_HANDLER_SCRIPT);
 		reloading = false;
 		return ERR_PARSE_ERROR;
 	}
@@ -838,12 +857,12 @@ Error GDScript::reload(bool p_keep_state) {
 
 	if (err) {
 		if (EngineDebugger::is_active()) {
-			GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), parser.get_errors().front()->get().start_line, "Parser Error: " + parser.get_errors().front()->get().message);
+			GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), parser.get_errors().front()->get().start_line, vformat(localize_script_error(TTRC("Parser Error: %s")), parser.get_errors().front()->get().message));
 		}
 
 		const List<GDScriptParser::ParserError>::Element *e = parser.get_errors().front();
 		while (e != nullptr) {
-			_err_print_error("GDScript::reload", path.is_empty() ? "built-in" : (const char *)path.utf8().get_data(), e->get().start_line, ("Parse Error: " + e->get().message).utf8().get_data(), false, ERR_HANDLER_SCRIPT);
+			_err_print_error("GDScript::reload", path.is_empty() ? "built-in" : (const char *)path.utf8().get_data(), e->get().start_line, (vformat(localize_script_error(TTRC("Parse Error: %s")), e->get().message)).utf8().get_data(), false, ERR_HANDLER_SCRIPT);
 			e = e->next();
 		}
 		reloading = false;
@@ -857,10 +876,10 @@ Error GDScript::reload(bool p_keep_state) {
 
 	if (err) {
 		// TODO: Provide the script function as the first argument.
-		_err_print_error("GDScript::reload", path.is_empty() ? "built-in" : (const char *)path.utf8().get_data(), compiler.get_error_line(), ("Compile Error: " + compiler.get_error()).utf8().get_data(), false, ERR_HANDLER_SCRIPT);
+		_err_print_error("GDScript::reload", path.is_empty() ? "built-in" : (const char *)path.utf8().get_data(), compiler.get_error_line(), (vformat(localize_script_error(TTRC("Compile Error: %s")), compiler.get_error())).utf8().get_data(), false, ERR_HANDLER_SCRIPT);
 		if (can_run) {
 			if (EngineDebugger::is_active()) {
-				GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), compiler.get_error_line(), "Parser Error: " + compiler.get_error());
+				GDScriptLanguage::get_singleton()->debug_break_parse(_get_debug_path(), compiler.get_error_line(), vformat(localize_script_error(TTRC("Parser Error: %s")), compiler.get_error()));
 			}
 			reloading = false;
 			return ERR_COMPILATION_FAILED;
@@ -958,7 +977,7 @@ Variant GDScript::callp(const StringName &p_method, const Variant **p_args, int 
 
 	if (_is_abstract && p_method == SNAME("new")) {
 		r_error.error = Callable::CallError::CALL_ERROR_INVALID_METHOD;
-		return "Can't instantiate an abstract class.";
+		return localize_script_error(TTRC("Can't instantiate an abstract class."));
 	}
 
 	if (native.is_valid()) {
@@ -1149,7 +1168,7 @@ Error GDScript::load_source_code(const String &p_path) {
 		} else {
 			err_name = error_names[err];
 		}
-		ERR_FAIL_COND_V_MSG(err, err, "Attempt to open script '" + p_path + "' resulted in error '" + err_name + "'.");
+		ERR_FAIL_COND_V_MSG(err, err, vformat(localize_script_error(TTRC("Attempt to open script '%s' resulted in error '%s'.")), p_path, err_name));
 	}
 
 	uint64_t len = f->get_length();
@@ -1161,7 +1180,7 @@ Error GDScript::load_source_code(const String &p_path) {
 
 	String s;
 	if (s.append_utf8((const char *)w, len) != OK) {
-		ERR_FAIL_V_MSG(ERR_INVALID_DATA, "Script '" + p_path + "' contains invalid unicode (UTF-8), so it was not loaded. Please ensure that scripts are saved in valid UTF-8 unicode.");
+		ERR_FAIL_V_MSG(ERR_INVALID_DATA, vformat(localize_script_error(TTRC("Script '%s' contains invalid unicode (UTF-8), so it was not loaded. Please ensure that scripts are saved in valid UTF-8 unicode.")), p_path));
 	}
 
 	source = s;
@@ -1754,16 +1773,16 @@ void GDScriptInstance::get_property_list(List<PropertyInfo> *r_properties) const
 				if (err.error == Callable::CallError::CALL_OK) {
 					// GH-118877. We decided to make an exception to maintain compatibility, since the problem can only be detected at runtime.
 #ifdef DISABLE_DEPRECATED
-					ERR_FAIL_COND_MSG(ret.get_type() != Variant::ARRAY, R"*(Wrong type for "_get_property_list()", must be "Array[Dictionary]".)*");
+					ERR_FAIL_COND_MSG(ret.get_type() != Variant::ARRAY, localize_script_error(TTRC("Wrong type for \"_get_property_list()\", must be \"Array[Dictionary]\".")));
 #else // !DISABLE_DEPRECATED
-					ERR_FAIL_COND_MSG(ret.get_type() != Variant::ARRAY, R"*(Wrong type for "_get_property_list()", must be an array of dictionaries.)*");
+					ERR_FAIL_COND_MSG(ret.get_type() != Variant::ARRAY, localize_script_error(TTRC("Wrong type for \"_get_property_list()\", must be an array of dictionaries.")));
 #endif // DISABLE_DEPRECATED
 
 					Array arr = ret;
 
 					// GH-118877. We decided to make an exception to maintain compatibility, since the problem can only be detected at runtime.
 #ifdef DISABLE_DEPRECATED
-					ERR_FAIL_COND_MSG(arr.get_typed_builtin() != Variant::DICTIONARY, R"*(Wrong type for "_get_property_list()", must be "Array[Dictionary]".)*");
+					ERR_FAIL_COND_MSG(arr.get_typed_builtin() != Variant::DICTIONARY, localize_script_error(TTRC("Wrong type for \"_get_property_list()\", must be \"Array[Dictionary]\".")));
 #else // !DISABLE_DEPRECATED
 #ifdef DEBUG_ENABLED
 					if (arr.get_typed_builtin() != Variant::DICTIONARY) {
@@ -1784,9 +1803,9 @@ void GDScriptInstance::get_property_list(List<PropertyInfo> *r_properties) const
 								elem_type = vformat("[%s]", elem_type);
 							}
 
-							String msg = vformat(R"*("_get_property_list()" should return "Array[Dictionary]", not "Array%s".)*", elem_type);
-							msg += " The old behavior is supported for compatibility and may be removed in the future.";
-							msg += " This message is printed once and will not be repeated for similar errors.";
+							String msg = vformat(localize_script_error(TTRC("\"_get_property_list()\" should return \"Array[Dictionary]\", not \"Array%s\".")), elem_type);
+							msg += localize_script_error(TTRC(" The old behavior is supported for compatibility and may be removed in the future."));
+							msg += localize_script_error(TTRC(" This message is printed once and will not be repeated for similar errors."));
 
 							ERR_PRINT(msg);
 						}
@@ -2020,7 +2039,7 @@ String GDScriptInstance::to_string(bool *r_valid) {
 				if (r_valid) {
 					*r_valid = false;
 				}
-				ERR_FAIL_V_MSG(String(), "Wrong type for " + CoreStringName(_to_string) + ", must be a String.");
+				ERR_FAIL_V_MSG(String(), vformat(localize_script_error(TTRC("Wrong type for %s, must be a String.")), CoreStringName(_to_string)));
 			}
 			if (r_valid) {
 				*r_valid = true;

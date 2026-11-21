@@ -2,12 +2,13 @@
 
 import os
 import os.path
-import re
 import sys
 
 import polib
-from common import ExtractType, Message, PropertyNameProcessor, get_source_files
+from common import Message, get_source_files
+from cpp_translation import translation_calls
 from locale_names import collect_locale_names
+from visual_shader_labels import collect_visual_shader_labels
 
 messages_map: dict[tuple[str, str], Message] = {}  # (id, context) -> Message.
 
@@ -23,8 +24,6 @@ for arg in sys.argv[1:]:
 
 if not os.path.exists("editor"):
     sys.exit("ERROR: This script should be started from the root of the Godot git repo.")
-
-processor = PropertyNameProcessor()
 
 main_po = """
 # LANGUAGE translation of the Godot Engine editor interface.
@@ -45,110 +44,13 @@ msgstr ""
 """
 
 
-# Regex "(?P<name>([^"\\]|\\.)*)" creates a group named `name` that matches a string.
-message_patterns = {
-    re.compile(r'RTR\(U?"(?P<message>([^"\\]|\\.)*)"(, "(?P<context>([^"\\]|\\.)*)")?\)'): ExtractType.TEXT,
-    re.compile(r'TTR\(U?"(?P<message>([^"\\]|\\.)*)"(, "(?P<context>([^"\\]|\\.)*)")?\)'): ExtractType.TEXT,
-    re.compile(r'TTRC\(U?"(?P<message>([^"\\]|\\.)*)"\)'): ExtractType.TEXT,
-    re.compile(
-        r'TTRN\(U?"(?P<message>([^"\\]|\\.)*)", "(?P<plural_message>([^"\\]|\\.)*)",[^,)]+?(, "(?P<context>([^"\\]|\\.)*)")?\)'
-    ): ExtractType.TEXT,
-    re.compile(
-        r'RTRN\(U?"(?P<message>([^"\\]|\\.)*)", "(?P<plural_message>([^"\\]|\\.)*)",[^,)]+?(, "(?P<context>([^"\\]|\\.)*)")?\)'
-    ): ExtractType.TEXT,
-}
-
-
-def _is_block_translator_comment(translator_line):
-    line = translator_line.strip()
-    if line.find("//") == 0:
-        return False
-    else:
-        return True
-
-
-def _extract_translator_comment(line, is_block_translator_comment):
-    line = line.strip()
-    reached_end = False
-    extracted_comment = ""
-
-    start = line.find("TRANSLATORS:")
-    if start == -1:
-        start = 0
-    else:
-        start += len("TRANSLATORS:")
-
-    if is_block_translator_comment:
-        # If '*/' is found, then it's the end.
-        if line.rfind("*/") != -1:
-            extracted_comment = line[start : line.rfind("*/")]
-            reached_end = True
-        else:
-            extracted_comment = line[start:]
-    else:
-        # If beginning is not '//', then it's the end.
-        if line.find("//") != 0:
-            reached_end = True
-        else:
-            start = 2 if start == 0 else start
-            extracted_comment = line[start:]
-
-    return (not reached_end, extracted_comment)
-
-
 def process_file(f, fname):
-    source_line = f.readline()
-    ls = source_line.lstrip()
-    lc = 1
-
-    reading_translator_comment = False
-    is_block_translator_comment = False
-    translator_comment = ""
-    patterns = message_patterns
-
-    while source_line:
-        has_translation_comment = source_line.find("TRANSLATORS:") != -1
-        # Skip code comments that aren't for translators.
-        if (
-            (not ls.startswith("//") and not ls.startswith("* "))
-            or reading_translator_comment
-            or has_translation_comment
-        ):
-            # Detect translator comments.
-            if not reading_translator_comment and has_translation_comment:
-                reading_translator_comment = True
-                is_block_translator_comment = _is_block_translator_comment(source_line)
-                translator_comment = ""
-
-            # Gather translator comments. It will be gathered for the next translation function.
-            if reading_translator_comment:
-                reading_translator_comment, extracted_comment = _extract_translator_comment(
-                    source_line, is_block_translator_comment
-                )
-                if extracted_comment != "":
-                    translator_comment += extracted_comment + "\n"
-                if not reading_translator_comment:
-                    translator_comment = translator_comment[:-1]  # Remove extra \n at the end.
-
-            if not reading_translator_comment:
-                for pattern, extract_type in patterns.items():
-                    for m in pattern.finditer(source_line):
-                        location = os.path.relpath(fname).replace("\\", "/")
-                        if line_nb:
-                            location += ":" + str(lc)
-
-                        captures = m.groupdict("")
-                        msg = captures.get("message", "")
-                        msg_plural = captures.get("plural_message", "")
-                        msgctx = captures.get("context", "")
-
-                        if extract_type == ExtractType.TEXT:
-                            _add_message(msg, msg_plural, msgctx, location, translator_comment)
-                translator_comment = ""
-
-        source_line = f.readline()
-        ls = source_line.lstrip()
-        lc += 1
+    for call in translation_calls(f.read()):
+        location = os.path.relpath(fname).replace("\\", "/")
+        if line_nb:
+            location += ":" + str(call.line)
+        comment = "TRANSLATORS: " + call.comment if call.comment else ""
+        _add_message(call.message, call.plural, call.context, location, comment)
 
 
 def _add_message(msg, msg_plural, msgctx, location, translator_comment):
@@ -178,13 +80,37 @@ for fname in get_source_files():
 for label in collect_locale_names():
     _add_message(label, "", "", "core/string/locales.h", "Locale display name; ISO codes are not translated.")
 
-main_po += "\n\n".join(message.format() for message in messages_map.values())
+# Native Visual Shader captions are stored separately from their display text.
+for label, location in collect_visual_shader_labels():
+    _add_message(
+        label,
+        "",
+        "",
+        location,
+        "Built-in Visual Shader display label; source identifiers and user labels remain unchanged.",
+    )
 
-# Output handling adapted for the Persian fork; extraction logic is upstream.
+# The scanner returns decoded C++ string values. Let polib escape them for PO
+# output rather than interpolating arbitrary source text into quoted PO lines.
+catalog = polib.pofile(main_po, wrapwidth=80)
+for message in messages_map.values():
+    occurrences = []
+    for location in message.locations:
+        filename, separator, number = location.rpartition(":")
+        occurrences.append((filename, number) if separator and number.isdigit() else (location, ""))
+    catalog.append(
+        polib.POEntry(
+            msgid=message.msgid,
+            msgid_plural=message.msgid_plural,
+            msgctxt=message.msgctxt or None,
+            msgstr_plural={0: "", 1: ""} if message.msgid_plural else {},
+            comment="\n".join(message.comments),
+            occurrences=occurrences,
+        )
+    )
 
 output_directory = os.environ.get("GODOT_PERSIAN_TEMPLATE_DIR", ".")
 os.makedirs(output_directory, exist_ok=True)
 output_path = os.path.join(output_directory, "editor.pot")
-catalog = polib.pofile(main_po, wrapwidth=80)
 catalog.save(output_path)
 print(output_path)
