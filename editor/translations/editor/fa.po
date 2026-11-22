@@ -5091,7 +5091,7 @@ msgid "Export"
 msgstr "خروجی گرفتن"
 
 msgid "Orphan Resource Explorer..."
-msgstr "کاوشگر منابع بی‌سرپرست..."
+msgstr "کاوشگر منابع بدون ارجاع..."
 
 msgid "Engine Compilation Configuration Editor..."
 msgstr "ویرایشگر پیکربندی کامپایل موتور..."
@@ -5103,7 +5103,7 @@ msgid "Reload Current Project"
 msgstr "بارگذاری دوبارهٔ پروژهٔ فعلی"
 
 msgid "Quit to Project List"
-msgstr "خروج به فهرست پروژه‌ها"
+msgstr "بازگشت به فهرست پروژه‌ها"
 
 msgid "Command Palette..."
 msgstr "فهرست فرمان‌ها..."
@@ -5177,10 +5177,10 @@ msgid "Hide Update Spinner"
 msgstr "پنهان کردن نشانگر چرخان به‌روزرسانی"
 
 msgid "Don't Save"
-msgstr "ذخیره نکن"
+msgstr "ذخیره نشود"
 
 msgid "Android build template is missing, please install relevant templates."
-msgstr "قالب ساخت اندروید وجود ندارد، لطفاً قالب‌های مربوطه را نصب کنید."
+msgstr "قالب ساخت اندروید وجود ندارد. قالب‌های مربوط را نصب کنید."
 
 msgid "Manage Templates"
 msgstr "مدیریت قالب‌ها"
@@ -5221,10 +5221,10 @@ msgstr ""
 "راه‌اندازی کنید."
 
 msgid "Restart"
-msgstr "راه‌اندازی مجدد"
+msgstr "راه‌اندازی دوباره"
 
 msgid "Open Anyway"
-msgstr "در هر صورت باز کن"
+msgstr "باز کردن در هر صورت"
 
 msgid "New Inherited"
 msgstr "صحنهٔ ارث‌بری‌شدهٔ جدید"
@@ -5284,7 +5284,7 @@ msgid "Failed to get CodeResources hash."
 msgstr "دریافت هش CodeResources ناموفق بود."
 
 msgid "Invalid entitlements file."
-msgstr "فایل مجوزها نامعتبر است."
+msgstr "فایل مجوزهای دسترسی نامعتبر است."
 
 msgid "Invalid executable file."
 msgstr "فایل اجرایی نامعتبر است."
@@ -5305,7 +5305,7 @@ msgid "Project export for platform:"
 msgstr "خروجی گرفتن از پروژه برای پلتفرم:"
 
 msgid "Completed with warnings."
-msgstr "انجام شد، همراه با هشدار."
+msgstr "با هشدار انجام شد."
 
 msgid "Completed successfully."
 msgstr "با موفقیت انجام شد."
@@ -5317,7 +5317,7 @@ msgid "Unknown Error"
 msgstr "خطای ناشناخته"
 
 msgid "Export failed with error code %d."
-msgstr "خروجی گرفتن با کد خطای %d ناموفق بود."
+msgstr "خروجی گرفتن ناموفق بود؛ کد خطا: %d."
 
 msgid "Patch Creation"
 msgstr "ساخت پچ"
@@ -5337,7 +5337,10 @@ msgstr "هیچ قالب خروجی در مسیر مورد انتظار پیدا 
 msgid ""
 "Using user provided text server data, text display in the exported project "
 "might be broken if export template was built with different ICU version!"
-msgstr "از داده‌های سرور متنِ ارائه‌شده توسط کاربر استفاده می‌شود. اگر قالب خروجی با نسخهٔ دیگری از ICU ساخته شده باشد، ممکن است متن در خروجی پروژه درست نمایش داده نشود!"
+msgstr ""
+"از داده‌هایی که کاربر برای سرور متن ارائه کرده استفاده می‌شود. اگر قالب "
+"خروجی با نسخهٔ دیگری از ICU ساخته شده باشد، ممکن است متن در خروجی پروژه درست"
+" نمایش داده نشود!"
 
 msgid ""
 "Using editor embedded text server data, text display in the exported project"
@@ -5353,19 +5356,19 @@ msgid "ZIP Creation"
 msgstr "ساخت ZIP"
 
 msgid "Could not open file to read from path \"%s\"."
-msgstr "نمی‌توان فایل مسیر \"%s\" را برای خواندن باز کرد."
+msgstr "فایل در مسیر «%s» برای خواندن باز نشد."
 
 msgid "Packing"
 msgstr "بسته‌بندی"
 
 msgid "Save PCK"
-msgstr "ذخیره‌سازی PCK"
+msgstr "ذخیرهٔ PCK"
 
 msgid "Can't open file for writing at path \"%s\"."
-msgstr "نمی‌توان فایل مسیر \"%s\" را برای نوشتن باز کرد."
+msgstr "فایل در مسیر «%s» برای نوشتن باز نمی‌شود."
 
 msgid "Can't open file for reading-writing at path \"%s\"."
-msgstr "نمی‌توان فایل مسیر \"%s\" را برای خواندن و نوشتن باز کرد."
+msgstr "فایل در مسیر «%s» برای خواندن و نوشتن باز نمی‌شود."
 
 msgid "Failed to export project files."
 msgstr "خروجی گرفتن از فایل‌های پروژه ناموفق بود."
@@ -5377,7 +5380,7 @@ msgid "Can't create encrypted file."
 msgstr "نمی‌توان فایل رمزگذاری‌شده ساخت."
 
 msgid "Save ZIP"
-msgstr "ذخیره‌سازی ZIP"
+msgstr "ذخیرهٔ ZIP"
 
 msgid "Failed to move temporary file \"%s\" to \"%s\"."
 msgstr "فایل موقت «%s» به «%s» منتقل نشد."
@@ -5392,7 +5395,7 @@ msgid "At least one file timestamp access reason should be selected."
 msgstr "دست‌کم یک دلیل برای دسترسی به زمان ثبت‌شدهٔ فایل انتخاب کنید."
 
 msgid "At least one disk space access reason should be selected."
-msgstr "دست‌کم یک دلیل برای دسترسی به فضای دیسک انتخاب کنید."
+msgstr "دست‌کم یک دلیل برای دسترسی به اطلاعات فضای دیسک انتخاب کنید."
 
 msgid "At least one system boot time access reason should be selected."
 msgstr "دست‌کم یک دلیل برای دسترسی به زمان راه‌اندازی سیستم انتخاب کنید."
@@ -5432,7 +5435,7 @@ msgid "Could not create and open the directory: \"%s\""
 msgstr "ساخت و باز کردن پوشه ممکن نشد: «%s»"
 
 msgid "Apple Embedded Plugins"
-msgstr "افزونه‌های سکوهای تعبیه‌شدهٔ اپل"
+msgstr "افزونه‌های پلتفرم‌های تعبیه‌شدهٔ اپل"
 
 msgid ""
 "Failed to export Apple Embedded plugins with code %d. Please check the "
@@ -5443,7 +5446,7 @@ msgid "Could not create a directory at path \"%s\"."
 msgstr "پوشه‌ای در مسیر «%s» ساخته نشد."
 
 msgid "Could not write to a file at path \"%s\"."
-msgstr "نمی‌توان در فایل مسیر «%s» نوشت."
+msgstr "نوشتن در فایلِ مسیر «%s» ممکن نشد."
 
 msgid ""
 "Requested template library '%s' not found. It might be missing from your "
@@ -5466,7 +5469,7 @@ msgid "Code signing failed, see editor log for details."
 msgstr "امضای کد ناموفق بود. جزئیات را در لاگ ویرایشگر ببینید."
 
 msgid "Xcode Build"
-msgstr "ساخت Xcode"
+msgstr "ساخت با Xcode"
 
 msgid "Failed to run xcodebuild with code %d"
 msgstr "اجرای xcodebuild با کد %d ناموفق بود"
@@ -5475,7 +5478,8 @@ msgid "Xcode project build failed, see editor log for details."
 msgstr "ساخت پروژهٔ Xcode ناموفق بود. جزئیات را در لاگ ویرایشگر ببینید."
 
 msgid ".ipa export failed, see editor log for details."
-msgstr "خروجی گرفتن فایل .ipa ناموفق بود. جزئیات را در لاگ ویرایشگر ببینید."
+msgstr ""
+"خروجی گرفتن به‌صورت فایل .ipa ناموفق بود. جزئیات را در لاگ ویرایشگر ببینید."
 
 msgid ""
 ".ipa can only be built on macOS. Leaving Xcode project without building the "
@@ -5492,10 +5496,10 @@ msgid ""
 msgstr "خروجی گرفتن برای پلتفرم‌های تعبیه‌شدهٔ اپل با C#/.NET آزمایشی است."
 
 msgid "Custom debug template not found."
-msgstr "قالب اشکال‌زدایی سفارشی یافت نشد."
+msgstr "قالب اشکال‌زدایی سفارشی پیدا نشد."
 
 msgid "Custom release template not found."
-msgstr "قالب انتشار سفارشی یافت نشد."
+msgstr "قالب انتشار سفارشی پیدا نشد."
 
 msgid "Invalid additional PList content: "
 msgstr "محتوای اضافی PList نامعتبر است: "
@@ -5566,14 +5570,16 @@ msgid "Plugin \"%s\" is not supported on \"%s\""
 msgstr "افزونهٔ \"%s\" روی \"%s\" پشتیبانی نمی‌شود"
 
 msgid "Official export templates aren't available for development builds."
-msgstr "قالب‌های خروجی رسمی برای ساخت‌های توسعه در دسترس نیستند."
+msgstr "قالب‌های خروجی رسمی برای نسخه‌های در حال توسعه در دسترس نیستند."
 
 msgid ""
 "Official export templates aren't available for double-precision builds."
-msgstr "قالب‌های خروجی رسمی برای ساخت‌های با دقت مضاعف در دسترس نیستند."
+msgstr ""
+"قالب‌های خروجی رسمی برای نسخه‌هایی که با دقت مضاعف ساخته شده‌اند در دسترس "
+"نیستند."
 
 msgid "Template downloading is disabled in offline mode."
-msgstr "بارگیری قالب در حالت آفلاین غیرفعال است."
+msgstr "دانلود قالب‌ها در حالت آفلاین غیرفعال است."
 
 msgid "Error getting the list of mirrors."
 msgstr "خطا در دریافت فهرست سرورهای دانلود."
@@ -5645,7 +5651,7 @@ msgid ""
 msgstr "کتابخانهٔ «%s» برای GDExtension: «%s» پیدا نشد. پرچم‌های ویژگی احتمالی برای پلتفرم شما: %s"
 
 msgid "Multiple \"%s\" libraries found for GDExtension: \"%s\": \"%s\"."
-msgstr "چندین کتابخانهٔ «%s» برای GDExtension: «%s» یافت شد: «%s»."
+msgstr "چند کتابخانهٔ «%s» برای GDExtension: «%s» پیدا شد: «%s»."
 
 msgid ""
 "Target platform requires '%s' texture compression. Enable 'Import %s' to "
@@ -5653,7 +5659,7 @@ msgid ""
 msgstr "پلتفرم مقصد به فشرده‌سازی بافت «%s» نیاز دارد. برای رفع این مشکل، «وارد کردن %s» را فعال کنید."
 
 msgid "Show Project Setting"
-msgstr "نمایش تنظیمات پروژه"
+msgstr "نمایش گزینه در تنظیمات پروژه"
 
 msgid "Invalid Encryption Key (must be 64 hexadecimal characters long)"
 msgstr "کلید رمزگذاری نامعتبر است (باید دقیقاً ۶۴ نویسهٔ هگزادسیمال داشته باشد)"
@@ -5671,7 +5677,7 @@ msgid "All presets must have an export path defined for Export All to work."
 msgstr "برای استفاده از «خروجی گرفتن از همه»، باید مسیر خروجی همهٔ پیش‌تنظیم‌ها را مشخص کنید."
 
 msgid "Advanced settings are always shown when searching."
-msgstr "تنظیمات پیشرفته همیشه هنگام جستجو نمایش داده می‌شوند."
+msgstr "تنظیمات پیشرفته همیشه هنگام جست‌وجو نمایش داده می‌شوند."
 
 msgid "Delete preset '%s'?"
 msgstr "پیش‌تنظیم '%s' حذف شود؟"
@@ -5716,7 +5722,7 @@ msgid "Advanced Options"
 msgstr "گزینه‌های پیشرفته"
 
 msgid "If checked, the advanced options will be shown."
-msgstr "با فعال بودن این گزینه، گزینه‌های پیشرفته نمایش داده می‌شوند."
+msgstr "اگر این گزینه فعال باشد، گزینه‌های پیشرفته نمایش داده می‌شوند."
 
 msgid "Export Path"
 msgstr "مسیر خروجی"
@@ -5755,7 +5761,7 @@ msgid "Strip Visuals"
 msgstr "حذف عناصر دیداری"
 
 msgid "Keep"
-msgstr "نگه داشتن"
+msgstr "نگه‌داشتن"
 
 msgid "Include Filters"
 msgstr "فیلترهای افزودن فایل"
@@ -5835,7 +5841,7 @@ msgid ""
 msgstr "هنوز پیش‌تنظیمی وجود ندارد.\nیک پیش‌تنظیم بسازید تا بتوانید پارامترهایش را اینجا ویرایش کنید."
 
 msgid "Export PCK/ZIP..."
-msgstr "خروجی گرفتن به PCK/ZIP..."
+msgstr "خروجی گرفتن به‌صورت PCK/ZIP..."
 
 msgid ""
 "Export the project resources as a PCK or ZIP package. This is not a playable"
@@ -5860,7 +5866,7 @@ msgid "Export All..."
 msgstr "خروجی گرفتن از همه..."
 
 msgid "ZIP File"
-msgstr "فایلٔ ZIP"
+msgstr "فایل ZIP"
 
 msgid "Project Export"
 msgstr "خروجی پروژه"
@@ -5895,13 +5901,13 @@ msgid "Dependency Editor"
 msgstr "ویرایشگر وابستگی‌ها"
 
 msgid "Owners of: %s (Total: %d)"
-msgstr "منابع استفاده‌کننده از %s (مجموع: %d)"
+msgstr "محل‌های استفاده از %s (مجموع: %d)"
 
 msgid "No owners found for: %s"
-msgstr "منبعی که از %s استفاده کند پیدا نشد"
+msgstr "هیچ محل استفاده‌ای برای %s پیدا نشد"
 
 msgid "Owners List"
-msgstr "فهرست منابع استفاده‌کننده"
+msgstr "فهرست محل‌های استفاده"
 
 msgid "Localization remap"
 msgstr "جایگزینی منبع بر اساس زبان و منطقه"
@@ -5921,7 +5927,7 @@ msgid ""
 msgstr "منابع دیگر برای کار کردن به این فایل‌ها نیاز دارند.\nبا این حال فایل‌ها حذف شوند؟ (این کار قابل بازگردانی نیست.)\nبسته به تنظیمات سیستم فایل، فایل‌ها به سطل زباله منتقل می‌شوند یا برای همیشه حذف می‌شوند."
 
 msgid "Cannot remove:"
-msgstr "این موارد حذف نمی‌شوند:"
+msgstr "حذف این موارد ممکن نیست:"
 
 msgid "Files to be deleted:"
 msgstr "فایل‌هایی که حذف می‌شوند:"
@@ -5948,13 +5954,13 @@ msgid "Show Dependencies"
 msgstr "نمایش وابستگی‌ها"
 
 msgid "Orphan Resource Explorer"
-msgstr "بررسی منابع بدون ارجاع"
+msgstr "کاوشگر منابع بدون ارجاع"
 
 msgid "Owns"
 msgstr "تعداد وابستگی‌ها"
 
 msgid "Resources Without Explicit Ownership:"
-msgstr "منابع بدون مالک مشخص:"
+msgstr "منابع بدون محل استفادهٔ مشخص:"
 
 msgid "Project initialization"
 msgstr "راه‌اندازی پروژه"
@@ -5998,7 +6004,9 @@ msgstr "در حال به‌روزرسانی گروه‌های صحنه"
 msgid ""
 "There are multiple importers for different types pointing to file %s, import"
 " aborted"
-msgstr "چند ابزار وارد کردن با نوع‌های متفاوت به فایل %s اشاره می‌کنند؛ وارد کردن فایل متوقف شد"
+msgstr ""
+"چند ابزارِ وارد کردن برای نوع‌های مختلف به فایل %s اشاره می‌کنند؛ وارد کردن "
+"فایل متوقف شد"
 
 msgid "(Re)Importing Assets"
 msgstr "وارد کردن یا وارد کردن دوبارهٔ دارایی‌ها"
@@ -6013,7 +6021,7 @@ msgid "Import resources of type: %s"
 msgstr "وارد کردن منابع از نوع: %s"
 
 msgid "Finalizing Asset Import..."
-msgstr "در حال پایان دادن به وارد کردن دارایی‌ها..."
+msgstr "در حال تکمیل وارد کردن دارایی‌ها..."
 
 msgid "Executing post-reimport operations..."
 msgstr "در حال اجرای عملیات پس از وارد کردن دوباره..."
@@ -6102,7 +6110,7 @@ msgid "Favorites:"
 msgstr "علاقه‌مندی‌ها:"
 
 msgid "Recent:"
-msgstr "اخیر:"
+msgstr "موارد اخیر:"
 
 msgid "(Un)favorite selected item."
 msgstr "افزودن مورد انتخاب‌شده به علاقه‌مندی‌ها یا حذف آن از این فهرست."
@@ -6160,7 +6168,7 @@ msgid "Name cannot be empty."
 msgstr "نام را خالی نگذارید."
 
 msgid "File name can't end with /."
-msgstr "نام فایل نباید به / ختم شود."
+msgstr "نام فایل نباید با / تمام شود."
 
 msgid "File name cannot be empty."
 msgstr "نام فایل را خالی نگذارید."
@@ -6187,7 +6195,7 @@ msgid "Folder with that name already exists."
 msgstr "پوشه‌ای با این نام از قبل وجود دارد."
 
 msgid "Using slashes in folder names will create subfolders recursively."
-msgstr "با استفاده از / در نام پوشه، زیرپوشه‌های تو‌در‌تو ساخته می‌شوند."
+msgstr "با استفاده از / در نام پوشه، زیرپوشه‌های تودرتو ساخته می‌شوند."
 
 msgid ""
 "Using slashes in path will create the file in subfolder, creating new "
@@ -6312,7 +6320,7 @@ msgid "Notifications:"
 msgstr "اعلان‌ها:"
 
 msgid "Silence the notifications."
-msgstr "بی‌صدا کردن اعلان‌ها."
+msgstr "توقف نمایش اعلان‌ها."
 
 msgid "Remove Item"
 msgstr "حذف مورد"
@@ -6347,7 +6355,7 @@ msgid "Select Screen"
 msgstr "انتخاب نمایشگر"
 
 msgid "Pre-Import Scene"
-msgstr "آماده‌سازی صحنه برای وارد کردن"
+msgstr "وارد کردن اولیهٔ صحنه"
 
 msgid "Importing Scene..."
 msgstr "در حال وارد کردن صحنه..."
@@ -6362,7 +6370,7 @@ msgid "Couldn't load post-import script:"
 msgstr "اسکریپتِ پس از وارد کردن بارگذاری نشد:"
 
 msgid "Script is not a subtype of EditorScenePostImport:"
-msgstr "اسکریپت زیرنوعی از EditorScenePostImport نیست:"
+msgstr "اسکریپت از EditorScenePostImport ارث‌بری نمی‌کند:"
 
 msgid "Invalid/broken script for post-import (check console):"
 msgstr "اسکریپتِ پس از وارد کردن، نامعتبر یا خراب است (کنسول را بررسی کنید):"
@@ -6478,7 +6486,7 @@ msgid "Set Animation Save Paths"
 msgstr "تعیین مسیر ذخیرهٔ انیمیشن‌ها"
 
 msgid "Set Mesh Save Paths"
-msgstr "تعیین مسیرهای ذخیرهٔ مش"
+msgstr "تعیین مسیر ذخیرهٔ مش‌ها"
 
 msgid "Meshes"
 msgstr "مش‌ها"
@@ -6511,7 +6519,7 @@ msgid "Save Extension:"
 msgstr "پسوند ذخیره‌سازی:"
 
 msgid "Text: *.tres"
-msgstr "متن: *.tres"
+msgstr "متنی: *.tres"
 
 msgid "Binary: *.res"
 msgstr "باینری: *.res"
@@ -6582,7 +6590,8 @@ msgid "Rendering Options"
 msgstr "گزینه‌های رندر"
 
 msgid "Select font rendering options, fallback font, and metadata override:"
-msgstr "گزینه‌های رندر فونت، فونت جایگزین و تغییر فراداده را انتخاب کنید:"
+msgstr ""
+"گزینه‌های رندر فونت، فونت جایگزین و تنظیمات بازنویسی فراداده را انتخاب کنید:"
 
 msgid "Pre-render Configurations"
 msgstr "پیکربندی‌های پیش‌رندر"
@@ -6688,17 +6697,25 @@ msgstr "فایل شیدر GLSL وارد نشد: «%s». برای دیدن دلی
 msgid ""
 "%s: Texture detected as used as a normal map in 3D. Enabling red-green "
 "texture compression to reduce memory usage (blue channel is discarded)."
-msgstr "%s: این بافت به‌عنوان نقشهٔ نرمال سه‌بعدی شناسایی شد. برای کاهش مصرف حافظه، فشرده‌سازی قرمز-سبز فعال می‌شود (کانال آبی حذف می‌شود)."
+msgstr ""
+"%s: تشخیص داده شد که این بافت به‌عنوان نقشهٔ نرمال در محیط سه‌بعدی استفاده "
+"می‌شود. برای کاهش مصرف حافظه، فشرده‌سازی قرمز-سبز فعال می‌شود (کانال آبی حذف"
+" می‌شود)."
 
 msgid ""
 "%s: Texture detected as used as a roughness map in 3D. Enabling roughness "
 "limiter based on the detected associated normal map at %s."
-msgstr "%s: این بافت به‌عنوان نقشهٔ زبری سه‌بعدی شناسایی شد. محدودکنندهٔ زبری بر اساس نقشهٔ نرمال مرتبط در %s فعال می‌شود."
+msgstr ""
+"%s: تشخیص داده شد که این بافت به‌عنوان نقشهٔ زبری در محیط سه‌بعدی استفاده "
+"می‌شود. محدودکنندهٔ زبری بر اساس نقشهٔ نرمال مرتبطی که در %s شناسایی شده، "
+"فعال می‌شود."
 
 msgid ""
 "%s: Texture detected as used in 3D. Enabling mipmap generation and setting "
 "the texture compression mode to %s."
-msgstr "%s: این بافت برای استفادهٔ سه‌بعدی شناسایی شد. ساخت میپ‌مپ فعال می‌شود و حالت فشرده‌سازی بافت روی %s قرار می‌گیرد."
+msgstr ""
+"%s: تشخیص داده شد که این بافت در محیط سه‌بعدی استفاده می‌شود. ساخت میپ‌مپ "
+"فعال می‌شود و حالت فشرده‌سازی بافت روی %s قرار می‌گیرد."
 
 msgid "2D/3D (Auto-Detect)"
 msgstr "دوبعدی/سه‌بعدی (شناسایی خودکار)"
@@ -7014,7 +7031,7 @@ msgid "Add Key/Value Pair"
 msgstr "افزودن جفت کلید/مقدار"
 
 msgid "Localizable String (Nil)"
-msgstr "متن قابل ترجمه (Nil)"
+msgstr "متن قابل ترجمه (بدون مقدار)"
 
 msgid "Localizable String (size %d)"
 msgstr "متن قابل ترجمه (اندازهٔ %d)"
@@ -7078,7 +7095,7 @@ msgid "Size: %s"
 msgstr "اندازه: %s"
 
 msgid "Invalid file or broken link."
-msgstr "فایل نامعتبر یا لینک خراب است."
+msgstr "فایل نامعتبر است یا لینک خراب است."
 
 msgid "Dimensions: %d × %d"
 msgstr "ابعاد: %d × %d"
@@ -7153,7 +7170,7 @@ msgid "Subfolder name is not a valid folder name."
 msgstr "نام زیرپوشه معتبر نیست."
 
 msgid "Subfolder cannot be one which already exists."
-msgstr "این زیرپوشه از قبل وجود دارد. نام دیگری انتخاب کنید."
+msgstr "این زیرپوشه از قبل وجود دارد."
 
 msgid "Script extension must match chosen language extension (.%s)."
 msgstr "پسوند اسکریپت باید با پسوند زبان انتخاب‌شده (.%s) مطابقت داشته باشد."
@@ -7229,7 +7246,7 @@ msgid "Failed to check for updates. Response code: %d."
 msgstr "بررسی به‌روزرسانی‌ها انجام نشد. کد پاسخ: %d."
 
 msgid "Failed to parse version JSON."
-msgstr "خواندن دادهٔ JSON نسخه انجام نشد."
+msgstr "دادهٔ JSON نسخه خوانده نشد."
 
 msgid "Received JSON data is not a valid version array."
 msgstr "دادهٔ JSON دریافت‌شده، آرایهٔ معتبری از نسخه‌ها نیست."
@@ -7280,7 +7297,9 @@ msgstr "نمی‌توانید پروژه را در پوشهٔ کاری موتو�
 msgid ""
 "You cannot save a project at the selected path. Please create a subfolder or"
 " choose a new path."
-msgstr "پروژه در مسیر انتخاب‌شده ذخیره نمی‌شود. یک زیرپوشه بسازید یا مسیر دیگری انتخاب کنید."
+msgstr ""
+"نمی‌توانید پروژه را در مسیر انتخاب‌شده ذخیره کنید. یک زیرپوشه بسازید یا مسیر"
+" دیگری انتخاب کنید."
 
 msgid "The parent directory of the path specified doesn't exist."
 msgstr "پوشهٔ والد این مسیر وجود ندارد."
@@ -7300,7 +7319,7 @@ msgstr "پوشهٔ پروژه وجود دارد و خالی است."
 msgid ""
 "The selected path is not empty. Choosing an empty folder is highly "
 "recommended."
-msgstr "مسیر انتخاب‌شده خالی نیست. اکیداً پیشنهاد می‌شود یک پوشهٔ خالی انتخاب کنید."
+msgstr "مسیر انتخاب‌شده خالی نیست. بهتر است حتماً پوشه‌ای خالی انتخاب کنید."
 
 msgid "New Game Project"
 msgstr "پروژهٔ بازی جدید"
@@ -7373,7 +7392,7 @@ msgid "The following files failed extraction from package:"
 msgstr "این فایل‌ها از بسته استخراج نشدند:"
 
 msgid "Couldn't duplicate project (error %d)."
-msgstr "کپی کردن پروژه انجام نشد (خطای %d)."
+msgstr "پروژه کپی نشد (خطای %d)."
 
 msgid ""
 "Couldn't load project at '%s' (error %d). It may be missing or corrupted."
@@ -7439,10 +7458,11 @@ msgid "This project was last edited in a different Godot version: "
 msgstr "این پروژه آخرین بار در نسخهٔ متفاوتی از گودوت ویرایش شده است: "
 
 msgid "This project uses features unsupported by the current build:"
-msgstr "این پروژه از قابلیت‌هایی استفاده می‌کند که این ساخت پشتیبانی نمی‌کند:"
+msgstr ""
+"این پروژه از قابلیت‌هایی استفاده می‌کند که در ساخت فعلی پشتیبانی نمی‌شوند:"
 
 msgid "Error: Project is missing on the filesystem."
-msgstr "خطا: فایل‌های پروژه پیدا نشدند."
+msgstr "خطا: پروژه در سیستم فایل پیدا نشد."
 
 msgid "Toggle Favorite"
 msgstr "افزودن به علاقه‌مندی‌ها یا حذف از آن‌ها"
@@ -7457,7 +7477,7 @@ msgid "Missing Date"
 msgstr "تاریخ نامشخص"
 
 msgid "Scanning"
-msgstr "در حال بررسی"
+msgstr "در حال جست‌وجو"
 
 msgid "Scanning for projects..."
 msgstr "در حال جست‌وجوی پروژه‌ها..."
@@ -7586,7 +7606,11 @@ msgid ""
 "\n"
 "%s\n"
 "\n"
-msgstr "هشدار: این پروژه از قابلیت‌های زیر استفاده می‌کند که این ساخت گودوت پشتیبانی نمی‌کند:\n\n%s\n\n"
+msgstr ""
+"هشدار: این پروژه از قابلیت‌های زیر استفاده می‌کند که در این ساخت گودوت پشتیبانی نمی‌شوند:\n"
+"\n"
+"%s\n"
+"\n"
 
 msgid "Open anyway? Project will be modified."
 msgstr "با این حال باز شود؟ پروژه تغییر می‌کند."
@@ -7698,7 +7722,7 @@ msgid "Remove Project"
 msgstr "حذف پروژه"
 
 msgid "Remove Missing"
-msgstr "حذف پروژه‌های پیدا‌نشده"
+msgstr "حذف پروژه‌های ناموجود"
 
 msgid "Select a Folder to Scan"
 msgstr "پوشه‌ای برای جست‌وجو انتخاب کنید"
@@ -7815,14 +7839,18 @@ msgid "Re-saving resource:"
 msgstr "در حال ذخیرهٔ دوبارهٔ منبع:"
 
 msgid "Play a custom scene."
-msgstr "اجرای یک صحنهٔ سفارشی."
+msgstr "اجرای یک صحنهٔ دلخواه."
 
 msgid ""
 "Movie Maker mode is enabled, but no movie file path has been specified.\n"
 "A default movie file path can be specified in the project settings under the Editor > Movie Writer category.\n"
 "Alternatively, for running single scenes, a `movie_file` string metadata can be added to the root node,\n"
 "specifying the path to a movie file that will be used when recording that scene."
-msgstr "حالت فیلم‌ساز فعال است، اما مسیر فایل فیلم مشخص نشده است.\nمی‌توانید مسیر پیش‌فرض فایل فیلم را در تنظیمات پروژه، بخش «ویرایشگر > فیلم‌نویس»، مشخص کنید.\nبرای اجرای یک صحنهٔ تکی هم می‌توانید فراداده‌ای از نوع رشته با نام `movie_file` به گرهٔ ریشه اضافه کنید\nو مسیر فایل فیلمی را در آن بنویسید که ضبط آن صحنه در آن ذخیره می‌شود."
+msgstr ""
+"حالت ضبط ویدیو فعال است، اما مسیر فایل ویدیو مشخص نشده است.\n"
+"می‌توانید مسیر پیش‌فرض فایل ویدیو را در تنظیمات پروژه، بخش «ویرایشگر > ضبط ویدیو»، مشخص کنید.\n"
+"برای اجرای یک صحنه به‌تنهایی هم می‌توانید فراداده‌ای از نوع رشته با نام `movie_file` به گرهٔ ریشه اضافه کنید\n"
+"و مسیر فایل ویدیو را برای ضبط آن صحنه مشخص کنید."
 
 msgid "Could not start subprocess(es)!"
 msgstr "زیرفرایندها اجرا نشدند!"
@@ -7855,7 +7883,10 @@ msgid ""
 "any of these components is preventing this project from launching. This mode"
 " is intended only for basic editing to troubleshoot such issues, and "
 "therefore it is not possible to run a project in this mode."
-msgstr "اگر پروژه در حالت عادی باز نمی‌شود، احتمالاً یکی از این اجزا جلوی باز شدن آن را گرفته است. حالت بازیابی فقط برای ویرایش‌های ساده و پیدا کردن این مشکلات است؛ در این حالت نمی‌توانید پروژه را اجرا کنید."
+msgstr ""
+"اگر پروژه در حالت عادی باز نمی‌شود، به‌احتمال زیاد یکی از این اجزا مانع باز "
+"شدن آن است. حالت بازیابی فقط برای ویرایش‌های ساده با هدف پیدا کردن و رفع این"
+" مشکلات است؛ به همین دلیل نمی‌توانید پروژه را در این حالت اجرا کنید."
 
 msgid ""
 "To disable Recovery Mode, reload the project by pressing the Reload button "
@@ -7899,15 +7930,17 @@ msgid "Run in XR Mode"
 msgstr "اجرا در حالت XR"
 
 msgid "Enable Movie Maker Mode"
-msgstr "فعال کردن حالت فیلم‌ساز"
+msgstr "فعال کردن حالت ضبط ویدیو"
 
 msgid "Open Movie Maker Settings..."
-msgstr "باز کردن تنظیمات فیلم‌ساز..."
+msgstr "باز کردن تنظیمات ضبط ویدیو..."
 
 msgid ""
 "Enable Movie Maker mode.\n"
 "The project will run at stable FPS and the visual and audio output will be recorded to a video file."
-msgstr "حالت فیلم‌ساز را فعال می‌کند.\nپروژه با نرخ فریم ثابت اجرا می‌شود و تصویر و صدای آن در یک فایل ویدیویی ضبط می‌شود."
+msgstr ""
+"حالت ضبط ویدیو را فعال می‌کند.\n"
+"پروژه با نرخ فریم ثابت اجرا می‌شود و تصویر و صدای آن در یک فایل ویدیویی ضبط می‌شود."
 
 msgid ""
 "No runnable export preset found for this platform.\n"
@@ -8010,7 +8043,7 @@ msgid "Game"
 msgstr "بازی"
 
 msgid "Suspend"
-msgstr "تعلیق"
+msgstr "توقف موقت"
 
 msgid "Input"
 msgstr "ورودی"
@@ -8040,7 +8073,7 @@ msgid "Clear All"
 msgstr "پاک کردن همه"
 
 msgid "Run Instances"
-msgstr "نمونه‌های اجرا"
+msgstr "نمونه‌های اجرای پروژه"
 
 msgid "Main Run Args:"
 msgstr "آرگومان‌های اصلی اجرا:"
@@ -8260,7 +8293,7 @@ msgstr "تنظیم دستهٔ کنترلی"
 
 msgid ""
 "The skeleton property of the Polygon2D does not point to a Skeleton2D node"
-msgstr "ویژگی اسکلت Polygon2D به یک گره Skeleton2D اشاره نمی‌کند"
+msgstr "ویژگی skeleton در Polygon2D به یک گرهٔ Skeleton2D اشاره نمی‌کند"
 
 msgid "Sync Bones"
 msgstr "همگام‌سازی استخوان‌ها"
@@ -8579,7 +8612,9 @@ msgstr "بیک کردن SDF"
 msgid ""
 "No faces detected during GPUParticlesCollisionSDF3D bake.\n"
 "Check whether there are visible meshes matching the bake mask within its extents."
-msgstr "هنگام بیک کردن GPUParticlesCollisionSDF3D هیچ وجهی پیدا نشد.\nبررسی کنید که در محدودهٔ آن، مش قابل مشاهده‌ای وجود داشته باشد که با ماسک بیک مطابقت دارد."
+msgstr ""
+"هنگام بیک کردن GPUParticlesCollisionSDF3D هیچ وجهی پیدا نشد.\n"
+"بررسی کنید که در محدودهٔ آن، مش قابل مشاهده‌ای وجود داشته باشد که با ماسک بیک مطابقت داشته باشد."
 
 msgid "Select path for SDF Texture"
 msgstr "انتخاب مسیر بافت SDF"
@@ -8613,7 +8648,7 @@ msgid "No editor scene root found."
 msgstr "ریشهٔ صحنهٔ در حال ویرایش پیدا نشد."
 
 msgid "Lightmap data is not local to the scene."
-msgstr "داده‌های نقشهٔ نور، محلیِ این صحنه نیستند."
+msgstr "داده‌های نقشهٔ نور به این صحنه تعلق ندارند."
 
 msgid ""
 "Maximum texture size is too small for the lightmap images.\n"
@@ -8693,17 +8728,23 @@ msgstr "مشی برای گستردن UV وجود ندارد."
 msgid ""
 "Mesh cannot unwrap UVs because it does not belong to the edited scene. Make "
 "it unique first."
-msgstr "نمی‌توان UVهای این مش را گسترد، چون مش به صحنهٔ در حال ویرایش تعلق ندارد. ابتدا با «ساخت نسخهٔ مستقل» یک نسخهٔ مستقل از آن بسازید."
+msgstr ""
+"نمی‌توان UVهای این مش را گسترد، چون مش به صحنهٔ در حال ویرایش تعلق ندارد. "
+"ابتدا یک نسخهٔ مستقل از آن بسازید."
 
 msgid ""
 "Mesh cannot unwrap UVs because it belongs to another resource which was "
 "imported from another file type. Make it unique first."
-msgstr "نمی‌توان UVهای این مش را گسترد، چون متعلق به منبع دیگری است که از نوع دیگری از فایل وارد شده است. ابتدا با «ساخت نسخهٔ مستقل» یک نسخهٔ مستقل از آن بسازید."
+msgstr ""
+"نمی‌توان UVهای این مش را گسترد، چون به منبع دیگری تعلق دارد که از فایلی با "
+"قالب دیگری وارد شده است. ابتدا یک نسخهٔ مستقل از آن بسازید."
 
 msgid ""
 "Mesh cannot unwrap UVs because it was imported from another file type. Make "
 "it unique first."
-msgstr "نمی‌توان UVهای این مش را گسترد، چون از نوع دیگری از فایل وارد شده است. ابتدا با «ساخت نسخهٔ مستقل» یک نسخهٔ مستقل از آن بسازید."
+msgstr ""
+"نمی‌توان UVهای این مش را گسترد، چون از فایلی با قالب دیگری وارد شده است. "
+"ابتدا یک نسخهٔ مستقل از آن بسازید."
 
 msgid "Unwrap UV2"
 msgstr "گستردن UV2"
@@ -8786,7 +8827,7 @@ msgid "Creates collision shapes as Sibling."
 msgstr "شکل‌های برخورد را به‌عنوان گره‌های هم‌سطح می‌سازد."
 
 msgid "Static Body Child"
-msgstr "فرزند جسم ایستا"
+msgstr "جسم ایستا به‌عنوان فرزند"
 
 msgid "Creates a StaticBody3D as child and assigns collision shapes to it."
 msgstr "یک گرهٔ فرزند از نوع StaticBody3D می‌سازد و شکل‌های برخورد را به آن اختصاص می‌دهد."
@@ -8808,7 +8849,10 @@ msgid ""
 "Creates an bounding box collision shape.\n"
 "This will use the mesh's AABB if the shape is not a built-in BoxMesh.\n"
 "This is faster than the convex collision shape option for collision detection."
-msgstr "یک شکل برخورد به‌صورت جعبهٔ محصورکننده می‌سازد.\nاگر شکل از نوع BoxMesh داخلی نباشد، از AABB مش استفاده می‌کند.\nتشخیص برخورد با این گزینه سریع‌تر از شکل برخورد محدب است."
+msgstr ""
+"یک شکل برخورد به‌صورت جعبهٔ مرزی می‌سازد.\n"
+"اگر شکل از نوع BoxMesh داخلی نباشد، از AABB مش استفاده می‌کند.\n"
+"تشخیص برخورد با این گزینه سریع‌تر از شکل برخورد محدب است."
 
 msgid ""
 "Creates a box, capsule, cylinder, or sphere primitive collision shape if the mesh is a primitive.\n"
@@ -8917,7 +8961,7 @@ msgid "Source Mesh:"
 msgstr "مش منبع:"
 
 msgid "Mesh Up Axis:"
-msgstr "محور بالا برای مش:"
+msgstr "محور رو به بالای مش:"
 
 msgid "Random Rotation:"
 msgstr "چرخش تصادفی:"
@@ -8960,13 +9004,13 @@ msgstr ""
 "\n"
 "چشم باز: گیزمو نمایان است.\n"
 "چشم بسته: گیزمو پنهان است.\n"
-"چشم نیمه‌باز: گیزمو از پشت سطوح کدر نیز دیده می‌شود («پرتو ایکس»)."
+"چشم نیمه‌باز: گیزمو از پشت سطح‌های غیرشفاف هم دیده می‌شود («پرتو ایکس»)."
 
 msgid "Snap Nodes to Floor"
 msgstr "چفت‌کردن گره‌ها به زمین"
 
 msgid "Couldn't find a solid floor to snap the selection to."
-msgstr "سطح زمینِ محکمی برای چفت‌کردن موارد انتخاب‌شده پیدا نشد."
+msgstr "زمینی با قابلیت برخورد برای چفت‌کردن موارد انتخاب‌شده پیدا نشد."
 
 msgid "Add Preview Sun to Scene"
 msgstr "افزودن خورشید پیش‌نمایش به صحنه"
@@ -9140,13 +9184,13 @@ msgid "Switch Perspective/Orthogonal View"
 msgstr "جابه‌جایی بین نمای پرسپکتیو و متعامد"
 
 msgid "Insert Animation Key"
-msgstr "درج کلید انیمیشن"
+msgstr "درج فریم کلیدی"
 
 msgid "Focus Origin"
 msgstr "تمرکز بر مبدأ"
 
 msgid "Focus Selection"
-msgstr "تمرکز روی انتخاب"
+msgstr "تمرکز روی موارد انتخاب‌شده"
 
 msgid "Align Transform with View"
 msgstr "هم‌ترازکردن تبدیل با نما"
@@ -9323,10 +9367,10 @@ msgid "View Plane Transform."
 msgstr "تبدیل در صفحهٔ دید."
 
 msgid "Keying is disabled (no key inserted)."
-msgstr "کلیدگذاری غیرفعال است (هیچ کلیدی درج نشد)."
+msgstr "درج فریم کلیدی غیرفعال است (هیچ فریم کلیدی‌ای درج نشد)."
 
 msgid "Animation Key Inserted."
-msgstr "کلید انیمیشن درج شد."
+msgstr "فریم کلیدی درج شد."
 
 msgid "Rotating %s degrees."
 msgstr "چرخش به‌اندازهٔ %s درجه."
@@ -9446,7 +9490,7 @@ msgid "Orthogonal"
 msgstr "متعامد"
 
 msgid "Auto Orthogonal Enabled"
-msgstr "نمای متعامد خودکار فعال شد"
+msgstr "فعال کردن نمای متعامد خودکار"
 
 msgid "Display Normal"
 msgstr "نمایش عادی"
@@ -9668,7 +9712,7 @@ msgid "Convert to GPUParticles3D"
 msgstr "تبدیل به GPUParticles3D"
 
 msgid "Handle Tilt #"
-msgstr "شیب دستهٔ کنترلی شمارهٔ"
+msgstr "دستهٔ کنترلی شیب #"
 
 msgid "Set Curve Point Position"
 msgstr "تنظیم موقعیت نقطهٔ منحنی"
@@ -9689,7 +9733,7 @@ msgid "Shift+Click: Drag out Control Points"
 msgstr "Shift+کلیک: بیرون کشیدن نقاط کنترل"
 
 msgid "Select Tilt Handles"
-msgstr "انتخاب دسته‌های شیب"
+msgstr "انتخاب دسته‌های کنترلی شیب"
 
 msgid "Split Segment (in curve)"
 msgstr "تقسیم بخش (در منحنی)"
@@ -9771,34 +9815,34 @@ msgid ""
 msgstr "حالت ویرایش\nنمایش دکمه‌ها روی مفصل‌ها."
 
 msgid "Translation mask for inserting keys."
-msgstr "ماسک جابه‌جایی برای درج کلیدها."
+msgstr "ماسک جابه‌جایی برای درج فریم‌های کلیدی."
 
 msgid "Rotation mask for inserting keys."
-msgstr "ماسک چرخش برای درج کلیدها."
+msgstr "ماسک چرخش برای درج فریم‌های کلیدی."
 
 msgid "Scale mask for inserting keys."
-msgstr "ماسک مقیاس برای درج کلیدها."
+msgstr "ماسک مقیاس برای درج فریم‌های کلیدی."
 
 msgid "Insert key (based on mask) for bones with an existing track."
-msgstr "درج کلید بر اساس ماسک، برای استخوان‌هایی که از قبل ترک دارند."
+msgstr "درج فریم کلیدی بر اساس ماسک برای استخوان‌هایی که از قبل ترک دارند."
 
 msgid "Insert Key (Existing Tracks)"
-msgstr "درج کلید (ترک‌های موجود)"
+msgstr "درج فریم کلیدی (ترک‌های موجود)"
 
 msgid "Insert key (based on mask) for all bones."
-msgstr "درج کلید بر اساس ماسک، برای همهٔ استخوان‌ها."
+msgstr "درج فریم کلیدی بر اساس ماسک برای همهٔ استخوان‌ها."
 
 msgid "Insert Key (All Bones)"
-msgstr "درج کلید (همهٔ استخوان‌ها)"
+msgstr "درج فریم کلیدی (همهٔ استخوان‌ها)"
 
 msgid "Bone Transform"
 msgstr "تبدیل استخوان"
 
 msgid "Play IK"
-msgstr "پخش IK"
+msgstr "اجرای IK"
 
 msgid "Voxel GI data is not local to the scene."
-msgstr "داده‌های Voxel GI، محلیِ این صحنه نیستند."
+msgstr "داده‌های Voxel GI متعلق به این صحنه نیستند."
 
 msgid "Voxel GI data is part of an imported resource."
 msgstr "دادهٔ Voxel GI بخشی از یک منبع واردشده است."
@@ -9846,7 +9890,7 @@ msgid "px"
 msgstr "پیکسل"
 
 msgid "units"
-msgstr "واحدها"
+msgstr "واحد"
 
 msgid "Moving:"
 msgstr "در حال جابه‌جایی:"
@@ -9870,34 +9914,34 @@ msgid "Create Custom Bone2D(s) from Node(s)"
 msgstr "ساخت Bone2D(های) سفارشی از گره(ها)"
 
 msgid "Zoom to 3.125%"
-msgstr "بزرگنمایی به ۳.۱۲۵%"
+msgstr "بزرگ‌نمایی به ۳.۱۲۵%"
 
 msgid "Zoom to 6.25%"
-msgstr "بزرگنمایی به ۶.۲۵%"
+msgstr "بزرگ‌نمایی به ۶.۲۵%"
 
 msgid "Zoom to 12.5%"
-msgstr "بزرگنمایی به ۱۲.۵%"
+msgstr "بزرگ‌نمایی به ۱۲.۵%"
 
 msgid "Zoom to 25%"
-msgstr "کوچکنمایی به ۲۵%"
+msgstr "بزرگ‌نمایی به ۲۵%"
 
 msgid "Zoom to 50%"
-msgstr "کوچکنمایی به ۵۰%"
+msgstr "بزرگ‌نمایی به ۵۰%"
 
 msgid "Zoom to 100%"
-msgstr "بزرگنمایی به ۱۰۰%"
+msgstr "بزرگ‌نمایی به ۱۰۰%"
 
 msgid "Zoom to 200%"
-msgstr "بزرگنمایی به ۲۰۰%"
+msgstr "بزرگ‌نمایی به ۲۰۰%"
 
 msgid "Zoom to 400%"
-msgstr "بزرگنمایی به ۴۰۰%"
+msgstr "بزرگ‌نمایی به ۴۰۰%"
 
 msgid "Zoom to 800%"
-msgstr "بزرگنمایی به ۸۰۰%"
+msgstr "بزرگ‌نمایی به ۸۰۰%"
 
 msgid "Zoom to 1600%"
-msgstr "بزرگنمایی به ۱۶۰۰%"
+msgstr "بزرگ‌نمایی به ۱۶۰۰%"
 
 msgid "Center View"
 msgstr "قرار دادن نما در مرکز"
@@ -9992,7 +10036,7 @@ msgid "Frame Selection"
 msgstr "قاب‌بندی موارد انتخاب‌شده"
 
 msgid "Preview Canvas Scale"
-msgstr "مقیاس پیش‌نمایش بوم"
+msgstr "پیش‌نمایش مقیاس بوم"
 
 msgid "Project theme"
 msgstr "پوستهٔ پروژه"
@@ -10007,22 +10051,25 @@ msgid "Preview Theme"
 msgstr "پیش‌نمایش پوسته"
 
 msgid "Insert keys (based on mask)."
-msgstr "درج کلیدها بر اساس ماسک."
+msgstr "درج فریم‌های کلیدی بر اساس ماسک."
 
 msgid "Insert Key"
-msgstr "درج کلید"
+msgstr "درج فریم کلیدی"
 
 msgid ""
 "Auto insert keys when objects are translated, rotated or scaled (based on mask).\n"
 "Keys are only added to existing tracks, no new tracks will be created.\n"
 "Keys must be inserted manually for the first time."
-msgstr "هنگام جابه‌جایی، چرخش یا تغییر مقیاس اشیا، کلیدها را بر اساس ماسک به‌طور خودکار درج می‌کند.\nکلیدها فقط به ترک‌های موجود اضافه می‌شوند و ترک تازه‌ای ساخته نمی‌شود.\nبار اول باید کلیدها را دستی درج کنید."
+msgstr ""
+"هنگام جابه‌جایی، چرخش یا تغییر مقیاس اشیا، فریم‌های کلیدی را بر اساس ماسک به‌طور خودکار درج می‌کند.\n"
+"فریم‌های کلیدی فقط به ترک‌های موجود اضافه می‌شوند و ترک تازه‌ای ساخته نمی‌شود.\n"
+"بار اول باید فریم‌های کلیدی را دستی درج کنید."
 
 msgid "Auto Insert Key"
-msgstr "درج خودکار کلید"
+msgstr "درج خودکار فریم کلیدی"
 
 msgid "Animation Key and Pose Options"
-msgstr "گزینه‌های کلید و حالت انیمیشن"
+msgstr "گزینه‌های فریم کلیدی و حالت انیمیشن"
 
 msgid "Copy Pose"
 msgstr "کپی حالت"
@@ -10102,7 +10149,7 @@ msgid "Allows to drop arguments sent by signal emitter."
 msgstr "می‌توانید آرگومان‌های ارسالی از فرستندهٔ سیگنال را کنار بگذارید."
 
 msgid "Unbind Signal Arguments:"
-msgstr "آرگومان‌های سیگنال برای کنار گذاشتن:"
+msgstr "تعداد آرگومان‌های سیگنال برای کنار گذاشتن:"
 
 msgid "Receiver Method:"
 msgstr "متد گیرنده:"
@@ -10202,10 +10249,10 @@ msgid "Hold Shift to edit tangents individually"
 msgstr "برای ویرایش جداگانهٔ مماس‌ها، Shift را نگه دارید"
 
 msgid "Ease In"
-msgstr "ورود تدریجی"
+msgstr "شروع آهسته"
 
 msgid "Ease Out"
-msgstr "خروج تدریجی"
+msgstr "پایان آهسته"
 
 msgid "Smoothstep"
 msgstr "گام نرم"
@@ -10409,7 +10456,9 @@ msgstr "لنگرها و آفست‌ها را با اندازهٔ فعلی مست
 msgid ""
 "When active, moving Control nodes changes their anchors instead of their "
 "offsets."
-msgstr "اگر فعال باشد، جابه‌جایی گره‌های Control لنگرهای آن‌ها را تغییر می‌دهد، به‌جای اینکه آفست‌ها تغییر کنند."
+msgstr ""
+"اگر فعال باشد، با جابه‌جایی گره‌های Control، لنگرهای آن‌ها به‌جای آفست‌ها "
+"تغییر می‌کنند."
 
 msgid "Change Anchors"
 msgstr "تغییر لنگرها"
@@ -10455,13 +10504,13 @@ msgid "East Asian Language"
 msgstr "زبان آسیای شرقی"
 
 msgid "East Asian Widths"
-msgstr "عرض‌های شرق‌آسیایی"
+msgstr "عرض نویسه‌های شرق آسیا"
 
 msgid "Numeral Alignment"
 msgstr "تراز ارقام"
 
 msgid "Variation"
-msgstr "تنوع"
+msgstr "نسخهٔ تغییریافته"
 
 msgid "Unable to preview font"
 msgstr "پیش‌نمایش فونت ممکن نیست"
@@ -10628,7 +10677,9 @@ msgstr "حذف همهٔ موارد آیکون"
 msgid ""
 "This theme type is empty.\n"
 "Add more items to it manually or by importing from another theme."
-msgstr "این نوع پوسته خالی است.\nموارد بیشتری را دستی یا از پوسته‌ای دیگر به آن اضافه کنید."
+msgstr ""
+"این نوع پوسته خالی است.\n"
+"موارد بیشتری را به‌صورت دستی یا با وارد کردن از پوسته‌ای دیگر به آن اضافه کنید."
 
 msgid "Remove Theme Item"
 msgstr "حذف مورد پوسته"
@@ -10688,7 +10739,7 @@ msgid "Rename Theme Item"
 msgstr "تغییر نام مورد پوسته"
 
 msgid "Invalid file, not a Theme resource."
-msgstr "این فایل معتبر نیست؛ باید یک منبع پوسته باشد."
+msgstr "این فایل معتبر نیست؛ منبع پوسته نیست."
 
 msgid "Invalid file, same as the edited Theme resource."
 msgstr "این فایل همان منبع پوسته‌ای است که در حال ویرایش آن هستید و نمی‌توان آن را انتخاب کرد."
@@ -10763,7 +10814,7 @@ msgid "Override Item"
 msgstr "بازنویسی مورد"
 
 msgid "Unpin this StyleBox as a main style."
-msgstr "این استایل‌باکس را از حالت سنجاق‌شده به‌عنوان استایل اصلی خارج کنید."
+msgstr "سنجاق این استایل‌باکس را بردارید تا دیگر استایل اصلی نباشد."
 
 msgid ""
 "Pin this StyleBox as a main style. Editing its properties will update the "
@@ -10810,7 +10861,7 @@ msgid "Add a type from a list of available types or create a new one."
 msgstr "نوعی را از فهرست نوع‌های موجود اضافه کنید یا نوع تازه‌ای بسازید."
 
 msgid "Show Default"
-msgstr "نمایش پیش‌فرض"
+msgstr "نمایش موارد پیش‌فرض"
 
 msgid "Show default type items alongside items that have been overridden."
 msgstr "موارد پیش‌فرضِ نوع را کنار موارد بازنویسی‌شده نمایش می‌دهد."
@@ -10853,7 +10904,9 @@ msgstr "انتخاب صحنهٔ رابط کاربری:"
 msgid ""
 "Toggle the control picker, allowing to visually select control types for "
 "edit."
-msgstr "انتخابگر کنترل را فعال یا غیرفعال می‌کند تا بتوانید نوع کنترل‌ها را برای ویرایش، مستقیماً از روی تصویر انتخاب کنید."
+msgstr ""
+"انتخابگر کنترل را فعال یا غیرفعال می‌کند تا بتوانید نوع کنترل‌ها را برای "
+"ویرایش، مستقیماً از روی پیش‌نمایش انتخاب کنید."
 
 msgid "Toggle Button"
 msgstr "دکمهٔ تغییر وضعیت"
@@ -10922,12 +10975,10 @@ msgid "Invalid path, the PackedScene resource was probably moved or removed."
 msgstr "مسیر معتبر نیست؛ منبع PackedScene احتمالاً جابه‌جا یا حذف شده است."
 
 msgid "Invalid PackedScene resource, must have a Control node at its root."
-msgstr ""
-"منبع PackedScene نامعتبر است؛ باید یک گرهٔ Control در ریشهٔ آن وجود داشته "
-"باشد."
+msgstr "منبع PackedScene نامعتبر است؛ گرهٔ ریشهٔ آن باید از نوع Control باشد."
 
 msgid "Invalid file, not a PackedScene resource."
-msgstr "این فایل معتبر نیست؛ باید یک منبع PackedScene باشد."
+msgstr "این فایل معتبر نیست؛ منبع PackedScene نیست."
 
 msgid "Reload the scene to reflect its most actual state."
 msgstr "صحنه را دوباره بارگذاری کنید تا آخرین وضعیت آن نمایش داده شود."
@@ -10963,7 +11014,7 @@ msgid "Use Regular Expressions"
 msgstr "استفاده از عبارت‌های منظم"
 
 msgid "Substitute"
-msgstr "جایگزین"
+msgstr "جایگذاری"
 
 msgid "Node name."
 msgstr "نام گره."
@@ -11085,10 +11136,10 @@ msgid "Revoke unique name for node \"%s\"?"
 msgstr "نام یکتای گرهٔ «%s» لغو شود؟"
 
 msgid "Disable Scene Unique Name"
-msgstr "غیرفعال کردن نام یکتای صحنه"
+msgstr "غیرفعال کردن نام یکتا در صحنه"
 
 msgid "(Connecting From)"
-msgstr "(در حال اتصال از)"
+msgstr "(مبدأ اتصال)"
 
 msgid "Node configuration warning:"
 msgstr "هشدار تنظیمات گره:"
@@ -11096,7 +11147,9 @@ msgstr "هشدار تنظیمات گره:"
 msgid ""
 "This node can be accessed from anywhere within the scene it belongs to by "
 "using the '%s' prefix in the node path."
-msgstr "با پیشوند «%s» در مسیر گره، می‌توانید از هر جای این صحنه به این گره دسترسی داشته باشید."
+msgstr ""
+"با پیشوند «%s» در مسیر گره، می‌توانید از هر جای صحنه‌ای که این گره به آن "
+"تعلق دارد، به آن دسترسی داشته باشید."
 
 msgid "Click to disable this."
 msgstr "برای غیرفعال کردن، کلیک کنید."
@@ -11205,7 +11258,7 @@ msgid "ERROR: Couldn't load frame resource!"
 msgstr "خطا: منبع فریم بارگذاری نشد!"
 
 msgid "Paste Frame(s)"
-msgstr "چسباندن فریم(ها)"
+msgstr "چسباندن فریم‌ها"
 
 msgid "Paste Texture"
 msgstr "چسباندن بافت"
@@ -11226,7 +11279,7 @@ msgid "Set Frame Duration"
 msgstr "تعیین مدت زمان فریم"
 
 msgid "SpriteFrames"
-msgstr "فریم‌های اسپرایت"
+msgstr "فریم‌های اسپرایت (SpriteFrames)"
 
 msgid "Animations:"
 msgstr "انیمیشن‌ها:"
@@ -11259,7 +11312,7 @@ msgid "Zoom Reset"
 msgstr "بازنشانی بزرگ‌نمایی"
 
 msgid "Copy Frame(s)"
-msgstr "کپی فریم(ها)"
+msgstr "کپی فریم‌ها"
 
 msgid "Insert Empty (Before Selected)"
 msgstr "درج فریم خالی (پیش از فریم انتخاب‌شده)"
@@ -11376,7 +11429,7 @@ msgid "Edit Region"
 msgstr "ویرایش ناحیه"
 
 msgid "Write your logic in the _run() method."
-msgstr "منطق خود را در متد _run() بنویسید."
+msgstr "منطق برنامه را در متد _run() بنویسید."
 
 msgid "Find in Files"
 msgstr "جست‌وجو در فایل‌ها"
@@ -11385,13 +11438,17 @@ msgid "Select Folder"
 msgstr "انتخاب پوشه"
 
 msgid "Exclude the files with the following expressions. Use \",\" to separate."
-msgstr "فایل‌های مطابق با این عبارت‌ها را کنار بگذارید. عبارت‌ها را با \",\" جدا کنید."
+msgstr ""
+"فایل‌های مطابق با این الگوها را از جست‌وجو کنار بگذارید. الگوها را با \",\" "
+"جدا کنید."
 
 msgid "Include the files with the following expressions. Use \",\" to separate."
-msgstr "فایل‌های مطابق با این عبارت‌ها را در نظر بگیرید. عبارت‌ها را با \",\" جدا کنید."
+msgstr ""
+"جست‌وجو را به فایل‌های مطابق با این الگوها محدود کنید. الگوها را با \",\" "
+"جدا کنید."
 
 msgid "Searching..."
-msgstr "در حال جستجو..."
+msgstr "در حال جست‌وجو..."
 
 msgid "Remove result"
 msgstr "حذف نتیجه"
@@ -11459,7 +11516,9 @@ msgstr "این فایل از قبل وجود دارد و دوباره استفا
 msgid ""
 "Note: Built-in scripts have some limitations and can't be edited using an "
 "external editor."
-msgstr "نکته: اسکریپت‌های داخلی محدودیت‌هایی دارند و نمی‌توانید آن‌ها را با ویرایشگر دیگری ویرایش کنید."
+msgstr ""
+"نکته: اسکریپت‌های داخلی محدودیت‌هایی دارند و نمی‌توانید آن‌ها را با "
+"ویرایشگری خارج از گودوت ویرایش کنید."
 
 msgid ""
 "Warning: Having the script name be the same as a built-in type is usually "
@@ -11578,10 +11637,10 @@ msgid "Find..."
 msgstr "جست‌وجو..."
 
 msgid "Find Next"
-msgstr "پیدا کردن بعدی"
+msgstr "پیدا کردن مورد بعدی"
 
 msgid "Find Previous"
-msgstr "پیدا کردن قبلی"
+msgstr "پیدا کردن مورد قبلی"
 
 msgid "Next Script"
 msgstr "اسکریپت بعدی"
@@ -11593,7 +11652,7 @@ msgid "Save All"
 msgstr "ذخیرهٔ همه"
 
 msgid "Soft Reload Tool Script"
-msgstr "بارگذاری دوبارهٔ نرم اسکریپت ابزار"
+msgstr "بارگذاری دوبارهٔ اسکریپت ابزار با حفظ وضعیت"
 
 msgid "History Previous"
 msgstr "مورد قبلی در تاریخچه"
@@ -11641,7 +11700,7 @@ msgid "Go to next edited document."
 msgstr "رفتن به سند بعدی در تاریخچهٔ ویرایش."
 
 msgid "Discard"
-msgstr "دور انداختن"
+msgstr "صرف‌نظر از تغییرات"
 
 msgid "Reopen Closed Script"
 msgstr "باز کردن دوبارهٔ اسکریپت بسته‌شده"
@@ -11665,10 +11724,10 @@ msgid "Connections to method:"
 msgstr "اتصال‌ها به متد:"
 
 msgid "Source"
-msgstr "منبع"
+msgstr "مبدأ"
 
 msgid "Target"
-msgstr "هدف"
+msgstr "مقصد"
 
 msgid ""
 "Missing connected method '%s' for signal '%s' from node '%s' to node '%s'."
@@ -11795,7 +11854,7 @@ msgid "Plain Text"
 msgstr "متن ساده"
 
 msgid "JSON"
-msgstr "جی‌سان (JSON)"
+msgstr "قالب JSON"
 
 msgid "Markdown"
 msgstr "مارک‌داون"
@@ -11917,7 +11976,7 @@ msgid "OpenXR"
 msgstr "OpenXR"
 
 msgid "Wayland"
-msgstr "ویلند"
+msgstr "ویلند (Wayland)"
 
 msgid "X11"
 msgstr "ایکس۱۱ (X11)"
@@ -11938,7 +11997,7 @@ msgid "D3D12"
 msgstr "D3D12"
 
 msgid "Metal"
-msgstr "مِتال"
+msgstr "مِتال (Metal)"
 
 msgid "OpenGL"
 msgstr "OpenGL"
@@ -12035,7 +12094,7 @@ msgid ""
 msgstr "پشتیبانی از فناوری فونت هوشمند SIL Graphite (فقط در سامانهٔ متن پیشرفته)."
 
 msgid "General Features:"
-msgstr "ویژگی‌های اصلی:"
+msgstr "ویژگی‌های عمومی:"
 
 msgid "Graphics and Rendering:"
 msgstr "گرافیک و رندر:"
@@ -12368,7 +12427,7 @@ msgid "Unicode"
 msgstr "یونیکد"
 
 msgid "Joypad Axis %d %s (%s)"
-msgstr "محور %d %s (%s) دستهٔ بازی"
+msgstr "محور %d %s دستهٔ بازی (%s)"
 
 msgid "All Devices"
 msgstr "همهٔ دستگاه‌ها"
@@ -12377,7 +12436,7 @@ msgid "Device"
 msgstr "دستگاه"
 
 msgid "Listening for Input. Hold %s to release focus."
-msgstr "در انتظار ورودی. برای خروج از این کادر، %s را نگه دارید."
+msgstr "در انتظار ورودی. برای برداشتن تمرکز از این کادر، %s را نگه دارید."
 
 msgid "Listening for Input"
 msgstr "در انتظار ورودی"
@@ -12436,7 +12495,7 @@ msgid "Key Label (Unicode, Case-Insensitive)"
 msgstr "برچسب کلید (یونیکد، بدون حساسیت به حروف بزرگ و کوچک)"
 
 msgid "Add Project Setting"
-msgstr "افزودن تنظیمات پروژه"
+msgstr "افزودن تنظیم به پروژه"
 
 msgid "Delete Item"
 msgstr "حذف مورد"
@@ -12537,7 +12596,9 @@ msgstr "مرحلهٔ شیدر بدون خطا کامپایل شد."
 msgid ""
 "File structure for '%s' contains unrecoverable errors:\n"
 "\n"
-msgstr "ساختار فایل «%s» خطاهایی دارد که قابل بازیابی نیستند:\n\n"
+msgstr ""
+"خطاهای ساختاری فایل «%s» مانع ادامهٔ پردازش می‌شوند:\n"
+"\n"
 
 msgid "ShaderFile"
 msgstr "فایل شیدر"
@@ -12549,7 +12610,7 @@ msgid "Global shader parameter '%s' already exists."
 msgstr "پارامتر سراسری شیدر «%s» از قبل وجود دارد."
 
 msgid "Warnings should be fixed to prevent errors."
-msgstr "برای جلوگیری از خطا، مواردی را که هشدار گرفته‌اند برطرف کنید."
+msgstr "برای جلوگیری از خطا، مواردی را که باعث هشدار شده‌اند برطرف کنید."
 
 msgctxt "Locale"
 msgid "Script:"
@@ -12664,13 +12725,13 @@ msgid "Open in editor"
 msgstr "باز کردن در ویرایشگر"
 
 msgid "Discard changes"
-msgstr "دور انداختن تغییرات"
+msgstr "کنار گذاشتن تغییرات"
 
 msgid "Date:"
 msgstr "تاریخ:"
 
 msgid "Subtitle:"
-msgstr "زیرنویس:"
+msgstr "زیرعنوان:"
 
 msgid "File:"
 msgstr "فایل:"
@@ -12712,7 +12773,7 @@ msgid "Detect new changes"
 msgstr "شناسایی تغییرات جدید"
 
 msgid "Discard all changes"
-msgstr "دور انداختن همهٔ تغییرات"
+msgstr "کنار گذاشتن همهٔ تغییرات"
 
 msgid "Permanentally delete my changes"
 msgstr "حذف همیشگی تغییرات من"
@@ -12769,7 +12830,7 @@ msgid "View:"
 msgstr "نمایش:"
 
 msgid "Split"
-msgstr "تقسیم‌شده"
+msgstr "کنار هم"
 
 msgid "Unified"
 msgstr "یکپارچه"
@@ -12875,13 +12936,13 @@ msgid "Disabled"
 msgstr "غیرفعال"
 
 msgid "Fade-In"
-msgstr "ورود تدریجی"
+msgstr "افزایش تدریجی صدا"
 
 msgid "Fade-Out"
-msgstr "خروج تدریجی"
+msgstr "کاهش تدریجی صدا"
 
 msgid "Cross-Fade"
-msgstr "محو متقاطع"
+msgstr "ترکیب تدریجی صداها"
 
 msgid "Automatic"
 msgstr "خودکار"
@@ -12920,7 +12981,7 @@ msgid "Fade Mode:"
 msgstr "حالت محوشدگی:"
 
 msgid "Fade Beats:"
-msgstr "ضرب‌های محوشدگی:"
+msgstr "مدت محوشدگی (برحسب ضرب):"
 
 msgid "Begin Bake"
 msgstr "شروع بیک کردن"
@@ -12932,7 +12993,7 @@ msgid "Plot direct lighting %d%%"
 msgstr "محاسبهٔ نور مستقیم %d%%"
 
 msgid "Integrate indirect lighting %d%%"
-msgstr "ترکیب نور غیرمستقیم %d%%"
+msgstr "محاسبهٔ نور غیرمستقیم %d%%"
 
 msgid "Baking light probes"
 msgstr "بیک کردن پروب‌های نور"
@@ -12950,10 +13011,10 @@ msgid "Node"
 msgstr "گره"
 
 msgid "Incoming RPC"
-msgstr "ورودی RPC"
+msgstr "RPC دریافتی"
 
 msgid "Outgoing RPC"
-msgstr "خروجی RPC"
+msgstr "RPC ارسالی"
 
 msgid "Synchronizer"
 msgstr "همگام‌ساز"
@@ -13256,7 +13317,7 @@ msgid "Float"
 msgstr "اعشاری (ممیز شناور)"
 
 msgid "Pose"
-msgstr "ژست"
+msgstr "موقعیت و جهت‌گیری"
 
 msgid "Haptic"
 msgstr "بازخورد لمسی"
@@ -13291,7 +13352,7 @@ msgid "Merge"
 msgstr "ادغام"
 
 msgid "Next Line After Column"
-msgstr "خط بعدی پس از ستون"
+msgstr "ردیف جدید پس از ستون"
 
 msgid "Please select two atlases or more."
 msgstr "دست‌کم دو اطلس انتخاب کنید."
@@ -13383,10 +13444,10 @@ msgid "Subdivision"
 msgstr "تقسیمات فرعی"
 
 msgid "Painting Tiles Property"
-msgstr "رنگ‌آمیزی ویژگی کاشی‌ها"
+msgstr "تنظیم ویژگی کاشی‌ها با قلم‌مو"
 
 msgid "Painting:"
-msgstr "رنگ‌آمیزی:"
+msgstr "تنظیمات قلم‌مو:"
 
 msgid "Polygon %d"
 msgstr "چندضلعی %d"
@@ -13398,10 +13459,10 @@ msgid "No terrain"
 msgstr "بدون زمین"
 
 msgid "Painting Terrain Set"
-msgstr "رنگ‌آمیزی مجموعهٔ زمین"
+msgstr "تنظیم مجموعهٔ زمین با قلم‌مو"
 
 msgid "Painting Terrain"
-msgstr "رنگ‌آمیزی زمین"
+msgstr "تنظیم زمین با قلم‌مو"
 
 msgid "Drawing Rect:"
 msgstr "کشیدن مستطیل:"
@@ -13416,7 +13477,7 @@ msgid "%s+Shift: Draw rectangle."
 msgstr "%s+Shift: کشیدن مستطیل."
 
 msgid "No Texture Atlas Source (ID: %d)"
-msgstr "منبع اطلس بافت وجود ندارد (شناسه: %d)"
+msgstr "منبع اطلس بدون بافت (شناسه: %d)"
 
 msgid "Scene Collection Source (ID: %d)"
 msgstr "منبع مجموعهٔ صحنه‌ها (شناسه: %d)"
@@ -13454,7 +13515,7 @@ msgid "Move tiles"
 msgstr "جابه‌جایی کاشی‌ها"
 
 msgid "Paint tiles"
-msgstr "نقاشی کاشی‌ها"
+msgstr "نقاشی با کاشی‌ها"
 
 msgid "Paste tiles"
 msgstr "چسباندن کاشی‌ها"
@@ -13532,7 +13593,7 @@ msgid "Drag and drop or paste a TileMap selection here to store a pattern."
 msgstr "برای ذخیرهٔ یک الگو، بخش انتخاب‌شدهٔ TileMap را اینجا بکشید و رها کنید یا بچسبانید."
 
 msgid "Paint terrain"
-msgstr "نقاشی زمین"
+msgstr "رسم زمین"
 
 msgid "Matches Corners and Sides"
 msgstr "تطبیق گوشه‌ها و کناره‌ها"
@@ -13838,7 +13899,12 @@ msgid ""
 "top-down games. Adjusting this can help alleviate issues with sorting "
 "certain tiles. Only effective if Y Sort Enabled is true on the TileMap layer"
 " the tile is placed on."
-msgstr "آفست عمودی برای مرتب‌سازی کاشی بر اساس مختصات Y، بر حسب پیکسل. با آن می‌توانید در بازی‌های با نمای بالا، لایه‌ها را طوری نمایش دهید که انگار در ارتفاع‌های متفاوتی هستند. تنظیم این مقدار می‌تواند مشکل ترتیب نمایش بعضی کاشی‌ها را برطرف کند. فقط وقتی اثر دارد که گزینهٔ «فعال بودن مرتب‌سازی بر اساس Y» در لایهٔ TileMap حاوی کاشی فعال باشد."
+msgstr ""
+"میزان جابه‌جایی عمودی برای مرتب‌سازی کاشی بر اساس مختصات Y، بر حسب پیکسل. با"
+" آن می‌توانید در بازی‌های با نمای بالا، لایه‌ها را طوری نمایش دهید که انگار "
+"در ارتفاع‌های متفاوتی هستند. تنظیم این مقدار می‌تواند مشکل ترتیب نمایش بعضی "
+"کاشی‌ها را برطرف کند. فقط وقتی اثر دارد که گزینهٔ «فعال بودن مرتب‌سازی بر "
+"اساس Y» در لایهٔ TileMap حاوی کاشی فعال باشد."
 
 msgid ""
 "The index of the terrain set this tile belongs to. [code]-1[/code] means it "
@@ -13854,8 +13920,8 @@ msgid ""
 "The relative probability of this tile appearing when painting with \"Place "
 "Random Tile\" enabled."
 msgstr ""
-"احتمال نسبی ظاهر شدن این کاشی هنگام نقاشی، وقتی گزینهٔ «قرار دادن کاشی "
-"تصادفی» فعال است."
+"احتمال نسبی ظاهر شدن این کاشی هنگام رسم کاشی‌ها، وقتی گزینهٔ «قرار دادن کاشی"
+" تصادفی» فعال است."
 
 msgid ""
 "The current atlas source has tiles outside the texture.\n"
@@ -13879,7 +13945,7 @@ msgid ""
 msgstr "هیچ کاشی‌ای انتخاب نشده است.\nبرای ویرایش ویژگی‌ها، یک یا چند کاشی را از پالت انتخاب کنید."
 
 msgid "Paint Properties:"
-msgstr "ویژگی‌های نقاشی:"
+msgstr "اعمال ویژگی‌ها با قلم:"
 
 msgid "Create Tiles in Non-Transparent Texture Regions"
 msgstr "ساخت کاشی‌ها در بخش‌های غیرشفاف بافت"
@@ -13973,7 +14039,9 @@ msgstr "گرهٔ TileMap منسوخ شده و چند گرهٔ TileMapLayer جا�
 msgid ""
 "A Y-sorted layer has the same Z-index value as a not Y-sorted layer.\n"
 "This may lead to unwanted behaviors, as a layer that is not Y-sorted will be Y-sorted as a whole with tiles from Y-sorted layers."
-msgstr "یک لایه با مرتب‌سازی بر اساس Y، همان اندیس Z لایه‌ای را دارد که این نوع مرتب‌سازی در آن فعال نیست.\nاین وضعیت ممکن است نتیجهٔ ناخواسته‌ای داشته باشد: لایهٔ بدون مرتب‌سازی Y، به‌صورت یک واحد در کنار کاشی‌های لایه‌های دیگر بر اساس Y مرتب می‌شود."
+msgstr ""
+"یک لایه با مرتب‌سازی بر اساس Y، همان اندیس Z لایه‌ای را دارد که این نوع مرتب‌سازی در آن فعال نیست.\n"
+"این وضعیت ممکن است نتیجهٔ ناخواسته‌ای داشته باشد: لایهٔ بدون مرتب‌سازی Y، به‌صورت یک واحد در کنار کاشی‌های لایه‌های دارای مرتب‌سازی Y بر اساس Y مرتب می‌شود."
 
 msgid ""
 "A TileMap layer is set as Y-sorted, but Y-sort is not enabled on the TileMap"
@@ -14051,7 +14119,7 @@ msgid "Toggle Auto Shrink"
 msgstr "فعال یا غیرفعال کردن کوچک شدن خودکار"
 
 msgid "Set Input Default Port"
-msgstr "تنظیم پورت پیش‌فرض ورودی"
+msgstr "تنظیم مقدار پیش‌فرض درگاه ورودی"
 
 msgid "Set Custom Node Option"
 msgstr "تنظیم گزینهٔ گرهٔ سفارشی"
@@ -14213,7 +14281,9 @@ msgstr "پارامتر ورودی «%s» برای حالت رأس شیدر."
 msgid ""
 "A node for help to multiply a position input vector by rotation using "
 "specific axis. Intended to work with emitters."
-msgstr "گره‌ای برای چرخاندن بردار ورودیِ موقعیت حول یک محور مشخص. برای کار با منتشرکننده‌ها طراحی شده است."
+msgstr ""
+"گره‌ای برای چرخاندن بردار ورودیِ موقعیت حول یک محور مشخص. برای کار با "
+"منتشرکننده‌های ذرات طراحی شده است."
 
 msgid "Float function."
 msgstr "تابع اعشاری."
@@ -14327,7 +14397,7 @@ msgid "Returns the opposite value of the parameter."
 msgstr "قرینهٔ مقدار پارامتر را برمی‌گرداند."
 
 msgid "1.0 - scalar"
-msgstr "1.0 - اسکالر"
+msgstr "مقدار اسکالر را از ۱.۰ کم می‌کند (1.0 - scalar)."
 
 msgid ""
 "Returns the value of the first parameter raised to the power of the second."
@@ -14337,7 +14407,7 @@ msgid "Converts a quantity in degrees to radians."
 msgstr "مقداری بر حسب درجه را به رادیان تبدیل می‌کند."
 
 msgid "1.0 / scalar"
-msgstr "1.0 / اسکالر"
+msgstr "۱.۰ را بر مقدار اسکالر تقسیم می‌کند (1.0 / scalar)."
 
 msgid "Remaps a value from the input range to the output range."
 msgstr "مقدار را از بازهٔ ورودی به بازهٔ خروجی نگاشت می‌کند."
@@ -14405,7 +14475,7 @@ msgid "Sums two integer scalars."
 msgstr "جمع دو عدد صحیح اسکالر را محاسبه می‌کند."
 
 msgid "Sums two unsigned integer scalars."
-msgstr "جمع دو عدد صحیح بدون علامت اسکالر را محاسبه می‌کند."
+msgstr "دو اسکالرِ عدد صحیح بدون علامت را با هم جمع می‌کند."
 
 msgid "Returns the result of bitwise AND (a & b) operation for two integers."
 msgstr "نتیجهٔ عملیات AND بیتی (a & b) برای دو عدد صحیح را برمی‌گرداند."
@@ -14445,10 +14515,10 @@ msgid "Returns the result of bitwise XOR (a ^ b) operation on the integer."
 msgstr "نتیجهٔ عملیات XOR بیتی (a ^ b) روی عدد صحیح را برمی‌گرداند."
 
 msgid "Divides two integer scalars."
-msgstr "دو اسکالرِ عدد صحیح را تقسیم می‌کند."
+msgstr "دو اسکالرِ عدد صحیح را بر هم تقسیم می‌کند."
 
 msgid "Divides two unsigned integer scalars."
-msgstr "دو اسکالرِ عدد صحیح بدون علامت را تقسیم می‌کند."
+msgstr "دو اسکالرِ عدد صحیح بدون علامت را بر هم تقسیم می‌کند."
 
 msgid "Multiplies two floating-point scalars."
 msgstr "دو اسکالرِ اعشاری را در هم ضرب می‌کند."
@@ -14490,7 +14560,7 @@ msgid "Scalar unsigned integer parameter."
 msgstr "پارامتر اسکالر از نوع عدد صحیح بدون علامت."
 
 msgid "Casts a ray against the screen SDF and returns the distance travelled."
-msgstr "پرتویی را در برابر SDF صفحه ردگیری می‌کند و فاصلهٔ طی‌شده را برمی‌گرداند."
+msgstr "پرتویی را در SDF صفحه ردگیری می‌کند و مسافت طی‌شده را برمی‌گرداند."
 
 msgid "Perform the cubic texture lookup."
 msgstr "از بافت مکعبی نمونه‌برداری می‌کند."
@@ -14527,9 +14597,9 @@ msgid ""
 "\n"
 "OuterProduct treats the first parameter 'c' as a column vector (matrix with one column) and the second parameter 'r' as a row vector (matrix with one row) and does a linear algebraic matrix multiply 'c * r', yielding a matrix whose number of rows is the number of components in 'c' and whose number of columns is the number of components in 'r'."
 msgstr ""
-"حاصل‌ضرب بیرونی یک جفت بردار را محاسبه می‌کند.\n"
+"حاصل‌ضرب بیرونی دو بردار را محاسبه می‌کند.\n"
 "\n"
-"OuterProduct پارامتر اول یعنی «c» را به‌عنوان یک بردار ستونی (ماتریسی با یک ستون) و پارامتر دوم یعنی «r» را به‌عنوان یک بردار سطری (ماتریسی با یک سطر) در نظر می‌گیرد و ضرب ماتریسی خطی «c * r» را انجام می‌دهد. نتیجه، ماتریسی است که تعداد سطرهای آن برابر با تعداد مؤلفه‌های «c» و تعداد ستون‌های آن برابر با تعداد مؤلفه‌های «r» خواهد بود."
+"OuterProduct پارامتر اول، «c»، را برداری ستونی (ماتریسی با یک ستون) و پارامتر دوم، «r»، را برداری سطری (ماتریسی با یک سطر) در نظر می‌گیرد. سپس ضرب ماتریسی «c * r» را طبق قواعد جبر خطی انجام می‌دهد. ماتریس حاصل به تعداد مؤلفه‌های «c» سطر و به تعداد مؤلفه‌های «r» ستون دارد."
 
 msgid "Composes transform from four vectors."
 msgstr "تبدیل را از چهار بردار می‌سازد."
@@ -14555,7 +14625,7 @@ msgid "Sums two transforms."
 msgstr "دو تبدیل را جمع می‌کند."
 
 msgid "Divides two transforms."
-msgstr "دو تبدیل را تقسیم می‌کند."
+msgstr "دو تبدیل را بر هم تقسیم می‌کند."
 
 msgid "Performs per-component multiplication of two transforms."
 msgstr "ضرب مؤلفه‌ای دو تبدیل را انجام می‌دهد."
@@ -14601,13 +14671,13 @@ msgid "Composes 2D vector from two scalars."
 msgstr "برداری دوبعدی از دو اسکالر می‌سازد."
 
 msgid "Decomposes 2D vector to two scalars."
-msgstr "بردار ۲‌بعدی را به دو اسکالر تجزیه می‌کند."
+msgstr "بردار دوبعدی را به دو اسکالر تجزیه می‌کند."
 
 msgid "Composes 3D vector from three scalars."
 msgstr "برداری سه‌بعدی از سه اسکالر می‌سازد."
 
 msgid "Decomposes 3D vector to three scalars."
-msgstr "بردار ۳‌بعدی را به سه اسکالر تجزیه می‌کند."
+msgstr "بردار سه‌بعدی را به سه اسکالر تجزیه می‌کند."
 
 msgid "Composes 4D vector from four scalars."
 msgstr "برداری چهاربعدی از چهار اسکالر می‌سازد."
@@ -14670,9 +14740,7 @@ msgstr "1.0 / بردار"
 msgid ""
 "Returns the vector that points in the direction of reflection ( a : incident"
 " vector, b : normal vector )."
-msgstr ""
-"برداری را برمی‌گرداند که در جهت بازتاب قرار دارد (a: بردار تابش، b: بردار "
-"عمود)."
+msgstr "برداری در جهت بازتاب برمی‌گرداند (a: بردار تابش، b: بردار نرمال)."
 
 msgid "Returns the vector that points in the direction of refraction."
 msgstr "برداری را برمی‌گرداند که در جهت شکست نور قرار دارد."
@@ -14704,31 +14772,31 @@ msgid "(Vector) Sum of absolute derivative in 'x' and 'y'."
 msgstr "مجموع قدر مطلق مشتق‌های بردار نسبت به «x» و «y»."
 
 msgid "Adds 2D vector to 2D vector."
-msgstr "افزودن بردار ۲‌بعدی به بردار ۲‌بعدی."
+msgstr "دو بردار دوبعدی را با هم جمع می‌کند."
 
 msgid "Adds 3D vector to 3D vector."
-msgstr "افزودن بردار ۳‌بعدی به بردار ۳‌بعدی."
+msgstr "دو بردار سه‌بعدی را با هم جمع می‌کند."
 
 msgid "Adds 4D vector to 4D vector."
-msgstr "افزودن بردار ۴‌بعدی به بردار ۴‌بعدی."
+msgstr "دو بردار چهاربعدی را با هم جمع می‌کند."
 
 msgid "Divides 2D vector by 2D vector."
-msgstr "تقسیم بردار ۲‌بعدی بر بردار ۲‌بعدی."
+msgstr "یک بردار دوبعدی را بر بردار دوبعدی دیگر تقسیم می‌کند."
 
 msgid "Divides 3D vector by 3D vector."
-msgstr "تقسیم بردار ۳‌بعدی بر بردار ۳‌بعدی."
+msgstr "یک بردار سه‌بعدی را بر بردار سه‌بعدی دیگر تقسیم می‌کند."
 
 msgid "Divides 4D vector by 4D vector."
-msgstr "تقسیم بردار ۴‌بعدی بر بردار ۴‌بعدی."
+msgstr "یک بردار چهاربعدی را بر بردار چهاربعدی دیگر تقسیم می‌کند."
 
 msgid "Multiplies 2D vector by 2D vector."
-msgstr "ضرب بردار ۲‌بعدی در بردار ۲‌بعدی."
+msgstr "دو بردار دوبعدی را در هم ضرب می‌کند."
 
 msgid "Multiplies 3D vector by 3D vector."
-msgstr "ضرب بردار ۳‌بعدی در بردار ۳‌بعدی."
+msgstr "دو بردار سه‌بعدی را در هم ضرب می‌کند."
 
 msgid "Multiplies 4D vector by 4D vector."
-msgstr "ضرب بردار ۴‌بعدی در بردار ۴‌بعدی."
+msgstr "دو بردار چهاربعدی را در هم ضرب می‌کند."
 
 msgid "Returns the remainder of the two 2D vectors."
 msgstr "باقی‌ماندهٔ تقسیم دو بردار دوبعدی را برمی‌گرداند."
@@ -14770,7 +14838,10 @@ msgid ""
 "resulted shader. You can place various function definitions inside and call "
 "it later in the Expressions. You can also declare varyings, parameters and "
 "constants."
-msgstr "عبارت سفارشی به زبان شیدر گودوت که بالای شیدر نهایی قرار می‌گیرد. می‌توانید توابع مختلف را در آن تعریف کنید و بعداً از عبارت‌ها فراخوانی کنید. همچنین می‌توانید varyingها، پارامترها و ثابت‌ها را اعلان کنید."
+msgstr ""
+"عبارت سفارشی به زبان شیدر گودوت که بالای شیدر نهایی قرار می‌گیرد. می‌توانید "
+"توابع مختلف را در آن تعریف کنید و بعداً آن‌ها را در عبارت‌ها فراخوانی کنید. "
+"همچنین می‌توانید varyingها، پارامترها و ثابت‌ها را اعلان کنید."
 
 msgid ""
 "Reroute connections freely, can be used to connect multiple input ports to "
@@ -14911,7 +14982,7 @@ msgid "Installing to device, please wait..."
 msgstr "در حال نصب روی دستگاه، کمی صبر کنید..."
 
 msgid "Could not install to device: %s"
-msgstr "در دستگاه نصب نشد: %s"
+msgstr "روی دستگاه نصب نشد: %s"
 
 msgid "Running on device..."
 msgstr "در حال اجرا روی دستگاه..."
@@ -14977,7 +15048,9 @@ msgid ""
 "The project name does not meet the requirement for the package name format "
 "and will be updated to \"%s\". Please explicitly specify the package name if"
 " needed."
-msgstr "نام پروژه با قالب نام بسته سازگار نیست و به «%s» تغییر می‌کند. اگر لازم است، نام بسته را خودتان مشخص کنید."
+msgstr ""
+"نام پروژه با قالب نام بسته سازگار نیست و برای ساخت نام بسته به «%s» تبدیل "
+"می‌شود. اگر لازم است، نام بسته را خودتان مشخص کنید."
 
 msgid "Signing debug APK..."
 msgstr "در حال امضای APK اشکال‌زدایی..."
@@ -14986,7 +15059,10 @@ msgid ""
 "All 'apksigner' tools located in Android SDK 'build-tools' directory failed "
 "to execute. Please check that you have the correct version installed for "
 "your target sdk version. The resulting APK is unsigned."
-msgstr "هیچ‌یک از ابزارهای 'apksigner' در پوشهٔ 'build-tools' مربوط به Android SDK اجرا نشدند. بررسی کنید نسخهٔ مناسب SDK هدف را نصب کرده‌اید. APK ساخته‌شده امضا ندارد."
+msgstr ""
+"هیچ‌یک از ابزارهای 'apksigner' در پوشهٔ 'build-tools' مربوط به Android SDK "
+"اجرا نشدند. بررسی کنید نسخهٔ مناسب این ابزارها را برای نسخهٔ SDK هدف نصب "
+"کرده‌اید. APK ساخته‌شده امضا ندارد."
 
 msgid "Could not start apksigner executable."
 msgstr "فایل اجرایی apksigner اجرا نشد."
@@ -15159,8 +15235,8 @@ msgid ""
 "'rcodesign' doesn't support signing applications with embedded dynamic "
 "libraries (GDExtension or .NET)."
 msgstr ""
-"'rcodesign' از امضای برنامه‌ها با کتابخانه‌های داینامیک جاسازی‌شده "
-"(GDExtension یا .NET) پشتیبانی نمی‌کند."
+"'rcodesign' از امضای برنامه‌هایی که کتابخانه‌های پویا (GDExtension یا .NET) "
+"درون خود دارند پشتیبانی نمی‌کند."
 
 msgid "Code signing is required for App Store distribution."
 msgstr "برای انتشار در App Store، امضای کد لازم است."
@@ -15352,10 +15428,10 @@ msgid "Invalid export template: \"%s\"."
 msgstr "قالب خروجی نامعتبر است: «%s»."
 
 msgid "Could not write file: \"%s\"."
-msgstr "نوشتن در فایل ممکن نیست: «%s»."
+msgstr "فایل «%s» نوشته نشد."
 
 msgid "Could not read file: \"%s\"."
-msgstr "خواندن فایل ممکن نیست: «%s»."
+msgstr "فایل «%s» خوانده نشد."
 
 msgid ""
 "Exporting to Web is currently not supported in Godot 4 when using C#/.NET. "
@@ -15470,7 +15546,9 @@ msgstr "برای انیمیشن CPUParticles2D، از یک CanvasItemMaterial ا
 msgid ""
 "A material to process the particles is not assigned, so no behavior is "
 "imprinted."
-msgstr "متریالی برای پردازش ذرات تعیین نشده است، بنابراین رفتاری به آن‌ها داده نمی‌شود."
+msgstr ""
+"متریالی برای پردازش ذرات تعیین نشده است، بنابراین ذرات هیچ رفتاری نخواهند "
+"داشت."
 
 msgid ""
 "Particles2D animation requires the usage of a CanvasItemMaterial with "
@@ -15512,7 +15590,10 @@ msgid ""
 "The agent radius can only be scaled uniformly. The largest value along the "
 "two axes of the global scale will be used to scale the radius. This value "
 "may change in unexpected ways when the node is rotated."
-msgstr "شعاع عامل فقط به‌صورت یکنواخت تغییر مقیاس می‌دهد. برای این کار، بزرگ‌ترین مقدار مقیاس سراسری در دو محور استفاده می‌شود. با چرخاندن گره، این مقدار ممکن است به‌شکلی غیرمنتظره تغییر کند."
+msgstr ""
+"مقیاس شعاع عامل را فقط می‌توان به‌صورت یکنواخت تغییر داد. برای این کار، "
+"بزرگ‌ترین مقدار مقیاس سراسری در دو محور استفاده می‌شود. با چرخاندن گره، این "
+"مقدار ممکن است به‌شکلی غیرمنتظره تغییر کند."
 
 msgid ""
 "ParallaxLayer node only works when set as child of a ParallaxBackground "
@@ -15547,19 +15628,19 @@ msgid ""
 msgstr "گزینه‌های CollisionShape2D برای ویرایش شکل‌های چندضلعی محدود است. می‌توانید به‌جای آن از CollisionPolygon2D استفاده کنید."
 
 msgid "Node A and Node B must be PhysicsBody2Ds"
-msgstr "گره الف و گره ب باید PhysicsBody2D باشند"
+msgstr "گرهٔ A و گرهٔ B باید از نوع PhysicsBody2D باشند"
 
 msgid "Node A must be a PhysicsBody2D"
-msgstr "گره الف باید یک PhysicsBody2D باشد"
+msgstr "گرهٔ A باید از نوع PhysicsBody2D باشد"
 
 msgid "Node B must be a PhysicsBody2D"
-msgstr "گره ب باید یک PhysicsBody2D باشد"
+msgstr "گرهٔ B باید از نوع PhysicsBody2D باشد"
 
 msgid "Joint is not connected to two PhysicsBody2Ds"
 msgstr "مفصل به دو PhysicsBody2D متصل نیست"
 
 msgid "Node A and Node B must be different PhysicsBody2Ds"
-msgstr "گره الف و گره ب باید PhysicsBody2Dهای جداگانه باشند"
+msgstr "گرهٔ A و گرهٔ B باید دو PhysicsBody2D متفاوت باشند"
 
 msgid ""
 "A PhysicalBone2D only works with a Skeleton2D or another PhysicalBone2D as a"
@@ -15579,7 +15660,9 @@ msgstr "PhysicsBody2D در شاخه‌ای از SceneTree که درون‌یاب
 msgid ""
 "Size changes to RigidBody2D will be overridden by the physics engine when running.\n"
 "Change the size in children collision shapes instead."
-msgstr "موتور فیزیک هنگام اجرا تغییر اندازهٔ RigidBody2D را بازنویسی می‌کند.\nبه‌جای آن، اندازهٔ شکل‌های برخوردِ فرزند را تغییر دهید."
+msgstr ""
+"تغییرات اندازهٔ RigidBody2D هنگام اجرا حفظ نمی‌شوند، چون موتور فیزیک اندازه را دوباره تعیین می‌کند.\n"
+"به‌جای آن، اندازهٔ شکل‌های برخوردِ فرزند را تغییر دهید."
 
 msgid ""
 "This node cannot interact with other objects unless a Shape2D is assigned."
@@ -15705,7 +15788,9 @@ msgstr "بیک کردن نقشه‌های نور به پردازندهٔ گرا�
 msgid ""
 "The lightmap has no baked shadowmask textures. Please rebake with the "
 "Shadowmask Mode set to anything other than None."
-msgstr "این نقشهٔ نور بافتِ بیک‌شدهٔ ماسک سایه ندارد. Shadowmask Mode را روی مقداری به‌جز None بگذارید و دوباره بیک کنید."
+msgstr ""
+"این نقشهٔ نور بافتِ بیک‌شدهٔ ماسک سایه ندارد. «حالت ماسک سایه» را روی "
+"گزینه‌ای به‌جز «هیچ‌کدام» بگذارید و دوباره بیک کنید."
 
 msgid ""
 "Lightmaps cannot be baked on %s. Rendering existing baked lightmaps will "
@@ -15742,7 +15827,9 @@ msgstr "NavigationObstacle3D از مقیاس‌گذاری منفی یا صفر �
 msgid ""
 "The agent radius can only be scaled uniformly. The largest scale value along"
 " the three axes will be used."
-msgstr "شعاع عامل فقط به‌صورت یکنواخت تغییر مقیاس می‌دهد. برای این کار، بزرگ‌ترین مقدار مقیاس در سه محور استفاده می‌شود."
+msgstr ""
+"مقیاس شعاع عامل را فقط می‌توان به‌صورت یکنواخت تغییر داد. برای این کار، "
+"بزرگ‌ترین مقدار مقیاس در سه محور استفاده می‌شود."
 
 msgid ""
 "Occlusion culling is disabled in the Project Settings, which means occlusion culling won't be performed in the root viewport.\n"
@@ -15783,7 +15870,9 @@ msgstr "این گره شکلی ندارد، پس نمی‌تواند با اشی
 msgid ""
 "With a non-uniform scale this node will probably not function as expected.\n"
 "Please make its scale uniform (i.e. the same on all axes), and change the size in children collision shapes instead."
-msgstr "اگر مقیاس این گره در همهٔ محورها یکسان نباشد، احتمالاً درست کار نمی‌کند.\nمقیاس را در همهٔ محورها یکسان کنید و برای تغییر اندازه، شکل‌های برخوردِ فرزند را تغییر دهید."
+msgstr ""
+"اگر مقیاس این گره در همهٔ محورها یکسان نباشد، احتمالاً درست کار نمی‌کند.\n"
+"مقیاس را در همهٔ محورها یکسان کنید و به‌جای مقیاس این گره، اندازهٔ شکل‌های برخوردِ فرزند را تغییر دهید."
 
 msgid ""
 "CollisionPolygon3D only serves to provide a collision shape to a CollisionObject3D derived node.\n"
@@ -15819,22 +15908,24 @@ msgstr "ConcavePolygonShape3D برای محاسبهٔ برخورد در گره�
 msgid ""
 "A non-uniformly scaled CollisionShape3D node will probably not function as expected.\n"
 "Please make its scale uniform (i.e. the same on all axes), and change the size of its shape resource instead."
-msgstr "اگر مقیاس CollisionShape3D در همهٔ محورها یکسان نباشد، احتمالاً درست کار نمی‌کند.\nمقیاس را در همهٔ محورها یکسان کنید و برای تغییر اندازه، منبع شکل آن را تغییر دهید."
+msgstr ""
+"اگر مقیاس CollisionShape3D در همهٔ محورها یکسان نباشد، احتمالاً درست کار نمی‌کند.\n"
+"مقیاس را در همهٔ محورها یکسان کنید و به‌جای مقیاس این گره، اندازهٔ منبع شکل آن را تغییر دهید."
 
 msgid "Node A and Node B must be PhysicsBody3Ds"
-msgstr "گره الف و گره ب باید PhysicsBody3D باشند"
+msgstr "گرهٔ A و گرهٔ B باید از نوع PhysicsBody3D باشند"
 
 msgid "Node A must be a PhysicsBody3D"
-msgstr "گره الف باید یک PhysicsBody3D باشد"
+msgstr "گرهٔ A باید از نوع PhysicsBody3D باشد"
 
 msgid "Node B must be a PhysicsBody3D"
-msgstr "گره ب باید یک PhysicsBody3D باشد"
+msgstr "گرهٔ B باید از نوع PhysicsBody3D باشد"
 
 msgid "Joint is not connected to any PhysicsBody3Ds"
 msgstr "مفصل به هیچ PhysicsBody3D متصل نیست"
 
 msgid "Node A and Node B must be different PhysicsBody3Ds"
-msgstr "گره الف و گره ب باید PhysicsBody3Dهای متفاوت باشند"
+msgstr "گرهٔ A و گرهٔ B باید دو PhysicsBody3D متفاوت باشند"
 
 msgid ""
 "PhysicsBody3D will not work correctly on a non-interpolated branch of the SceneTree.\n"
@@ -15844,7 +15935,9 @@ msgstr "PhysicsBody3D در شاخه‌ای از SceneTree که درون‌یاب
 msgid ""
 "Scale changes to RigidBody3D will be overridden by the physics engine when running.\n"
 "Please change the size in children collision shapes instead."
-msgstr "موتور فیزیک هنگام اجرا تغییر مقیاس RigidBody3D را بازنویسی می‌کند.\nبه‌جای آن، اندازهٔ شکل‌های برخوردِ فرزند را تغییر دهید."
+msgstr ""
+"تغییرات مقیاس RigidBody3D هنگام اجرا حفظ نمی‌شوند، چون موتور فیزیک مقیاس را دوباره تعیین می‌کند.\n"
+"به‌جای آن، اندازهٔ شکل‌های برخوردِ فرزند را تغییر دهید."
 
 msgid ""
 "This node cannot interact with other objects unless a Shape3D is assigned."
@@ -15891,12 +15984,16 @@ msgstr "فاصلهٔ پایان محدودهٔ دید GeometryInstance3D غیر�
 msgid ""
 "The GeometryInstance3D is configured to fade in smoothly over distance, but the fade transition distance is set to 0.\n"
 "To resolve this, increase Visibility Range Begin Margin above 0."
-msgstr "این GeometryInstance3D با تغییر فاصله به‌آرامی ظاهر می‌شود، اما فاصلهٔ این گذار روی ۰ است.\nبرای رفع این مشکل، مقدار «حاشیهٔ شروع محدودهٔ دید» را بیشتر از ۰ بگذارید."
+msgstr ""
+"این GeometryInstance3D برای ظاهر شدن تدریجی با تغییر فاصله تنظیم شده است، اما فاصلهٔ گذار آن روی ۰ است.\n"
+"برای رفع این مشکل، مقدار «حاشیهٔ شروع محدودهٔ دید» را بیشتر از ۰ بگذارید."
 
 msgid ""
 "The GeometryInstance3D is configured to fade out smoothly over distance, but the fade transition distance is set to 0.\n"
 "To resolve this, increase Visibility Range End Margin above 0."
-msgstr "این GeometryInstance3D با تغییر فاصله به‌آرامی محو می‌شود، اما فاصلهٔ این گذار روی ۰ است.\nبرای رفع این مشکل، مقدار «حاشیهٔ پایان محدودهٔ دید» را بیشتر از ۰ بگذارید."
+msgstr ""
+"این GeometryInstance3D برای محو شدن تدریجی با تغییر فاصله تنظیم شده است، اما فاصلهٔ گذار آن روی ۰ است.\n"
+"برای رفع این مشکل، مقدار «حاشیهٔ پایان محدودهٔ دید» را بیشتر از ۰ بگذارید."
 
 msgid "Plotting Meshes"
 msgstr "ترسیم مش‌ها"
@@ -16044,7 +16141,7 @@ msgid "The changes to this palette have not been saved to a file."
 msgstr "تغییرات این پالت هنوز در فایل ذخیره نشده‌اند."
 
 msgid "Switch between hexadecimal and code values."
-msgstr "بین مقادیر هگزادسیمال و کد جابه‌جا شوید."
+msgstr "بین نمایش مقدار رنگ به‌صورت هگزادسیمال و کد جابه‌جا شوید."
 
 msgid ""
 "Container by itself serves no purpose unless a script configures its children placement behavior.\n"
@@ -16057,10 +16154,10 @@ msgid ""
 msgstr "راهنمای شناور نمایش داده نمی‌شود، چون «فیلتر ماوس» این کنترل روی «نادیده‌گرفتن» است. برای نمایش راهنما، آن را روی «توقف» یا «عبور» بگذارید."
 
 msgid "Accessibility Name must not be empty, or contain only spaces."
-msgstr "نام دسترس‌پذیری نباید خالی یا فقط فاصله باشد."
+msgstr "نام دسترس‌پذیری نباید خالی باشد یا فقط از فاصله تشکیل شده باشد."
 
 msgid "Accessibility Name must not include Node class name."
-msgstr "نام دسترس‌پذیری نباید شامل نام کلاس Node باشد."
+msgstr "نام دسترس‌پذیری نباید شامل نام کلاس این گره باشد."
 
 msgid "Accessibility Name must not include control character."
 msgstr "نام دسترس‌پذیری نباید شامل نویسهٔ کنترلی باشد."
@@ -16209,7 +16306,7 @@ msgstr ""
 "آرگومان %d تابع '%s' تنها می‌تواند یک متغیر محلی، آرایه یا عضو را بپذیرد."
 
 msgid "Built-in function \"%s(%s)\" is only supported on high-end platforms."
-msgstr "تابع داخلی \"%s(%s)\" تنها در پلتفرم‌های پیشرفته پشتیبانی می‌شود."
+msgstr "تابع داخلی \"%s(%s)\" فقط در پلتفرم‌های رده‌بالا پشتیبانی می‌شود."
 
 msgid "Invalid arguments for the built-in function: \"%s(%s)\"."
 msgstr "آرگومان‌های تابع داخلی \"%s(%s)\" نامعتبرند."
@@ -16313,7 +16410,7 @@ msgstr ""
 "متغیر varying «%s» را نمی‌توان در این زمینه برای پارامتر «%s» ارسال کرد."
 
 msgid "Unknown identifier in expression: '%s'."
-msgstr "شناسه ناشناخته در عبارت: '%s'."
+msgstr "شناسهٔ ناشناخته در عبارت: «%s»."
 
 msgid ""
 "%s has been removed in favor of using hint_%s with a uniform.\n"
@@ -16333,7 +16430,7 @@ msgid "Only integer expressions are allowed for indexing."
 msgstr "فقط عبارت‌هایی با نوع عدد صحیح برای اندیس‌گذاری مجاز هستند."
 
 msgid "Index [%d] out of range [%d..%d]."
-msgstr "اندیس [%d] خارج از محدوده [%d..%d] است."
+msgstr "اندیس [%d] خارج از بازهٔ [%d..%d] است."
 
 msgid "Expected expression, found: '%s'."
 msgstr "یک عبارت لازم بود، اما «%s» پیدا شد."
@@ -16352,7 +16449,7 @@ msgid "An object of type '%s' can't be indexed."
 msgstr "نمی‌توان روی شیئی از نوع «%s» اندیس گذاشت."
 
 msgid "Invalid base type for increment/decrement operator."
-msgstr "نوع پایه نامعتبر برای عملگر افزایش/کاهش."
+msgstr "نوع پایه برای عملگر افزایش/کاهش نامعتبر است."
 
 msgid "Invalid token for the operator: '%s'."
 msgstr "توکن نامعتبر برای عملگر: «%s»."
@@ -16367,10 +16464,10 @@ msgid "Missing matching ':' for select operator."
 msgstr "علامت «:» متناظر با عملگر انتخاب وجود ندارد."
 
 msgid "Invalid arguments to operator '%s': '%s'."
-msgstr "آرگومان‌های نامعتبر برای عملگر «%s»: «%s»."
+msgstr "آرگومان‌های عملگر «%s» نامعتبرند: «%s»."
 
 msgid "A switch may only contain '%s' and '%s' blocks."
-msgstr "switch فقط می‌تواند بلوک‌های «%s» و «%s» داشته باشد."
+msgstr "دستور switch فقط می‌تواند بلوک‌های «%s» و «%s» داشته باشد."
 
 msgid "Expected variable type after precision modifier."
 msgstr "بعد از اصلاح‌گر دقت باید نوع متغیر بیاید."
@@ -16440,10 +16537,10 @@ msgid "The left expression is expected to be a variable declaration."
 msgstr "عبارت سمت چپ باید یک اعلان متغیر باشد."
 
 msgid "The precision modifier cannot be used on structs."
-msgstr "اصلاح‌گر دقت را نمی‌توان برای ساختارها استفاده کرد."
+msgstr "اصلاح‌گر دقت را نمی‌توان برای ساختارها به کار برد."
 
 msgid "The precision modifier cannot be used on boolean types."
-msgstr "اصلاح‌گر دقت را نمی‌توان برای نوع‌های بولی استفاده کرد."
+msgstr "اصلاح‌گر دقت را نمی‌توان برای نوع‌های بولی به کار برد."
 
 msgid "Expected '%s' at the beginning of shader. Valid types are: %s."
 msgstr "در ابتدای شیدر باید «%s» بیاید. نوع‌های مجاز: %s."
@@ -16466,16 +16563,16 @@ msgid "Nested structs are not allowed."
 msgstr "ساختارهای تودرتو مجاز نیستند."
 
 msgid "A '%s' data type is not allowed here."
-msgstr "نوع داده‌ی «%s» در اینجا مجاز نیست."
+msgstr "نوع دادهٔ «%s» در اینجا مجاز نیست."
 
 msgid "Expected an identifier or '['."
-msgstr "یک شناسه یا '[' لازم است."
+msgstr "یک شناسه یا «[» لازم است."
 
 msgid "Empty structs are not allowed."
 msgstr "ساختارهای خالی مجاز نیستند."
 
 msgid "Uniform instances are not yet implemented for '%s' shaders."
-msgstr "uniformهای نمونه هنوز برای شیدرهای «%s» پیاده‌سازی نشده‌اند."
+msgstr "uniformهای هر نمونه هنوز برای شیدرهای «%s» پیاده‌سازی نشده‌اند."
 
 msgid "Interpolation qualifiers are not supported for uniforms."
 msgstr "توصیف‌گرهای درون‌یابی برای uniformها پشتیبانی نمی‌شوند."
@@ -16484,7 +16581,7 @@ msgid "The '%s' data type is not supported for uniforms."
 msgstr "نوع دادهٔ «%s» برای uniformها پشتیبانی نمی‌شود."
 
 msgid "Interpolation modifier '%s' cannot be used with boolean types."
-msgstr "اصلاح‌گر درون‌یابی «%s» را نمی‌توان با نوع‌های بولی استفاده کرد."
+msgstr "اصلاح‌گر درون‌یابی «%s» را نمی‌توان برای نوع‌های بولی به کار برد."
 
 msgid "Global uniform '%s' does not exist. Create it in Project Settings."
 msgstr "uniform سراسری «%s» وجود ندارد. آن را در تنظیمات پروژه بسازید."
@@ -16502,7 +16599,7 @@ msgid "The '%s' qualifier is not supported for uniform arrays."
 msgstr "توصیف‌گر «%s» برای آرایه‌های uniform پشتیبانی نمی‌شود."
 
 msgid "Expected valid type hint after ':'."
-msgstr "بعد از ':' باید یک راهنمای نوع معتبر بیاید."
+msgstr "بعد از «:» باید یک راهنمای نوع معتبر بیاید."
 
 msgid "This hint is not supported for uniform arrays."
 msgstr "این راهنما برای آرایه‌های uniform پشتیبانی نمی‌شود."
@@ -16511,10 +16608,10 @@ msgid "Source color hint is for '%s', '%s' or sampler types only."
 msgstr "راهنمای رنگ منبع فقط برای نوع‌های «%s»، «%s» یا نمونه‌گیر مجاز است."
 
 msgid "Duplicated hint: '%s'."
-msgstr "راهنمای تکراری: '%s'."
+msgstr "راهنمای تکراری: «%s»."
 
 msgid "Hint '%s' should be preceded by '%s'."
-msgstr "راهنمای «%s» باید پس از «%s» قرار گیرد."
+msgstr "راهنمای «%s» باید بعد از «%s» بیاید."
 
 msgid "Range hint is for '%s' and '%s' only."
 msgstr "راهنمای بازه فقط برای «%s» و «%s» مجاز است."
@@ -16523,7 +16620,7 @@ msgid "Enum hint is for '%s' only."
 msgstr "راهنمای نوع شمارشی فقط برای «%s» مجاز است."
 
 msgid "Expected ',' or ')' after string constant."
-msgstr "بعد از ثابت رشته‌ای باید ',' یا ')' بیاید."
+msgstr "بعد از ثابت رشته‌ای باید «,» یا «)» بیاید."
 
 msgid "Can only specify '%s' once."
 msgstr "«%s» را فقط یک بار می‌توان مشخص کرد."
@@ -16532,18 +16629,18 @@ msgid "The instance index can't be negative."
 msgstr "اندیس نمونه نمی‌تواند منفی باشد."
 
 msgid "Allowed instance uniform indices must be within [0..%d] range."
-msgstr "اندیس‌های مجاز uniformهای نمونه باید در بازهٔ [0..%d] باشند."
+msgstr "اندیس‌های uniformهای هر نمونه باید در بازهٔ [0..%d] باشند."
 
 msgid ""
 "'hint_normal_roughness_texture' is only available when using the Forward+ "
 "renderer."
-msgstr "'hint_normal_roughness_texture' فقط در رندرگر Forward+ در دسترس است."
+msgstr "«hint_normal_roughness_texture» فقط در رندرگر Forward+ در دسترس است."
 
 msgid "'hint_normal_roughness_texture' is not supported in '%s' shaders."
-msgstr "'hint_normal_roughness_texture' در شیدرهای «%s» پشتیبانی نمی‌شود."
+msgstr "«hint_normal_roughness_texture» در شیدرهای «%s» پشتیبانی نمی‌شود."
 
 msgid "'hint_depth_texture' is not supported in '%s' shaders."
-msgstr "'hint_depth_texture' در شیدرهای «%s» پشتیبانی نمی‌شود."
+msgstr "«hint_depth_texture» در شیدرهای «%s» پشتیبانی نمی‌شود."
 
 msgid "This hint is only for sampler types."
 msgstr "این راهنما فقط برای نوع‌های نمونه‌گیر است."
@@ -16574,10 +16671,10 @@ msgid "Setting default values to uniform arrays is not supported."
 msgstr "تعیین مقدار پیش‌فرض برای آرایه‌های uniform پشتیبانی نمی‌شود."
 
 msgid "Expected constant expression after '='."
-msgstr "بعد از '=' باید یک عبارت ثابت بیاید."
+msgstr "بعد از «=» باید یک عبارت ثابت بیاید."
 
 msgid "Can't convert constant to '%s'."
-msgstr "نمی‌توان ثابت را به '%s' تبدیل کرد."
+msgstr "نمی‌توان ثابت را به «%s» تبدیل کرد."
 
 msgid "Expected an uniform subgroup identifier."
 msgstr "شناسهٔ یک زیرگروه uniform لازم است."
@@ -16598,13 +16695,13 @@ msgid "Invalid constant type (samplers are not allowed)."
 msgstr "نوع ثابت نامعتبر است؛ نمونه‌گیرها مجاز نیستند."
 
 msgid "Invalid function type (samplers are not allowed)."
-msgstr "نوع تابع نامعتبر است؛ نمونه‌گیرها مجاز نیستند."
+msgstr "نوع بازگشتی تابع نامعتبر است؛ نمونه‌گیرها مجاز نیستند."
 
 msgid "Expected a function name after type."
 msgstr "بعد از نوع باید نام تابع بیاید."
 
 msgid "Expected '(' after function identifier."
-msgstr "بعد از شناسهٔ تابع باید '(' بیاید."
+msgstr "بعد از شناسهٔ تابع باید «(» بیاید."
 
 msgid ""
 "Global non-constant variables are not supported. Expected '%s' keyword "
@@ -16615,7 +16712,7 @@ msgid "Expected an identifier after type."
 msgstr "بعد از نوع باید یک شناسه بیاید."
 
 msgid "'%s' qualifier cannot be used with a function return type."
-msgstr "توصیف‌گر «%s» را نمی‌توان برای نوع بازگشتی تابع استفاده کرد."
+msgstr "توصیف‌گر «%s» را نمی‌توان برای نوع بازگشتی تابع به کار برد."
 
 msgid ""
 "The '%s' qualifier cannot be used within a function parameter declared with "
@@ -16625,10 +16722,10 @@ msgstr ""
 "کار برد."
 
 msgid "Expected a valid data type for argument."
-msgstr "نوع دادهٔ آرگومان باید معتبر باشد."
+msgstr "برای آرگومان، یک نوع دادهٔ معتبر لازم است."
 
 msgid "Opaque types cannot be output parameters."
-msgstr "نوع‌های غیرشفاف نمی‌توانند پارامتر خروجی باشند."
+msgstr "پارامترهای خروجی نمی‌توانند از نوع‌های غیرشفاف باشند."
 
 msgid "Expected an identifier for argument name."
 msgstr "نام آرگومان باید یک شناسه باشد."
@@ -16640,7 +16737,7 @@ msgid "Function '%s' must be of '%s' return type."
 msgstr "نوع بازگشتی تابع «%s» باید «%s» باشد."
 
 msgid "Expected a '{' to begin function."
-msgstr "تابع باید با '{' شروع شود."
+msgstr "بدنهٔ تابع باید با «{» شروع شود."
 
 msgid ""
 "Varying with integer data type must be declared with `%s` interpolation "
@@ -16690,10 +16787,10 @@ msgid "Expected a comma in the macro argument list."
 msgstr "در فهرست آرگومان‌های ماکرو یک ویرگول لازم است."
 
 msgid "'##' must not appear at beginning of macro expansion."
-msgstr "'##' نباید در ابتدای گسترش ماکرو ظاهر شود."
+msgstr "«##» نباید در ابتدای گسترش ماکرو قرار بگیرد."
 
 msgid "'##' must not appear at end of macro expansion."
-msgstr "'##' نباید در انتهای گسترش ماکرو ظاهر شود."
+msgstr "«##» نباید در انتهای گسترش ماکرو قرار بگیرد."
 
 msgid "Missing condition."
 msgstr "شرط مشخص نشده است."
@@ -16702,7 +16799,7 @@ msgid "Condition evaluation error."
 msgstr "خطای ارزیابی شرط."
 
 msgid "Invalid '%s' directive."
-msgstr "دستورِ '%s' نامعتبر است."
+msgstr "دستور «%s» نامعتبر است."
 
 msgid "Shader include file does not exist:"
 msgstr "فایل include شیدر وجود ندارد:"
@@ -16719,7 +16816,7 @@ msgid "Shader max include depth exceeded."
 msgstr "عمق تودرتویی includeهای شیدر از حد مجاز گذشته است."
 
 msgid "Cannot use '%s' on built-in define."
-msgstr "نمی‌توان «%s» را روی تعریف داخلی استفاده کرد."
+msgstr "دستور «%s» را نمی‌توان برای یک تعریف داخلی به کار برد."
 
 msgid "Macro expansion limit exceeded."
 msgstr "گسترش ماکرو از حد مجاز گذشته است."
@@ -16740,7 +16837,7 @@ msgid "Invalid symbols placed before directive."
 msgstr "نمادهای نامعتبر پیش از دستور قرار گرفته‌اند."
 
 msgid "Unmatched conditional statement."
-msgstr "این دستور شرطی همتایی ندارد."
+msgstr "دستور شرطی بسته نشده است."
 
 msgid ""
 "Direct floating-point comparison (this may not evaluate to `true` as you "
@@ -16880,7 +16977,7 @@ msgstr "زاویهٔ ماکیما"
 
 #: editor/animation/animation_track_editor.cpp
 msgid "Failed to lookup method: \"%s\""
-msgstr "متد پیدا نشد: \"%s\""
+msgstr "متد پیدا نشد: «%s»"
 
 #: editor/animation/animation_track_editor.cpp
 msgid "Bezier Default Mode"
@@ -16888,7 +16985,8 @@ msgstr "حالت پیش‌فرض بزیه"
 
 #: editor/animation/animation_track_editor.cpp
 msgid "Set the default handle mode of new bezier keys."
-msgstr "حالت پیش‌فرض دسته‌های کنترلیِ کلیدهای جدید بزیه را تعیین کنید."
+msgstr ""
+"حالت پیش‌فرض دسته‌های کنترلی را برای فریم‌های کلیدی جدید بزیه تعیین کنید."
 
 #: editor/animation/animation_track_editor.cpp
 #: editor/inspector/editor_properties.cpp
@@ -16955,7 +17053,7 @@ msgstr "اعمال RESET"
 
 #: editor/animation/animation_track_editor.cpp
 msgid "Key Insertion Error"
-msgstr "خطای درج کلید"
+msgstr "خطای درج فریم کلیدی"
 
 #: editor/animation/animation_track_editor.cpp
 msgid "Imported Animation cannot be edited!"
@@ -16971,7 +17069,7 @@ msgstr "تصویر بندانگشتی"
 
 #: editor/asset_library/asset_library_editor_plugin.cpp
 msgid "Review Score"
-msgstr "امتیاز بررسی"
+msgstr "امتیاز کاربران"
 
 #: editor/asset_library/asset_library_editor_plugin.cpp
 msgid "Open Asset Details"
@@ -16979,15 +17077,15 @@ msgstr "باز کردن جزئیات دارایی"
 
 #: editor/asset_library/asset_library_editor_plugin.cpp
 msgid "This release is only compatible with Godot versions between %s and %s."
-msgstr "این انتشار فقط با نسخه‌های گودوت از %s تا %s سازگار است."
+msgstr "این نسخه فقط با نسخه‌های گودوت از %s تا %s سازگار است."
 
 #: editor/asset_library/asset_library_editor_plugin.cpp
 msgid "This release is only compatible with Godot version %s and newer."
-msgstr "این انتشار فقط با گودوت %s و نسخه‌های جدیدتر سازگار است."
+msgstr "این نسخه فقط با گودوت %s و نسخه‌های جدیدتر سازگار است."
 
 #: editor/asset_library/asset_library_editor_plugin.cpp
 msgid "This release is only compatible with Godot version %s and older."
-msgstr "این انتشار فقط با گودوت %s و نسخه‌های قدیمی‌تر سازگار است."
+msgstr "این نسخه فقط با گودوت %s و نسخه‌های قدیمی‌تر سازگار است."
 
 #: editor/asset_library/asset_library_editor_plugin.cpp
 msgid "Using it may result in errors and crashes."
@@ -17063,7 +17161,7 @@ msgstr "منبع:"
 
 #: editor/asset_library/editor_asset_installer.cpp
 msgid "Ignore Asset Root"
-msgstr "نادیده‌گرفتن ریشهٔ دارایی"
+msgstr "نادیده‌گرفتن پوشهٔ ریشهٔ دارایی"
 
 #: editor/asset_library/editor_asset_installer.cpp
 msgid "No files conflict with your project."
@@ -17146,7 +17244,7 @@ msgstr "دریافت فایل"
 
 #: editor/docks/filesystem_dock.cpp
 msgid "Download File(s)"
-msgstr "دریافت فایل(ها)"
+msgstr "دریافت فایل‌ها"
 
 #: editor/docks/filesystem_dock.cpp
 msgid "Thumbnail Size"
@@ -17176,7 +17274,7 @@ msgstr "باز کردن پنل گروه‌ها"
 
 #: editor/docks/groups_editor.cpp
 msgid "Select one or more nodes to edit their groups."
-msgstr "برای ویرایش گروه‌ها، یک یا چند گره را انتخاب کنید."
+msgstr "یک یا چند گره را انتخاب کنید تا گروه‌هایشان را ویرایش کنید."
 
 #: editor/docks/inspector_dock.cpp
 msgid "Resource \"%s\" was made unique."
@@ -17230,7 +17328,7 @@ msgstr "ساخت AudioStreamPlayerها"
 
 #: editor/docks/scene_tree_dock.cpp
 msgid "Create Node(s)"
-msgstr "ساخت گره(ها)"
+msgstr "ساخت گره‌ها"
 
 #: editor/docks/scene_tree_dock.cpp
 msgid ""
@@ -17241,7 +17339,7 @@ msgstr "همهٔ گره‌های گروه مشخص‌شده را انتخاب م
 
 #: editor/docks/scene_tree_dock.cpp
 msgid "Paste Node(s) as Replacement"
-msgstr "چسباندن گره(ها) به‌عنوان جایگزین"
+msgstr "چسباندن گره‌ها به‌عنوان جایگزین"
 
 #: editor/docks/scene_tree_dock.cpp
 msgid "Paste (as Child)"
@@ -17259,7 +17357,9 @@ msgstr "باز کردن صحنه در ویرایشگر"
 msgid ""
 "Disabling \"Editable Children\" will cause all properties of this subscene's descendant nodes to be reverted to their default.\n"
 "For the reversion to be immediate, the scene needs to be reloaded (changes won't be discarded, but there's no undo)."
-msgstr "با غیرفعال‌کردن «فرزندان قابل ویرایش»، همهٔ ویژگی‌های گره‌های زیرمجموعهٔ این زیرصحنه به مقدار پیش‌فرض برمی‌گردند.\nبرای اعمال فوری این تغییر، صحنه باید دوباره بارگذاری شود. تغییرات ذخیره‌نشده از دست نمی‌روند، اما این عملیات قابل‌برگشت نیست."
+msgstr ""
+"با غیرفعال‌کردن «فرزندان قابل ویرایش»، همهٔ ویژگی‌های گره‌های زیرمجموعهٔ این زیرصحنه به مقدار پیش‌فرض برمی‌گردند.\n"
+"برای اعمال فوری این تغییر، صحنه باید دوباره بارگذاری شود. تغییرات حفظ می‌شوند، اما امکان بازگردانی این عملیات وجود ندارد."
 
 #: editor/docks/scene_tree_dock.cpp
 msgid "OK (No Reload)"
@@ -17269,7 +17369,9 @@ msgstr "تأیید (بدون بارگذاری دوباره)"
 msgid ""
 "Enabling \"Load as Placeholder\" will disable \"Editable Children\" and cause all properties of the node to be reverted to their default.\n"
 "For the reversion to be immediate, the scene needs to be reloaded (changes won't be discarded, but there's no undo)"
-msgstr "با فعال‌کردن «بارگذاری به‌عنوان جای‌نگهدار»، گزینهٔ «فرزندان قابل ویرایش» غیرفعال می‌شود و همهٔ ویژگی‌های گره به مقدار پیش‌فرض برمی‌گردند.\nبرای اعمال فوری این تغییر، صحنه باید دوباره بارگذاری شود. تغییرات ذخیره‌نشده از دست نمی‌روند، اما این عملیات قابل‌برگشت نیست."
+msgstr ""
+"با فعال‌کردن «بارگذاری به‌عنوان جای‌نگهدار»، گزینهٔ «فرزندان قابل ویرایش» غیرفعال می‌شود و همهٔ ویژگی‌های گره به مقدار پیش‌فرض برمی‌گردند.\n"
+"برای اعمال فوری این تغییر، صحنه باید دوباره بارگذاری شود. تغییرات حفظ می‌شوند، اما امکان بازگردانی این عملیات وجود ندارد."
 
 #: editor/docks/signals_dock.cpp
 msgid "Open Signals Dock"
@@ -17292,7 +17394,7 @@ msgstr "پیش از تلاش دوباره، پوشهٔ «%s» را دستی حذ
 
 #: editor/editor_node.cpp
 msgid "Toggle Selected Node(s) Visibility"
-msgstr "تغییر وضعیت نمایش گره(های) انتخاب‌شده"
+msgstr "نمایش/پنهان‌کردن گره‌های انتخاب‌شده"
 
 #: editor/editor_node.cpp
 msgid "Scene opened: %s."
@@ -17450,7 +17552,9 @@ msgstr "برای تهیهٔ خروجی %s، فشرده‌سازی بافت ETC2/
 msgid ""
 "Export Debug Symbols is set, but no export template .debugsymbols nor "
 ".debugsymbols.zip found for: %s"
-msgstr "گزینهٔ «خروجی گرفتن از نمادهای اشکال‌زدایی» فعال است، اما قالب خروجی .debugsymbols یا .debugsymbols.zip برای این مورد پیدا نشد: %s"
+msgstr ""
+"گزینهٔ «خروجی گرفتن از نمادهای اشکال‌زدایی» فعال است، اما قالب خروجی با "
+"پسوند .debugsymbols یا .debugsymbols.zip برای این مورد پیدا نشد: %s"
 
 #: editor/export/editor_export_platform_pc.cpp
 #: platform/macos/export/export_plugin.cpp
@@ -17473,7 +17577,8 @@ msgstr "فایل «%s» کپی نشد."
 #: editor/export/editor_export_platform_pc.cpp
 #: platform/macos/export/export_plugin.cpp
 msgid "Executable and symbols debug ID mismatch: %s != %s."
-msgstr "شناسهٔ اشکال‌زدایی فایل اجرایی و نمادها مطابقت ندارد: %s != %s."
+msgstr ""
+"شناسه‌های اشکال‌زدایی فایل اجرایی و نمادها با هم مطابقت ندارند: %s != %s."
 
 #: editor/export/export_template_manager.cpp
 msgid ""
@@ -17505,45 +17610,48 @@ msgstr "همهٔ فایل‌های قالب نصب‌شده حذف شوند؟ ا
 
 #: editor/export/export_template_manager.cpp
 msgid "32-bit build for Microsoft Windows, including console wrapper."
-msgstr "ساخت ۳۲ بیتی برای مایکروسافت ویندوز، همراه با راه‌انداز کنسولی."
+msgstr "نسخهٔ ۳۲ بیتی برای مایکروسافت ویندوز، همراه با راه‌انداز کنسولی."
 
 #: editor/export/export_template_manager.cpp
 msgid "64-bit build for Microsoft Windows, including console wrapper."
-msgstr "ساخت ۶۴ بیتی برای مایکروسافت ویندوز، همراه با راه‌انداز کنسولی."
+msgstr "نسخهٔ ۶۴ بیتی برای مایکروسافت ویندوز، همراه با راه‌انداز کنسولی."
 
 #: editor/export/export_template_manager.cpp
 msgid ""
 "64-bit build for Microsoft Windows on ARM architecture, including console "
 "wrapper."
 msgstr ""
-"ساخت ۶۴ بیتی برای مایکروسافت ویندوز روی معماری ARM، همراه با راه‌انداز "
+"نسخهٔ ۶۴ بیتی برای مایکروسافت ویندوز روی معماری ARM، همراه با راه‌انداز "
 "کنسولی."
 
 #: editor/export/export_template_manager.cpp
 msgid "32-bit build for Linux systems."
-msgstr "ساخت ۳۲ بیتی برای سیستم‌های لینوکسی."
+msgstr "نسخهٔ ۳۲ بیتی برای سیستم‌های لینوکسی."
 
 #: editor/export/export_template_manager.cpp
 msgid "64-bit build for Linux systems."
-msgstr "ساخت ۶۴ بیتی برای سیستم‌های لینوکسی."
+msgstr "نسخهٔ ۶۴ بیتی برای سیستم‌های لینوکسی."
 
 #: editor/export/export_template_manager.cpp
 msgid "32-bit build for Linux systems on ARM architecture."
-msgstr "ساخت ۳۲ بیتی برای سیستم‌های لینوکسی روی معماری ARM."
+msgstr "نسخهٔ ۳۲ بیتی برای سیستم‌های لینوکسی روی معماری ARM."
 
 #: editor/export/export_template_manager.cpp
 msgid "64-bit build for Linux systems on ARM architecture."
-msgstr "ساخت ۶۴ بیتی برای سیستم‌های لینوکسی روی معماری ARM."
+msgstr "نسخهٔ ۶۴ بیتی برای سیستم‌های لینوکسی روی معماری ARM."
 
 #: editor/export/export_template_manager.cpp
 msgid "Universal build for macOS."
-msgstr "ساخت یونیورسال برای macOS."
+msgstr "نسخهٔ یونیورسال برای macOS."
 
 #: editor/export/export_template_manager.cpp
 msgid ""
 "Regular web build with threading support. Threads improve performance, but "
 "require \"cross-origin isolated\" website to run."
-msgstr "ساخت معمول وب با پشتیبانی از چندرشته‌ای. رشته‌های اجرا عملکرد را بهتر می‌کنند، اما اجرای این ساخت به وب‌سایتی با جداسازی میان مبدأها (cross-origin isolated) نیاز دارد."
+msgstr ""
+"نسخهٔ معمول وب با پشتیبانی از چندرشته‌ای. رشته‌های اجرا عملکرد را بهتر "
+"می‌کنند، اما اجرای این نسخه به وب‌سایتی با جداسازی میان مبدأها (cross-origin"
+" isolated) نیاز دارد."
 
 #: editor/export/export_template_manager.cpp
 msgid "Web with Extensions"
@@ -17553,7 +17661,9 @@ msgstr "وب همراه با افزونه‌ها"
 msgid ""
 "Web build with support for GDExtensions. Only useful if you use "
 "GDExtensions, otherwise it only increases build size."
-msgstr "ساخت وب با پشتیبانی از GDExtensionها. اگر از GDExtension استفاده نمی‌کنید، این گزینه فقط حجم ساخت را بیشتر می‌کند."
+msgstr ""
+"نسخهٔ وب با پشتیبانی از GDExtension. این نسخه فقط وقتی مفید است که از "
+"GDExtension استفاده کنید؛ در غیر این صورت، تنها حجم خروجی را بیشتر می‌کند."
 
 #: editor/export/export_template_manager.cpp
 msgid "Web Single-Threaded"
@@ -17561,7 +17671,7 @@ msgstr "وب تک‌رشته‌ای"
 
 #: editor/export/export_template_manager.cpp
 msgid "Web build without threading support."
-msgstr "ساخت وب بدون پشتیبانی از چندرشته‌ای."
+msgstr "نسخهٔ وب بدون پشتیبانی از چندرشته‌ای."
 
 #: editor/export/export_template_manager.cpp
 msgid "Web with Extensions Single-Threaded"
@@ -17569,7 +17679,7 @@ msgstr "وب تک‌رشته‌ای همراه با افزونه‌ها"
 
 #: editor/export/export_template_manager.cpp
 msgid "Web build with GDExtension support and no threading support."
-msgstr "ساخت وب با پشتیبانی از GDExtension و بدون پشتیبانی از چندرشته‌ای."
+msgstr "نسخهٔ وب با پشتیبانی از GDExtension و بدون پشتیبانی از چندرشته‌ای."
 
 #: editor/export/export_template_manager.cpp
 msgid "Android APK template and source for Gradle builds."
@@ -17577,11 +17687,11 @@ msgstr "قالب APK اندروید و کد منبع برای ساخت‌های 
 
 #: editor/export/export_template_manager.cpp
 msgid "Build for Apple's iOS."
-msgstr "ساخت برای iOS اپل."
+msgstr "نسخهٔ مخصوص iOS اپل."
 
 #: editor/export/export_template_manager.cpp
 msgid "Build for Apple's visionOS."
-msgstr "ساخت برای visionOS اپل."
+msgstr "نسخهٔ مخصوص visionOS اپل."
 
 #: editor/export/export_template_manager.cpp
 msgid "ICU Data"
@@ -17831,7 +17941,9 @@ msgstr "نمایش کلید رمزگذاری"
 msgid ""
 "If checked, the preset will be available for use in remote deploy.\n"
 "Only one preset per platform may be marked as runnable."
-msgstr "با فعال کردن این گزینه، پیش‌تنظیم برای استقرار از راه دور قابل استفاده می‌شود.\nبرای هر پلتفرم فقط یک پیش‌تنظیم را می‌توانید قابل اجرا علامت بزنید."
+msgstr ""
+"با فعال کردن این گزینه، پیش‌تنظیم برای استقرار از راه دور قابل استفاده می‌شود.\n"
+"برای هر پلتفرم فقط یک پیش‌تنظیم می‌تواند «قابل اجرا» باشد."
 
 #: editor/export/project_export.cpp
 msgid "Filter Options"
@@ -17847,7 +17959,9 @@ msgstr "فیلتر فایل‌ها و پوشه‌های غیرمنبع برای 
 msgid ""
 "Filters to exclude files/folders from project\n"
 "(comma-separated, e.g: *.cfg, *.txt, docs/*)"
-msgstr "فیلتر فایل‌ها و پوشه‌هایی که از پروژه کنار گذاشته می‌شوند\n(با ویرگول جدا کنید؛ مانند: *.cfg, *.txt, docs/*)"
+msgstr ""
+"فیلتر فایل‌ها و پوشه‌هایی که در خروجی پروژه قرار نمی‌گیرند\n"
+"(با ویرگول جدا کنید؛ مانند: *.cfg, *.txt, docs/*)"
 
 #: editor/export/project_export.cpp
 msgid "Patching"
@@ -17915,11 +18029,11 @@ msgstr "تنظیم پروژه: %s"
 
 #: editor/file_system/dependency_editor.cpp
 msgid "Owners of files to be deleted:"
-msgstr "فایل‌هایی که از فایل‌های انتخاب‌شده برای حذف استفاده می‌کنند:"
+msgstr "محل‌های استفاده از فایل‌های انتخاب‌شده برای حذف:"
 
 #: editor/file_system/dependency_editor.cpp
 msgid "Owners"
-msgstr "فایل‌های وابسته"
+msgstr "محل‌های استفاده"
 
 #. TRANSLATORS: The placeholders are keyboard shortcuts. The first one is in
 #. the
@@ -17942,15 +18056,15 @@ msgstr "فیلترها"
 
 #: editor/gui/create_dialog.cpp
 msgid "Show Built-in"
-msgstr "نمایش موارد داخلی"
+msgstr "نمایش نوع‌های داخلی"
 
 #: editor/gui/create_dialog.cpp
 msgid "Show Custom"
-msgstr "نمایش موارد سفارشی"
+msgstr "نمایش نوع‌های سفارشی"
 
 #: editor/gui/create_dialog.cpp
 msgid "Show Editor"
-msgstr "نمایش ویرایشگر"
+msgstr "نمایش نوع‌های ویژهٔ ویرایشگر"
 
 #: editor/gui/editor_about.cpp
 msgid "No distractions for this, close that game first."
@@ -18116,7 +18230,8 @@ msgstr "تعداد منابع پیوندشده."
 
 #: editor/inspector/tool_button_editor_plugin.cpp
 msgid "The assigned tool button callback can't be used with multiple nodes."
-msgstr "تابع تعیین‌شده برای دکمهٔ ابزار را نمی‌توانید برای چند گره به کار ببرید."
+msgstr ""
+"تابع تعیین‌شده برای دکمهٔ ابزار در حالت انتخاب چند گره قابل استفاده نیست."
 
 #: editor/plugins/plugin_config_dialog.cpp
 msgid ""
@@ -18152,11 +18267,11 @@ msgstr "اطلاعات بیشتر"
 
 #: editor/project_manager/project_list.cpp
 msgid "Opening it will upgrade it to Godot %s.%s."
-msgstr "با باز کردن پروژه، نسخهٔ آن به گودوت %s.%s ارتقا پیدا می‌کند."
+msgstr "باز کردن پروژه، آن را به گودوت %s.%s ارتقا می‌دهد."
 
 #: editor/project_manager/project_list.cpp
 msgid "Opening it will downgrade it to Godot %s.%s."
-msgstr "با باز کردن پروژه، نسخهٔ آن به نسخهٔ قدیمی‌تر گودوت %s.%s تبدیل می‌شود."
+msgstr "باز کردن پروژه، آن را به نسخهٔ قدیمی‌تر گودوت %s.%s برمی‌گرداند."
 
 #: editor/project_manager/project_list.cpp
 msgid "Downgrading projects is not recommended."
@@ -18186,7 +18301,7 @@ msgstr "برای شروع، یک پروژهٔ جدید بسازید،\nپروژ�
 
 #: editor/project_manager/project_manager.cpp
 msgid "Go Online and Open Asset Store"
-msgstr "اتصال به اینترنت و باز کردن فروشگاه دارایی‌ها"
+msgstr "فعال کردن حالت آنلاین و باز کردن فروشگاه دارایی‌ها"
 
 #: editor/project_manager/project_manager.cpp
 msgid "Tag name can't contain consecutive underscores or spaces."
@@ -18358,7 +18473,7 @@ msgstr "در تنظیمات پروژه، rendering/renderer/rendering_method\nر
 #: editor/run/game_view_plugin.cpp editor/scene/3d/node_3d_editor_plugin.cpp
 #: editor/scene/canvas_item_editor_plugin.cpp
 msgid "%s+RMB: Show list of all nodes at position clicked, including locked."
-msgstr "%s+کلیک راست: نمایش همهٔ گره‌های محل کلیک، حتی گره‌های قفل‌شده."
+msgstr "%s+کلیک راست: نمایش فهرست همهٔ گره‌های محل کلیک، حتی گره‌های قفل‌شده."
 
 #: editor/run/game_view_plugin.cpp editor/scene/3d/node_3d_editor_plugin.cpp
 #: editor/scene/canvas_item_editor_plugin.cpp
@@ -18379,7 +18494,7 @@ msgstr "V: تنظیم موقعیت نقطهٔ محوری گرهٔ انتخاب�
 
 #: editor/run/game_view_plugin.cpp
 msgid "%s+%s+RMB: Show list of all nodes at position clicked."
-msgstr "%s+%s+کلیک راست: نمایش همهٔ گره‌های محل کلیک."
+msgstr "%s+%s+کلیک راست: نمایش فهرست همهٔ گره‌های محل کلیک."
 
 #: editor/run/game_view_plugin.cpp
 msgid ""
@@ -18393,7 +18508,7 @@ msgstr "تغییر سرعت بازی."
 
 #: editor/run/game_view_plugin.cpp
 msgid "Speed State"
-msgstr "وضعیت سرعت"
+msgstr "سرعت فعلی بازی"
 
 #: editor/run/game_view_plugin.cpp
 msgid "Allow game input as usual."
@@ -18463,7 +18578,7 @@ msgstr "حفظ نسبت ابعاد"
 
 #: editor/run/game_view_plugin.cpp
 msgid "Stretch to Fit"
-msgstr "کشیدن برای پرکردن فضا"
+msgstr "کشیدن برای پر کردن فضا"
 
 #: editor/run/game_view_plugin.cpp
 msgid "Embedded game size stretches to fit the Game workspace."

@@ -406,7 +406,7 @@ msgstr "علاقه‌مندی‌ها:"
 
 #: scene/gui/file_dialog.cpp
 msgid "Recent:"
-msgstr "اخیر:"
+msgstr "موارد اخیر:"
 
 #: scene/gui/file_dialog.cpp
 msgid "View items as a grid of thumbnails."
