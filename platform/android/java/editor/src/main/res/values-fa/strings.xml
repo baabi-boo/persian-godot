@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="godot_game_activity_name">پنجرهٔ اجرای گودوت</string>
-	<string name="denied_storage_permission_error_msg">اجازهٔ دسترسی به فضای ذخیره‌سازی وجود ندارد!</string>
-	<string name="denied_install_packages_permission_error_msg">اجازهٔ نصب بسته‌ها وجود ندارد!</string>
+	<string name="denied_storage_permission_error_msg">مجوز دسترسی به فضای ذخیره‌سازی داده نشده است!</string>
+	<string name="denied_install_packages_permission_error_msg">مجوز نصب بسته‌ها داده نشده است!</string>
 	<string name="game_menu_input_event_joypad_motion_label">ورودی</string>
 	<string name="game_menu_nodes_2d_button_label">دوبعدی</string>
 	<string name="game_menu_node_3d_button_label">سه‌بعدی</string>
@@ -13,10 +13,10 @@
 	<string name="menu_embed_game_on_play_label">اجرای بازی به‌صورت توکار</string>
 	<string name="menu_camera_label">گزینه‌های دوربین</string>
 	<string name="menu_camera_override_label">جایگزینی دوربین</string>
-	<string name="embedded_game_not_running_message">برای آغاز بازی، دکمهٔ اجرا را بزنید.</string>
+	<string name="embedded_game_not_running_message">برای شروع بازی، دکمهٔ اجرا را بزنید.</string>
 	<string name="running_game_not_embedded_message">بازی به‌صورت جداگانه در حال اجراست.</string>
-	<string name="menu_keep_embed_game_on_top_label">نگه‌داشتن در بالا با حالت تصویر در تصویر</string>
-	<string name="dont_show_again_message">دیگر نمایش نده</string>
+	<string name="menu_keep_embed_game_on_top_label">همیشه روی پنجره‌های دیگر (تصویر در تصویر)</string>
+	<string name="dont_show_again_message">دیگر نشان ندهید</string>
 	<string name="show_game_resume_hint">برای ادامه، روی «بازی» بزنید</string>
 	<string name="restart_embed_game_hint">برای اجرای توکار، بازی را دوباره اجرا کنید</string>
 	<string name="restart_non_embedded_game_hint">برای غیرفعال‌کردن اجرای توکار، بازی را دوباره اجرا کنید</string>

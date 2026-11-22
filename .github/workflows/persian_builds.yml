@@ -39,6 +39,7 @@ on:
       - modules/objectdb_profiler/editor/data_viewers/refcounted_view.cpp
       - modules/websocket/editor/editor_debugger_server_websocket.cpp
       - platform/android/java/editor/src/main/res/values-fa/strings.xml
+      - misc/dist/linux/org.godotengine.Godot.desktop
       - servers/rendering/shader_*
       - editor/project_manager/quick_settings_dialog.cpp
       - editor/plugins/plugin_config_dialog.cpp
@@ -58,6 +59,7 @@ on:
       - misc/dist/persian/**
       - misc/scripts/package_persian.py
       - misc/scripts/configure_persian_macos.py
+      - misc/scripts/update_persian_downloads.py
       - misc/scripts/smoke_persian_package.py
       - misc/scripts/validate_persian_localization.py
       - misc/scripts/persian_l10n/**
@@ -113,7 +115,7 @@ jobs:
 
   build:
     name: ساخت ${{ matrix.platform }}
-    needs: validate
+    # Compile independently of validation runner queues; publication requires every gate.
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     strategy:
@@ -205,7 +207,6 @@ jobs:
 
   build-macos:
     name: ساخت macOS برای Intel و Apple Silicon
-    needs: validate
     runs-on: macos-26
     timeout-minutes: 180
     defaults:
@@ -357,3 +358,47 @@ jobs:
 
           url="$(gh release view "$tag" --json url --jq .url)"
           printf '## دریافت گودوت فارسی\n\n[صفحهٔ انتشار](%s)\n\nسورس: `%s`\n' "$url" "$SOURCE_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+      - name: به‌روزرسانی لینک‌های دانلود پس از انتشار
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$GH_REPO/git/ref/heads/master" --jq .object.sha)"
+          if test "$current" != "$SOURCE_COMMIT"; then
+            printf 'Source advanced after this build; download pages were left for the newer release.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          tag="persian-4.8-beta-${SOURCE_COMMIT:0:12}"
+          gh api "repos/$GH_REPO/releases/tags/$tag" > "$RUNNER_TEMP/persian-published-release.json"
+          python misc/scripts/update_persian_downloads.py \
+            --release-json "$RUNNER_TEMP/persian-published-release.json" \
+            --repository "$GH_REPO" --source-commit "$SOURCE_COMMIT"
+
+          python - "$RUNNER_TEMP/persian-download-tree.json" <<'PY'
+          import json
+          import pathlib
+          import subprocess
+          import sys
+
+          paths = ("README.md", "misc/dist/persian/release-provenance.fa.md")
+          payload = {
+              "base_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "tree": [
+                  {"path": path, "mode": "100644", "type": "blob", "content": pathlib.Path(path).read_text(encoding="utf-8")}
+                  for path in paths
+              ],
+          }
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+          PY
+          tree="$(gh api "repos/$GH_REPO/git/trees" --method POST --input "$RUNNER_TEMP/persian-download-tree.json" --jq .sha)"
+          jq -n --arg tree "$tree" --arg parent "$SOURCE_COMMIT" \
+            '{message: "Update verified Persian download links [skip ci]", tree: $tree, parents: [$parent]}' \
+            > "$RUNNER_TEMP/persian-download-commit.json"
+          link_commit="$(gh api "repos/$GH_REPO/git/commits" --method POST --input "$RUNNER_TEMP/persian-download-commit.json" --jq .sha)"
+          # A concurrent source change makes this non-fast-forward update fail safely.
+          jq -n --arg sha "$link_commit" '{sha: $sha, force: false}' \
+            | gh api "repos/$GH_REPO/git/refs/heads/master" --method PATCH --input -
+          printf '\nDownload links updated in commit `%s`.\n' "$link_commit" >> "$GITHUB_STEP_SUMMARY"
