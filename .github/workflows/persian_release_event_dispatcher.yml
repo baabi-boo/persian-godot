@@ -1,0 +1,37 @@
+name: راه‌انداز رویدادی انتشار فارسی
+
+on:
+  workflow_run:
+    workflows:
+      - ساخت و انتشار گودوت فارسی
+    types:
+      - completed
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    name: اجرای ساخت تازهٔ شاخهٔ اصلی
+    if: github.repository == 'baabi-boo/godot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: اجرای یک‌بارهٔ گردش‌کار ساخت برای آخرین سورس
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if gh run list --workflow persian_builds.yml --branch master --limit 50 \
+            --json headSha --jq '.[].headSha' | grep -Fx -- "$SOURCE_COMMIT" > /dev/null; then
+            echo "A Persian build run already exists for $SOURCE_COMMIT; no duplicate dispatch is needed."
+            exit 0
+          fi
+
+          gh workflow run persian_builds.yml --ref master
+          echo "Dispatched the Persian native build for $SOURCE_COMMIT."
