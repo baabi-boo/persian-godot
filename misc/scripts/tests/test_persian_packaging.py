@@ -4,6 +4,8 @@ import contextlib
 import importlib
 import io
 import json
+import plistlib
+import struct
 import subprocess
 import sys
 import tempfile
@@ -16,6 +18,7 @@ SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 packager = importlib.import_module("package_persian")
 smoke = importlib.import_module("smoke_persian_package")
+macos = importlib.import_module("configure_persian_macos")
 
 
 COMMIT = "0123456789abcdef0123456789abcdef01234567"
@@ -124,6 +127,88 @@ class PackagedContentTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"(?s)source tree is modified.* M README.md"):
                     packager.package("linux", root, root / "output", require_clean=True)
             self.assertFalse((root / "output").exists())
+
+
+class MacOSPackageTests(unittest.TestCase):
+    @staticmethod
+    def universal_header(architectures=(0x01000007, 0x0100000C)):
+        return (
+            b"\xca\xfe\xba\xbe"
+            + struct.pack(">I", len(architectures))
+            + b"".join(struct.pack(">IIIII", cpu, 0, 0, 0, 0) for cpu in architectures)
+        )
+
+    def test_incomplete_or_wrong_mac_architectures_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "Godot"
+            for content in (
+                b"\xcf\xfa\xed\xfethin ARM build",
+                b"\xca\xfe\xba\xbe",
+                self.universal_header((0x01000007,)),
+                self.universal_header((0x01000007, 0x01000007)),
+            ):
+                with self.subTest(content=content):
+                    binary.write_bytes(content)
+                    with self.assertRaises(ValueError):
+                        packager.require_binary(binary, "macos")
+            binary.write_bytes(self.universal_header())
+            packager.require_binary(binary, "macos")
+
+    def test_mac_bundle_round_trip_keeps_signature_and_external_portable_profile(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary_dir = root / "bin"
+            bundle = binary_dir / "godot_macos_editor_persian.app"
+            contents = bundle / "Contents"
+            (contents / "MacOS").mkdir(parents=True)
+            binary = contents / "MacOS/Godot"
+            binary.write_bytes(self.universal_header())
+            binary.chmod(0o755)
+            with (contents / "Info.plist").open("wb") as output:
+                plistlib.dump(
+                    {
+                        "CFBundleExecutable": "Godot",
+                        "CFBundlePackageType": "APPL",
+                        "LSMinimumSystemVersion": "11.0",
+                    },
+                    output,
+                )
+            macos.configure(bundle)
+            with (contents / "Info.plist").open("rb") as source:
+                info = plistlib.load(source)
+            self.assertEqual(info["LSMinimumSystemVersion"], "11.0")
+            self.assertEqual(info["CFBundleDevelopmentRegion"], "fa")
+            self.assertEqual(info["CFBundleIdentifier"], "org.godotengine.godot.persian")
+            signature = contents / "_CodeSignature/CodeResources"
+            signature.parent.mkdir()
+            signature.write_bytes(b"signature fixture")
+            dist = root / "misc/dist/persian"
+            dist.mkdir(parents=True)
+            (dist / "_sc_").write_text('[presets]\ninterface/editor/localization/editor_language = "fa"\n')
+            (dist / "README.fa.md").write_text("راهنمای فارسی", encoding="utf-8")
+            (root / "LICENSE.txt").write_text("License fixture")
+            (root / "COPYRIGHT.txt").write_text("Copyright fixture")
+            (root / "version.py").write_text('major=4\nminor=8\npatch=0\nstatus="beta"\n')
+            with (
+                patch.object(packager, "ROOT", root),
+                patch.object(packager, "git_output", side_effect=[COMMIT, ""]),
+                patch.object(packager, "require_binary_version", return_value=VERSION),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                archive = packager.package("macos", binary_dir, root / "output", require_clean=True)
+            self.assertEqual(archive.name, "godot-persian-4.8-beta-macos-universal.zip")
+            target = root / "unpacked"
+            target.mkdir()
+            smoke.unpack(archive, target)
+            manifest = json.loads((target / "build-info.json").read_text(encoding="utf-8"))
+            smoke.verify_manifest(target, manifest)
+            self.assertEqual(manifest["architecture"], "universal")
+            self.assertEqual(manifest["executable"], "Godot-Persian.app/Contents/MacOS/Godot")
+            self.assertTrue((target / "_sc_").is_file())
+            self.assertFalse((target / "Godot-Persian.app/Contents/MacOS/_sc_").exists())
+            self.assertIn("Godot-Persian.app/Contents/_CodeSignature/CodeResources", manifest["files"])
+            self.assertIn("Godot-Persian.app/Contents/Resources/fa.lproj/InfoPlist.strings", manifest["files"])
+            self.assertEqual((target / manifest["executable"]).stat().st_mode & 0o777, 0o755)
 
 
 class RuntimeGateTests(unittest.TestCase):

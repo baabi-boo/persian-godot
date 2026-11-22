@@ -283,6 +283,10 @@ def check_package(archive_path):
         unpack(archive_path, unpacked)
         manifest = json.loads((unpacked / "build-info.json").read_text(encoding="utf-8"))
         verify_manifest(unpacked, manifest)
+        if manifest["platform"] == "macos":
+            subprocess.run(
+                ["codesign", "--verify", "--deep", "--strict", str(unpacked / "Godot-Persian.app")], check=True
+            )
         binary = unpacked / manifest["executable"]
         if manifest["platform"] == "windows":
             binary = binary.with_name(binary.name.replace(".exe", ".console.exe"))

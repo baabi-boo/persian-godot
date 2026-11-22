@@ -3,7 +3,7 @@ name: ساخت و انتشار گودوت فارسی
 on:
   push:
     # Review builds publish workflow artifacts; only master can publish a release.
-    branches: [master, codex/persian-ui-completion]
+    branches: [master, codex/persian-ui-completion, codex/persian-natural-language]
     paths:
       - .github/workflows/persian_builds.yml
       - editor/translations/**/fa.po
@@ -57,6 +57,7 @@ on:
       - README.md
       - misc/dist/persian/**
       - misc/scripts/package_persian.py
+      - misc/scripts/configure_persian_macos.py
       - misc/scripts/smoke_persian_package.py
       - misc/scripts/validate_persian_localization.py
       - misc/scripts/persian_l10n/**
@@ -64,6 +65,16 @@ on:
       - .github/actions/godot-cache-*/**
       - version.py
   workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - .github/workflows/persian_builds.yml
+      - editor/translations/**/fa.po
+      - doc/translations/fa.po
+      - misc/dist/persian/**
+      - misc/scripts/*persian*.py
+      - misc/scripts/persian_l10n/**
+      - misc/scripts/tests/test_persian_*.py
 
 permissions:
   contents: read
@@ -201,9 +212,80 @@ jobs:
           compression-level: 0
           retention-days: 30
 
+  build-macos:
+    name: ساخت macOS برای Intel و Apple Silicon
+    needs: validate
+    runs-on: macos-26
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: نصب ابزارهای ساخت
+        run: python -m pip install scons==4.11.1 zstandard==0.25.0 polib==1.2.0
+      - name: بازیابی کش ساخت
+        uses: ./.github/actions/godot-cache-restore
+        with:
+          cache-name: persian-macos-universal-production-tests-v1
+      - name: نصب کتابخانه‌های گرافیکی و دسترس‌پذیری
+        run: |
+          python misc/scripts/install_accesskit.py
+          python misc/scripts/install_angle.py
+          sh misc/scripts/install_vulkan_sdk_macos.sh
+      - name: ساخت برای مک‌های Intel
+        run: >-
+          python -m SCons platform=macos target=editor arch=x86_64
+          production=yes lto=none debug_symbols=no tests=yes
+          module_text_server_adv_enabled=yes accesskit=yes angle=yes
+          vulkan=yes use_volk=no metal=no extra_suffix=persian
+          "cache_path=${{ github.workspace }}/.scons_cache/" -j3
+      - name: ساخت برای Apple Silicon و آماده‌سازی برنامه
+        run: >-
+          python -m SCons platform=macos target=editor arch=arm64
+          production=yes lto=none debug_symbols=no tests=yes
+          module_text_server_adv_enabled=yes accesskit=yes angle=yes
+          vulkan=yes use_volk=no metal=yes extra_suffix=persian
+          generate_bundle=yes
+          "cache_path=${{ github.workspace }}/.scons_cache/" -j3
+      - name: فارسی‌سازی مشخصات برنامه و امضای محلی
+        run: |
+          python misc/scripts/configure_persian_macos.py bin/godot_macos_editor_persian.app
+          codesign --force --deep --options=runtime \
+            --entitlements misc/dist/macos/editor.entitlements \
+            --sign - bin/godot_macos_editor_persian.app
+          codesign --verify --deep --strict bin/godot_macos_editor_persian.app
+          lipo -verify_arch x86_64 arm64 bin/godot_macos_editor_persian.app/Contents/MacOS/Godot
+      - name: ذخیرهٔ کش ساخت
+        uses: ./.github/actions/godot-cache-save
+        with:
+          cache-name: persian-macos-universal-production-tests-v1
+      - name: بررسی اجرای ویرایشگر
+        run: |
+          bin/godot_macos_editor_persian.app/Contents/MacOS/Godot --version
+          python misc/scripts/smoke_persian_package.py \
+            --binary bin/godot_macos_editor_persian.app/Contents/MacOS/Godot
+      - name: بسته‌بندی و بررسی اجرای بسته
+        run: |
+          python misc/scripts/package_persian.py --platform macos --output-dir dist/persian --require-clean
+          python misc/scripts/smoke_persian_package.py --archive dist/persian/godot-persian-4.8-beta-macos-universal.zip
+      - name: بارگذاری بستهٔ macOS
+        uses: actions/upload-artifact@v7
+        with:
+          name: persian-macos-universal
+          path: dist/persian/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
   release:
     name: انتشار نسخهٔ قابل دریافت
-    needs: [validate, validate-reference, build]
+    needs: [validate, validate-reference, build, build-macos]
     if: github.repository == 'baabi-boo/godot' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -215,7 +297,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
-          pattern: persian-*-x86_64
+          pattern: persian-*
           merge-multiple: true
           path: dist/persian
       - name: بررسی بسته‌ها و جمع‌های کنترلی
@@ -223,8 +305,10 @@ jobs:
         run: |
           test -f godot-persian-4.8-beta-linux-x86_64.zip
           test -f godot-persian-4.8-beta-windows-x86_64.zip
+          test -f godot-persian-4.8-beta-macos-universal.zip
           test -f godot-persian-4.8-beta-linux-x86_64.zip.sha256
           test -f godot-persian-4.8-beta-windows-x86_64.zip.sha256
+          test -f godot-persian-4.8-beta-macos-universal.zip.sha256
           sha256sum --check --strict *.sha256
       - name: انتشار پیش‌نسخه با شناسهٔ ثابت سورس
         env:

@@ -6,8 +6,10 @@ import hashlib
 import importlib.util
 import json
 import os
+import plistlib
 import re
 import stat
+import struct
 import subprocess
 import sys
 import zipfile
@@ -78,6 +80,28 @@ def require_binary(path, platform):
         raise ValueError(f"Not an ELF executable: {path}")
     if platform == "windows" and magic[:2] != b"MZ":
         raise ValueError(f"Not a Windows executable: {path}")
+    if platform == "macos":
+        # A universal download must actually contain both supported CPU slices.
+        # Check the fat Mach-O header without relying on a host-specific tool.
+        if magic not in (b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"):
+            raise ValueError(f"Not a universal macOS executable: {path}")
+        with path.open("rb") as source:
+            source.seek(4)
+            count_data = source.read(4)
+            if len(count_data) != 4:
+                raise ValueError(f"Truncated universal macOS executable: {path}")
+            count = struct.unpack(">I", count_data)[0]
+            if count != 2:
+                raise ValueError(f"Expected exactly two macOS architecture slices: {path}")
+            size = 32 if magic == b"\xca\xfe\xba\xbf" else 20
+            architectures = set()
+            for _ in range(count):
+                entry = source.read(size)
+                if len(entry) != size:
+                    raise ValueError(f"Truncated universal macOS architecture table: {path}")
+                architectures.add(struct.unpack(">I", entry[:4])[0])
+        if architectures != {0x01000007, 0x0100000C}:
+            raise ValueError(f"macOS executable must contain x86_64 and arm64: {path}")
 
 
 def add_file(archive, path, name, executable=False):
@@ -103,14 +127,35 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         )
 
     version = engine_version()
-    platform_name = "linuxbsd" if platform == "linux" else "windows"
-    filename = f"godot.{platform_name}.editor.x86_64.persian"
-    if platform == "windows":
-        filename += ".exe"
-    binary = bin_dir / filename
-    require_binary(binary, platform)
-
-    files = [(binary, filename, True)]
+    if platform not in ("linux", "windows", "macos"):
+        raise ValueError(f"Unsupported package platform: {platform}")
+    architecture = "universal" if platform == "macos" else "x86_64"
+    if platform == "macos":
+        bundle = bin_dir / "godot_macos_editor_persian.app"
+        filename = "Godot-Persian.app/Contents/MacOS/Godot"
+        binary = bundle / "Contents/MacOS/Godot"
+        require_binary(binary, platform)
+        with (bundle / "Contents/Info.plist").open("rb") as source:
+            info = plistlib.load(source)
+        if info.get("CFBundleExecutable") != "Godot" or info.get("CFBundlePackageType") != "APPL":
+            raise ValueError("macOS bundle does not identify the packaged Godot executable")
+        if not (bundle / "Contents/_CodeSignature/CodeResources").is_file():
+            raise ValueError("macOS bundle must be signed before packaging")
+        files = []
+        for path in sorted(bundle.rglob("*")):
+            if path.is_symlink():
+                raise ValueError(f"Unexpected symbolic link in macOS bundle: {path}")
+            if path.is_file():
+                name = "Godot-Persian.app/" + path.relative_to(bundle).as_posix()
+                files.append((path, name, bool(path.stat().st_mode & 0o111)))
+    else:
+        platform_name = "linuxbsd" if platform == "linux" else "windows"
+        filename = f"godot.{platform_name}.editor.x86_64.persian"
+        if platform == "windows":
+            filename += ".exe"
+        binary = bin_dir / filename
+        require_binary(binary, platform)
+        files = [(binary, filename, True)]
     version_binary = binary
     if platform == "windows":
         console = bin_dir / filename.replace(".exe", ".console.exe")
@@ -144,7 +189,7 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         "engine": "Godot Persian",
         "version": version,
         "platform": platform,
-        "architecture": "x86_64",
+        "architecture": architecture,
         "source_commit": commit,
         "source_modified": dirty,
         "binary_version": binary_version,
@@ -158,7 +203,7 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         manifest["files"][name] = file_sha256(path)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    archive_path = output_dir / f"godot-persian-{version}-{platform}-x86_64.zip"
+    archive_path = output_dir / f"godot-persian-{version}-{platform}-{architecture}.zip"
     temporary_path = archive_path.with_suffix(".zip.tmp")
     try:
         with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -186,7 +231,7 @@ def package(platform, bin_dir, output_dir, require_clean=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--platform", required=True, choices=("linux", "windows"))
+    parser.add_argument("--platform", required=True, choices=("linux", "windows", "macos"))
     parser.add_argument("--bin-dir", type=Path, default=ROOT / "bin")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "dist/persian")
     parser.add_argument("--require-clean", action="store_true", help="Reject modified or untracked source files.")
