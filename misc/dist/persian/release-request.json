@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "requested_on": "2026-11-21",
+  "release_channel": "persian-4.8-beta",
+  "target_branch": "master",
+  "documentation_commit": "0be6ef34cc6615b92bc19b212bc05b3cb76a4463",
+  "validated_build_commit": "b25765c0881889b51ab713f5b3b3e0879d2908c6",
+  "platforms": [
+    "linux-x86_64",
+    "windows-x86_64"
+  ],
+  "required_gates": [
+    "complete Persian catalogs",
+    "native Linux and Windows compilation",
+    "runtime smoke tests",
+    "portable package verification",
+    "SHA-256 sidecars"
+  ],
+  "purpose": "Record the final release request and trigger the protected master build-and-release workflow through a reviewed merge."
+}
