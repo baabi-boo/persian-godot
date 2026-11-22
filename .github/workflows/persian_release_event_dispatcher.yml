@@ -6,7 +6,7 @@ on:
       - ساخت و انتشار گودوت فارسی
     types:
       - completed
-  issues:
+  pull_request_target:
     types:
       - opened
   workflow_dispatch:
@@ -20,8 +20,9 @@ jobs:
     name: اجرای ساخت تازهٔ شاخهٔ اصلی
     if: >-
       github.repository == 'baabi-boo/godot' &&
-      (github.event_name != 'issues' ||
-       github.event.issue.title == '[release] Persian 4.8 beta final')
+      (github.event_name != 'pull_request_target' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.title == '[release] Persian 4.8 beta final'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
