@@ -54,25 +54,25 @@ msgid "Save a File"
 msgstr "ذخیرهٔ فایل"
 
 msgid "Go to previous folder."
-msgstr "برو به پوشه پیشین."
+msgstr "به پوشهٔ قبلی بروید."
 
 msgid "Go to next folder."
-msgstr "برو به پوشه بعد."
+msgstr "به پوشهٔ بعدی بروید."
 
 msgid "Go to parent folder."
-msgstr "برو به پوشه والد."
+msgstr "به پوشهٔ بالاتر بروید."
 
 msgid "Path:"
 msgstr "مسیر:"
 
 msgid "Refresh files."
-msgstr "نوسازی پرونده‌ها."
+msgstr "تازه‌سازی فهرست فایل‌ها."
 
 msgid "Directories & Files:"
 msgstr "پوشه‌ها و فایل‌ها:"
 
 msgid "Toggle the visibility of hidden files."
-msgstr "تغییر پدیدار بودن فایل‌های مخفی شده."
+msgstr "نمایش یا پنهان کردن فایل‌های مخفی."
 
 msgid "File:"
 msgstr "فایل:"
@@ -188,11 +188,11 @@ msgstr "عبارت"
 
 #: scene/gui/color_picker.cpp
 msgid "Hex"
-msgstr "شانزده‌شانزدهی"
+msgstr "هگز"
 
 #: scene/gui/color_picker.cpp
 msgid "Enter a hex code (\"#ff0000\") or named color (\"red\")."
-msgstr "یک کد شانزده‌شانزدهی (\"#ff0000\") یا نام رنگ (\"red\") وارد کنید."
+msgstr "یک کد هگزادسیمال (\"#ff0000\") یا نام رنگ (\"red\") وارد کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Load Color Palette"
@@ -228,7 +228,7 @@ msgstr "بارگذاری پالت رنگ موجود."
 
 #: scene/gui/color_picker.cpp
 msgid "Clear the currently loaded color palettes in the picker."
-msgstr "پاک کردن پالت‌های رنگ بارگذاری‌شدهٔ کنونی از انتخابگر."
+msgstr "پاک کردن پالت‌های بارگذاری‌شده از انتخابگر رنگ."
 
 #: scene/gui/color_picker.cpp
 msgid "Pick"
@@ -248,11 +248,11 @@ msgstr "لغزنده‌های رنگی"
 
 #: scene/gui/color_picker.cpp
 msgid "Hexadecimal Values"
-msgstr "مقادیر شانزده‌شانزدهی"
+msgstr "مقادیر هگزادسیمال"
 
 #: scene/gui/color_picker.cpp
 msgid "Hex code or named color"
-msgstr "کد شانزده‌شانزدهی یا نام رنگ"
+msgstr "کد هگزادسیمال یا نام رنگ"
 
 #: scene/gui/color_picker.cpp
 msgid "Copy the color value."
@@ -280,7 +280,7 @@ msgstr "افزودن رنگ کنونی به پیش‌تنظیم‌ها."
 
 #: scene/gui/color_picker.cpp
 msgid "Screen Recording permission missing!"
-msgstr "مجوز ضبط صفحه‌نمایش وجود ندارد!"
+msgstr "مجوز ضبط صفحه‌نمایش داده نشده است!"
 
 #: scene/gui/color_picker.cpp
 msgid ""
@@ -398,7 +398,7 @@ msgstr "افزودن پوشهٔ کنونی به علاقه‌مندی‌ها ی�
 
 #: scene/gui/file_dialog.cpp
 msgid "Create a new folder."
-msgstr "ایجاد پوشهٔ جدید."
+msgstr "ساخت پوشهٔ جدید."
 
 #: scene/gui/file_dialog.cpp
 msgid "Favorites:"
@@ -462,7 +462,7 @@ msgid ""
 "Depending on your filesystem configuration, the files will either be moved to the system trash or deleted permanently."
 msgstr ""
 "فایل انتخاب‌شده حذف شود؟\n"
-"بسته به پیکربندی سیستم فایل شما، فایل‌ها به سطل زبالهٔ سیستم منتقل می‌شوند یا برای همیشه حذف خواهند شد."
+"بسته به تنظیمات سیستم فایل، فایل‌ها به سطل زبالهٔ سیستم منتقل می‌شوند یا برای همیشه حذف می‌شوند."
 
 #: scene/gui/file_dialog.cpp
 msgid "Invalid extension, or empty filename."
@@ -482,11 +482,11 @@ msgstr "نمایش یا پنهان کردن شبکهٔ راهنما."
 
 #: scene/gui/graph_edit.cpp
 msgid "Toggle snapping to the grid."
-msgstr "فعال یا غیرفعال کردن چسبیدن به شبکه."
+msgstr "فعال یا غیرفعال کردن چفت‌کردن به شبکهٔ راهنما."
 
 #: scene/gui/graph_edit.cpp
 msgid "Change the snapping distance."
-msgstr "تغییر فاصلهٔ گام‌های چسبیدن."
+msgstr "تغییر گام چفت‌کردن."
 
 #: scene/gui/graph_edit.cpp
 msgid "Toggle the graph minimap."
@@ -530,7 +530,7 @@ msgstr "در حال انتخاب درگاه مقصد"
 
 #: scene/gui/graph_node.cpp
 msgid "has %d slots"
-msgstr "دارای %d جایگاه"
+msgstr "%d جایگاه دارد"
 
 #: scene/gui/graph_node.cpp
 msgid "Edit Input Port Connection"
@@ -614,7 +614,7 @@ msgstr "پیونددهندهٔ بدون پهنا (ZWJ)"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Zero-Width Non-Joiner (ZWNJ)"
-msgstr "ناپیونددهندهٔ بدون پهنا؛ نیم‌فاصله (ZWNJ)"
+msgstr "نیم‌فاصله (ZWNJ)"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Word Joiner (WJ)"

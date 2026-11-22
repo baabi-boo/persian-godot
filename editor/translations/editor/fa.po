@@ -15710,7 +15710,9 @@ msgstr "این دکال بافت نرمال یا ORM دارد، اما بافت 
 msgid ""
 "The decal's Cull Mask has no bits enabled, which means the decal will not paint objects on any layer.\n"
 "To resolve this, enable at least one bit in the Cull Mask property."
-msgstr "هیچ بیتی در ماسک حذف دکال فعال نیست، بنابراین دکال روی اشیای هیچ لایه‌ای رسم نمی‌شود.\nبرای رفع این مشکل، دست‌کم یک بیت را در ویژگی «ماسک حذف» فعال کنید."
+msgstr ""
+"هیچ بیتی در «ماسک فیلتر لایه‌ها» فعال نیست، پس دکال روی اشیای هیچ لایه‌ای رسم نمی‌شود.\n"
+"برای رفع مشکل، حداقل یک بیت را در ویژگی «ماسک فیلتر لایه‌ها» فعال کنید."
 
 msgid ""
 "Fog Volumes need volumetric fog to be enabled in the scene's Environment in "
@@ -15979,21 +15981,24 @@ msgid ""
 "The GeometryInstance3D visibility range's End distance is set to a non-zero value, but is lower than the Begin distance.\n"
 "This means the GeometryInstance3D will never be visible.\n"
 "To resolve this, set the End distance to 0 or to a value greater than the Begin distance."
-msgstr "فاصلهٔ پایان محدودهٔ دید GeometryInstance3D غیرصفر است، اما از فاصلهٔ شروع کمتر است.\nبه همین دلیل، GeometryInstance3D هیچ‌وقت دیده نمی‌شود.\nبرای رفع این مشکل، فاصلهٔ پایان را روی ۰ یا مقداری بیشتر از فاصلهٔ شروع بگذارید."
+msgstr ""
+"فاصلهٔ پایان محدودهٔ نمایش GeometryInstance3D غیرصفر است، اما از فاصلهٔ آغاز کمتر است.\n"
+"به همین دلیل، GeometryInstance3D هیچ‌وقت دیده نمی‌شود.\n"
+"برای رفع این مشکل، فاصلهٔ پایان را روی ۰ یا مقداری بیشتر از فاصلهٔ آغاز بگذارید."
 
 msgid ""
 "The GeometryInstance3D is configured to fade in smoothly over distance, but the fade transition distance is set to 0.\n"
 "To resolve this, increase Visibility Range Begin Margin above 0."
 msgstr ""
 "این GeometryInstance3D برای ظاهر شدن تدریجی با تغییر فاصله تنظیم شده است، اما فاصلهٔ گذار آن روی ۰ است.\n"
-"برای رفع این مشکل، مقدار «حاشیهٔ شروع محدودهٔ دید» را بیشتر از ۰ بگذارید."
+"برای رفع این مشکل، مقدار «حاشیهٔ آغاز محدودهٔ نمایش» را بیشتر از ۰ بگذارید."
 
 msgid ""
 "The GeometryInstance3D is configured to fade out smoothly over distance, but the fade transition distance is set to 0.\n"
 "To resolve this, increase Visibility Range End Margin above 0."
 msgstr ""
 "این GeometryInstance3D برای محو شدن تدریجی با تغییر فاصله تنظیم شده است، اما فاصلهٔ گذار آن روی ۰ است.\n"
-"برای رفع این مشکل، مقدار «حاشیهٔ پایان محدودهٔ دید» را بیشتر از ۰ بگذارید."
+"برای رفع این مشکل، مقدار «حاشیهٔ پایان محدودهٔ نمایش» را بیشتر از ۰ بگذارید."
 
 msgid "Plotting Meshes"
 msgstr "ترسیم مش‌ها"
@@ -18834,7 +18839,7 @@ msgid ""
 "Decrease the supersampling factor or the texel scale, or split the scene into more objects."
 msgstr ""
 "اندازهٔ تصاویر نقشهٔ نور از حداکثر اندازهٔ بافتی که دستگاه رندرِ مورد استفاده برای بیک کردن پشتیبانی می‌کند بیشتر است.\n"
-"ضریب سوپرسمپلینگ یا مقیاس تکسل را کم کنید، یا صحنه را به اشیای بیشتری تقسیم کنید."
+"ضریب نمونه‌برداری با وضوح بیشتر یا مقیاس تکسل را کم کنید، یا صحنه را به اشیای بیشتری تقسیم کنید."
 
 #: editor/scene/3d/lightmap_gi_editor_plugin.cpp
 msgid "Lightmap baking is not supported on this GPU (%s)."
@@ -22133,11 +22138,11 @@ msgstr "تنظیم نام پارامتر"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Add Varying to Visual Shader: %s"
-msgstr "افزودن متغیر میان‌مرحله‌ای به شیدر دیداری: %s"
+msgstr "افزودن متغیر بین مراحل به شیدر دیداری: %s"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Remove Varying from Visual Shader: %s"
-msgstr "حذف متغیر میان‌مرحله‌ای از شیدر دیداری: %s"
+msgstr "حذف متغیر بین مراحل از شیدر دیداری: %s"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Move and Attach VisualShader Node(s) to parent frame"
@@ -22221,20 +22226,19 @@ msgstr "نام ParameterRef تغییر کرد"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Varying Name Changed"
-msgstr "نام متغیر میان‌مرحله‌ای تغییر کرد"
+msgstr "نام متغیر بین مراحل تغییر کرد"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Invalid name for varying."
-msgstr "نام متغیر میان‌مرحله‌ای نامعتبر است."
+msgstr "نام متغیر بین مراحل نامعتبر است."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Varying with that name already exists."
-msgstr "متغیر میان‌مرحله‌ای دیگری با این نام وجود دارد."
+msgstr "متغیر بین مراحل دیگری با این نام وجود دارد."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Boolean type cannot be used with `%s` varying mode."
-msgstr ""
-"در حالت `%s`، نمی‌توان از نوع بولی برای متغیر میان‌مرحله‌ای استفاده کرد."
+msgstr "در حالت `%s`، نمی‌توان از نوع بولی برای متغیر بین مراحل استفاده کرد."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Hold %s Key To Swap Connections"
@@ -22254,15 +22258,15 @@ msgstr "کپی بلوکی"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Manage Varyings"
-msgstr "مدیریت متغیرهای میان‌مرحله‌ای"
+msgstr "مدیریت متغیرهای بین مراحل"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Add Varying"
-msgstr "افزودن متغیر میان‌مرحله‌ای"
+msgstr "افزودن متغیر بین مراحل"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Remove Varying"
-msgstr "حذف متغیر میان‌مرحله‌ای"
+msgstr "حذف متغیر بین مراحل"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Show generated shader code."
@@ -22308,19 +22312,19 @@ msgstr "فقط روش‌های رندر Forward+ و Mobile از این قابل�
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Create Shader Varying"
-msgstr "ساخت متغیر میان‌مرحله‌ای شیدر"
+msgstr "ساخت متغیر بین مراحل شیدر"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Varying Type"
-msgstr "نوع متغیر میان‌مرحله‌ای"
+msgstr "نوع متغیر بین مراحل"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Varying Mode"
-msgstr "حالت متغیر میان‌مرحله‌ای"
+msgstr "حالت متغیر بین مراحل"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Delete Shader Varying"
-msgstr "حذف متغیر میان‌مرحله‌ای شیدر"
+msgstr "حذف متغیر بین مراحل شیدر"
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Converts color from linear to sRGB color space."
@@ -22605,11 +22609,11 @@ msgstr "ارجاعی به یک پارامتر موجود."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Get varying parameter."
-msgstr "دریافت پارامتر میان‌مرحله‌ای."
+msgstr "دریافت پارامتر بین مراحل."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Set varying parameter."
-msgstr "تنظیم پارامتر میان‌مرحله‌ای."
+msgstr "تنظیم پارامتر بین مراحل."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "[None]"
@@ -22652,7 +22656,7 @@ msgstr "داخل گروه‌ها نمی‌توان از پارامترها اس�
 
 #: modules/visual_shader/visual_shader_group.cpp
 msgid "Varyings are not supported inside groups."
-msgstr "داخل گروه‌ها نمی‌توان از متغیرهای میان‌مرحله‌ای استفاده کرد."
+msgstr "داخل گروه‌ها نمی‌توان از متغیرهای بین مراحل استفاده کرد."
 
 #: modules/visual_shader/visual_shader_group.cpp
 msgid ""
@@ -23118,7 +23122,8 @@ msgstr "این گره شکل ندارد، پس نمی‌تواند با اشیا
 
 #: scene/2d/physics/collision_polygon_2d.cpp
 msgid "Invalid polygon. At least 3 points are needed in 'Solids' build mode."
-msgstr "چندضلعی نامعتبر است. در حالت ساخت «توپر»، حداقل 3 نقطه لازم است."
+msgstr ""
+"چندضلعی نامعتبر است. در حالت ساخت «اجسام توپر»، حداقل 3 نقطه لازم است."
 
 #: scene/2d/physics/collision_polygon_2d.cpp
 msgid ""
@@ -23313,7 +23318,7 @@ msgid ""
 "GeometryInstance3D visibility range transparency fade is only available when"
 " using the Forward+ renderer."
 msgstr ""
-"محو شدن تدریجی با شفافیت در مرزهای محدودهٔ دید GeometryInstance3D فقط با "
+"محو شدن تدریجی با شفافیت در مرزهای محدودهٔ نمایش GeometryInstance3D فقط با "
 "رندرکنندهٔ Forward+ در دسترس است."
 
 #: scene/3d/voxel_gi.cpp
@@ -23576,7 +23581,7 @@ msgstr "اینجا باید نوع داده مشخص شود."
 
 #: servers/rendering/shader_language.cpp
 msgid "Varyings cannot be used in '%s' shaders."
-msgstr "متغیرهای میان‌مرحله‌ای را نمی‌توان در شیدرهای '%s' به کار برد."
+msgstr "متغیرهای بین مراحل را نمی‌توان در شیدرهای '%s' به کار برد."
 
 #: servers/rendering/shader_language.cpp
 msgid "The '%s' data type is not allowed here."
@@ -23584,7 +23589,7 @@ msgstr "نوع دادهٔ '%s' در اینجا مجاز نیست."
 
 #: servers/rendering/shader_language.cpp
 msgid "Invalid data type for varying."
-msgstr "نوع دادهٔ متغیر میان‌مرحله‌ای نامعتبر است."
+msgstr "نوع دادهٔ متغیر بین مراحل نامعتبر است."
 
 #: servers/rendering/shader_language.cpp
 msgid "Source color conversion disabled hint is for '%s', '%s'."
@@ -32235,7 +32240,7 @@ msgstr "انجام شد"
 
 #: editor/scene/3d/skeleton_3d_editor_plugin.cpp
 msgid "Pose Enabled"
-msgstr "فعال‌بودن ژست"
+msgstr "فعال‌بودن حالت استخوان"
 
 msgid "GDScript bug (please report): Native class \"%s\" not found."
 msgstr "خطای داخلی GDScript (لطفاً گزارش کنید): کلاس موتور «%s» پیدا نشد."
@@ -33398,10 +33403,10 @@ msgid "Variables"
 msgstr "متغیرها"
 
 msgid "VaryingGetter"
-msgstr "خواندن متغیر بین‌مرحله‌ای"
+msgstr "خواندن متغیر بین مراحل"
 
 msgid "VaryingSetter"
-msgstr "نوشتن متغیر بین‌مرحله‌ای"
+msgstr "نوشتن متغیر بین مراحل"
 
 msgid "Vector"
 msgstr "بردار"
@@ -33858,9 +33863,9 @@ msgid ""
 "variables are destructed is arbitrary, consider emptying objects from them "
 "in a well-defined order manually before shutdown."
 msgstr ""
-"متغیر ایستا دیگر وجود ندارد. ترتیب حذف متغیرهای ایستا مشخص نیست؛ بهتر است "
-"پیش از بسته شدن برنامه، اشیا را به‌صورت دستی و با ترتیبی مشخص از این متغیرها"
-" خارج کنید."
+"متغیر ایستا دیگر وجود ندارد. چون ترتیب حذف متغیرهای ایستا مشخص نیست، بهتر "
+"است پیش از بسته شدن برنامه، ارجاع آن‌ها به اشیا را به‌صورت دستی و با ترتیبی "
+"مشخص پاک کنید."
 
 msgid "Trying to assign value of type '%s' to a variable of type '%s'."
 msgstr "نمی‌توان مقداری از نوع «%s» را در متغیری از نوع «%s» قرار داد."
@@ -33949,7 +33954,7 @@ msgid "Error connecting to signal: %s during await."
 msgstr "اتصال به سیگنال %s هنگام await با خطا روبه‌رو شد."
 
 msgid "Invalid Resume (bug?)"
-msgstr "ازسرگیری نامعتبر است (ممکن است اشکالی در برنامه باشد)"
+msgstr "ازسرگیری نامعتبر است (ممکن است ناشی از یک اشکال باشد)"
 
 msgid ""
 "Trying to return a value of type \"%s\" from a function whose return type is"
@@ -34046,7 +34051,7 @@ msgstr ""
 " اختصاص داد."
 
 msgid "Cyclic inheritance in script class."
-msgstr "در کلاس اسکریپت، چرخه‌ای در وراثت وجود دارد."
+msgstr "وراثت کلاس اسکریپت چرخه‌ای است."
 
 msgid "Cannot reload script while instances exist."
 msgstr "تا وقتی نمونه‌ها وجود دارند، نمی‌توان اسکریپت را دوباره بارگذاری کرد."
@@ -34067,8 +34072,8 @@ msgid ""
 "Script '%s' contains invalid unicode (UTF-8), so it was not loaded. Please "
 "ensure that scripts are saved in valid UTF-8 unicode."
 msgstr ""
-"اسکریپت «%s» بارگذاری نشد، چون متن آن با کدگذاری معتبر یونیکد (UTF-8) ذخیره "
-"نشده است. مطمئن شوید اسکریپت‌ها با کدگذاری معتبر UTF-8 ذخیره می‌شوند."
+"کدگذاری یونیکد (UTF-8) در اسکریپت «%s» معتبر نیست؛ به همین دلیل بارگذاری "
+"نشد. مطمئن شوید اسکریپت‌ها با کدگذاری معتبر UTF-8 ذخیره می‌شوند."
 
 msgid "Wrong type for \"_get_property_list()\", must be \"Array[Dictionary]\"."
 msgstr ""
@@ -34104,3 +34109,15 @@ msgstr "نائورو"
 msgctxt "Locale country"
 msgid "Tuvalu"
 msgstr "تووالو"
+
+msgctxt "Mouse cursor"
+msgid "Cross"
+msgstr "صلیبی"
+
+msgctxt "Quad mesh shape"
+msgid "Cross"
+msgstr "متقاطع"
+
+msgctxt "Face culling"
+msgid "Back"
+msgstr "پشت"

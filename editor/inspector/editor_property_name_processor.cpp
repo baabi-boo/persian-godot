@@ -69,6 +69,28 @@ String EditorPropertyNameProcessor::translate_option_name(const String &p_name, 
 		return p_name;
 	}
 
+	// The property catalog also contains group names and unrelated enum labels.
+	// Resolve these known collisions before consulting its contextless entries.
+	if (p_name == "Cross") {
+		if (p_property == "mouse_default_cursor_shape") {
+			return TTR("Cross", "Mouse cursor");
+		}
+		if (p_property == "shape") {
+			return TTR("Cross", "Quad mesh shape");
+		}
+	}
+	if (p_name == "Back" && p_property == "cull_mode") {
+		return TTR("Back", "Face culling");
+	}
+	if (p_property == "function") {
+		if (p_name == "Floor") {
+			return TTR("Floor");
+		}
+		if (p_name == "Round") {
+			return TTR("Round");
+		}
+	}
+
 	// "Light" names illumination elsewhere, but means brightness for themes
 	// and a hinting strength for fonts. Keep those meanings in separate contexts.
 	if (p_name == "Light" && (p_property == "interface/theme/color_preset" || p_property == "interface/theme/icon_and_font_color")) {

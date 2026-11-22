@@ -104,6 +104,10 @@ struct TranslationFixture {
 		labels->add_message("Custom", String(U"سفارشی"));
 		labels->add_message("Light", String(U"نور"));
 		labels->add_message("Auto (Light)", String(U"خودکار (نور)"));
+		labels->add_message("Cross", String(U"ضرب برداری"));
+		labels->add_message("Back", String(U"بازگشتی"));
+		labels->add_message("Floor", String(U"زمین"));
+		labels->add_message("Round", String(U"گرد"));
 		properties->add_translation(labels);
 
 		Ref<Translation> patterns;
@@ -117,6 +121,11 @@ struct TranslationFixture {
 		patterns->add_message("Light", String(U"روشن"), "Theme brightness");
 		patterns->add_message("Light", String(U"سبک"), "Font hinting");
 		patterns->add_message("Light (Except Pixel Fonts)", String(U"سبک (به‌جز قلم‌های پیکسلی)"), "Font hinting");
+		patterns->add_message("Cross", String(U"صلیبی"), "Mouse cursor");
+		patterns->add_message("Cross", String(U"متقاطع"), "Quad mesh shape");
+		patterns->add_message("Back", String(U"پشت"), "Face culling");
+		patterns->add_message("Floor", String(U"گرد کردن رو به پایین"));
+		patterns->add_message("Round", String(U"گرد کردن"));
 		editor->add_translation(patterns);
 	}
 
@@ -157,6 +166,22 @@ TEST_CASE("[Editor][PropertyOptionTranslation] Dynamic labels and unknown identi
 	CHECK(get_editor_locale_name("fa_IR") == String(U"فارسی, ایران"));
 	CHECK(EditorPropertyNameProcessor::translate_option_name("[en] English") == String(U"[en] انگلیسی"));
 	CHECK(EditorPropertyNameProcessor::translate_option_name("Auto (English)") == String(U"خودکار (انگلیسی)"));
+}
+
+TEST_CASE("[Editor][PropertyOptionTranslation] Shared captions follow enum meaning") {
+	TranslationFixture fixture;
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Cross", "mouse_default_cursor_shape") == String(U"صلیبی"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Cross", "shape") == String(U"متقاطع"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Cross", "operator") == String(U"ضرب برداری"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Back", "cull_mode") == String(U"پشت"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Back", "transition_type") == String(U"بازگشتی"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Back", "playback_auto_capture_transition_type") == String(U"بازگشتی"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Floor", "function") == String(U"گرد کردن رو به پایین"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Round", "function") == String(U"گرد کردن"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Floor") == String(U"زمین"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Round", "joint_mode") == String(U"گرد"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Round", "begin_cap_mode") == String(U"گرد"));
+	CHECK(EditorPropertyNameProcessor::translate_option_name("Round", "end_cap_mode") == String(U"گرد"));
 }
 
 TEST_CASE("[Editor][PropertyOptionTranslation] Integer aliases preserve explicit values") {
