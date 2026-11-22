@@ -14,6 +14,7 @@ def configure(bundle):
     if info.get("CFBundleExecutable") != "Godot" or not (contents / "MacOS/Godot").is_file():
         raise ValueError("Expected a generated Godot editor .app bundle")
     info["CFBundleDisplayName"] = "گودوت فارسی"
+    info["CFBundleName"] = "گودوت فارسی"
     info["CFBundleDevelopmentRegion"] = "fa"
     info["CFBundleLocalizations"] = ["fa", "en"]
     # Keep this community build distinct from the official application's ID.

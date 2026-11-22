@@ -65,16 +65,6 @@ on:
       - .github/actions/godot-cache-*/**
       - version.py
   workflow_dispatch:
-  pull_request:
-    branches: [master]
-    paths:
-      - .github/workflows/persian_builds.yml
-      - editor/translations/**/fa.po
-      - doc/translations/fa.po
-      - misc/dist/persian/**
-      - misc/scripts/*persian*.py
-      - misc/scripts/persian_l10n/**
-      - misc/scripts/tests/test_persian_*.py
 
 permissions:
   contents: read
@@ -283,9 +273,32 @@ jobs:
           compression-level: 0
           retention-days: 30
 
+  verify-macos-intel:
+    name: بررسی اجرای بستهٔ macOS روی Intel
+    needs: build-macos
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install polib==1.2.0
+      - uses: actions/download-artifact@v8
+        with:
+          name: persian-macos-universal
+          path: dist/persian
+      - name: بررسی جمع کنترلی
+        working-directory: dist/persian
+        run: shasum -a 256 -c godot-persian-4.8-beta-macos-universal.zip.sha256
+      - name: بررسی فارسی، راست‌به‌چپ و شکل‌دهی حروف روی Intel
+        run: python misc/scripts/smoke_persian_package.py --archive dist/persian/godot-persian-4.8-beta-macos-universal.zip
+
   release:
     name: انتشار نسخهٔ قابل دریافت
-    needs: [validate, validate-reference, build, build-macos]
+    needs: [validate, validate-reference, build, build-macos, verify-macos-intel]
     if: github.repository == 'baabi-boo/godot' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
