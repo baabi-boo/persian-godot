@@ -18666,7 +18666,7 @@ msgstr "از انتخابگر صحنه در نوار ابزار استفاده �
 
 #: editor/scene/2d/scene_paint_2d_editor_plugin.cpp
 msgid "Pick a scene for painting."
-msgstr "انتخاب صحنه‌ای برای نقاشی."
+msgstr "برای نقاشی، یک صحنه انتخاب کنید."
 
 #: editor/scene/2d/scene_paint_2d_editor_plugin.cpp
 msgid ""
@@ -18708,7 +18708,9 @@ msgstr "این تغییرات روی نمونه‌هایی اعمال می‌ش�
 msgid ""
 "Pin the current node.\n"
 "When enabled, the painting parent node will not change when selecting other nodes in the scene."
-msgstr "سنجاق کردن گرهٔ فعلی.\nاگر فعال باشد، با انتخاب گره‌های دیگر صحنه، گرهٔ والد نقاشی عوض نمی‌شود."
+msgstr ""
+"گرهٔ فعلی را سنجاق کنید.\n"
+"اگر فعال باشد، با انتخاب گره‌های دیگر صحنه، گرهٔ والدِ صحنه‌هایی که نقاشی می‌کنید ثابت می‌ماند."
 
 #: editor/scene/2d/scene_paint_2d_editor_plugin.cpp
 msgid "Pinned Node: %s"
@@ -18728,7 +18730,9 @@ msgstr "سنجاق‌کردن گره"
 msgid ""
 "When enabled, the painting parent node will not change when selecting other "
 "nodes in the scene."
-msgstr "اگر فعال باشد، با انتخاب گره‌های دیگر صحنه، گرهٔ والد نقاشی عوض نمی‌شود."
+msgstr ""
+"اگر فعال باشد، با انتخاب گره‌های دیگر صحنه، گرهٔ والدِ صحنه‌هایی که نقاشی "
+"می‌کنید ثابت می‌ماند."
 
 #: editor/scene/2d/scene_paint_2d_editor_plugin.cpp
 msgid "Scene Picker"
@@ -18828,7 +18832,9 @@ msgstr "مسیر ذخیرهٔ تصاویر نقشهٔ نور مشخص نیست.\
 msgid ""
 "The lightmap images exceed the maximum texture size supported by the rendering device used for baking.\n"
 "Decrease the supersampling factor or the texel scale, or split the scene into more objects."
-msgstr "تصاویر نقشهٔ نور از حداکثر اندازهٔ بافتی که دستگاه رندرِ مورد استفاده برای بیک کردن پشتیبانی می‌کند بزرگ‌ترند.\nضریب سوپرسمپلینگ یا مقیاس تکسل را کم کنید، یا صحنه را به اشیای بیشتری تقسیم کنید."
+msgstr ""
+"اندازهٔ تصاویر نقشهٔ نور از حداکثر اندازهٔ بافتی که دستگاه رندرِ مورد استفاده برای بیک کردن پشتیبانی می‌کند بیشتر است.\n"
+"ضریب سوپرسمپلینگ یا مقیاس تکسل را کم کنید، یا صحنه را به اشیای بیشتری تقسیم کنید."
 
 #: editor/scene/3d/lightmap_gi_editor_plugin.cpp
 msgid "Lightmap baking is not supported on this GPU (%s)."
@@ -18840,7 +18846,7 @@ msgstr "شکل برخورد مش مثلثی ساخته نشد."
 
 #: editor/scene/3d/mesh_instance_3d_editor_plugin.cpp
 msgid "Couldn't create a bounding box shape."
-msgstr "شکل جعبهٔ محصورکننده ساخته نشد."
+msgstr "شکل جعبهٔ مرزی ساخته نشد."
 
 #: editor/scene/3d/mesh_instance_3d_editor_plugin.cpp
 msgid "Couldn't create a capsule shape."
@@ -18876,7 +18882,7 @@ msgstr "ساخت اجسام ایستای %s به‌عنوان فرزند"
 
 #: editor/scene/3d/mesh_instance_3d_editor_plugin.cpp
 msgid "Bounding Box"
-msgstr "جعبهٔ محصورکننده"
+msgstr "جعبهٔ مرزی"
 
 #: editor/scene/3d/mesh_instance_3d_editor_plugin.cpp
 msgid "Capsule"
@@ -18983,7 +18989,12 @@ msgid ""
 "\n"
 "For nodes without a vertex-based representation,\n"
 "Snap Origin to Vertex is always used instead."
-msgstr "%s را نگه دارید تا یکی از رأس‌های گرهٔ انتخاب‌شده برجسته شود؛\nبعد بکشید تا گره جابه‌جا شود و به رأس‌های گره‌های همسایه چفت شود.\n\nاگر گره نمایش مبتنی بر رأس نداشته باشد،\nهمیشه از «چفت‌کردن مبدأ به رأس» استفاده می‌شود."
+msgstr ""
+"%s را نگه دارید تا یکی از رأس‌های گرهٔ انتخاب‌شده برجسته شود؛\n"
+"بعد بکشید تا گره جابه‌جا شود و به رأس‌های گره‌های همسایه چفت شود.\n"
+"\n"
+"برای گره‌هایی که شکل هندسیِ مبتنی بر رأس ندارند،\n"
+"همیشه از «چفت‌کردن مبدأ به رأس» استفاده می‌شود."
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid ""
@@ -18995,13 +19006,17 @@ msgstr "%s را نگه دارید تا رأس گره‌ای دیگر برجست�
 msgid ""
 "Snap to vertices of visual meshes.\n"
 "Hold Shift while vertex snapping to temporarily snap to collision shapes instead."
-msgstr "چفت‌کردن به رأس‌های مش‌های دیداری.\nهنگام چفت‌کردن رأس، Shift را نگه دارید تا موقتاً به شکل‌های برخورد چفت شود."
+msgstr ""
+"چفت‌کردن به رأس‌های مش‌های دیداری.\n"
+"برای چفت‌کردن موقت به شکل‌های برخورد، هنگام چفت‌کردن رأس Shift را نگه دارید."
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid ""
 "Snap to vertices of collision shapes.\n"
 "Hold Shift while vertex snapping to temporarily snap to mesh vertices instead."
-msgstr "چفت‌کردن به رأس‌های شکل‌های برخورد.\nهنگام چفت‌کردن رأس، Shift را نگه دارید تا موقتاً به رأس‌های مش چفت شود."
+msgstr ""
+"چفت‌کردن به رأس‌های شکل‌های برخورد.\n"
+"برای چفت‌کردن موقت به رأس‌های مش، هنگام چفت‌کردن رأس Shift را نگه دارید."
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid "XForm Dialog"
@@ -19059,15 +19074,15 @@ msgstr "چفت‌کردن به رأس‌های مش"
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid "Snap to Collision Vertices"
-msgstr "چفت‌کردن به رأس‌های برخورد"
+msgstr "چفت‌کردن به رأس‌های شکل‌های برخورد"
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid "Toggle preview sunlight."
-msgstr "نمایش/پنهان‌کردن نور خورشید پیش‌نمایش."
+msgstr "فعال/غیرفعال‌کردن نور خورشید پیش‌نمایش."
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid "Toggle preview environment."
-msgstr "نمایش/پنهان‌کردن محیط پیش‌نمایش."
+msgstr "فعال/غیرفعال‌کردن محیط پیش‌نمایش."
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid "Focus and Frame Selection"
@@ -19206,7 +19221,7 @@ msgstr "در حال جابه‌جایی: %s"
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 #: editor/scene/canvas_item_editor_plugin.cpp
 msgid "This script is not a valid node."
-msgstr "این اسکریپت یک گرهٔ معتبر نیست."
+msgstr "با این اسکریپت نمی‌توان گرهٔ معتبری ساخت."
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 #: editor/scene/canvas_item_editor_plugin.cpp
@@ -19336,7 +19351,7 @@ msgstr "نمایش ترسیم تکراری"
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 msgid "Directional Shadow Splits"
-msgstr "بخش‌بندی‌های سایهٔ جهت‌دار"
+msgstr "بخش‌بندی‌های سایهٔ نور جهت‌دار"
 
 #. TRANSLATORS: "Normal" as in "normal vector", not "normal life".
 #: editor/scene/3d/node_3d_editor_viewport.cpp
@@ -19345,7 +19360,7 @@ msgstr "بافر نرمال"
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 msgid "Directional Shadow Map"
-msgstr "نقشهٔ سایهٔ جهت‌دار"
+msgstr "نقشهٔ سایهٔ نور جهت‌دار"
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 msgid "Decal Atlas"
@@ -19367,7 +19382,7 @@ msgstr "برای دیدن نتیجه، یک گرهٔ VoxelGI لازم است ک�
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 msgid "SDFGI Cascades"
-msgstr "آبشارهای SDFGI"
+msgstr "لایه‌های تودرتوی SDFGI"
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
 msgid "Requires SDFGI to be enabled in Environment to have a visible effect."
@@ -19459,7 +19474,7 @@ msgid ""
 "Preview through the selected camera.\n"
 "Hold Shift while clicking to also enable Pilot mode."
 msgstr ""
-"پیش‌نمایش از دوربین انتخاب‌شده.\n"
+"پیش‌نمایش از دید دوربین انتخاب‌شده.\n"
 "برای فعال‌کردن هم‌زمان حالت هدایت، هنگام کلیک Shift را نگه دارید."
 
 #: editor/scene/3d/node_3d_editor_viewport.cpp
@@ -19515,11 +19530,11 @@ msgstr "دستهٔ کنترلی خروجی #"
 
 #: editor/scene/3d/path_3d_editor_plugin.cpp
 msgid "Set Curve Out Position"
-msgstr "تنظیم موقعیت خروجی منحنی"
+msgstr "تنظیم موقعیت دستهٔ کنترلی خروجی منحنی"
 
 #: editor/scene/3d/path_3d_editor_plugin.cpp
 msgid "Set Curve In Position"
-msgstr "تنظیم موقعیت ورودی منحنی"
+msgstr "تنظیم موقعیت دستهٔ کنترلی ورودی منحنی"
 
 #: editor/scene/3d/path_3d_editor_plugin.cpp
 msgid "Set Curve Point Tilt"
@@ -19539,7 +19554,7 @@ msgstr "بازنشانی زاویهٔ کج‌شدگی نقطه"
 
 #: editor/scene/3d/path_3d_editor_plugin.cpp
 msgid "Toggle Open/Closed Curve"
-msgstr "تغییر منحنی بین باز/بسته"
+msgstr "تغییر حالت منحنی بین باز و بسته"
 
 #: editor/scene/3d/path_3d_editor_plugin.cpp
 msgid "Snap to Colliders"
@@ -19575,11 +19590,13 @@ msgstr "ساخت اسکلت فیزیکی"
 
 #: editor/scene/3d/skeleton_3d_editor_plugin.cpp
 msgid "Insert key (based on mask) for modified bones with an existing track."
-msgstr "درج کلید بر اساس ماسک، برای استخوان‌های تغییریافته‌ای که ترک انیمیشن دارند."
+msgstr ""
+"درج فریم کلیدی بر اساس ماسک، برای استخوان‌های تغییریافته‌ای که ترک انیمیشن "
+"دارند."
 
 #: editor/scene/3d/skeleton_3d_editor_plugin.cpp
 msgid "Insert new key (based on mask) for all modified bones."
-msgstr "درج کلید جدید بر اساس ماسک، برای همهٔ استخوان‌های تغییریافته."
+msgstr "درج فریم کلیدی جدید بر اساس ماسک، برای همهٔ استخوان‌های تغییریافته."
 
 #: editor/scene/3d/voxel_gi_editor_plugin.cpp
 msgid "Select path for VoxelGI Data File"
@@ -19666,11 +19683,11 @@ msgstr "[b]نگه‌داشتن %s + Shift:[/b] افزودن بافت به‌عن
 
 #: editor/scene/connections_dialog.cpp
 msgid "Append Source"
-msgstr "افزودن منبع به انتها"
+msgstr "افزودن شیء فرستنده"
 
 #: editor/scene/connections_dialog.cpp
 msgid "Select a single node or resource to edit its signals."
-msgstr "برای ویرایش سیگنال‌ها، یک گره یا منبع انتخاب کنید."
+msgstr "برای ویرایش سیگنال‌ها، فقط یک گره یا منبع انتخاب کنید."
 
 #: editor/scene/curve_editor_plugin.cpp
 msgid "Modify Curve Point's Tangents"
@@ -19701,8 +19718,8 @@ msgid ""
 "Enable to also set the Maximize flag.\n"
 "Disable to only set Shrink/Fill/Expand flags."
 msgstr ""
-"برای تنظیم هم‌زمان پرچم بیشینه‌سازی، فعال کنید.\n"
-"برای تنظیم فقط پرچم‌های جمع‌شدن/پرکردن/گسترش، غیرفعال کنید."
+"اگر فعال باشد، پرچم بیشینه‌سازی هم تنظیم می‌شود.\n"
+"اگر غیرفعال باشد، فقط پرچم‌های جمع‌شدن/پرکردن/گسترش تنظیم می‌شوند."
 
 #: editor/scene/gui/control_editor_plugin.cpp
 msgid "Some parents of the selected nodes do not support the Maximize flag."
@@ -19733,7 +19750,7 @@ msgstr "اگر غیرفعال باشد، انتخاب پیش‌تنظیم فقط
 
 #: editor/scene/gui/font_config_plugin.cpp
 msgid "Variation Coordinates (%d)"
-msgstr "مختصات تنوع (%d)"
+msgstr "مقادیر محورهای متغیر فونت (%d)"
 
 #: editor/scene/gui/font_config_plugin.cpp
 msgid "Stylistic Sets"
@@ -19825,7 +19842,7 @@ msgstr "تغییر نام نوع پوسته"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Remove All StyleBox Items"
-msgstr "حذف همهٔ موارد جعبهٔ سبک"
+msgstr "حذف همهٔ موارد StyleBox"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Remove All Sound Items"
@@ -19853,11 +19870,11 @@ msgstr "افزودن مورد جعبهٔ سبک"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Available Node-based types:"
-msgstr "نوع‌های در دسترس مبتنی بر گره:"
+msgstr "نوع‌های در دسترس بر پایهٔ گره:"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Pin this StyleBox as a main style."
-msgstr "سنجاق‌کردن این StyleBox به‌عنوان سبک اصلی."
+msgstr "این StyleBox را به‌عنوان سبک اصلی سنجاق کنید."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Set Stylebox Item in Theme"
@@ -19963,7 +19980,7 @@ msgstr "نمایش/پنهان‌کردن پنل ResourcePreloader"
 
 #: editor/scene/scene_create_dialog.cpp
 msgid "Leave empty to derive from scene name"
-msgstr "خالی بگذارید تا نام صحنه استفاده شود"
+msgstr "خالی بگذارید تا بر اساس نام صحنه تعیین شود"
 
 #: editor/scene/scene_create_dialog.cpp
 msgid "Invalid root node name characters have been replaced."
@@ -20037,7 +20054,7 @@ msgstr "افزودن فریم‌ها از برگهٔ اسپرایت"
 
 #: editor/scene/sprite_frames_editor_plugin.cpp
 msgid "As Selected"
-msgstr "مطابق انتخاب"
+msgstr "به‌ترتیب انتخاب"
 
 #: editor/scene/sprite_frames_editor_plugin.cpp
 msgid "Zoom to Fit"
@@ -20061,7 +20078,7 @@ msgstr "فاصلهٔ Y"
 
 #: editor/scene/texture/color_channel_selector.cpp
 msgid "Toggle color channel preview selection."
-msgstr "تغییر کانال رنگ انتخاب‌شده برای پیش‌نمایش."
+msgstr "نمایش یا پنهان کردن گزینه‌های انتخاب کانال رنگ برای پیش‌نمایش."
 
 #: editor/scene/texture/texture_3d_editor_plugin.cpp
 #: editor/scene/texture/texture_editor_plugin.cpp
@@ -20126,7 +20143,7 @@ msgstr "فعال/غیرفعال‌کردن حالت جایگزینی"
 
 #: editor/script/find_in_files.cpp
 msgid "\"Replace all\" can't be undone."
-msgstr "نمی‌توانید «جایگزینی همه» را به حالت قبل برگردانید."
+msgstr "عملیات «جایگزینی همه» قابل بازگردانی نیست."
 
 #: editor/script/find_in_files.cpp
 msgid "Don't show again"
@@ -20259,7 +20276,7 @@ msgstr "بررسی کد بومی شیدر..."
 
 #: editor/script/script_editor_plugin.cpp
 msgid "Unknown Help Class"
-msgstr "کلاس راهنمای ناشناخته"
+msgstr "راهنمای کلاس ناشناخته"
 
 #: editor/script/script_editor_plugin.cpp
 msgid "Filter Documents"
@@ -20348,63 +20365,65 @@ msgstr "مسیر فایل"
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop file path."
-msgstr "رهاکردن مسیر فایل."
+msgstr "رها کنید تا مسیر فایل درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop file paths."
-msgstr "رهاکردن مسیر فایل‌ها."
+msgstr "رها کنید تا مسیر فایل‌ها درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add const preload by %s."
-msgstr "%s را نگه دارید: افزودن const preload بر اساس %s."
+msgstr "%s را نگه دارید تا یک const preload با استفاده از %s اضافه شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add const preloads by %s."
-msgstr "%s را نگه دارید: افزودن چند const preload بر اساس %s."
+msgstr "%s را نگه دارید تا چند const preload با استفاده از %s اضافه شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s+Shift: Add const preload by %s."
-msgstr "%s+Shift را نگه دارید: افزودن const preload بر اساس %s."
+msgstr "%s+Shift را نگه دارید تا یک const preload با استفاده از %s اضافه شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s+Shift: Add const preloads by %s."
-msgstr "%s+Shift را نگه دارید: افزودن چند const preload بر اساس %s."
+msgstr ""
+"%s+Shift را نگه دارید تا چند const preload با استفاده از %s اضافه شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export var pointing to the resource."
-msgstr "%s را نگه دارید: افزودن @export var که به منبع اشاره کند."
+msgstr "%s را نگه دارید تا یک @export var با ارجاع به منبع اضافه شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export vars pointing to the resources."
-msgstr "%s را نگه دارید: افزودن چند @export var که به منابع اشاره کنند."
+msgstr "%s را نگه دارید تا چند @export var با ارجاع به منابع اضافه شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop node path."
-msgstr "رهاکردن مسیر گره."
+msgstr "رها کنید تا مسیر گره درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop node paths."
-msgstr "رهاکردن مسیر گره‌ها."
+msgstr "رها کنید تا مسیر گره‌ها درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @onready var pointing to the node path."
-msgstr "%s را نگه دارید: افزودن @onready var که به مسیر گره اشاره کند."
+msgstr "%s را نگه دارید تا یک @onready var با ارجاع به مسیر گره اضافه شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @onready vars pointing to the node paths."
-msgstr "%s را نگه دارید: افزودن چند @onready var که به مسیرهای گره اشاره کنند."
+msgstr ""
+"%s را نگه دارید تا چند @onready var با ارجاع به مسیرهای گره اضافه شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export var pointing to the node."
-msgstr "%s را نگه دارید: افزودن @export var که به گره اشاره کند."
+msgstr "%s را نگه دارید تا یک @export var با ارجاع به گره اضافه شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export vars pointing to the nodes."
-msgstr "%s را نگه دارید: افزودن چند @export var که به گره‌ها اشاره کنند."
+msgstr "%s را نگه دارید تا چند @export var با ارجاع به گره‌ها اضافه شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop property path."
-msgstr "رهاکردن مسیر ویژگی."
+msgstr "رها کنید تا مسیر ویژگی درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Rename Symbol (Experimental)"
@@ -20772,7 +20791,7 @@ msgstr "شیدر باید بدون خطا کامپایل شود."
 
 #: editor/shader/shader_text_editor.cpp
 msgid "For previews, shader type must be CanvasItem or Spatial."
-msgstr "برای نمایش پیش‌نمایش، نوع شیدر باید CanvasItem یا Spatial باشد."
+msgstr "برای پیش‌نمایش، نوع شیدر باید CanvasItem یا Spatial باشد."
 
 #: editor/shader/shader_text_editor.cpp
 msgid "Previewed line must be inside fragment() function."
@@ -20826,7 +20845,7 @@ msgstr "پارامترهای شیدر در پیش‌نمایش‌ها را با 
 
 #: editor/shader/shader_text_editor.cpp
 msgid "Remove all line shader previews."
-msgstr "حذف پیش‌نمایش همهٔ خط‌های شیدر."
+msgstr "همهٔ پیش‌نمایش‌های خط‌های شیدر را حذف کنید."
 
 #: editor/translations/editor_translation_preview_button.cpp
 msgid "pseudolocalized"
@@ -20893,7 +20912,9 @@ msgstr "در این پروژه افزونهٔ کنترل نسخه‌ای وجو�
 #: editor/version_control/version_control_editor_plugin.cpp
 msgid ""
 "Remote settings are empty. VCS features that use the network may not work."
-msgstr "تنظیمات مخزن راه‌دور خالی است؛ ممکن است قابلیت‌های کنترل نسخه که به شبکه نیاز دارند کار نکنند."
+msgstr ""
+"تنظیمات اتصال راه‌دور خالی است. ممکن است قابلیت‌های کنترل نسخه که به شبکه "
+"نیاز دارند کار نکنند."
 
 #: editor/version_control/version_control_editor_plugin.cpp
 msgid "Commit"
@@ -20913,7 +20934,7 @@ msgstr "ثبت تغییرات:"
 
 #: editor/version_control/version_control_editor_plugin.cpp
 msgid "Amend Commit Changes"
-msgstr "اصلاح تغییرات ثبت قبلی"
+msgstr "اصلاح آخرین ثبت تغییرات"
 
 #: editor/version_control/version_control_editor_plugin.cpp
 msgid "Commit Changes"
@@ -21071,7 +21092,9 @@ msgstr "وارد کردن فایل‌های '.blend' بلندر را برای ا
 
 #: modules/gltf/editor/editor_scene_importer_blend.cpp
 msgid "Disabling '.blend' file import requires restarting the editor."
-msgstr "برای غیرفعال کردن وارد کردن فایل‌های '.blend'، باید ویرایشگر را دوباره راه‌اندازی کنید."
+msgstr ""
+"برای غیرفعال شدن قابلیت وارد کردن فایل‌های '.blend'، ویرایشگر را دوباره "
+"راه‌اندازی کنید."
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "GridMap Rotate"
@@ -21079,11 +21102,11 @@ msgstr "چرخاندن GridMap"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "Change Grid Floor"
-msgstr "تغییر طبقهٔ شبکه"
+msgstr "تغییر طبقهٔ شبکهٔ راهنما"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "Change Grid Plane"
-msgstr "تغییر صفحهٔ شبکه"
+msgstr "تغییر صفحهٔ شبکهٔ راهنما"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "GridMap Delete Selection"
@@ -21107,7 +21130,7 @@ msgstr "چسباندن بخش انتخاب‌شدهٔ GridMap"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "GridMap Paint"
-msgstr "رنگ‌آمیزی GridMap"
+msgstr "نقاشی در GridMap"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid ""
@@ -21115,7 +21138,11 @@ msgid ""
 "Previous Plane (%s)\n"
 "Next Plane (%s)\n"
 "Can be done while selecting for multi-floor selections."
-msgstr "تغییر طبقهٔ شبکه (%s + چرخ ماوس):\nصفحهٔ قبلی (%s)\nصفحهٔ بعدی (%s)\nهنگام انتخاب هم می‌توانید طبقه را تغییر دهید تا چند طبقه را با هم انتخاب کنید."
+msgstr ""
+"تغییر طبقهٔ شبکهٔ راهنما (%s + چرخ ماوس):\n"
+"صفحهٔ قبلی (%s)\n"
+"صفحهٔ بعدی (%s)\n"
+"هنگام انتخاب هم می‌توانید طبقه را تغییر دهید تا چند طبقه را با هم انتخاب کنید."
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "GridMap"
@@ -21143,11 +21170,11 @@ msgstr "بازنشانی چرخش نشانگر"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "Change Grid Floor:"
-msgstr "تغییر طبقهٔ شبکه:"
+msgstr "تغییر طبقهٔ شبکهٔ راهنما:"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "Allow Viewport Override"
-msgstr "اجازهٔ بازنویسی از نمای دید"
+msgstr "اجازهٔ تغییر محور بر اساس نمای دید"
 
 #: modules/gridmap/editor/grid_map_editor_plugin.cpp
 msgid "Give a MeshLibrary resource to this GridMap to use its meshes."
@@ -21168,15 +21195,15 @@ msgstr "افزودن جریان صوتی"
 
 #: modules/interactive_music/editor/audio_stream_interactive_editor_plugin.cpp
 msgid "Using any clip → %s."
-msgstr "استفاده از هر کلیپ → %s."
+msgstr "استفاده از گذار هر کلیپ → %s."
 
 #: modules/interactive_music/editor/audio_stream_interactive_editor_plugin.cpp
 msgid "Using %s → Any clip."
-msgstr "استفاده از %s → هر کلیپ."
+msgstr "استفاده از گذار %s → هر کلیپ."
 
 #: modules/interactive_music/editor/audio_stream_interactive_editor_plugin.cpp
 msgid "Using all clips → Any clip."
-msgstr "استفاده از همهٔ کلیپ‌ها → هر کلیپ."
+msgstr "استفاده از گذار همهٔ کلیپ‌ها → هر کلیپ."
 
 #: modules/interactive_music/editor/audio_stream_interactive_editor_plugin.cpp
 msgid "Next Beat"
@@ -21216,7 +21243,7 @@ msgstr "کلیپ میانی:"
 
 #: modules/interactive_music/editor/audio_stream_interactive_editor_plugin.cpp
 msgid "Hold Previous:"
-msgstr "نگه‌داشتن قبلی:"
+msgstr "نگه‌داشتن کلیپ قبلی:"
 
 #: modules/lightmapper_rd/lightmapper_rd.cpp
 msgid "Determining optimal atlas size"
@@ -21276,7 +21303,11 @@ msgid ""
 "Attempting to create/edit a project will lead to a crash.\n"
 "\n"
 "Please install the .NET SDK 10.0 or later from https://get.dot.net and restart Godot."
-msgstr "نسخهٔ سازگاری پیدا نشد، پس محیط اجرای .NET بارگذاری نشد.\nدر این وضعیت، ساخت یا ویرایش پروژه باعث بسته‌شدن ناگهانی برنامه می‌شود.\n\n.NET SDK نسخهٔ 10.0 یا جدیدتر را از https://get.dot.net نصب کنید و گودوت را دوباره راه‌اندازی کنید."
+msgstr ""
+"محیط اجرای .NET بارگذاری نشد، چون نسخهٔ سازگاری پیدا نشد.\n"
+"در این وضعیت، ساخت یا ویرایش پروژه باعث بسته‌شدن ناگهانی برنامه می‌شود.\n"
+"\n"
+".NET SDK نسخهٔ 10.0 یا جدیدتر را از https://get.dot.net نصب کنید و گودوت را دوباره راه‌اندازی کنید."
 
 #: modules/mono/mono_gd/gd_mono.cpp
 msgid "Failed to load .NET runtime"
@@ -21326,7 +21357,7 @@ msgstr "پهنای باند خروجی"
 
 #: modules/multiplayer/editor/replication_editor.cpp
 msgid "Not possible to add a new property to synchronize without a root."
-msgstr "اول یک گرهٔ ریشه تعیین کنید؛ بدون آن نمی‌توان ویژگی تازه‌ای برای همگام‌سازی اضافه کرد."
+msgstr "بدون گرهٔ ریشه نمی‌توان ویژگی جدیدی برای همگام‌سازی اضافه کرد."
 
 #: modules/multiplayer/editor/replication_editor.cpp
 msgid "Replication"
@@ -21355,7 +21386,7 @@ msgstr "اول یک MultiplayerSynchronizer انتخاب کنید."
 
 #: modules/multiplayer/editor/replication_editor.cpp
 msgid "Set spawn property"
-msgstr "تنظیم ویژگی ایجاد نمونه"
+msgstr "تنظیم همگام‌سازی ویژگی هنگام ایجاد نمونه"
 
 #: modules/multiplayer/multiplayer_spawner.cpp
 msgid ""
@@ -21569,7 +21600,7 @@ msgstr "[center]ارجاع‌های ObjectDB[/center]"
 #: modules/objectdb_profiler/editor/data_viewers/refcounted_view.cpp
 msgid ""
 "Was the same reference returned by multiple getters on the source object?"
-msgstr "آیا چند متد getter در شیء مبدأ یک ارجاع یکسان برگردانده‌اند؟"
+msgstr "آیا چند تابع دریافت مقدار در شیء مبدأ ارجاع یکسانی برگردانده‌اند؟"
 
 #: modules/objectdb_profiler/editor/data_viewers/shared_controls.cpp
 msgid "Sort By %s (Ascending)"
@@ -21893,7 +21924,7 @@ msgstr "اعمال ویژگی‌ها با قلم."
 
 #: modules/tilemap/editor/tile_set_atlas_source_editor.cpp
 msgid "The unit size of the tile."
-msgstr "اندازهٔ واحد کاشی."
+msgstr "اندازهٔ کاشی برحسب خانه‌های اطلس."
 
 #: modules/tilemap/editor/tile_set_atlas_source_editor.cpp
 msgid "The space (in tiles) between each frame of the animation."
@@ -22202,7 +22233,8 @@ msgstr "متغیر میان‌مرحله‌ای دیگری با این نام و
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Boolean type cannot be used with `%s` varying mode."
-msgstr "نوع بولی در حالت `%s` متغیر میان‌مرحله‌ای قابل استفاده نیست."
+msgstr ""
+"در حالت `%s`، نمی‌توان از نوع بولی برای متغیر میان‌مرحله‌ای استفاده کرد."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Hold %s Key To Swap Connections"
@@ -22404,7 +22436,7 @@ msgstr "پارامتر ورودی '%s' برای حالت کپی بلوکی شی�
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Returns the inverse hyperbolic tangent of the parameter."
-msgstr "آرک‌تانژانت هذلولوی پارامتر را برمی‌گرداند."
+msgstr "وارون تانژانت هذلولوی پارامتر را برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Base-e Exponential."
@@ -22430,11 +22462,11 @@ msgstr "پارامتر اسکالر صحیح."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Converts screen UV to a SDF."
-msgstr "مختصات UV صفحه را به SDF تبدیل می‌کند."
+msgstr "مختصات UV صفحه را به مختصات SDF تبدیل می‌کند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Converts a SDF to screen UV."
-msgstr "SDF را به مختصات UV صفحه تبدیل می‌کند."
+msgstr "مختصات SDF را به مختصات UV صفحه تبدیل می‌کند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Performs a SDF texture lookup."
@@ -22463,7 +22495,7 @@ msgstr "از بافت منحنی سه‌مؤلفه‌ای نمونه‌بردا�
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid ""
 "Returns the depth value obtained from the depth prepass in a linear space."
-msgstr "مقدار عمقِ گذر اولیهٔ عمق را در فضای خطی برمی‌گرداند."
+msgstr "مقدار عمقِ به‌دست‌آمده از گذر اولیهٔ عمق را به‌صورت خطی برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Reconstructs the World Position of the Node from the depth texture."
@@ -22471,7 +22503,8 @@ msgstr "موقعیت گره در فضای جهان را از بافت عمق ب�
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Unpacks the Screen Normal Texture in World Space."
-msgstr "اطلاعات بافت نرمال صفحه را در فضای جهان بازگشایی می‌کند."
+msgstr ""
+"نرمال‌های ذخیره‌شده در بافت نرمال صفحه را در فضای جهان بازیابی می‌کند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Perform the 2D texture lookup."
@@ -22597,7 +22630,9 @@ msgid ""
 "Visual Shader conversion cannot convert external dependencies. Resource "
 "references from Nodes will have to be rebound as ShaderParameters on a "
 "Material."
-msgstr "هنگام تبدیل شیدر دیداری، وابستگی‌های خارجی تبدیل نمی‌شوند. باید ارجاع گره‌ها به منابع را دوباره به‌صورت ShaderParameters روی یک Material وصل کنید."
+msgstr ""
+"هنگام تبدیل شیدر دیداری، وابستگی‌های خارجی تبدیل نمی‌شوند. باید ارجاع گره‌ها"
+" به منابع را دوباره به‌عنوان ShaderParameters در یک Material تنظیم کنید."
 
 #: modules/visual_shader/visual_shader_group.cpp
 msgid "No group resource assigned."
@@ -23148,7 +23183,9 @@ msgstr "برای انیمیشن ذرات، از یک BaseMaterial3D استفاد
 msgid ""
 "Using Trail meshes with a skin causes Skin to override Trail poses. Suggest "
 "removing the Skin."
-msgstr "وقتی مش‌های رد را با Skin به کار می‌برید، Skin حالت‌های رد را بازنویسی می‌کند. بهتر است Skin را حذف کنید."
+msgstr ""
+"وقتی مش‌های رد را با Skin به کار می‌برید، حالت‌های رد با حالت‌های Skin "
+"جایگزین می‌شوند. بهتر است Skin را حذف کنید."
 
 #: scene/3d/gpu_particles_3d.cpp
 msgid ""
@@ -23160,7 +23197,9 @@ msgstr "انتشاردهنده‌های فرعی ذرات فقط با رندرک
 msgid ""
 "Detecting settings with no target set! IterateIK3D must have a target to "
 "work."
-msgstr "تنظیماتی پیدا شد که هدف ندارند! IterateIK3D برای کارکردن به هدف نیاز دارد."
+msgstr ""
+"در بعضی تنظیمات، هدف مشخص نشده است! IterateIK3D برای کار کردن به یک هدف نیاز"
+" دارد."
 
 #: scene/3d/light_3d.cpp
 msgid ""
@@ -23201,7 +23240,9 @@ msgstr ""
 msgid ""
 "The Bake Mask has no bits enabled, which means baking will not produce any occluder meshes for this OccluderInstance3D.\n"
 "To resolve this, enable at least one bit in the Bake Mask property."
-msgstr "هیچ بیتی در ماسک پیش‌محاسبه فعال نیست، پس پیش‌محاسبه برای این OccluderInstance3D هیچ مش پوشاننده‌ای تولید نمی‌کند.\nبرای رفع مشکل، حداقل یک بیت را در ویژگی ماسک پیش‌محاسبه فعال کنید."
+msgstr ""
+"هیچ بیتی در «ماسک بیک» فعال نیست، پس هنگام بیک کردن هیچ مش پوشاننده‌ای برای این OccluderInstance3D ساخته نمی‌شود.\n"
+"برای رفع مشکل، حداقل یک بیت را در ویژگی «ماسک بیک» فعال کنید."
 
 #: scene/3d/path_3d.cpp
 msgid "PathFollow3D only works when set as a child of a Path3D node."
@@ -23215,19 +23256,25 @@ msgstr "یک CollisionPolygon3D خالی روی برخورد اثری ندارد
 msgid ""
 "CollisionShape3D only serves to provide a collision shape to a CollisionObject3D derived node.\n"
 "Please only use it as a child of Area3D, StaticBody3D, RigidBody3D, CharacterBody3D, etc. to give them a shape."
-msgstr "CollisionShape3D فقط برای دادن شکل برخورد به گره‌ای است که از CollisionObject3D مشتق شده باشد.\nبرای شکل دادن به Area3D، StaticBody3D، RigidBody3D، CharacterBody3D و مانند آن‌ها، آن را فقط به‌عنوان فرزند این گره‌ها به کار ببرید."
+msgstr ""
+"CollisionShape3D فقط برای تعریف شکل برخورد گره‌های مشتق‌شده از CollisionObject3D به کار می‌رود.\n"
+"آن را فقط به‌عنوان فرزند Area3D، StaticBody3D، RigidBody3D، CharacterBody3D و گره‌های مشابه به کار ببرید تا شکل آن‌ها را تعیین کند."
 
 #: scene/3d/remote_transform_3d.cpp
 msgid ""
 "The \"Remote Path\" property must point to a valid Node3D or Node3D-derived "
 "node to work."
-msgstr "برای اینکه ویژگی «مسیر راه‌دور» کار کند، باید به یک Node3D معتبر یا گره‌ای مشتق‌شده از Node3D اشاره کند."
+msgstr ""
+"برای اینکه این گره کار کند، ویژگی «مسیر دوردست» باید به یک Node3D معتبر یا "
+"گره‌ای مشتق‌شده از Node3D اشاره کند."
 
 #: scene/3d/spline_ik_3d.cpp
 msgid ""
 "Detecting settings with no Path3D set! SplineIK3D must have a Path3D to "
 "work."
-msgstr "در تنظیمات، هیچ Path3D مشخص نشده است! SplineIK3D برای کار کردن به یک Path3D نیاز دارد."
+msgstr ""
+"در بعضی تنظیمات، Path3D مشخص نشده است! SplineIK3D برای کار کردن به یک Path3D"
+" نیاز دارد."
 
 #: scene/3d/spring_bone_collision_3d.cpp
 msgid ""
@@ -23241,13 +23288,17 @@ msgstr ""
 msgid ""
 "Detecting settings with no target set! TwoBoneIK3D must have a target to "
 "work."
-msgstr "در تنظیمات، هیچ هدفی مشخص نشده است! TwoBoneIK3D برای کار کردن به یک هدف نیاز دارد."
+msgstr ""
+"در بعضی تنظیمات، هدف مشخص نشده است! TwoBoneIK3D برای کار کردن به یک هدف نیاز"
+" دارد."
 
 #: scene/3d/two_bone_ik_3d.cpp
 msgid ""
 "Detecting settings with no pole target set! TwoBoneIK3D must have a pole "
 "target to work."
-msgstr "در تنظیمات، هدف قطب مشخص نشده است! TwoBoneIK3D برای کار کردن به یک هدف قطب نیاز دارد."
+msgstr ""
+"در بعضی تنظیمات، هدف قطب مشخص نشده است! TwoBoneIK3D برای کار کردن به یک هدف "
+"قطب نیاز دارد."
 
 #: scene/3d/visual_instance_3d.cpp
 msgid ""
@@ -23262,7 +23313,7 @@ msgid ""
 "GeometryInstance3D visibility range transparency fade is only available when"
 " using the Forward+ renderer."
 msgstr ""
-"محوکردن با شفافیت در محدودهٔ دید GeometryInstance3D فقط هنگام استفاده از "
+"محو شدن تدریجی با شفافیت در مرزهای محدودهٔ دید GeometryInstance3D فقط با "
 "رندرکنندهٔ Forward+ در دسترس است."
 
 #: scene/3d/voxel_gi.cpp
@@ -23346,7 +23397,7 @@ msgstr ""
 
 #: scene/debugger/runtime_node_select.cpp
 msgid "Camera override must be enabled to allow panning."
-msgstr "برای جابه‌جایی نما، بازنویسی دوربین باید فعال باشد."
+msgstr "برای جابه‌جایی نما، جایگزینی دوربین باید فعال باشد."
 
 #: scene/debugger/view_3d_controller.cpp
 msgid "Right Orthogonal"
@@ -23354,7 +23405,7 @@ msgstr "نمای متعامد از راست"
 
 #: scene/gui/color_picker.cpp
 msgid "Execute an expression as a color."
-msgstr "اجرای یک عبارت به‌عنوان رنگ."
+msgstr "تعیین رنگ با اجرای یک عبارت."
 
 #: scene/gui/color_picker.cpp
 msgid "Load existing color palette."
@@ -23364,7 +23415,9 @@ msgstr "بارگذاری پالت رنگ موجود."
 msgid ""
 "Labels with autowrapping enabled must have a positive custom minimum or "
 "maximum width configured to work correctly."
-msgstr "برای اینکه برچسب‌هایی با شکستن خودکار خط درست کار کنند، باید حداقل یا حداکثر عرض سفارشی آن‌ها را روی یک مقدار مثبت تنظیم کنید."
+msgstr ""
+"اگر شکستن خودکار خط برای برچسبی فعال است، برای عملکرد درست آن باید حداقل یا "
+"حداکثر عرض سفارشی را روی مقداری مثبت تنظیم کنید."
 
 #: scene/gui/label.cpp
 msgid ""
@@ -23424,7 +23477,7 @@ msgstr ""
 
 #: servers/rendering/shader_language.cpp
 msgid "Recursion is not allowed."
-msgstr "بازگشتِ تابع به خودش مجاز نیست."
+msgstr "فراخوانی بازگشتی مجاز نیست."
 
 #: servers/rendering/shader_language.cpp
 msgid "No matching function for \"%s\" call:"
@@ -24669,7 +24722,7 @@ msgstr "نپال"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Nauru"
-msgstr "نائورویی"
+msgstr "نائورو"
 
 # Locale display name (NU); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -24753,7 +24806,7 @@ msgstr "پورتوریکو"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Palestine"
-msgstr "سرزمین‌های فلسطینی"
+msgstr "فلسطین"
 
 # Locale display name (PT); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -25023,7 +25076,7 @@ msgstr "ترینیداد و توباگو"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Tuvalu"
-msgstr "تووالویی"
+msgstr "تووالو"
 
 # Locale display name (TW); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -25059,7 +25112,7 @@ msgstr "جزایر دورافتادهٔ ایالات متحده"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "United States of America"
-msgstr "ایالات متحده"
+msgstr "ایالات متحدهٔ آمریکا"
 
 # Locale display name (UY); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -25083,7 +25136,7 @@ msgstr "واتیکان"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "St. Vincent and the Grenadines"
-msgstr "سنت وینسنت و گرنادین"
+msgstr "سنت وینسنت و گرنادین‌ها"
 
 # Locale display name (VE); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -25149,7 +25202,7 @@ msgstr "مایوت"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "South Africa"
-msgstr "افریقای جنوبی"
+msgstr "آفریقای جنوبی"
 
 # Locale display name (ZM); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -25683,7 +25736,7 @@ msgstr "کریایی"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Crimean Tatar"
-msgstr "ترکی کریمه"
+msgstr "تاتاری کریمه"
 
 # Locale display name (crs); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -25995,13 +26048,13 @@ msgstr "فرانسوی باستان"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Northern Frisian"
-msgstr "فریزی شمالی"
+msgstr "فریسی شمالی"
 
 # Locale display name (frs); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Eastern Frisian"
-msgstr "فریزی شرقی"
+msgstr "فریسی شرقی"
 
 # Locale display name (fur); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -26031,7 +26084,7 @@ msgstr "گایی"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Gagauz"
-msgstr "گاگائوزیایی"
+msgstr "گاگائوزی"
 
 # Locale display name (gay); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -26223,7 +26276,7 @@ msgstr "موتویی هیری"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Croatian"
-msgstr "کروات"
+msgstr "کرواتی"
 
 # Locale display name (hsb); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -26541,7 +26594,7 @@ msgstr "کالنجین"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Central Khmer"
-msgstr "خمری"
+msgstr "خمری مرکزی"
 
 # Locale display name (kmb); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -27291,7 +27344,7 @@ msgstr "پالائویی"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Nigerian Pidgin"
-msgstr "نیم‌زبان نیجریه‌ای"
+msgstr "پیجین نیجریه‌ای"
 
 # Locale display name (pdc); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -27627,19 +27680,19 @@ msgstr "سامی جنوبی"
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Lule Sami"
-msgstr "لوله سامی"
+msgstr "سامی لوله"
 
 # Locale display name (smn); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Inari Sami"
-msgstr "ایناری سامی"
+msgstr "سامی ایناری"
 
 # Locale display name (sms); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
 #: core/string/locales.h
 msgid "Skolt Sami"
-msgstr "اسکولت سامی"
+msgstr "سامی اسکولت"
 
 # Locale display name (sn); Unicode CLDR via Babel 2.18.0. ISO codes and API
 # results stay unchanged.
@@ -29121,7 +29174,7 @@ msgstr "پونتی"
 # codes and API results stay unchanged.
 #: core/string/locales.h
 msgid "Pirate"
-msgstr "دزدان دریایی"
+msgstr "زبان دزدان دریایی"
 
 # Locale display name (prs); Persian transliteration/name for this fork. ISO
 # codes and API results stay unchanged.
@@ -29343,7 +29396,7 @@ msgstr "باسا واه"
 # codes and API results stay unchanged.
 #: core/string/locales.h
 msgid "Bhaiksuki"
-msgstr "بهیکس‌وکی"
+msgstr "بهیکشوکی"
 
 # Locale display name (Chrs); Persian transliteration/name for this fork. ISO
 # codes and API results stay unchanged.
@@ -29791,7 +29844,7 @@ msgid "Godette"
 msgstr "گودت"
 
 msgid "Setting up configuration..."
-msgstr "در حال آماده‌سازی پیکربندی…"
+msgstr "در حال آماده‌سازی تنظیمات…"
 
 msgid "Calculating grid size..."
 msgstr "در حال محاسبهٔ اندازهٔ شبکه…"
@@ -29806,7 +29859,7 @@ msgid "Constructing compact heightfield..."
 msgstr "در حال ساخت میدان ارتفاع فشرده…"
 
 msgid "Eroding walkable area..."
-msgstr "در حال فرسایش ناحیهٔ قابل پیمایش…"
+msgstr "در حال کوچک کردن ناحیهٔ قابل پیمایش از لبه‌ها…"
 
 msgid "Sample partitioning..."
 msgstr "در حال بخش‌بندی نمونه‌ها…"
@@ -29818,10 +29871,10 @@ msgid "Creating polymesh..."
 msgstr "در حال ساخت مش چندضلعی…"
 
 msgid "Converting to native navigation mesh..."
-msgstr "در حال تبدیل به مش ناوبری بومی…"
+msgstr "در حال تبدیل به مش ناوبری گودوت…"
 
 msgid "Baking cleanup..."
-msgstr "در حال پاک‌سازی پس از بیک…"
+msgstr "در حال پاک‌سازی داده‌های موقت بیک…"
 
 msgid "Baking finished."
 msgstr "بیک کردن تمام شد."
@@ -29832,7 +29885,12 @@ msgid ""
 "Bake state: %s\n"
 "\n"
 "Do NOT change nodes by any means while the baking is parsing the SceneTree."
-msgstr "%d / %d — در حال بیک کردن مش ناوبری از ناحیهٔ «%s».\n\nوضعیت بیک: %s\n\nوقتی فرایند بیک در حال تجزیهٔ SceneTree است، گره‌ها را به هیچ روشی تغییر ندهید."
+msgstr ""
+"%d / %d — در حال بیک کردن مش ناوبری از ناحیهٔ «%s».\n"
+"\n"
+"وضعیت بیک: %s\n"
+"\n"
+"وقتی فرایند بیک در حال خواندن و بررسی SceneTree است، هیچ تغییری در گره‌ها ندهید."
 
 msgid ""
 "Attempting to bake %d unique navmesh(es) from %d selected NavigationRegion3D node(s).\n"
@@ -29840,7 +29898,12 @@ msgid ""
 "This can take some time and freeze the Editor temporarily.\n"
 "\n"
 "Do NOT change nodes by any means while the baking is parsing the SceneTree."
-msgstr "در حال تلاش برای بیک کردن %d مش ناوبری یکتا از %d گرهٔ انتخاب‌شدهٔ NavigationRegion3D.\n\nاین کار ممکن است مدتی طول بکشد و باعث شود ویرایشگر موقتاً پاسخ ندهد.\n\nوقتی فرایند بیک در حال تجزیهٔ SceneTree است، گره‌ها را به هیچ روشی تغییر ندهید."
+msgstr ""
+"در حال تلاش برای بیک کردن %d مش ناوبری یکتا از %d گرهٔ انتخاب‌شدهٔ NavigationRegion3D.\n"
+"\n"
+"این کار ممکن است مدتی طول بکشد و باعث شود ویرایشگر موقتاً پاسخ ندهد.\n"
+"\n"
+"وقتی فرایند بیک در حال خواندن و بررسی SceneTree است، هیچ تغییری در گره‌ها ندهید."
 
 msgid "Vertex → [Fragment, Light]"
 msgstr "رأس ← [قطعه، نور]"
@@ -29920,16 +29983,18 @@ msgid "The %s \"%s\" has the same name as a %s."
 msgstr "%s با نام \"%s\"، با یک %s هم‌نام است."
 
 msgid "Unreachable code (statement after return) in function \"%s()\"."
-msgstr "کد دسترس‌ناپذیر در تابع \"%s()\": این دستور بعد از return آمده است."
+msgstr "این کد در تابع \"%s()\" اجرا نمی‌شود، چون بعد از return آمده است."
 
 msgid "Unreachable pattern (pattern after wildcard or bind)."
-msgstr "الگو دسترس‌ناپذیر است؛ بعد از الگوی عام یا الگوی مقیدسازی آمده است."
+msgstr ""
+"این الگو هیچ‌وقت بررسی نمی‌شود؛ قبل از آن یک الگوی عام یا الگوی تعریف متغیر "
+"آمده است."
 
 msgid "Standalone expression (the line may have no effect)."
-msgstr "عبارت مستقل است؛ این خط ممکن است هیچ اثری نداشته باشد."
+msgstr "این عبارت به‌تنهایی آمده است؛ این خط ممکن است هیچ اثری نداشته باشد."
 
 msgid "Standalone ternary operator (the return value is being discarded)."
-msgstr "عملگر سه‌تایی مستقل است؛ مقدار بازگشتی آن کنار گذاشته می‌شود."
+msgstr "عملگر سه‌تایی به‌تنهایی آمده و مقدار بازگشتی آن نادیده گرفته می‌شود."
 
 msgid "Values of the ternary operator are not mutually compatible."
 msgstr "مقادیر عملگر سه‌تایی با هم سازگار نیستند."
@@ -29941,21 +30006,21 @@ msgid "%s \"%s\" has no static type."
 msgstr "%s با نام \"%s\" نوع ایستا ندارد."
 
 msgid "%s \"%s\" has an implicitly inferred static type."
-msgstr "نوع ایستای %s با نام \"%s\" به‌طور ضمنی استنباط شده است."
+msgstr "نوع ایستای %s با نام \"%s\" به‌طور خودکار تشخیص داده شده است."
 
 msgid ""
 "The property \"%s\" is not present on the inferred type \"%s\" (but may be "
 "present on a subtype)."
 msgstr ""
-"ویژگی \"%s\" در نوع استنباط‌شدهٔ \"%s\" وجود ندارد، اما ممکن است در یک "
-"زیرنوع وجود داشته باشد."
+"ویژگی \"%s\" در نوع تشخیص‌داده‌شدهٔ \"%s\" وجود ندارد، اما ممکن است در یکی "
+"از زیرنوع‌های آن وجود داشته باشد."
 
 msgid ""
 "The method \"%s()\" is not present on the inferred type \"%s\" (but may be "
 "present on a subtype)."
 msgstr ""
-"متد \"%s()\" در نوع استنباط‌شدهٔ \"%s\" وجود ندارد، اما ممکن است در یک "
-"زیرنوع وجود داشته باشد."
+"متد \"%s()\" در نوع تشخیص‌داده‌شدهٔ \"%s\" وجود ندارد، اما ممکن است در یکی "
+"از زیرنوع‌های آن وجود داشته باشد."
 
 msgid "Casting \"Variant\" to \"%s\" is unsafe."
 msgstr "تبدیل نوع \"Variant\" به \"%s\" ایمن نیست."
@@ -29964,13 +30029,15 @@ msgid ""
 "The argument %s of the %s \"%s()\" requires the subtype \"%s\" but the "
 "supertype \"%s\" was provided."
 msgstr ""
-"آرگومان %s از %s با نام \"%s()\" به زیرنوع \"%s\" نیاز دارد، اما ابرنوع "
-"\"%s\" به آن داده شده است."
+"آرگومان %s از %s با نام \"%s()\" باید از زیرنوع \"%s\" باشد، اما مقداری از "
+"ابرنوع \"%s\" به آن داده شده است."
 
 msgid ""
 "The method \"%s()\" returns \"void\" but it's trying to return a call to "
 "\"%s()\" that can't be ensured to also be \"void\"."
-msgstr "نوع بازگشتی متد \"%s()\" برابر با \"void\" است، اما تلاش می‌کند نتیجهٔ فراخوانی \"%s()\" را برگرداند؛ نمی‌توان مطمئن بود که نوع بازگشتی این فراخوانی هم \"void\" باشد."
+msgstr ""
+"متد \"%s()\" نوع بازگشتی \"void\" دارد، اما نتیجهٔ فراخوانی \"%s()\" را "
+"برمی‌گرداند؛ معلوم نیست نوع بازگشتی این فراخوانی هم \"void\" باشد."
 
 msgid "The function \"%s()\" returns a value that will be discarded if not used."
 msgstr "تابع \"%s()\" مقداری برمی‌گرداند که اگر استفاده نشود، کنار گذاشته می‌شود."
@@ -30015,7 +30082,9 @@ msgstr "تبدیل به نوع محدودتر: مقدار float به int تبد�
 msgid ""
 "Integer used when an enum value is expected. If this is intended, cast the "
 "integer to the enum type using the \"as\" keyword."
-msgstr "به‌جای مقدار شمارشی مورد انتظار، عدد صحیح استفاده شده است. اگر این کار عمدی است، عدد صحیح را با کلیدواژهٔ \"as\" به نوع شمارشی تبدیل کنید."
+msgstr ""
+"اینجا باید مقدار شمارشی بیاید، اما عدد صحیح استفاده شده است. اگر این کار "
+"عمدی است، عدد صحیح را با کلیدواژهٔ \"as\" به نوع شمارشی تبدیل کنید."
 
 msgid "Cannot %s %s as Enum \"%s\": no enum member has matching value."
 msgstr "امکان %s مقدار %s به‌عنوان مقدار شمارشی \"%s\" وجود ندارد؛ هیچ‌کدام از اعضای این نوع شمارشی این مقدار را ندارند."
@@ -30036,17 +30105,21 @@ msgstr "کلیدواژهٔ \"%s\" منسوخ شده است و در یکی از �
 msgid ""
 "The identifier \"%s\" has misleading characters and might be confused with "
 "something else."
-msgstr "شناسهٔ \"%s\" نویسه‌های گمراه‌کننده‌ای دارد و ممکن است با چیز دیگری اشتباه گرفته شود."
+msgstr ""
+"شناسهٔ \"%s\" نویسه‌هایی دارد که ممکن است باعث شوند آن را با چیز دیگری "
+"اشتباه بگیرید."
 
 msgid "The %s \"%s\" is declared below in the parent block."
 msgstr "%s با نام \"%s\" پایین‌تر در بلوک والد تعریف شده است."
 
 msgid "The identifier \"%s\" will be shadowed below in the block."
-msgstr "شناسهٔ \"%s\" پایین‌تر در این بلوک با شناسه‌ای هم‌نام پوشانده می‌شود."
+msgstr "پایین‌تر در این بلوک، شناسه‌ای هم‌نام، شناسهٔ \"%s\" را پنهان می‌کند."
 
 msgid ""
 "Reassigning lambda capture does not modify the outer local variable \"%s\"."
-msgstr "مقداردهی دوباره به متغیری که لامبدا از بیرون گرفته است، مقدار متغیر محلی بیرونی \"%s\" را تغییر نمی‌دهد."
+msgstr ""
+"مقداردهی دوباره به متغیری که لامبدا از بیرون گرفته، مقدار متغیر محلی \"%s\" "
+"در بیرون لامبدا را تغییر نمی‌دهد."
 
 msgid ""
 "The built-in property \"%s\" will not be modified as a result of calling the"
@@ -30068,7 +30141,9 @@ msgstr "نوع %s بر اساس مقداری با نوع Variant تشخیص دا
 msgid ""
 "The method \"%s()\" overrides a method from native class \"%s\". This won't "
 "be called by the engine and may not work as expected."
-msgstr "متد \"%s()\" متدی از کلاس بومی \"%s\" را بازنویسی می‌کند. موتور این متد را فراخوانی نمی‌کند و ممکن است آن‌طور که انتظار دارید کار نکند."
+msgstr ""
+"متد \"%s()\" متدی از کلاس موتور با نام \"%s\" را بازنویسی می‌کند. موتور این "
+"متد را فراخوانی نمی‌کند و ممکن است آن‌طور که انتظار دارید کار نکند."
 
 msgid ""
 "The default value uses \"%s\" which won't return nodes in the scene tree "
@@ -30151,7 +30226,7 @@ msgid "built-in function"
 msgstr "تابع داخلی"
 
 msgid "native class"
-msgstr "کلاس بومی"
+msgstr "کلاس موتور"
 
 msgid "built-in type"
 msgstr "نوع داخلی"
@@ -30193,10 +30268,10 @@ msgid "Cannot use a decimal point twice in a number."
 msgstr "در یک عدد نمی‌توان دو بار از ممیز استفاده کرد."
 
 msgid "Closing \"%c\" doesn't have an opening counterpart."
-msgstr "نویسهٔ بستهٔ «%c» نویسهٔ باز متناظری ندارد."
+msgstr "علامت بستهٔ «%c» علامت باز متناظری ندارد."
 
 msgid "Closing \"%c\" doesn't match the opening \"%c\"."
-msgstr "نویسهٔ بستهٔ «%c» با نویسهٔ باز «%c» همخوانی ندارد."
+msgstr "علامت بستهٔ «%c» با علامت باز «%c» همخوانی ندارد."
 
 msgid "Expected %s digit after \"0%c\"."
 msgstr "یک رقم %s باید بعد از «0%c» بیاید."
@@ -30253,25 +30328,30 @@ msgid "Mixed use of tabs and spaces for indentation."
 msgstr "برای تورفتگی، نویسه‌های تب و فاصله با هم استفاده شده‌اند."
 
 msgid "Multiple underscores cannot be adjacent in a numeric literal."
-msgstr "در مقدار عددی نمی‌توان چند زیرخط را پشت سر هم قرار داد."
+msgstr ""
+"در عددی که مستقیماً در کد نوشته شده، نمی‌توان چند زیرخط را پشت سر هم قرار "
+"داد."
 
 msgid "Stray carriage return character in source code."
 msgstr "نویسهٔ بازگشت به ابتدای خط به‌تنهایی در کد منبع آمده است."
 
 msgid "Tokenizer bug: trying to dedent without previous indent."
-msgstr "خطای واژه‌کاو: تورفتگی کم می‌شود، در حالی که قبلاً تورفتگی‌ای وجود نداشته است."
+msgstr ""
+"اشکال در توکن‌ساز: تلاش برای کم کردن تورفتگی، در حالی که قبلاً تورفتگی‌ای "
+"وجود نداشته است."
 
 msgid "Unexpected carriage return character."
-msgstr "نویسهٔ بازگشت به ابتدای خط غیرمنتظره است."
+msgstr "نویسهٔ بازگشت به ابتدای خط نباید اینجا بیاید."
 
 msgid "Unexpected underscore after \"0%c\"."
-msgstr "زیرخط پس از «0%c» غیرمنتظره است."
+msgstr "بعد از «0%c» نباید زیرخط بیاید."
 
 msgid "Unexpected underscore after decimal point."
-msgstr "زیرخط پس از ممیز غیرمنتظره است."
+msgstr "بعد از ممیز نباید زیرخط بیاید."
 
 msgid "Unindent doesn't match the previous indentation level."
-msgstr "میزان کاهش تورفتگی با سطح تورفتگی قبلی همخوانی ندارد."
+msgstr ""
+"پس از کم شدن تورفتگی، سطح آن با هیچ‌کدام از سطح‌های قبلی همخوانی ندارد."
 
 msgid "Unterminated string."
 msgstr "رشته بسته نشده است."
@@ -30317,7 +30397,7 @@ msgid "Expected newline after a standalone annotation."
 msgstr "بعد از یک حاشیه‌نویسی مستقل باید خط جدیدی شروع شود."
 
 msgid "Unexpected standalone annotation."
-msgstr "حاشیه‌نویسی مستقل غیرمنتظره است."
+msgstr "حاشیه‌نویسی مستقل نباید اینجا بیاید."
 
 msgid "\"class_name\" can only be used once."
 msgstr "از \"class_name\" فقط یک‌بار می‌توان استفاده کرد."
@@ -30378,7 +30458,10 @@ msgstr "بعد از \"static\" باید \"func\" یا \"var\" بیاید."
 msgid ""
 "The \"export\" keyword was removed in Godot 4. Use an export annotation "
 "(\"@export\", \"@export_range\", etc.) instead."
-msgstr "کلیدواژهٔ \"export\" در Godot 4 حذف شده است. به‌جای آن از حاشیه‌نویسی‌های خروجی مانند \"@export\" یا \"@export_range\" استفاده کنید."
+msgstr ""
+"کلیدواژهٔ \"export\" در Godot 4 حذف شده است. به‌جای آن از حاشیه‌نویسی‌هایی "
+"مثل \"@export\" یا \"@export_range\" برای قابل‌ویرایش کردن ویژگی در بازرس "
+"استفاده کنید."
 
 msgid ""
 "The \"tool\" keyword was removed in Godot 4. Use the \"@tool\" annotation "
@@ -30439,7 +30522,7 @@ msgstr ""
 "تابع انجام دهید."
 
 msgid "Unexpected %s in class body."
-msgstr "%s در بدنهٔ کلاس غیرمنتظره است."
+msgstr "%s نباید در بدنهٔ کلاس بیاید."
 
 msgid "Expected variable name after \"var\"."
 msgstr "بعد از \"var\" باید نام متغیر بیاید."
@@ -30460,24 +30543,27 @@ msgid "Expected \"get\" or \"set\" for property declaration."
 msgstr "در اعلان ویژگی باید \"get\" یا \"set\" بیاید."
 
 msgid "Property with inline code must go to an indented block."
-msgstr "ویژگی‌ای که کد درون‌خطی دارد باید در بلوکی با تورفتگی قرار بگیرد."
+msgstr ""
+"کدی که مستقیماً برای ویژگی می‌نویسید، باید در بلوکی با تورفتگی قرار بگیرد."
 
 msgid "Properties can only have one setter."
-msgstr "ویژگی‌ها فقط می‌توانند یک تنظیم‌کننده داشته باشند."
+msgstr "هر ویژگی فقط می‌تواند یک تابع تنظیم مقدار داشته باشد."
 
 msgid "Properties can only have one getter."
-msgstr "ویژگی‌ها فقط می‌توانند یک دریافت‌کننده داشته باشند."
+msgstr "هر ویژگی فقط می‌تواند یک تابع دریافت مقدار داشته باشد."
 
 msgid ""
 "Inline setter/getter setting cannot span across multiple lines (use "
 "\"\\\\\"\" if needed)."
-msgstr "تعریف درون‌خطی تنظیم‌کننده/دریافت‌کننده نمی‌تواند در چند خط باشد (اگر لازم شد از \"\\\\\"\" استفاده کنید)."
+msgstr ""
+"تعریف درون‌خطی تابع تنظیم مقدار یا تابع دریافت مقدار نمی‌تواند در چند خط "
+"باشد (اگر لازم شد از \"\\\\\"\" استفاده کنید)."
 
 msgid "property declaration"
 msgstr "اعلان ویژگی"
 
 msgid "Expected end of indented block for property."
-msgstr "بلوک دارای تورفتگیِ ویژگی باید اینجا تمام شود."
+msgstr "بلوک کد ویژگی باید اینجا تمام شود و تورفتگی به سطح قبلی برگردد."
 
 msgid "Expected \"(\" after \"set\"."
 msgstr "بعد از \"set\" باید \"(\" بیاید."
@@ -30492,13 +30578,13 @@ msgid "Expected \":\" after \")\"."
 msgstr "بعد از \")\" باید \":\" بیاید."
 
 msgid "setter declaration"
-msgstr "اعلان تنظیم‌کننده"
+msgstr "اعلان تابع تنظیم مقدار"
 
 msgid "Expected \"=\" after \"set\""
 msgstr "بعد از \"set\" باید \"=\" بیاید"
 
 msgid "Expected setter function name after \"=\"."
-msgstr "بعد از \"=\" باید نام تابع تنظیم‌کننده بیاید."
+msgstr "بعد از \"=\" باید نام تابع تنظیم مقدار بیاید."
 
 msgid "Expected \")\" after \"get(\"."
 msgstr "بعد از \"get(\" باید \")\" بیاید."
@@ -30510,19 +30596,19 @@ msgid "Expected \":\" or \"(\" after \"get\"."
 msgstr "بعد از \"get\" باید \":\" یا \"(\" بیاید."
 
 msgid "getter declaration"
-msgstr "اعلان دریافت‌کننده"
+msgstr "اعلان تابع دریافت مقدار"
 
 msgid "Expected \"=\" after \"get\""
 msgstr "بعد از \"get\" باید \"=\" بیاید"
 
 msgid "Expected getter function name after \"=\"."
-msgstr "بعد از \"=\" باید نام تابع دریافت‌کننده بیاید."
+msgstr "بعد از \"=\" باید نام تابع دریافت مقدار بیاید."
 
 msgid "Expected constant name after \"const\"."
 msgstr "بعد از \"const\" باید نام ثابت بیاید."
 
 msgid "Expected initializer after constant name."
-msgstr "بعد از نام ثابت باید مقدار اولیه بیاید."
+msgstr "بعد از نام ثابت باید مقداردهی اولیه انجام شود."
 
 msgid "Expected initializer expression for constant."
 msgstr "باید عبارتی برای مقداردهی اولیهٔ ثابت بیاید."
@@ -30564,7 +30650,7 @@ msgid "Name \"%s\" was already in this enum (at line %d)."
 msgstr "نام \"%s\" قبلاً در این نوع شمارشی استفاده شده است (در خط %d)."
 
 msgid "Name \"%s\" is already used as a class %s."
-msgstr "نام \"%s\" قبلاً برای یک %s کلاس استفاده شده است."
+msgstr "نام «%s» قبلاً برای یک %s در این کلاس استفاده شده است."
 
 msgid "Expected expression value after \"=\"."
 msgstr "بعد از \"=\" باید عبارتی برای تعیین مقدار بیاید."
@@ -30686,7 +30772,9 @@ msgstr "عبارت"
 
 msgid ""
 "Standalone lambdas cannot be accessed. Consider assigning it to a variable."
-msgstr "نمی‌توان به لامبدای مستقل دسترسی پیدا کرد. بهتر است آن را به یک متغیر اختصاص دهید."
+msgstr ""
+"نمی‌توان به لامبدایی که به‌تنهایی نوشته شده دسترسی داشت. بهتر است آن را به "
+"یک متغیر اختصاص دهید."
 
 msgid "Expected \"(\" after \"assert\"."
 msgstr "بعد از \"assert\" باید \"(\" بیاید."
@@ -30765,7 +30853,7 @@ msgstr ""
 "الگوی باقی‌مانده را فقط درون الگوهای آرایه و دیکشنری می‌توان استفاده کرد."
 
 msgid "No pattern found for \"match\" branch."
-msgstr "برای شاخهٔ \"match\" الگویی یافت نشد."
+msgstr "برای شاخهٔ \"match\" الگویی پیدا نشد."
 
 msgid "Expected expression for pattern guard after \"when\"."
 msgstr "بعد از \"when\" باید عبارتی برای شرط الگو بیاید."
@@ -30825,7 +30913,9 @@ msgid "\"while\" block"
 msgstr "بلوک \"while\""
 
 msgid "Parser bug: parsing literal node without literal token."
-msgstr "خطای تجزیه‌گر: گره مقدار نوشته‌شده در کد بدون توکن متناظر تجزیه می‌شود."
+msgstr ""
+"اشکال در خود تجزیه‌گر: گرهٔ مقدار نوشته‌شده در کد بدون توکن متناظر تجزیه "
+"می‌شود."
 
 msgid "Cannot use \"self\" inside a static function."
 msgstr "استفاده از \"self\" درون تابع ایستا مجاز نیست."
@@ -30861,8 +30951,8 @@ msgid ""
 "Only identifier, attribute access, and subscription access can be used as "
 "assignment target."
 msgstr ""
-"فقط شناسه، دسترسی به ویژگی و دسترسی با اندیس را می‌توان به‌عنوان هدف انتساب "
-"استفاده کرد."
+"فقط می‌توان به یک شناسه، ویژگی یا عنصری که با اندیس مشخص شده مقدار اختصاص "
+"داد."
 
 msgid "Expected an expression after \"=\"."
 msgstr "بعد از \"=\" باید یک عبارت بیاید."
@@ -30922,7 +31012,7 @@ msgid "Expected expression after \"[\"."
 msgstr "بعد از \"[\" باید یک عبارت بیاید."
 
 msgid "Expected \"]\" after subscription index."
-msgstr "بعد از اندیس دسترسی باید \"]\" بیاید."
+msgstr "بعد از اندیس باید \"]\" بیاید."
 
 msgid "Expected type specifier after \"as\"."
 msgstr "بعد از \"as\" باید مشخص‌کنندهٔ نوع بیاید."
@@ -30969,7 +31059,7 @@ msgid "Expected resource path after \"(\"."
 msgstr "بعد از \"(\" باید مسیر منبع بیاید."
 
 msgid "Expected \")\" after preload path."
-msgstr "بعد از مسیر پیش‌بارگذاری باید \")\" بیاید."
+msgstr "بعد از مسیر منبع در preload باید \")\" بیاید."
 
 msgid "Expected opening \"(\" after lambda name."
 msgstr "بعد از نام لامبدا باید پرانتز باز \"(\" بیاید."
@@ -30993,23 +31083,23 @@ msgid ""
 "Unexpected \"?\" in source. If you want a ternary operator, use "
 "\"truthy_value if true_condition else falsy_value\"."
 msgstr ""
-"علامت \"?\" در کد منبع غیرمنتظره است. اگر عملگر سه‌تایی می‌خواهید، از "
+"علامت \"?\" در کد منبع غیرمنتظره است. اگر منظورتان عملگر سه‌تایی است، از "
 "\"truthy_value if true_condition else falsy_value\" استفاده کنید."
 
 msgid "\"void\" is only allowed for a function return type."
 msgstr "\"void\" فقط برای نوع بازگشتی تابع مجاز است."
 
 msgid "Expected type for collection after \"%s\"."
-msgstr "بعد از \"%s\" باید نوع مجموعه بیاید."
+msgstr "بعد از \"%s\" باید نوع عناصر مجموعه مشخص شود."
 
 msgid "Nested typed collections are not supported."
 msgstr "مجموعه‌های نوع‌دار تودرتو پشتیبانی نمی‌شوند."
 
 msgid "Expected closing \"]\" after collection type."
-msgstr "بعد از نوع مجموعه باید براکت بستهٔ \"]\" بیاید."
+msgstr "بعد از نوع عناصر مجموعه باید براکت بستهٔ \"]\" بیاید."
 
 msgid "Expected inner type name after \".\"."
-msgstr "بعد از \".\" باید نام نوع داخلی بیاید."
+msgstr "بعد از \".\" باید نام نوع تودرتو بیاید."
 
 msgid "Expected newline after comment string."
 msgstr "بعد از رشتهٔ توضیحی باید خط جدیدی شروع شود."
@@ -31022,7 +31112,9 @@ msgid "Annotation \"%s\" requires at least %d arguments, but %d were given."
 msgstr "حاشیه‌نویسی \"%s\" به حداقل %d آرگومان نیاز دارد، اما %d آرگومان داده شده است."
 
 msgid "Argument %d of annotation \"%s\" must be a string literal."
-msgstr "آرگومان %d از حاشیه‌نویسی \"%s\" باید رشته‌ای باشد که مستقیم در کد نوشته شده است."
+msgstr ""
+"آرگومان %d از حاشیه‌نویسی \"%s\" باید رشته‌ای باشد که همان‌جا در کد نوشته "
+"شده است."
 
 msgid "\"@tool\" annotation can only be used once."
 msgstr "حاشیه‌نویسی \"@tool\" فقط یک‌بار مجاز است."
@@ -31110,20 +31202,28 @@ msgstr ""
 msgid ""
 "Cannot use simple \"@export\" annotation with variable without type or "
 "initializer, since type can't be inferred."
-msgstr "نمی‌توان از حاشیه‌نویسی سادهٔ \"@export\" برای متغیری که نوع یا مقدار اولیه ندارد استفاده کرد، چون نوع آن مشخص نمی‌شود."
+msgstr ""
+"نمی‌توان از حاشیه‌نویسی سادهٔ \"@export\" برای متغیری استفاده کرد که نه نوع "
+"دارد و نه مقدار اولیه؛ چون نمی‌توان نوعش را تشخیص داد."
 
 msgid ""
 "Cannot use simple \"@export\" annotation because the type of the initialized"
 " value can't be inferred."
-msgstr "نمی‌توان از حاشیه‌نویسی سادهٔ \"@export\" استفاده کرد، چون نوع مقدار اولیه قابل تشخیص نیست."
+msgstr ""
+"نمی‌توان از حاشیه‌نویسی سادهٔ \"@export\" استفاده کرد، چون نوع مقدار اولیه "
+"را نمی‌توان تشخیص داد."
 
 msgid "Export type can only be built-in, a resource, a node, or an enum."
-msgstr "نوع خروجی فقط می‌تواند یک نوع داخلی، منبع، گره یا نوع شمارشی باشد."
+msgstr ""
+"با @export فقط ویژگی‌هایی از نوع داخلی، منبع، گره یا نوع شمارشی را می‌توان "
+"در بازرس نمایش داد."
 
 msgid ""
 "Node export is only supported in Node-derived classes, but the current class"
 " inherits \"%s\"."
-msgstr "خروجی گرفتن از گره فقط در کلاس‌هایی پشتیبانی می‌شود که از Node ارث‌بری می‌کنند، اما کلاس فعلی از \"%s\" ارث‌بری می‌کند."
+msgstr ""
+"فقط در کلاس‌هایی که از Node ارث‌بری می‌کنند می‌توان ویژگی‌هایی از نوع گره را"
+" با @export در بازرس نمایش داد، اما کلاس فعلی از \"%s\" ارث‌بری می‌کند."
 
 msgid ""
 "Tool buttons can only be used in tool scripts (add \"@tool\" to the top of "
@@ -31146,11 +31246,11 @@ msgid ""
 "Warning \"%s\" is already being ignored by \"@warning_ignore_start\" at line"
 " %d."
 msgstr ""
-"هشدار \"%s\" از قبل با \"@warning_ignore_start\" در خط %d نادیده گرفته شده "
-"است."
+"هشدار \"%s\" از قبل با \"@warning_ignore_start\" در خط %d نادیده گرفته "
+"می‌شود."
 
 msgid "Warning \"%s\" is not being ignored by \"@warning_ignore_start\"."
-msgstr "هشدار \"%s\" با \"@warning_ignore_start\" نادیده گرفته نشده است."
+msgstr "هشدار \"%s\" با \"@warning_ignore_start\" نادیده گرفته نمی‌شود."
 
 msgid "RPC annotations can only be used once per function."
 msgstr "حاشیه‌نویسی‌های RPC فقط یک‌بار در هر تابع مجازند."
@@ -31201,10 +31301,10 @@ msgid "lambda"
 msgstr "لامبدا"
 
 msgid "Member \"%s\" redefined (original in native class '%s')"
-msgstr "عضو «%s» دوباره تعریف شده است (تعریف اصلی در کلاس بومی «%s» است)"
+msgstr "عضو «%s» دوباره تعریف شده است (تعریف اصلی در کلاس موتور «%s» است)"
 
 msgid "The member \"%s\" shadows a native class."
-msgstr "عضو «%s» نام یک کلاس بومی را می‌پوشاند."
+msgstr "عضو «%s» یک کلاس هم‌نام در موتور را پنهان می‌کند."
 
 msgid "The member \"%s\" cannot have the same name as a builtin type."
 msgstr "عضو «%s» نمی‌تواند هم‌نام یک نوع داخلی باشد."
@@ -31222,19 +31322,19 @@ msgid "Could not resolve inheritance for class \"%s\"."
 msgstr "رابطهٔ ارث‌بری کلاس «%s» مشخص نشد."
 
 msgid "Class \"%s\" hides a built-in type."
-msgstr "کلاس «%s» نام یک نوع داخلی را می‌پوشاند."
+msgstr "کلاس «%s» یک نوع داخلیِ هم‌نام را پنهان می‌کند."
 
 msgid "Class \"%s\" hides a native class."
-msgstr "کلاس «%s» نام یک کلاس بومی را می‌پوشاند."
+msgstr "کلاس «%s» یک کلاس هم‌نام در موتور را پنهان می‌کند."
 
 msgid "Class \"%s\" hides a global script class."
-msgstr "کلاس «%s» نام یک کلاس اسکریپت سراسری را می‌پوشاند."
+msgstr "کلاس «%s» یک کلاس اسکریپت سراسریِ هم‌نام را پنهان می‌کند."
 
 msgid "Class \"%s\" hides an autoload singleton."
-msgstr "کلاس «%s» نام یک تک‌نمونهٔ بارگذاری خودکار را می‌پوشاند."
+msgstr "کلاس «%s» یک تک‌نمونهٔ بارگیری خودکارِ هم‌نام را پنهان می‌کند."
 
 msgid "\"%s\" is not a GDScript."
-msgstr "«%s» یک GDScript نیست."
+msgstr "«%s» یک اسکریپت GDScript نیست."
 
 msgid "Could not resolve super class path \"%s\"."
 msgstr "مسیر کلاس پایهٔ «%s» مشخص نشد."
@@ -31249,25 +31349,25 @@ msgid "Could not resolve super class \"%s\"."
 msgstr "کلاس پایهٔ «%s» قابل تشخیص نیست."
 
 msgid "Global class %s is not a GDScript."
-msgstr "کلاس سراسری %s یک GDScript نیست."
+msgstr "کلاس سراسری %s از نوع GDScript نیست."
 
 msgid "Singleton %s is not a GDScript."
-msgstr "تک‌نمونهٔ %s یک GDScript نیست."
+msgstr "تک‌نمونهٔ %s از نوع GDScript نیست."
 
 msgid "Could not parse singleton from \"%s\"."
 msgstr "تجزیهٔ تک‌نمونه از «%s» ممکن نشد."
 
 msgid "Cannot inherit native class \"%s\" because it is an engine singleton."
-msgstr "نمی‌توان از کلاس بومی «%s» ارث‌بری کرد، چون تک‌نمونهٔ موتور است."
+msgstr "نمی‌توان از کلاس موتور «%s» ارث‌بری کرد، چون تک‌نمونهٔ موتور است."
 
 msgid "%s is not a GDScript."
-msgstr "%s یک GDScript نیست."
+msgstr "%s یک اسکریپت GDScript نیست."
 
 msgid "Constant \"%s\" is not a preloaded script or class."
-msgstr "ثابت «%s» یک اسکریپت یا کلاس پیش‌بارگذاری‌شده نیست."
+msgstr "ثابت «%s» اسکریپتِ از پیش بارگیری‌شده یا کلاس نیست."
 
 msgid "Cannot use %s \"%s\" in extends chain."
-msgstr "نمی‌توان از %s «%s» در زنجیرهٔ extends استفاده کرد."
+msgstr "نمی‌توان از %s «%s» در زنجیرهٔ ارث‌بری extends استفاده کرد."
 
 msgid "Cyclic inheritance."
 msgstr "ارث‌بری چرخه‌ای."
@@ -31280,19 +31380,20 @@ msgstr "کلاس پایهٔ «%s» پیدا نشد."
 
 msgid "Cannot get nested types for extension from non-GDScript type \"%s\"."
 msgstr ""
-"نمی‌توان نوع‌های تودرتو را برای ارث‌بری از نوع غیر GDScript «%s» دریافت کرد."
+"نمی‌توان برای ارث‌بری به نوع‌های تودرتوی «%s» دسترسی پیدا کرد، چون این نوع "
+"GDScript نیست."
 
 msgid "Could not find nested type \"%s\"."
 msgstr "نوع تودرتوی «%s» پیدا نشد."
 
 msgid "Identifier \"%s\" is not a preloaded script or class."
-msgstr "شناسهٔ «%s» یک اسکریپت یا کلاس پیش‌بارگذاری‌شده نیست."
+msgstr "شناسهٔ «%s» اسکریپتِ از پیش بارگیری‌شده یا کلاس نیست."
 
 msgid "Could not resolve datatype: Cyclic reference."
 msgstr "نوع داده به‌دلیل ارجاع چرخه‌ای قابل تشخیص نیست."
 
 msgid "Local constant \"%s\" is not resolved at this point."
-msgstr "ثابت محلی «%s» در این نقطه هنوز تعیین نشده است."
+msgstr "نوع ثابت محلی «%s» در این بخش از کد هنوز مشخص نشده است."
 
 msgid "Could not parse script from \"%s\"."
 msgstr "تجزیهٔ اسکریپت از «%s» ممکن نشد."
@@ -31320,7 +31421,8 @@ msgid "Could not parse global class \"%s\" from \"%s\"."
 msgstr "تجزیهٔ کلاس سراسری «%s» از «%s» ممکن نشد."
 
 msgid "The referenced autoload \"%s\" (from \"%s\") could not be loaded."
-msgstr "منبع بارگذاری خودکار «%s» (از «%s») که به آن ارجاع شده است، بارگذاری نشد."
+msgstr ""
+"منبع بارگیری خودکار «%s» (از «%s») که به آن ارجاع داده شده، بارگیری نشد."
 
 msgid "Could not parse singleton \"%s\" from \"%s\"."
 msgstr "تجزیهٔ تک‌نمونهٔ «%s» از «%s» ممکن نشد."
@@ -31347,16 +31449,17 @@ msgid "Could not find nested type \"%s\" under base \"%s\"."
 msgstr "نوع تودرتوی «%s» در نوع پایهٔ «%s» پیدا نشد."
 
 msgid "Typed arrays require exactly one collection element type."
-msgstr "آرایه‌های نوع‌دار دقیقاً به یک نوع برای عناصر مجموعه نیاز دارند."
+msgstr "برای عناصر آرایهٔ نوع‌دار باید دقیقاً یک نوع مشخص کنید."
 
 msgid "Typed dictionaries require exactly two collection element types."
-msgstr "دیکشنری‌های نوع‌دار دقیقاً به دو نوع برای عناصر مجموعه نیاز دارند."
+msgstr ""
+"برای دیکشنری نوع‌دار باید دقیقاً دو نوع مشخص کنید: نوع کلید و نوع مقدار."
 
 msgid "Only arrays and dictionaries can specify collection element types."
-msgstr "فقط آرایه‌ها و دیکشنری‌ها می‌توانند نوع عناصر مجموعه را مشخص کنند."
+msgstr "فقط برای آرایه‌ها و دیکشنری‌ها می‌توان نوع عناصر را مشخص کرد."
 
 msgid "Could not resolve member \"%s\": Cyclic reference."
-msgstr "عضو «%s» به‌دلیل ارجاع چرخه‌ای قابل تشخیص نیست."
+msgstr "نوع عضو «%s» به‌دلیل ارجاع چرخه‌ای مشخص نشد."
 
 msgid ""
 "Could not parse script \"%s\": %s (While resolving external class member "
@@ -31365,7 +31468,7 @@ msgstr ""
 "تجزیهٔ اسکریپت «%s» ممکن نشد: %s (هنگام تعیین عضو «%s» از کلاس بیرونی)."
 
 msgid "Could not resolve external class member \"%s\"."
-msgstr "عضو «%s» از کلاس بیرونی قابل تشخیص نیست."
+msgstr "تحلیل عضو «%s» از کلاس بیرونی ممکن نشد."
 
 msgid "Enum values must be constant."
 msgstr "مقادیر نوع شمارشی باید ثابت باشند."
@@ -31377,34 +31480,39 @@ msgid "Could not resolve class \"%s\"."
 msgstr "کلاس «%s» قابل تشخیص نیست."
 
 msgid "Getter \"%s\" not found."
-msgstr "دریافت‌کنندهٔ «%s» پیدا نشد."
+msgstr "تابع دریافت مقدار «%s» پیدا نشد."
 
 msgid "Function \"%s\" cannot be used as getter because of its signature."
-msgstr "امضای تابع «%s» برای استفاده به‌عنوان دریافت‌کننده مناسب نیست."
+msgstr ""
+"تابع «%s» با این پارامترها و نوع بازگشتی نمی‌تواند برای دریافت مقدار ویژگی "
+"استفاده شود."
 
 msgid ""
 "Function with return type \"%s\" cannot be used as getter for a property of "
 "type \"%s\"."
 msgstr ""
-"تابعی با نوع بازگشتی «%s» نمی‌تواند دریافت‌کنندهٔ ویژگی‌ای از نوع «%s» باشد."
+"نمی‌توان از تابعی با نوع بازگشتی «%s» برای دریافت مقدار ویژگی‌ای از نوع «%s»"
+" استفاده کرد."
 
 msgid "Setter \"%s\" not found."
-msgstr "تنظیم‌کنندهٔ «%s» پیدا نشد."
+msgstr "تابع تنظیم مقدار «%s» پیدا نشد."
 
 msgid "Function \"%s\" cannot be used as setter because of its signature."
-msgstr "امضای تابع «%s» برای استفاده به‌عنوان تنظیم‌کننده مناسب نیست."
+msgstr ""
+"تابع «%s» به‌دلیل ساختار پارامترهایش نمی‌تواند برای تنظیم مقدار ویژگی "
+"استفاده شود."
 
 msgid ""
 "Function with argument type \"%s\" cannot be used as setter for a property "
 "of type \"%s\"."
 msgstr ""
-"تابعی با آرگومان از نوع «%s» نمی‌تواند تنظیم‌کنندهٔ ویژگی‌ای از نوع «%s» "
-"باشد."
+"نمی‌توان از تابعی با آرگومان از نوع «%s» برای تنظیم مقدار ویژگی‌ای از نوع "
+"«%s» استفاده کرد."
 
 msgid "Getter with type \"%s\" cannot be used along with setter of type \"%s\"."
 msgstr ""
-"دریافت‌کننده‌ای از نوع «%s» نمی‌تواند همراه تنظیم‌کننده‌ای از نوع «%s» "
-"استفاده شود."
+"تابع دریافت مقدار با نوع بازگشتی «%s» را نمی‌توان همراه تابع تنظیم مقدار با "
+"آرگومان از نوع «%s» استفاده کرد."
 
 msgid ""
 "Class \"%s\" is not abstract but contains abstract methods. Mark the class "
@@ -31426,25 +31534,29 @@ msgstr "آرگومان %d از حاشیه‌نویسی «%s» یک عبارت ث
 msgid ""
 "Invalid argument for annotation \"%s\": argument %d should be \"%s\" but is "
 "\"%s\"."
-msgstr "آرگومان حاشیه‌نویسی «%s» نامعتبر است: آرگومان %d باید «%s» باشد، اما «%s» است."
+msgstr ""
+"آرگومان حاشیه‌نویسی «%s» نامعتبر است: آرگومان %d باید از نوع «%s» باشد، اما "
+"از نوع «%s» است."
 
 msgid "Cannot convert argument %d of annotation \"%s\" from \"%s\" to \"%s\"."
 msgstr "نمی‌توان آرگومان %d از حاشیه‌نویسی «%s» را از «%s» به «%s» تبدیل کرد."
 
 msgid "Could not resolve function \"%s\": Cyclic reference."
-msgstr "تابع «%s» به‌دلیل ارجاع چرخه‌ای قابل تشخیص نیست."
+msgstr "تحلیل تابع «%s» به‌دلیل ارجاع چرخه‌ای ممکن نشد."
 
 msgid "The rest parameter type must be \"Array\", but \"%s\" is specified."
 msgstr "پارامتری که آرگومان‌های باقی‌مانده را می‌گیرد باید از نوع «Array» باشد، اما «%s» مشخص شده است."
 
 msgid "Typed arrays are currently not supported for the rest parameter."
-msgstr "آرایه‌های نوع‌دار فعلاً برای پارامتری که آرگومان‌های باقی‌مانده را می‌گیرد پشتیبانی نمی‌شوند."
+msgstr ""
+"فعلاً نمی‌توان برای پارامتری که آرگومان‌های باقی‌مانده را می‌گیرد از آرایهٔ "
+"نوع‌دار استفاده کرد."
 
 msgid "Constructor cannot have an explicit return type."
-msgstr "سازنده نمی‌تواند نوع بازگشتی صریح داشته باشد."
+msgstr "نوع مقدار بازگشتی سازنده را نمی‌توان به‌صورت صریح مشخص کرد."
 
 msgid "Static constructor cannot have an explicit return type."
-msgstr "سازندهٔ ایستا نمی‌تواند نوع بازگشتی صریح داشته باشد."
+msgstr "نوع مقدار بازگشتی سازندهٔ ایستا را نمی‌توان به‌صورت صریح مشخص کرد."
 
 msgid ""
 "The function signature doesn't match the parent. Parent signature is \"%s\"."
@@ -31465,7 +31577,7 @@ msgid "Not all code paths return a value."
 msgstr "در بعضی مسیرهای اجرای کد مقداری برگردانده نمی‌شود."
 
 msgid "Assigned value for %s \"%s\" isn't a constant expression."
-msgstr "مقدار اختصاص‌یافته به %s «%s» یک عبارت ثابت نیست."
+msgstr "مقداری که به %s «%s» اختصاص داده شده، یک عبارت ثابت نیست."
 
 msgid ""
 "Cannot infer the type of \"%s\" %s because the value doesn't have a set "
@@ -31476,7 +31588,7 @@ msgid "Cannot infer the type of \"%s\" %s because the value is \"null\"."
 msgstr "نمی‌توان نوع «%s» (%s) را تشخیص داد، چون مقدار آن «null» است."
 
 msgid "Could not resolve type for %s \"%s\"."
-msgstr "نوع %s «%s» قابل تشخیص نیست."
+msgstr "نوع %s «%s» مشخص نشد."
 
 msgid "Cannot assign a value of type %s to %s \"%s\" with specified type %s."
 msgstr ""
@@ -31495,10 +31607,10 @@ msgstr ""
 "آرگومان داده شده است."
 
 msgid "Unable to iterate on object of type \"%s\"."
-msgstr "نمی‌توان روی شیئی از نوع «%s» پیمایش کرد."
+msgstr "شیئی از نوع «%s» قابل پیمایش نیست."
 
 msgid "Unable to iterate on value of type \"%s\"."
-msgstr "نمی‌توان روی مقداری از نوع «%s» پیمایش کرد."
+msgstr "مقداری از نوع «%s» قابل پیمایش نیست."
 
 msgid "Unable to iterate on value of type \"%s\" with variable of type \"%s\"."
 msgstr "نمی‌توان روی مقداری از نوع «%s» با متغیری از نوع «%s» پیمایش کرد."
@@ -31514,7 +31626,7 @@ msgstr ""
 " باشد."
 
 msgid "Expression in dictionary pattern key must be a constant."
-msgstr "عبارت کلید در الگوی دیکشنری باید ثابت باشد."
+msgstr "کلید در الگوی دیکشنری باید یک عبارت ثابت باشد."
 
 msgid "A void function cannot return a value."
 msgstr "تابع void نمی‌تواند مقدار برگرداند."
@@ -31526,7 +31638,7 @@ msgid "Cannot %s a value of type \"%s\" as \"%s\"."
 msgstr "امکان %s مقداری از نوع «%s» به‌عنوان «%s» وجود ندارد."
 
 msgid "Failed to convert a value of type \"%s\" to \"%s\"."
-msgstr "تبدیل مقدار از نوع «%s» به «%s» ناموفق بود."
+msgstr "مقداری از نوع «%s» به «%s» تبدیل نشد."
 
 msgid "Cannot have an element of type \"%s\" in an array of type \"Array[%s]\"."
 msgstr ""
@@ -31570,7 +31682,9 @@ msgstr "کد رنگ «%s» نامعتبر است."
 msgid ""
 "Invalid argument for \"%s()\" constructor: argument %d should be \"%s\" but "
 "is \"%s\"."
-msgstr "آرگومان سازندهٔ «%s()» نامعتبر است: آرگومان %d باید «%s» باشد، اما «%s» است."
+msgstr ""
+"آرگومان سازندهٔ «%s()» نامعتبر است: آرگومان %d باید از نوع «%s» باشد، اما از"
+" نوع «%s» است."
 
 msgid "No constructor of \"%s\" matches the signature \"%s\"."
 msgstr "هیچ سازنده‌ای از «%s» با امضای «%s» همخوانی ندارد."
@@ -31584,7 +31698,7 @@ msgid "Too few arguments for \"%s()\" constructor. Received %d but expected %d."
 msgstr "تعداد آرگومان‌های سازندهٔ «%s()» کافی نیست. %d آرگومان دریافت شد، اما %d آرگومان لازم بود."
 
 msgid "Cannot get return value of call to \"%s()\" because it returns \"void\"."
-msgstr "نمی‌توان مقدار بازگشتی فراخوانی «%s()» را گرفت، چون «void» برمی‌گرداند."
+msgstr "فراخوانی «%s()» مقدار بازگشتی ندارد، چون نوع بازگشتی آن «void» است."
 
 msgid "Invalid argument for \"%s()\" function: %s"
 msgstr "آرگومان تابع «%s()» نامعتبر است: %s"
@@ -31592,7 +31706,9 @@ msgstr "آرگومان تابع «%s()» نامعتبر است: %s"
 msgid ""
 "Invalid argument for \"%s()\" function: argument %d should be \"%s\" but is "
 "\"%s\"."
-msgstr "آرگومان تابع «%s()» نامعتبر است: آرگومان %d باید «%s» باشد، اما «%s» است."
+msgstr ""
+"آرگومان تابع «%s()» نامعتبر است: آرگومان %d باید از نوع «%s» باشد، اما از "
+"نوع «%s» است."
 
 msgid "Invalid call for function \"%s\"."
 msgstr "فراخوانی تابع «%s» نامعتبر است."
@@ -31609,7 +31725,7 @@ msgid "Cannot use `super()` inside a lambda."
 msgstr "نمی‌توان از `super()` درون لامبدا استفاده کرد."
 
 msgid "Cannot construct native class \"%s\" because it is an engine singleton."
-msgstr "نمی‌توان از کلاس بومی «%s» نمونه ساخت، چون تک‌نمونهٔ موتور است."
+msgstr "نمی‌توان از کلاس موتور «%s» نمونه ساخت، چون تک‌نمونهٔ موتور است."
 
 msgid "Cannot construct abstract class \"%s\"."
 msgstr "نمی‌توان از کلاس انتزاعی «%s» نمونه ساخت."
@@ -31647,10 +31763,11 @@ msgid ""
 msgstr "نوع شمارشی بومی «%s» مانند Dictionary رفتار نمی‌کند و متد اختصاصی ندارد."
 
 msgid "Name \"%s\" is a Callable. You can call it with \"%s.call()\" instead."
-msgstr "نام «%s» یک Callable است. می‌توانید آن را با «%s.call()» فراخوانی کنید."
+msgstr ""
+"«%s» از نوع Callable است. می‌توانید آن را با «%s.call()» فراخوانی کنید."
 
 msgid "Name \"%s\" called as a function but is a \"%s\"."
-msgstr "نام «%s» به‌عنوان تابع فراخوانی شده است، اما یک «%s» است."
+msgstr "«%s» به‌عنوان تابع فراخوانی شده، اما از نوع «%s» است."
 
 msgid "Function \"%s()\" not found in base %s.%s"
 msgstr "تابع «%s()» در نوع پایهٔ %s پیدا نشد.%s"
@@ -31692,13 +31809,15 @@ msgstr "کلاس «%s» به‌دلیل خطای تجزیه قابل تشخیص 
 msgid ""
 "Parser bug (please report): Could not find external parser for class \"%s\"."
 " (%s)"
-msgstr "خطای تجزیه‌گر (لطفاً گزارش دهید): تجزیه‌گر بیرونی کلاس «%s» پیدا نشد. (%s)"
+msgstr ""
+"خطای داخلی تجزیه‌گر (لطفاً گزارش کنید): تجزیه‌گر بیرونی کلاس «%s» پیدا نشد. "
+"(%s)"
 
 msgid "Error while getting cache for script \"%s\"."
 msgstr "هنگام دریافت کش اسکریپت «%s» خطایی رخ داد."
 
 msgid "Cannot get property from enum value."
-msgstr "نمی‌توان از مقدار یک نوع شمارشی ویژگی دریافت کرد."
+msgstr "نمی‌توان به ویژگی‌های یک مقدار شمارشی دسترسی داشت."
 
 msgid "Cannot find member \"%s\" in base \"%s\".%s"
 msgstr "عضو «%s» در نوع پایهٔ «%s» پیدا نشد.%s"
@@ -31707,7 +31826,7 @@ msgid "Cannot find member \"%s\" in base \"%s\"."
 msgstr "عضو «%s» در نوع پایهٔ «%s» پیدا نشد."
 
 msgid "Cannot get property \"%s\" on a null object."
-msgstr "نمی‌توان ویژگی «%s» را از شیء null دریافت کرد."
+msgstr "نمی‌توان به ویژگی «%s» در شیء null دسترسی داشت."
 
 msgid "Cannot use another enum element before it was declared."
 msgstr "نمی‌توان از عنصر دیگری از نوع شمارشی قبل از اعلان آن استفاده کرد."
@@ -31719,7 +31838,7 @@ msgid "Cannot access %s \"%s\" from a static variable initializer."
 msgstr "نمی‌توان به %s «%s» هنگام مقداردهی اولیه به یک متغیر ایستا دسترسی داشت."
 
 msgid "Builtin type cannot be used as a name on its own."
-msgstr "نمی‌توان از نوع داخلی به‌تنهایی به‌عنوان نام استفاده کرد."
+msgstr "نمی‌توان نام یک نوع داخلی را به‌تنهایی به کار برد."
 
 msgid "Global enum \"%s\" cannot be used on its own."
 msgstr "نمی‌توان از نوع شمارشی سراسری «%s» به‌تنهایی استفاده کرد."
@@ -31731,19 +31850,21 @@ msgid "Identifier \"%s\" not declared in the current scope."
 msgstr "شناسهٔ «%s» در محدودهٔ فعلی تعریف نشده است."
 
 msgid "Preloaded path must be a constant string."
-msgstr "مسیر پیش‌بارگذاری باید یک رشتهٔ ثابت باشد."
+msgstr "مسیر فایل برای پیش‌بارگذاری باید یک رشتهٔ ثابت باشد."
 
 msgid "Preload file \"%s\" has no resource loaders (unrecognized file extension)."
-msgstr "برای فایل پیش‌بارگذاری «%s» بارگذار منبع وجود ندارد (پسوند فایل ناشناخته است)."
+msgstr ""
+"فایل «%s» را نمی‌توان پیش‌بارگذاری کرد؛ بارگذار منبعی برای آن وجود ندارد "
+"(پسوند فایل ناشناخته است)."
 
 msgid "Preload file \"%s\" does not exist."
 msgstr "فایل پیش‌بارگذاری «%s» وجود ندارد."
 
 msgid "Could not preload resource script \"%s\"."
-msgstr "پیش‌بارگذاری اسکریپت منبع «%s» ممکن نشد."
+msgstr "اسکریپت منبع «%s» پیش‌بارگذاری نشد."
 
 msgid "Could not preload resource file \"%s\"."
-msgstr "پیش‌بارگذاری فایل منبع «%s» ممکن نشد."
+msgstr "فایل منبع «%s» پیش‌بارگذاری نشد."
 
 msgid "Type \"%s\" in base \"%s\" cannot be used on its own."
 msgstr "نمی‌توان از نوع «%s» در نوع پایهٔ «%s» به‌تنهایی استفاده کرد."
@@ -31757,7 +31878,9 @@ msgstr "نوع اندیس «%s» برای مقداری از نوع «%s» نام
 msgid ""
 "Only \"String\" or \"StringName\" can be used as index for type \"%s\", but "
 "received \"%s\"."
-msgstr "فقط «String» یا «StringName» می‌تواند اندیس نوع «%s» باشد، اما «%s» دریافت شد."
+msgstr ""
+"برای نوع «%s»، اندیس فقط می‌تواند از نوع «String» یا «StringName» باشد، اما "
+"«%s» دریافت شد."
 
 msgid "Cannot use subscript operator on a base of type \"%s\"."
 msgstr "نمی‌توان از عملگر اندیس‌گذاری روی مقداری از نوع «%s» استفاده کرد."
@@ -31772,38 +31895,43 @@ msgid "Could not find script \"%s\"."
 msgstr "اسکریپت «%s» پیدا نشد."
 
 msgid "Could not resolve script \"%s\"."
-msgstr "اسکریپت «%s» قابل تشخیص نیست."
+msgstr "تحلیل اسکریپت «%s» ممکن نشد."
 
 msgid "Parser Bug: Could not make datatype from class '%s'"
-msgstr "خطای تجزیه‌گر: ساخت نوع داده از کلاس «%s» ممکن نشد"
+msgstr "خطای داخلی تجزیه‌گر: ساخت نوع داده از کلاس «%s» ممکن نشد"
 
 msgid "Cannot call function on enum value."
 msgstr "نمی‌توان تابعی را روی مقدار یک نوع شمارشی فراخوانی کرد."
 
 msgid "Cannot call non-const Dictionary function \"%s()\" on enum \"%s\"."
-msgstr "نمی‌توان تابع تغییردهندهٔ Dictionary یعنی «%s()» را روی نوع شمارشی «%s» فراخوانی کرد."
+msgstr ""
+"نمی‌توان تابع تغییردهندهٔ «%s()» از Dictionary را روی نوع شمارشی «%s» "
+"فراخوانی کرد."
 
 msgid "Native class %s used in script doesn't exist or isn't exposed."
-msgstr "کلاس بومی %s که در اسکریپت استفاده شده، وجود ندارد یا در دسترس نیست."
+msgstr "کلاس موتور %s که در اسکریپت استفاده شده، وجود ندارد یا در دسترس نیست."
 
 msgid ""
 "Class \"%s\" cannot be constructed as it is based on abstract native class "
 "\"%s\"."
-msgstr "نمی‌توان از کلاس «%s» نمونه ساخت، چون بر پایهٔ کلاس بومی انتزاعی «%s» است."
+msgstr ""
+"نمی‌توان از کلاس «%s» نمونه ساخت، چون از کلاس انتزاعی موتور «%s» ارث می‌برد."
 
 msgid ""
 "Script \"%s\" cannot be constructed as it is based on abstract native class "
 "\"%s\"."
-msgstr "نمی‌توان از اسکریپت «%s» نمونه ساخت، چون بر پایهٔ کلاس بومی انتزاعی «%s» است."
+msgstr ""
+"نمی‌توان از اسکریپت «%s» نمونه ساخت، چون از کلاس انتزاعی موتور «%s» ارث "
+"می‌برد."
 
 msgid "Native class \"%s\" cannot be constructed as it is abstract."
-msgstr "نمی‌توان از کلاس بومی «%s» نمونه ساخت، چون انتزاعی است."
+msgstr "کلاس موتور «%s» انتزاعی است و نمی‌توان از آن نمونه ساخت."
 
 msgid "Member \"%s\" is not a function."
 msgstr "عضو «%s» تابع نیست."
 
 msgid "Did you mean to use \"%s\"?"
-msgstr "آیا منظورتان استفاده از «%s» بود؟"
+msgstr "منظورتان استفاده از «%s» بود؟"
 
 msgid "non-static variable"
 msgstr "متغیر غیرایستا"
@@ -31861,7 +31989,7 @@ msgid "Invalid (hexadecimal) numeric constant"
 msgstr "ثابت عددی شانزدهی نامعتبر است"
 
 msgid "Invalid (float) numeric constant"
-msgstr "ثابت عددی ممیز شناور نامعتبر است"
+msgstr "ثابت عددی با ممیز شناور نامعتبر است"
 
 msgid "Invalid (unsigned integer) numeric constant"
 msgstr "ثابت عدد صحیح بدون علامت نامعتبر است"
@@ -31878,7 +32006,9 @@ msgstr "واژه‌کاو: نویسهٔ ناشناخته با کد #%d"
 msgid ""
 "No matching function for \"%s(%s)\" call: argument %d should be %s but is "
 "%s."
-msgstr "تابع سازگاری برای فراخوانی «%s(%s)» وجود ندارد: آرگومان %d باید از نوع %s باشد، اما از نوع %s است."
+msgstr ""
+"تابعی مطابق با فراخوانی «%s(%s)» وجود ندارد: آرگومان %d باید از نوع %s باشد،"
+" اما از نوع %s است."
 
 msgid "Parser bug."
 msgstr "خطای داخلی تجزیه‌گر."
@@ -31901,7 +32031,7 @@ msgid "Version %d"
 msgstr "نسخهٔ %d"
 
 msgid "Spatial"
-msgstr "فضایی"
+msgstr "سه‌بعدی"
 
 msgid "Canvas Item"
 msgstr "عنصر بوم"
@@ -32026,7 +32156,7 @@ msgstr ""
 "آرگومان نوع برای convert() نامعتبر است؛ از ثابت‌های TYPE_* استفاده کنید."
 
 msgid "Expected a string of length 1 (a character)."
-msgstr "رشته باید به طول ۱ باشد (یک نویسه)."
+msgstr "یک رشته با طول ۱ لازم است (یک نویسه)."
 
 msgid ""
 "Invalid type argument for is_instance_of(), use TYPE_* constants for built-"
@@ -32060,7 +32190,7 @@ msgstr "بلندی صدا"
 
 #: editor/audio/editor_audio_buses.cpp
 msgid "Toggle Audio Bus Effect"
-msgstr "تغییر وضعیت جلوهٔ گذرگاه صوتی"
+msgstr "فعال یا غیرفعال کردن جلوهٔ گذرگاه صوتی"
 
 #: editor/gui/editor_quick_open_dialog.cpp
 msgid "Select Script"
@@ -32070,7 +32200,7 @@ msgid "Failed to load script \"%s\" with error \"%s\"."
 msgstr "اسکریپت «%s» به‌دلیل خطای «%s» بارگذاری نشد."
 
 msgid "--- Failed to start Debug adapter server on port %d: %s ---"
-msgstr "--- راه‌اندازی سرور رابط اشکال‌زدایی روی درگاه %d ناموفق بود: %s ---"
+msgstr "--- سرور رابط اشکال‌زدایی روی درگاه %d راه‌اندازی نشد: %s ---"
 
 msgid "--- Debug adapter server started on port %d ---"
 msgstr "--- سرور رابط اشکال‌زدایی روی درگاه %d راه‌اندازی شد ---"
@@ -32079,7 +32209,7 @@ msgid "--- Debug adapter server stopped ---"
 msgstr "--- سرور رابط اشکال‌زدایی متوقف شد ---"
 
 msgid "--- Failed to start GDScript language server on port %d: %s ---"
-msgstr "--- راه‌اندازی سرور زبان GDScript روی درگاه %d ناموفق بود: %s ---"
+msgstr "--- سرور زبان GDScript روی درگاه %d راه‌اندازی نشد: %s ---"
 
 msgid "--- GDScript language server started on port %d ---"
 msgstr "--- سرور زبان GDScript روی درگاه %d راه‌اندازی شد ---"
@@ -32089,11 +32219,11 @@ msgstr "--- سرور زبان GDScript متوقف شد ---"
 
 #: editor/doc/editor_help_search.cpp
 msgid "setter"
-msgstr "تنظیم‌کننده"
+msgstr "تابع تنظیم مقدار"
 
 #: editor/doc/editor_help_search.cpp
 msgid "getter"
-msgstr "دریافت‌کننده"
+msgstr "تابع دریافت مقدار"
 
 #: editor/editor_node.cpp
 msgid "Started %s (%d steps)"
@@ -32108,32 +32238,34 @@ msgid "Pose Enabled"
 msgstr "فعال‌بودن ژست"
 
 msgid "GDScript bug (please report): Native class \"%s\" not found."
-msgstr "اشکال GDScript (لطفاً گزارش کنید): کلاس بومی «%s» یافت نشد."
+msgstr "خطای داخلی GDScript (لطفاً گزارش کنید): کلاس موتور «%s» پیدا نشد."
 
 msgid "Could not find script \"%s\": %s"
-msgstr "اسکریپت «%s» یافت نشد: %s"
+msgstr "اسکریپت «%s» پیدا نشد: %s"
 
 msgid "Could not find class \"%s\" in \"%s\"."
-msgstr "کلاس «%s» در «%s» یافت نشد."
+msgstr "کلاس «%s» در «%s» پیدا نشد."
 
 msgid "Cyclic class reference for \"%s\"."
 msgstr "ارجاع چرخه‌ای به کلاس «%s»."
 
 msgid "The class \"%s\" shadows a native class"
-msgstr "کلاس «%s» کلاس بومی هم‌نام را پنهان می‌کند"
+msgstr "کلاس «%s» کلاس هم‌نام موتور را پنهان می‌کند"
 
 msgid "Parser bug (please report): Empty native type in base class \"%s\""
 msgstr ""
-"اشکال تجزیه‌گر (لطفاً گزارش کنید): نوع بومی در کلاس پایهٔ «%s» خالی است"
+"خطای داخلی تجزیه‌گر (لطفاً گزارش کنید): نوع بومی در کلاس پایهٔ «%s» خالی است"
 
 msgid "Could not parse base class \"%s\" from \"%s\": %s"
 msgstr "تجزیهٔ کلاس پایهٔ «%s» از «%s» ممکن نشد: %s"
 
 msgid "Could not populate class members of base class \"%s\" in \"%s\"."
-msgstr "افزودن اعضای کلاس پایهٔ «%s» در «%s» ممکن نشد."
+msgstr "تکمیل فهرست اعضای کلاس پایهٔ «%s» در «%s» ممکن نشد."
 
 msgid "Parser bug (please report): converting unresolved type."
-msgstr "اشکال تجزیه‌گر (لطفاً گزارش کنید): تبدیل نوعی که هنوز مشخص نشده است."
+msgstr ""
+"خطای داخلی تجزیه‌گر (لطفاً گزارش کنید): نوعی در حال تبدیل است که هنوز مشخص "
+"نشده است."
 
 msgid "'self' not present in static function."
 msgstr "«self» در تابع ایستا وجود ندارد."
@@ -32142,27 +32274,30 @@ msgid "Cannot call something that isn't a function."
 msgstr "چیزی را که تابع نیست نمی‌توان فراخوانی کرد."
 
 msgid "Compiler bug (please report): incorrect callee type in call node."
-msgstr "اشکال کامپایلر (لطفاً گزارش کنید): نوع مقصد فراخوانی در گرهٔ فراخوانی نادرست است."
+msgstr ""
+"خطای داخلی کامپایلر (لطفاً گزارش کنید): نوع مقصد فراخوانی در گرهٔ فراخوانی "
+"نادرست است."
 
 msgid ""
 "Compiler bug (please report): Expected the assignee to be an identifier "
 "here."
 msgstr ""
-"اشکال کامپایلر (لطفاً گزارش کنید): در اینجا مقصد انتساب باید یک شناسه باشد."
+"خطای داخلی کامپایلر (لطفاً گزارش کنید): اینجا مقصد انتساب باید یک شناسه "
+"باشد."
 
 msgid ""
 "Compiler bug (please report): Unexpected node in parse tree while parsing "
 "expression."
 msgstr ""
-"اشکال کامپایلر (لطفاً گزارش کنید): هنگام تجزیهٔ عبارت، گره‌ای غیرمنتظره در "
-"درخت تجزیه پیدا شد."
+"خطای داخلی کامپایلر (لطفاً گزارش کنید): هنگام تجزیهٔ عبارت، گرهٔ "
+"غیرمنتظره‌ای در درخت تجزیه پیدا شد."
 
 msgid ""
 "Compiler bug (please report): Reaching the end of pattern compilation "
 "without matching a pattern."
 msgstr ""
-"اشکال کامپایلر (لطفاً گزارش کنید): کامپایل الگو بدون تطبیق با هیچ الگویی به "
-"پایان رسید."
+"خطای داخلی کامپایلر (لطفاً گزارش کنید): کامپایل الگو بدون تطبیق با هیچ "
+"الگویی به پایان رسید."
 
 msgid "Local constant must have a constant value as initializer."
 msgstr "مقدار اولیهٔ ثابت محلی باید ثابت باشد."
@@ -32171,23 +32306,23 @@ msgid ""
 "Compiler bug (please report): unexpected node in parse tree while parsing "
 "statement."
 msgstr ""
-"اشکال کامپایلر (لطفاً گزارش کنید): هنگام تجزیهٔ دستور، گره‌ای غیرمنتظره در "
-"درخت تجزیه پیدا شد."
+"خطای داخلی کامپایلر (لطفاً گزارش کنید): هنگام تجزیهٔ دستور، گرهٔ "
+"غیرمنتظره‌ای در درخت تجزیه پیدا شد."
 
 msgid "Compiler bug (please report): script native type is null."
-msgstr "اشکال کامپایلر (لطفاً گزارش کنید): نوع بومی اسکریپت تهی است."
+msgstr "خطای داخلی کامپایلر (لطفاً گزارش کنید): نوع بومی اسکریپت null است."
 
 msgid "Compiler bug (please report): base script type is null."
-msgstr "اشکال کامپایلر (لطفاً گزارش کنید): نوع اسکریپت پایه تهی است."
+msgstr "خطای داخلی کامپایلر (لطفاً گزارش کنید): نوع اسکریپت پایه null است."
 
 msgid "Parser bug (please report): invalid inheritance."
-msgstr "اشکال تجزیه‌گر (لطفاً گزارش کنید): وراثت نامعتبر است."
+msgstr "خطای داخلی تجزیه‌گر (لطفاً گزارش کنید): ارث‌بری نامعتبر است."
 
 msgid "Analyzer bug: Wrong \"range()\" argument count."
-msgstr "اشکال تحلیل‌گر: تعداد آرگومان‌های «range()» نادرست است."
+msgstr "خطای داخلی تحلیل‌گر: تعداد آرگومان‌های «range()» نادرست است."
 
 msgid "Failed to compile depended scripts."
-msgstr "کامپایل اسکریپت‌های وابسته ناموفق بود."
+msgstr "اسکریپت‌هایی که این اسکریپت به آن‌ها وابسته است کامپایل نشدند."
 
 msgid "Can't load global class %s"
 msgstr "بارگیری کلاس سراسری %s ممکن نیست"
@@ -32196,20 +32331,19 @@ msgid "Can't load global class %s, cyclic reference?"
 msgstr "بارگیری کلاس سراسری %s ممکن نیست؛ آیا ارجاع چرخه‌ای وجود دارد؟"
 
 msgid "Identifier not found: %s"
-msgstr "شناسه یافت نشد: %s"
+msgstr "شناسه پیدا نشد: %s"
 
 msgid "Must use '%s' instead of 'self.%s' in getter."
-msgstr "در دریافت‌کننده باید از «%s» به‌جای «self.%s» استفاده کنید."
+msgstr "در تابع دریافت مقدار باید از «%s» به‌جای «self.%s» استفاده کنید."
 
 msgid "Must use '%s' instead of 'self.%s' in setter."
-msgstr "در تنظیم‌کننده باید از «%s» به‌جای «self.%s» استفاده کنید."
+msgstr "در تابع تنظیم مقدار باید از «%s» به‌جای «self.%s» استفاده کنید."
 
 msgid "Can't open audio bus layout: \"%s\" doesn't exist."
-msgstr "باز کردن چیدمان گذرگاه صوتی ممکن نیست: «%s» وجود ندارد."
+msgstr "چیدمان گذرگاه صوتی باز نشد: «%s» وجود ندارد."
 
 msgid "Can't open audio bus layout: \"%s\" is not a valid audio bus layout."
-msgstr ""
-"باز کردن چیدمان گذرگاه صوتی ممکن نیست: «%s» چیدمان گذرگاه صوتی معتبری نیست."
+msgstr "چیدمان گذرگاه صوتی باز نشد: «%s» چیدمان گذرگاه صوتی معتبری نیست."
 
 msgid "'%s' input parameter for collide shader mode."
 msgstr "پارامتر ورودی «%s» برای حالت collide شیدر."
@@ -32235,12 +32369,19 @@ msgid ""
 "Negative levels will reduce the time it takes to apply patches, at the cost of worse compression.\n"
 "Levels above 19 require more memory both during export and when applying patches, usually for very little benefit.\n"
 "Level 0 will cause Zstandard to use its default compression level, which is currently level %d."
-msgstr "سطح فشرده‌سازی Zstandard برای ساخت وصله‌های کدگذاری‌شده به‌صورت تفاضلی.\nسطح‌های مثبت بالاتر، حجم وصله‌ها را کمتر می‌کنند و زمان خروجی گرفتن را افزایش می‌دهند، اما بر زمان اعمال وصله‌ها تأثیری ندارند.\nسطح‌های منفی، زمان اعمال وصله‌ها را کمتر می‌کنند، اما فشرده‌سازی ضعیف‌تری دارند.\nسطح‌های بالاتر از 19، هم هنگام خروجی گرفتن و هم هنگام اعمال وصله‌ها به حافظهٔ بیشتری نیاز دارند و معمولاً بهبود بسیار کمی ایجاد می‌کنند.\nبا انتخاب سطح 0، Zstandard از سطح فشرده‌سازی پیش‌فرض خود استفاده می‌کند که در حال حاضر %d است."
+msgstr ""
+"سطح فشرده‌سازی Zstandard برای ساخت وصله‌های تفاضلی.\n"
+"سطح‌های مثبت بالاتر، حجم وصله‌ها را کمتر می‌کنند و خروجی گرفتن را طولانی‌تر می‌کنند، اما بر زمان اعمال وصله‌ها تأثیری ندارند.\n"
+"سطح‌های منفی، زمان اعمال وصله‌ها را کمتر می‌کنند، اما فشرده‌سازی ضعیف‌تری دارند.\n"
+"سطح‌های بالاتر از ۱۹، هم هنگام خروجی گرفتن و هم هنگام اعمال وصله‌ها به حافظهٔ بیشتری نیاز دارند و معمولاً بهبود بسیار کمی ایجاد می‌کنند.\n"
+"با انتخاب سطح ۰، Zstandard از سطح فشرده‌سازی پیش‌فرض خود استفاده می‌کند که در حال حاضر %d است."
 
 msgid ""
 "How much smaller, when compared to the new file, a delta-encoded patch needs to be for it to be exported.\n"
 "If the patch is not at least this much smaller, the new file will be exported as-is."
-msgstr "وصلهٔ کدگذاری‌شده به‌صورت تفاضلی باید چقدر از فایل جدید کوچک‌تر باشد تا در خروجی قرار بگیرد.\nاگر وصله دست‌کم به این اندازه کوچک‌تر نباشد، خود فایل جدید بدون تغییر در خروجی قرار می‌گیرد."
+msgstr ""
+"وصلهٔ تفاضلی باید چقدر از فایل جدید کم‌حجم‌تر باشد تا در خروجی قرار بگیرد.\n"
+"اگر وصله دست‌کم به این اندازه کم‌حجم‌تر نباشد، فایل جدید همان‌طور که هست در خروجی قرار می‌گیرد."
 
 msgid "ACos"
 msgstr "کسینوس معکوس"
@@ -32249,7 +32390,7 @@ msgid "ACosH"
 msgstr "کسینوس هذلولوی معکوس"
 
 msgid "AO Light Affect"
-msgstr "تأثیر انسداد محیطی بر نور"
+msgstr "تأثیر انسداد محیطی بر نور مستقیم"
 
 msgid "ASin"
 msgstr "سینوس معکوس"
@@ -32300,16 +32441,16 @@ msgid "Anisotropy Flow"
 msgstr "جهت ناهمسانگردی"
 
 msgid "AtCubeMapPass"
-msgstr "در گذر نقشهٔ مکعبی"
+msgstr "در مرحلهٔ رندر نقشهٔ مکعبی"
 
 msgid "AtHalfResPass"
-msgstr "در گذر با نصف وضوح"
+msgstr "در مرحلهٔ رندر با نصف وضوح"
 
 msgid "AtLightPass"
-msgstr "در گذر نورپردازی"
+msgstr "در مرحلهٔ نورپردازی"
 
 msgid "AtQuarterResPass"
-msgstr "در گذر با یک‌چهارم وضوح"
+msgstr "در مرحلهٔ رندر با یک‌چهارم وضوح"
 
 msgid "Attenuation"
 msgstr "تضعیف"
@@ -32342,7 +32483,7 @@ msgid "BitwiseRightShift (>>)"
 msgstr "جابه‌جایی بیتی به راست (>>)"
 
 msgid "BitwiseXOR (^)"
-msgstr "یای انحصاری بیتی (^)"
+msgstr "«یا»ی انحصاری بیتی (^)"
 
 msgid "BooleanConstant"
 msgstr "ثابت بولی"
@@ -32381,7 +32522,7 @@ msgid "Clearcoat Roughness"
 msgstr "زبری پوشش شفاف"
 
 msgid "ClipSpaceFar"
-msgstr "مقدار دورِ فضای برش"
+msgstr "عمق صفحهٔ دور در فضای برش"
 
 msgid "CollideOutput"
 msgstr "خروجی برخورد"
@@ -32432,7 +32573,7 @@ msgid "Conditional"
 msgstr "شرطی"
 
 msgid "ConeVelocity"
-msgstr "سرعت مخروطی"
+msgstr "سرعت انتشار مخروطی"
 
 msgid "Cos"
 msgstr "کسینوس"
@@ -32477,7 +32618,7 @@ msgid "CustomProcessOutput"
 msgstr "خروجی پردازش سفارشی"
 
 msgid "CustomStartOutput"
-msgstr "خروجی آغاز سفارشی"
+msgstr "خروجی شروع سفارشی"
 
 msgid "DFdX"
 msgstr "مشتق نسبت به X"
@@ -32489,7 +32630,7 @@ msgid "Darken"
 msgstr "تیره‌تر کردن"
 
 msgid "Degrees"
-msgstr "درجه"
+msgstr "تبدیل به درجه"
 
 msgid "Density"
 msgstr "چگالی"
@@ -32501,7 +32642,7 @@ msgid "Determinant"
 msgstr "دترمینان"
 
 msgid "Difference"
-msgstr "تفاضل"
+msgstr "اختلاف رنگ"
 
 msgid "Diffuse"
 msgstr "نور پخشی"
@@ -32540,7 +32681,7 @@ msgid "Emission"
 msgstr "تابش نور"
 
 msgid "EmissionTransform"
-msgstr "تبدیل انتشار"
+msgstr "تبدیل انتشار ذرات"
 
 msgid "EmitParticle"
 msgstr "انتشار ذره"
@@ -32552,10 +32693,10 @@ msgid "Epsilon"
 msgstr "اپسیلون"
 
 msgid "Exp"
-msgstr "تابع نمایی پایهٔ e"
+msgstr "تابع نمایی با پایهٔ e"
 
 msgid "Exp2"
-msgstr "تابع نمایی پایهٔ دو"
+msgstr "تابع نمایی با پایهٔ دو"
 
 msgid "Exposure"
 msgstr "نوردهی"
@@ -32570,7 +32711,7 @@ msgid "EyeOffset"
 msgstr "جابه‌جایی چشم"
 
 msgid "FaceForward"
-msgstr "جهت‌دهی رو به جلو"
+msgstr "جهت‌دهی با بردار مرجع"
 
 msgid "FloatConstant"
 msgstr "ثابت ممیز شناور"
@@ -32600,7 +32741,7 @@ msgid "Fragcoord"
 msgstr "مختصات قطعه"
 
 msgid "Frame"
-msgstr "فریم"
+msgstr "قاب گروه‌بندی"
 
 msgid "Fresnel"
 msgstr "فرنل"
@@ -32615,7 +32756,7 @@ msgid "GlobalExpression"
 msgstr "عبارت سراسری"
 
 msgid "Grayscale"
-msgstr "خاکستری"
+msgstr "تبدیل به خاکستری"
 
 msgid "GreaterThan (>)"
 msgstr "بزرگ‌تر از (>)"
@@ -32639,7 +32780,7 @@ msgid "HSV2RGB"
 msgstr "تبدیل HSV به RGB"
 
 msgid "HalfResColor"
-msgstr "رنگ در نصف وضوح"
+msgstr "رنگ با نصف وضوح"
 
 msgid "HardLight"
 msgstr "نور سخت"
@@ -32681,7 +32822,7 @@ msgid "InverseSqrt"
 msgstr "معکوس ریشهٔ دوم"
 
 msgid "Is"
-msgstr "تشخیص مقدار ویژه"
+msgstr "تشخیص بی‌نهایت یا NaN"
 
 msgid "IsInf"
 msgstr "تشخیص بی‌نهایت"
@@ -32786,7 +32927,7 @@ msgid "LinearSceneDepth"
 msgstr "عمق خطی صحنه"
 
 msgid "LinearToSRGB"
-msgstr "تبدیل خطی به sRGB"
+msgstr "تبدیل فضای خطی به sRGB"
 
 msgid "Log"
 msgstr "لگاریتم طبیعی"
@@ -32804,7 +32945,7 @@ msgid "Mix"
 msgstr "درون‌یابی خطی"
 
 msgid "MixS"
-msgstr "درون‌یابی با وزن عددی"
+msgstr "درون‌یابی خطی با وزن عددی"
 
 msgid "Model View Matrix"
 msgstr "ماتریس مدل–دید"
@@ -32816,7 +32957,7 @@ msgid "ModelViewMatrix"
 msgstr "ماتریس مدل–دید"
 
 msgid "Modulate"
-msgstr "تعدیل رنگ"
+msgstr "ضریب رنگ"
 
 msgid "Multiply (*)"
 msgstr "ضرب (*)"
@@ -32828,10 +32969,10 @@ msgid "MultiplyAdd (a * b + c)"
 msgstr "ضرب و جمع (a * b + c)"
 
 msgid "MultiplyByAxisAngle"
-msgstr "ضرب در چرخش محور–زاویه"
+msgstr "چرخاندن با محور و زاویه"
 
 msgid "MultiplyByAxisAngle (*)"
-msgstr "ضرب در چرخش محور–زاویه (*)"
+msgstr "چرخاندن با محور و زاویه (*)"
 
 msgid "MultiplyComp (*)"
 msgstr "ضرب مؤلفه‌به‌مؤلفه (*)"
@@ -32894,16 +33035,16 @@ msgid "ParticleRandomness"
 msgstr "تصادفی‌بودن ذرات"
 
 msgid "Phi"
-msgstr "عدد فی"
+msgstr "نسبت طلایی (فی)"
 
 msgid "Pi"
 msgstr "عدد پی"
 
 msgid "Pi/2"
-msgstr "پی/2"
+msgstr "نصف پی"
 
 msgid "Pi/4"
-msgstr "پی/4"
+msgstr "یک‌چهارم پی"
 
 msgid "Point Size"
 msgstr "اندازهٔ نقطه"
@@ -32930,7 +33071,7 @@ msgid "ProjectionMatrix"
 msgstr "ماتریس تصویرسازی"
 
 msgid "ProximityFade"
-msgstr "محو شدن با نزدیک شدن"
+msgstr "محو شدن در نزدیکی اشیا"
 
 msgid "QuarterResColor"
 msgstr "رنگ با یک‌چهارم وضوح"
@@ -32942,7 +33083,7 @@ msgid "Radiance"
 msgstr "تابندگی"
 
 msgid "Radians"
-msgstr "رادیان"
+msgstr "تبدیل به رادیان"
 
 msgid "RandomRange"
 msgstr "مقدار تصادفی در بازه"
@@ -33032,13 +33173,13 @@ msgid "ScreenUVToSDF"
 msgstr "تبدیل UV صفحه به SDF"
 
 msgid "Sepia"
-msgstr "رنگ سپیا"
+msgstr "قهوه‌ای سپیا"
 
 msgid "Shadow"
 msgstr "سایه"
 
 msgid "Shadow Modulate"
-msgstr "تعدیل رنگ سایه"
+msgstr "ضریب رنگ سایه"
 
 msgid "Shadow Vertex"
 msgstr "رأس سایه"
@@ -33068,13 +33209,13 @@ msgid "Source Texture"
 msgstr "بافت مبدأ"
 
 msgid "Source Texture 2"
-msgstr "بافت مبدأ 2"
+msgstr "بافت مبدأ ۲"
 
 msgid "Source Texture 3"
-msgstr "بافت مبدأ 3"
+msgstr "بافت مبدأ ۳"
 
 msgid "Source Texture 4"
-msgstr "بافت مبدأ 4"
+msgstr "بافت مبدأ ۴"
 
 msgid "Special"
 msgstr "ویژه"
@@ -33101,7 +33242,7 @@ msgid "Sqrt2"
 msgstr "ریشهٔ دوم 2"
 
 msgid "StartOutput"
-msgstr "خروجی آغاز"
+msgstr "خروجی مرحلهٔ آغاز"
 
 msgid "StepS"
 msgstr "تابع پله با مرز عددی"
@@ -33323,13 +33464,13 @@ msgid "VertexId"
 msgstr "شناسهٔ رأس"
 
 msgid "ViewIndex"
-msgstr "شاخص نما"
+msgstr "شمارهٔ نما"
 
 msgid "ViewMatrix"
 msgstr "ماتریس دید"
 
 msgid "ViewMonoLeft"
-msgstr "نمای تک‌چشمی یا چپ"
+msgstr "نمای تک‌چشمی یا چشم چپ"
 
 msgid "ViewRight"
 msgstr "نمای چشم راست"
@@ -33398,7 +33539,7 @@ msgid "end_pos"
 msgstr "موقعیت پایان"
 
 msgid "eta"
-msgstr "نسبت ضریب شکست"
+msgstr "نسبت ضریب‌های شکست"
 
 msgid "extents"
 msgstr "ابعاد"
@@ -33455,7 +33596,7 @@ msgid "model_view_matrix"
 msgstr "ماتریس مدل–دید"
 
 msgid "mult"
-msgstr "ضرب"
+msgstr "حاصل‌ضرب"
 
 msgid "normal"
 msgstr "بردار نرمال سطح"
@@ -33524,7 +33665,7 @@ msgid "sdf_pos"
 msgstr "موقعیت در SDF"
 
 msgid "seed"
-msgstr "بذر"
+msgstr "بذر تصادفی"
 
 msgid "spread(degrees)"
 msgstr "گستردگی (درجه)"
@@ -33579,13 +33720,13 @@ msgid "null instance"
 msgstr "نمونهٔ تهی"
 
 msgid "Invalid call %s: %s"
-msgstr "فراخوانی نامعتبر %s: %s"
+msgstr "فراخوانی %s نامعتبر است: %s"
 
 msgid "Invalid call. Nonexistent %s."
 msgstr "فراخوانی نامعتبر است؛ %s وجود ندارد."
 
 msgid "Bug: Invalid call error argument index."
-msgstr "اشکال: اندیس آرگومان در خطای فراخوانی نامعتبر است."
+msgstr "اشکال: اندیس آرگومانِ گزارش‌شده در خطای فراخوانی نامعتبر است."
 
 msgid "Bug: Argument is null pointer."
 msgstr "اشکال: آرگومان یک اشاره‌گر تهی است."
@@ -33593,29 +33734,36 @@ msgstr "اشکال: آرگومان یک اشاره‌گر تهی است."
 msgid ""
 "Invalid type in %s. The Object-derived class of argument %s (%s) is not a "
 "subclass of the expected argument class."
-msgstr "نوع در %s نامعتبر است. کلاس آرگومان %s (%s) از Object مشتق شده، اما زیرکلاسِ کلاس مورد انتظار برای این آرگومان نیست."
+msgstr ""
+"نوع آرگومان در %s نامعتبر است. کلاس آرگومان %s (%s) از Object مشتق شده، اما "
+"زیرکلاسِ کلاس مورد انتظار نیست."
 
 msgid ""
 "Invalid type in %s. The array of argument %s (%s) does not have the same "
 "element type as the expected typed array argument."
-msgstr "نوع در %s نامعتبر است. نوع عناصر آرایهٔ آرگومان %s (%s) با نوع عناصر آرایهٔ نوع‌دارِ مورد انتظار یکسان نیست."
+msgstr ""
+"نوع آرگومان در %s نامعتبر است. نوع عناصر آرایهٔ آرگومان %s (%s) با نوع عناصر"
+" آرایهٔ نوع‌دارِ مورد انتظار یکسان نیست."
 
 msgid ""
 "Invalid type in %s. The dictionary of argument %s (%s) does not have the "
 "same element type as the expected typed dictionary argument."
-msgstr "نوع در %s نامعتبر است. نوع عناصر دیکشنریِ آرگومان %s (%s) با نوع عناصر دیکشنریِ نوع‌دارِ مورد انتظار یکسان نیست."
+msgstr ""
+"نوع آرگومان در %s نامعتبر است. نوع عناصر دیکشنریِ آرگومان %s (%s) با نوع "
+"عناصر دیکشنریِ نوع‌دارِ مورد انتظار یکسان نیست."
 
 msgid "Invalid type in %s. Cannot convert argument %s from %s to %s."
-msgstr "نوع در %s نامعتبر است. تبدیل آرگومان %s از %s به %s ممکن نیست."
+msgstr ""
+"نوع آرگومان در %s نامعتبر است. نمی‌توان آرگومان %s را از %s به %s تبدیل کرد."
 
 msgid "Invalid call to %s. Expected %s argument(s)."
-msgstr "فراخوانی نامعتبر %s. تعداد آرگومان‌های مورد انتظار: %s."
+msgstr "فراخوانی %s نامعتبر است؛ انتظار می‌رفت %s آرگومان دریافت شود."
 
 msgid "Attempt to call %s on a null instance."
-msgstr "تلاش برای فراخوانی %s روی نمونه‌ای تهی."
+msgstr "نمی‌توان %s را روی نمونه‌ای تهی فراخوانی کرد."
 
 msgid "Attempt to call %s on a const instance."
-msgstr "تلاش برای فراخوانی %s روی نمونه‌ای ثابت."
+msgstr "نمی‌توان %s را روی نمونه‌ای ثابت فراخوانی کرد."
 
 msgid "Bug: Invalid call error code %s."
 msgstr "اشکال: کد خطای فراخوانی %s نامعتبر است."
@@ -33636,7 +33784,7 @@ msgid "Bad address type."
 msgstr "نوع نشانی نامعتبر است."
 
 msgid "Cannot access member without instance."
-msgstr "دسترسی به عضو بدون نمونه ممکن نیست."
+msgstr "بدون داشتن نمونه، نمی‌توان به عضو دسترسی داشت."
 
 msgid "Bad address index."
 msgstr "اندیس نشانی نامعتبر است."
@@ -33651,12 +33799,14 @@ msgid "Left operand of 'is' is a previously freed instance."
 msgstr "عملوند سمت چپ «is» نمونه‌ای است که قبلاً آزاد شده است."
 
 msgid "Invalid assignment on read-only value (on base: '%s')."
-msgstr "نمی‌توان به مقدار فقط‌خواندنی مقدار داد (روی پایهٔ «%s»)."
+msgstr "نمی‌توان مقدار فقط‌خواندنی را تغییر داد (نوع پایه: «%s»)."
 
 msgid ""
 "Cannot set value into property \"%s\" (on base \"%s\") because it is read-"
 "only."
-msgstr "نمی‌توان مقدار ویژگی «%s» (روی پایهٔ «%s») را تنظیم کرد، چون فقط‌خواندنی است."
+msgstr ""
+"نمی‌توان مقدار ویژگی «%s» را تنظیم کرد (نوع پایه: «%s»)، چون فقط‌خواندنی "
+"است."
 
 msgid "of type '%s'"
 msgstr "از نوع «%s»"
@@ -33664,31 +33814,35 @@ msgstr "از نوع «%s»"
 msgid ""
 "Invalid assignment of property or key %s with value of type '%s' on a base "
 "object of type '%s'."
-msgstr "مقداردهی به ویژگی یا کلید %s با مقداری از نوع «%s» در شیء پایه‌ای از نوع «%s» نامعتبر است."
+msgstr ""
+"مقداردهی به ویژگی یا کلید %s با مقداری از نوع «%s» در شیئی از نوع «%s» "
+"نامعتبر است."
 
 msgid ""
 "Invalid assignment of index %s (on base: '%s') with value of type '%s'."
-msgstr "مقداردهی به اندیس %s (روی پایهٔ «%s») با مقداری از نوع «%s» نامعتبر است."
+msgstr "مقداردهی به اندیس %s (در نوع «%s») با مقداری از نوع «%s» نامعتبر است."
 
 msgid "Out of bounds set index %s (on base: '%s')"
-msgstr "اندیس %s برای مقداردهی خارج از محدوده است (روی پایهٔ «%s»)"
+msgstr "اندیس %s برای مقداردهی خارج از محدوده است (نوع پایه: «%s»)"
 
 msgid "Invalid access to property or key %s on a base object of type '%s'."
-msgstr "دسترسی به ویژگی یا کلید %s در شیء پایه‌ای از نوع «%s» نامعتبر است."
+msgstr "دسترسی به ویژگی یا کلید %s در شیئی از نوع «%s» نامعتبر است."
 
 msgid "Invalid access of index %s on a base object of type: '%s'."
-msgstr "دسترسی به اندیس %s در شیء پایه‌ای از نوع «%s» نامعتبر است."
+msgstr "دسترسی به اندیس %s در شیئی از نوع «%s» نامعتبر است."
 
 msgid "Out of bounds get index %s (on base: '%s')"
-msgstr "اندیس %s برای خواندن خارج از محدوده است (روی پایهٔ «%s»)"
+msgstr "اندیس %s برای خواندن خارج از محدوده است (نوع پایه: «%s»)"
 
 msgid ""
 "Invalid assignment of property or key '%s' with value of type '%s' on a base"
 " object of type '%s'."
-msgstr "مقداردهی به ویژگی یا کلید «%s» با مقداری از نوع «%s» در شیء پایه‌ای از نوع «%s» نامعتبر است."
+msgstr ""
+"مقداردهی به ویژگی یا کلید «%s» با مقداری از نوع «%s» در شیئی از نوع «%s» "
+"نامعتبر است."
 
 msgid "Invalid access to property or key '%s' on a base object of type '%s'."
-msgstr "دسترسی به ویژگی یا کلید «%s» در شیء پایه‌ای از نوع «%s» نامعتبر است."
+msgstr "دسترسی به ویژگی یا کلید «%s» در شیئی از نوع «%s» نامعتبر است."
 
 msgid "Internal error setting property: %s"
 msgstr "خطای داخلی هنگام تنظیم ویژگی: %s"
@@ -33703,39 +33857,47 @@ msgid ""
 "Static variable does not exist anymore. Since the order in which static "
 "variables are destructed is arbitrary, consider emptying objects from them "
 "in a well-defined order manually before shutdown."
-msgstr "متغیر ایستا دیگر وجود ندارد. چون ترتیب حذف شدن متغیرهای ایستا مشخص نیست، بهتر است قبل از بسته شدن برنامه، اشیای موجود در آن‌ها را به‌صورت دستی و با ترتیبی مشخص حذف کنید."
+msgstr ""
+"متغیر ایستا دیگر وجود ندارد. ترتیب حذف متغیرهای ایستا مشخص نیست؛ بهتر است "
+"پیش از بسته شدن برنامه، اشیا را به‌صورت دستی و با ترتیبی مشخص از این متغیرها"
+" خارج کنید."
 
 msgid "Trying to assign value of type '%s' to a variable of type '%s'."
-msgstr "تلاش برای انتساب مقداری از نوع «%s» به متغیری از نوع «%s»."
+msgstr "نمی‌توان مقداری از نوع «%s» را در متغیری از نوع «%s» قرار داد."
 
 msgid "Trying to assign a value of type \"%s\" to a variable of type \"Array[%s]\"."
-msgstr "تلاش برای انتساب مقداری از نوع «%s» به متغیری از نوع «Array[%s]»."
+msgstr "نمی‌توان مقداری از نوع «%s» را در متغیری از نوع «Array[%s]» قرار داد."
 
 msgid "Trying to assign an array of type \"%s\" to a variable of type \"Array[%s]\"."
-msgstr "تلاش برای انتساب آرایه‌ای از نوع «%s» به متغیری از نوع «Array[%s]»."
+msgstr ""
+"نمی‌توان آرایه‌ای از نوع «%s» را در متغیری از نوع «Array[%s]» قرار داد."
 
 msgid ""
 "Trying to assign a value of type \"%s\" to a variable of type "
 "\"Dictionary[%s, %s]\"."
 msgstr ""
-"تلاش برای انتساب مقداری از نوع «%s» به متغیری از نوع «Dictionary[%s, %s]»."
+"نمی‌توان مقداری از نوع «%s» را در متغیری از نوع «Dictionary[%s, %s]» قرار "
+"داد."
 
 msgid ""
 "Trying to assign a dictionary of type \"%s\" to a variable of type "
 "\"Dictionary[%s, %s]\"."
-msgstr "تلاش برای انتساب دیکشنری‌ای از نوع «%s» به متغیری از نوع «Dictionary[%s, %s]»."
+msgstr ""
+"نمی‌توان دیکشنری‌ای از نوع «%s» را در متغیری از نوع «Dictionary[%s, %s]» "
+"قرار داد."
 
 msgid "Trying to assign invalid previously freed instance."
-msgstr "تلاش برای انتساب نمونهٔ نامعتبری که قبلاً آزاد شده است."
+msgstr ""
+"نمی‌توان نمونهٔ نامعتبری را که قبلاً آزاد شده است به متغیر اختصاص داد."
 
 msgid "Trying to assign a non-object value to a variable of type '%s'."
-msgstr "تلاش برای انتساب مقداری که شیء نیست به متغیری از نوع «%s»."
+msgstr "نمی‌توان مقداری را که شیء نیست در متغیری از نوع «%s» قرار داد."
 
 msgid "Trying to cast a freed object."
-msgstr "تلاش برای تبدیل نوع شیئی که آزاد شده است."
+msgstr "نمی‌توان نوع شیئی را که آزاد شده است تبدیل کرد."
 
 msgid "Invalid cast: could not convert value to '%s'."
-msgstr "تبدیل نوع نامعتبر: تبدیل مقدار به «%s» ممکن نشد."
+msgstr "تبدیل نوع نامعتبر است: مقدار به «%s» تبدیل نشد."
 
 msgid "Invalid cast: can't convert a non-object value to an object type."
 msgstr "تبدیل نوع نامعتبر: نمی‌توان مقداری را که شیء نیست به یک نوع شیء تبدیل کرد."
@@ -33744,22 +33906,23 @@ msgid "'%s' constructor"
 msgstr "سازندهٔ «%s»"
 
 msgid "Trying to get a return value of a method that returns \"void\""
-msgstr "تلاش برای دریافت مقدار بازگشتی از متدی که «void» برمی‌گرداند"
+msgstr "نمی‌توان از متدی با نوع بازگشتی «void» مقدار دریافت کرد"
 
 msgid "Trying to call an async function without \"await\"."
-msgstr "تلاش برای فراخوانی تابع ناهمگام بدون «await»."
+msgstr "تابع ناهمگام بدون «await» فراخوانی شده است."
 
 msgid "Attempted to free a RefCounted object."
-msgstr "تلاش برای آزاد کردن شیئی از نوع RefCounted."
+msgstr "نمی‌توان شیئی از نوع RefCounted را آزاد کرد."
 
 msgid "Attempted to free a locked object (calling or emitting)."
-msgstr "تلاش برای آزاد کردن شیئی قفل‌شده (در حال فراخوانی یا ارسال سیگنال)."
+msgstr ""
+"نمی‌توان شیء قفل‌شده را آزاد کرد (در حال فراخوانی یا ارسال سیگنال است)."
 
 msgid "function '%s'"
 msgstr "تابع «%s»"
 
 msgid "function '%s' in base '%s'"
-msgstr "تابع «%s» در پایهٔ «%s»"
+msgstr "تابع «%s» در نوع پایهٔ «%s»"
 
 msgid "static function '%s' in type '%s'"
 msgstr "تابع ایستای «%s» در نوع «%s»"
@@ -33777,34 +33940,37 @@ msgid "GDScript utility function \"%s()\""
 msgstr "تابع کمکی GDScript با نام «%s()»"
 
 msgid "compiler bug, function name not found"
-msgstr "اشکال کامپایلر؛ نام تابع یافت نشد"
+msgstr "اشکال کامپایلر؛ نام تابع پیدا نشد"
 
 msgid "Trying to await on a freed object."
-msgstr "تلاش برای استفاده از await روی شیئی که آزاد شده است."
+msgstr "نمی‌توان از await روی شیئی که آزاد شده است استفاده کرد."
 
 msgid "Error connecting to signal: %s during await."
 msgstr "اتصال به سیگنال %s هنگام await با خطا روبه‌رو شد."
 
 msgid "Invalid Resume (bug?)"
-msgstr "ازسرگیری نامعتبر است (اشکال؟)"
+msgstr "ازسرگیری نامعتبر است (ممکن است اشکالی در برنامه باشد)"
 
 msgid ""
 "Trying to return a value of type \"%s\" from a function whose return type is"
 " \"%s\"."
-msgstr "تلاش برای برگرداندن مقداری از نوع «%s» از تابعی که نوع بازگشتی آن «%s» است."
+msgstr "نمی‌توان مقداری از نوع «%s» را از تابعی با نوع بازگشتی «%s» برگرداند."
 
 msgid ""
 "Trying to return a value of type \"%s\" from a function whose return type is"
 " \"Array[%s]\"."
-msgstr "تلاش برای برگرداندن مقداری از نوع «%s» از تابعی که نوع بازگشتی آن «Array[%s]» است."
+msgstr ""
+"نمی‌توان مقداری از نوع «%s» را از تابعی با نوع بازگشتی «Array[%s]» برگرداند."
 
 msgid ""
 "Trying to return a value of type \"%s\" from a function whose return type is"
 " \"Dictionary[%s, %s]\"."
-msgstr "تلاش برای برگرداندن مقداری از نوع «%s» از تابعی که نوع بازگشتی آن «Dictionary[%s, %s]» است."
+msgstr ""
+"نمی‌توان مقداری از نوع «%s» را از تابعی با نوع بازگشتی «Dictionary[%s, %s]» "
+"برگرداند."
 
 msgid "Trying to return a previously freed instance."
-msgstr "تلاش برای برگرداندن نمونه‌ای که قبلاً آزاد شده است."
+msgstr "نمی‌توان نمونه‌ای را که قبلاً آزاد شده است برگرداند."
 
 msgid "Unable to iterate on object of type '%s'."
 msgstr "پیمایش شیئی از نوع «%s» ممکن نیست."
@@ -33813,10 +33979,10 @@ msgid "Unable to obtain iterator object of type '%s'."
 msgstr "دریافت شیء پیمایشگر از نوع «%s» ممکن نیست."
 
 msgid "Trying to iterate on a previously freed object."
-msgstr "تلاش برای پیمایش شیئی که قبلاً آزاد شده است."
+msgstr "نمی‌توان شیئی را که قبلاً آزاد شده است پیمایش کرد."
 
 msgid "Trying to iterate on a null value."
-msgstr "تلاش برای پیمایش مقدار تهی."
+msgstr "نمی‌توان مقدار تهی را پیمایش کرد."
 
 msgid "There was an error calling \"_iter_next\" on iterator object of type \"%s\"."
 msgstr ""
@@ -33833,10 +33999,13 @@ msgstr "پیمایش شیئی از نوع «%s» ممکن نیست (آیا نو�
 msgid ""
 "Unable to obtain iterator object of type '%s' (but was obtained on first "
 "iteration?)."
-msgstr "دریافت شیء پیمایشگر از نوع «%s» ممکن نیست (در حالی که در اولین تکرار دریافت شده بود؟)."
+msgstr ""
+"دریافت شیء پیمایشگر از نوع «%s» ممکن نیست (مگر در اولین تکرار دریافت نشده "
+"بود؟)."
 
 msgid "Trying to access non-existent autoload singleton \"%s\"."
-msgstr "تلاش برای دسترسی به تک‌نمونهٔ بارگیری خودکار «%s» که وجود ندارد."
+msgstr ""
+"تک‌نمونهٔ بارگیری خودکار «%s» وجود ندارد و نمی‌توان به آن دسترسی داشت."
 
 msgid "Assertion failed."
 msgstr "شرط تأییدی برقرار نیست."
@@ -33851,13 +34020,13 @@ msgid "Internal script error! Opcode: %s (please report)."
 msgstr "خطای داخلی اسکریپت! کد عملیات: %s (لطفاً گزارش کنید)."
 
 msgid "Class type: '%s' is not instantiable."
-msgstr "نوع کلاس «%s» قابل نمونه‌سازی نیست."
+msgstr "نمی‌توان از کلاس «%s» نمونه ساخت."
 
 msgid "Error constructing a GDScriptInstance: %s"
 msgstr "خطا هنگام ساخت GDScriptInstance: %s"
 
 msgid "Can't instantiate an abstract class."
-msgstr "نمونه‌سازی از یک کلاس انتزاعی ممکن نیست."
+msgstr "نمی‌توان از یک کلاس انتزاعی نمونه ساخت."
 
 msgid "Script is invalid!"
 msgstr "اسکریپت نامعتبر است!"
@@ -33866,18 +34035,18 @@ msgid ""
 "Script inherits from native type '%s', so it can't be assigned to an object "
 "of type: '%s'"
 msgstr ""
-"اسکریپت از نوع بومی «%s» ارث می‌برد؛ بنابراین نمی‌توان آن را به شیئی از نوع "
-"«%s» اختصاص داد"
+"اسکریپت از کلاس موتور «%s» ارث می‌برد؛ پس نمی‌توان آن را به شیئی از نوع «%s»"
+" اختصاص داد"
 
 msgid ""
 "Script inherits from native type '%s', so it can't be assigned to an object "
 "of type '%s'."
 msgstr ""
-"اسکریپت از نوع بومی «%s» ارث می‌برد؛ بنابراین نمی‌توان آن را به شیئی از نوع "
-"«%s» اختصاص داد."
+"اسکریپت از کلاس موتور «%s» ارث می‌برد؛ پس نمی‌توان آن را به شیئی از نوع «%s»"
+" اختصاص داد."
 
 msgid "Cyclic inheritance in script class."
-msgstr "وراثت چرخه‌ای در کلاس اسکریپت."
+msgstr "در کلاس اسکریپت، چرخه‌ای در وراثت وجود دارد."
 
 msgid "Cannot reload script while instances exist."
 msgstr "تا وقتی نمونه‌ها وجود دارند، نمی‌توان اسکریپت را دوباره بارگذاری کرد."
@@ -33897,13 +34066,19 @@ msgstr "باز کردن اسکریپت «%s» با خطای «%s» روبه‌ر
 msgid ""
 "Script '%s' contains invalid unicode (UTF-8), so it was not loaded. Please "
 "ensure that scripts are saved in valid UTF-8 unicode."
-msgstr "اسکریپت «%s» شامل یونیکد نامعتبر (UTF-8) است و بارگذاری نشد. مطمئن شوید اسکریپت‌ها با یونیکد معتبر UTF-8 ذخیره می‌شوند."
+msgstr ""
+"اسکریپت «%s» بارگذاری نشد، چون متن آن با کدگذاری معتبر یونیکد (UTF-8) ذخیره "
+"نشده است. مطمئن شوید اسکریپت‌ها با کدگذاری معتبر UTF-8 ذخیره می‌شوند."
 
 msgid "Wrong type for \"_get_property_list()\", must be \"Array[Dictionary]\"."
-msgstr "نوع «_get_property_list()» نادرست است؛ باید «Array[Dictionary]» باشد."
+msgstr ""
+"نوع مقدار بازگشتی «_get_property_list()» نادرست است؛ باید "
+"«Array[Dictionary]» باشد."
 
 msgid "Wrong type for \"_get_property_list()\", must be an array of dictionaries."
-msgstr "نوع «_get_property_list()» نادرست است؛ باید آرایه‌ای از دیکشنری‌ها باشد."
+msgstr ""
+"نوع مقدار بازگشتی «_get_property_list()» نادرست است؛ باید آرایه‌ای از "
+"دیکشنری‌ها باشد."
 
 msgid "\"_get_property_list()\" should return \"Array[Dictionary]\", not \"Array%s\"."
 msgstr ""
@@ -33920,7 +34095,7 @@ msgid ""
 msgstr " این پیام فقط یک‌بار نمایش داده می‌شود و برای خطاهای مشابه تکرار نمی‌شود."
 
 msgid "Wrong type for %s, must be a String."
-msgstr "نوع %s نادرست است؛ باید String باشد."
+msgstr "نوع مقدار بازگشتی %s نادرست است؛ باید String باشد."
 
 msgctxt "Locale country"
 msgid "Nauru"
