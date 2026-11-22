@@ -81,7 +81,8 @@ env:
 jobs:
   validate:
     name: بررسی ترجمه‌ها
-    runs-on: ubuntu-24.04
+    # Pure-Python checks can use the standard ARM pool independently of native builds.
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -98,7 +99,7 @@ jobs:
     # Compilation feedback is useful while reference translations are in progress.
     # Publication still requires this complete-reference gate for the same commit.
     name: بررسی کامل مرجع فارسی
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
