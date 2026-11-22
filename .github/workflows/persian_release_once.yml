@@ -2,8 +2,7 @@ name: انتشار یک‌بارهٔ گودوت فارسی
 
 on:
   schedule:
-    - cron: "55 3 22 11 *"
-    - cron: "0 4 22 11 *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
