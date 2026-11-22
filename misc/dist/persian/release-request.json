@@ -16,5 +16,7 @@
     "portable package verification",
     "SHA-256 sidecars"
   ],
-  "purpose": "Record the final release request and trigger the protected master build-and-release workflow through a reviewed merge."
+  "trigger_method": "direct-ref-fast-forward",
+  "status": "ready-for-publication",
+  "purpose": "Record the final release request and trigger the protected master build-and-release workflow through a direct fast-forward push."
 }
