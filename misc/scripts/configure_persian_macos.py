@@ -13,6 +13,13 @@ def configure(bundle):
         info = plistlib.load(source)
     if info.get("CFBundleExecutable") != "Godot" or not (contents / "MacOS/Godot").is_file():
         raise ValueError("Expected a generated Godot editor .app bundle")
+    # SCons copies these build-time plist alternatives from macos_tools.app.
+    # They are not used by the generated universal bundle. At Contents root,
+    # codesign treats them as nested non-Mach-O code and stores their signatures
+    # in extended attributes, which a portable ZIP does not retain.
+    # Remove the unused templates before the final signature, never afterwards.
+    for template in ("Info_arm64.plist", "Info_x86_64.plist"):
+        (contents / template).unlink(missing_ok=True)
     info["CFBundleDisplayName"] = "گودوت فارسی"
     info["CFBundleName"] = "گودوت فارسی"
     info["CFBundleDevelopmentRegion"] = "fa"

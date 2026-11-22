@@ -384,7 +384,7 @@ msgid "released"
 msgstr "رهاشده"
 
 msgid "Screen %s at (%s) with %s touch points"
-msgstr "صفحهٔ %s در مختصات (%s) با %s نقطهٔ لمس"
+msgstr "لمس صفحه: %s در مختصات (%s)، با %s نقطهٔ لمس"
 
 msgid ""
 "Screen dragged with %s touch points at position (%s) with velocity of (%s)"
@@ -406,7 +406,7 @@ msgid " or "
 msgstr " یا "
 
 msgid "Action has no bound inputs"
-msgstr "هیچ ورودی‌ای به این اکشن وصل نشده است"
+msgstr "برای این عملیات ورودی‌ای تعیین نشده است"
 
 msgid "Accept"
 msgstr "پذیرش"
@@ -562,10 +562,10 @@ msgid "Add Selection for Next Occurrence"
 msgstr "افزودن مورد بعدی به انتخاب"
 
 msgid "Skip Selection for Next Occurrence"
-msgstr "رد کردن مورد بعدی هنگام انتخاب"
+msgstr "انتقال انتخاب به مورد بعدی"
 
 msgid "Clear Carets and Selection"
-msgstr "پاک کردن نشانگرها و انتخاب متن"
+msgstr "پاک کردن نشانگرها و لغو انتخاب"
 
 msgid "Toggle Insert Mode"
 msgstr "تغییر حالت درج"
@@ -598,7 +598,7 @@ msgid "Find"
 msgstr "پیدا کردن"
 
 msgid "Focus Path"
-msgstr "تمرکز روی مسیر"
+msgstr "تمرکز روی کادر مسیر"
 
 msgid "Swap Input Direction"
 msgstr "تغییر جهت ورودی"
@@ -613,7 +613,7 @@ msgid "Accessibility: Keyboard Drag and Drop"
 msgstr "دسترس‌پذیری: کشیدن و رها کردن با صفحه‌کلید"
 
 msgid "Toggle Fullscreen"
-msgstr "روشن/خاموش کردن تمام‌صفحه"
+msgstr "تغییر حالت تمام‌صفحه"
 
 msgid "Invalid input %d (not passed) in expression"
 msgstr "ورودی %d در عبارت نامعتبر است (ارسال نشده است)"
@@ -787,7 +787,7 @@ msgid "Discrete"
 msgstr "گسسته"
 
 msgid "Capture"
-msgstr "گرفتن"
+msgstr "ثبت"
 
 msgid ""
 "Select and move points.\n"
@@ -806,10 +806,10 @@ msgid "Erase points."
 msgstr "نقطه‌ها را حذف کنید."
 
 msgid "Enable snap and show grid."
-msgstr "چسبیدن به شبکه را فعال کنید و شبکه را نمایش دهید."
+msgstr "چسبیدن به شبکهٔ راهنما و نمایش آن را فعال کنید."
 
 msgid "Grid Step"
-msgstr "گام شبکه"
+msgstr "گام شبکهٔ راهنما"
 
 msgid "Sync"
 msgstr "همگام‌سازی"
@@ -821,13 +821,13 @@ msgid "Independent"
 msgstr "مستقل"
 
 msgid "Cyclic Mutable"
-msgstr "چرخه‌ای تغییرپذیر"
+msgstr "چرخه‌ای با مدت متغیر"
 
 msgid "Cyclic Constant"
-msgstr "چرخه‌ای ثابت"
+msgstr "چرخه‌ای با مدت ثابت"
 
 msgid "Cyclic Length"
-msgstr "طول چرخه"
+msgstr "مدت چرخه"
 
 msgid ""
 "Cycle length in seconds for cyclic sync. All animations are time-scaled to "
@@ -888,13 +888,13 @@ msgid "Remove BlendSpace2D Triangle"
 msgstr "حذف مثلث BlendSpace2D"
 
 msgid "Reorder BlendSpace2D Point Index"
-msgstr "تغییر ترتیب ایندکس نقطهٔ BlendSpace2D"
+msgstr "تغییر شمارهٔ ترتیبی نقطهٔ BlendSpace2D"
 
 msgid "Change BlendSpace2D Point Name"
 msgstr "تغییر نام نقطهٔ BlendSpace2D"
 
 msgid "Toggle Auto Triangles"
-msgstr "روشن/خاموش کردن مثلث‌های خودکار"
+msgstr "فعال/غیرفعال کردن مثلث‌سازی خودکار"
 
 msgid "Create triangles by connecting points."
 msgstr "با اتصال نقطه‌ها مثلث بسازید."
@@ -903,13 +903,13 @@ msgid "Erase points and triangles."
 msgstr "نقطه‌ها و مثلث‌ها را پاک کنید."
 
 msgid "Generate blend triangles automatically (instead of manually)"
-msgstr "تولید مثلث‌های ترکیب به‌صورت خودکار (به‌جای دستی)"
+msgstr "مثلث‌های ترکیب را خودکار بسازید (به‌جای ساخت دستی)"
 
 msgid "Grid X Step"
-msgstr "گام شبکه در محور X"
+msgstr "گام شبکهٔ راهنما در محور X"
 
 msgid "Grid Y Step"
-msgstr "گام شبکه در محور Y"
+msgstr "گام شبکهٔ راهنما در محور Y"
 
 msgid "Max Y"
 msgstr "حداکثر Y"
@@ -945,10 +945,11 @@ msgid "Add Node to BlendTree"
 msgstr "افزودن گره به BlendTree"
 
 msgid "Node Moved"
-msgstr "گره حرکت کرد"
+msgstr "گره جابه‌جا شد"
 
 msgid "Unable to connect, port may be in use or connection may be invalid."
-msgstr "اتصال برقرار نمی‌شود. شاید درگاه در حال استفاده باشد یا اتصال معتبر نباشد."
+msgstr ""
+"اتصال برقرار نشد. شاید درگاه در حال استفاده باشد یا اتصال معتبر نباشد."
 
 msgid "Nodes Connected"
 msgstr "گره‌ها متصل شدند"
@@ -966,7 +967,7 @@ msgid "Delete Node(s)"
 msgstr "حذف گره‌ها"
 
 msgid "Toggle Filter On/Off"
-msgstr "روشن/خاموش کردن فیلتر"
+msgstr "فعال/غیرفعال کردن فیلتر"
 
 msgid "Change Filter"
 msgstr "تغییر فیلتر"
@@ -1181,7 +1182,7 @@ msgid "[built-in]"
 msgstr "[داخلی]"
 
 msgid "[foreign]"
-msgstr "[خارجی]"
+msgstr "[از صحنه‌ای دیگر]"
 
 msgid "[imported]"
 msgstr "[واردشده]"
@@ -1238,7 +1239,7 @@ msgid "Error:"
 msgstr "خطا:"
 
 msgid "Toggle Autoplay"
-msgstr "تغییر وضعیت پخش خودکار"
+msgstr "فعال/غیرفعال کردن پخش خودکار"
 
 msgid "Create New Animation"
 msgstr "ساخت انیمیشن جدید"
@@ -1268,7 +1269,7 @@ msgid "Duplicate Animation"
 msgstr "تکثیر انیمیشن"
 
 msgid "Blend Next Changed"
-msgstr "تغییر انیمیشن بعدی برای ترکیب"
+msgstr "تغییر انیمیشن بعدی در صف خودکار"
 
 msgid "Change Blend Time"
 msgstr "تغییر زمان ترکیب"
@@ -1364,10 +1365,10 @@ msgid "Differences Only"
 msgstr "فقط تفاوت‌ها"
 
 msgid "Force White Modulate"
-msgstr "اجبار به استفاده از رنگ سفید برای مدولاسیون"
+msgstr "سفید نگه‌داشتن رنگ مدولاسیون"
 
 msgid "Include Gizmos (3D)"
-msgstr "نمایش گیزموها هم فعال باشد (سه‌بعدی)"
+msgstr "نمایش گیزموها (سه‌بعدی)"
 
 msgid "Pin AnimationPlayer"
 msgstr "سنجاق کردن AnimationPlayer"
@@ -1457,25 +1458,25 @@ msgid "New Transitions Should Auto Advance"
 msgstr "پیشروی خودکار در گذارهای جدید"
 
 msgid "Animation Change Transition"
-msgstr "تغییر گذار انیمیشن"
+msgstr "تغییر نرم‌سازی فریم کلیدی انیمیشن"
 
 msgid "Animation Change Position3D"
-msgstr "تغییر موقعیت سه‌بعدی انیمیشن"
+msgstr "تغییر موقعیت سه‌بعدی فریم کلیدی انیمیشن"
 
 msgid "Animation Change Rotation3D"
-msgstr "تغییر چرخش سه‌بعدی انیمیشن"
+msgstr "تغییر چرخش سه‌بعدی فریم کلیدی انیمیشن"
 
 msgid "Animation Change Scale3D"
-msgstr "تغییر مقیاس سه‌بعدی انیمیشن"
+msgstr "تغییر مقیاس سه‌بعدی فریم کلیدی انیمیشن"
 
 msgid "Animation Change Keyframe Value"
 msgstr "تغییر مقدار فریم کلیدی انیمیشن"
 
 msgid "Animation Change Call"
-msgstr "تغییر فراخوانی متد در انیمیشن"
+msgstr "تغییر فراخوانی متد در فریم کلیدی انیمیشن"
 
 msgid "Animation Multi Change Transition"
-msgstr "تغییر گذار چند فریم کلیدی انیمیشن"
+msgstr "تغییر نرم‌سازی چند فریم کلیدی انیمیشن"
 
 msgid "Animation Multi Change Position3D"
 msgstr "تغییر موقعیت سه‌بعدی چند فریم کلیدی انیمیشن"
@@ -1496,7 +1497,7 @@ msgid "Change Animation Length"
 msgstr "تغییر مدت انیمیشن"
 
 msgid "Change Animation Loop"
-msgstr "تغییر تکرار انیمیشن"
+msgstr "تغییر حالت تکرار انیمیشن"
 
 msgid ""
 "Can't change loop mode on animation instanced from an imported scene.\n"
@@ -1576,7 +1577,7 @@ msgid "Change Track Path"
 msgstr "تغییر مسیر ترک"
 
 msgid "Toggle this track on/off."
-msgstr "این ترک را روشن/خاموش کنید."
+msgstr "این ترک را فعال یا غیرفعال کنید."
 
 msgid "Select node in scene."
 msgstr "گره را در صحنه انتخاب کنید."
@@ -1591,7 +1592,7 @@ msgid "Interpolation Mode"
 msgstr "حالت درون‌یابی"
 
 msgid "Loop Wrap Mode (Interpolate end with beginning on loop)"
-msgstr "حالت اتصال دو سر حلقه (درون‌یابی پایان با آغاز هنگام تکرار)"
+msgstr "حالت اتصال دو سر حلقه (درون‌یابی بین پایان و آغاز هنگام تکرار)"
 
 msgid "Remove this track."
 msgstr "این ترک را حذف کنید."
@@ -1630,7 +1631,7 @@ msgid "Handle mode: %s"
 msgstr "حالت دستهٔ کنترلی: %s"
 
 msgid "Stream:"
-msgstr "استریم:"
+msgstr "جریان صوتی:"
 
 msgid "Start (s):"
 msgstr "شروع (ثانیه):"
@@ -1672,19 +1673,19 @@ msgid "Go to Definition"
 msgstr "رفتن به تعریف"
 
 msgid "Insert Key..."
-msgstr "درج کلید..."
+msgstr "درج فریم کلیدی..."
 
 msgid "Duplicate Key(s)"
-msgstr "تکثیر کلیدها"
+msgstr "تکثیر فریم‌های کلیدی"
 
 msgid "Cut Key(s)"
-msgstr "برش کلید(ها)"
+msgstr "برش فریم‌های کلیدی"
 
 msgid "Copy Key(s)"
-msgstr "کپی کلید(ها)"
+msgstr "کپی فریم‌های کلیدی"
 
 msgid "Send Key(s) to RESET"
-msgstr "ارسال کلید(ها) به RESET"
+msgstr "ارسال فریم‌های کلیدی به RESET"
 
 msgid "Delete Key(s)"
 msgstr "حذف کلیدها"
@@ -1767,7 +1768,7 @@ msgstr "کشسان"
 
 msgctxt "Transition Type"
 msgid "Cubic"
-msgstr "مکعبی"
+msgstr "درجهٔ سوم"
 
 msgctxt "Transition Type"
 msgid "Circ"
@@ -1817,7 +1818,7 @@ msgid "Pick a node to animate:"
 msgstr "گره‌ای را که می‌خواهید متحرک کنید، انتخاب کنید:"
 
 msgid "Invalid track for Bezier (no suitable sub-properties)"
-msgstr "این ترک برای بزیه معتبر نیست (زیرویژگی مناسبی ندارد)"
+msgstr "این ترک برای منحنی بزیه مناسب نیست (زیرویژگی مناسبی ندارد)"
 
 msgid "Add Bezier Track"
 msgstr "افزودن ترک بزیه"
@@ -1826,16 +1827,17 @@ msgid "Track path is invalid, so can't add a key."
 msgstr "مسیر ترک معتبر نیست؛ نمی‌توانید کلیدی اضافه کنید."
 
 msgid "Track is not of type Node3D, can't insert key"
-msgstr "ترک از نوع Node3D نیست؛ نمی‌توانید کلید درج کنید"
+msgstr "گرهٔ مقصد این ترک از نوع Node3D نیست؛ نمی‌توانید فریم کلیدی درج کنید"
 
 msgid "Track is not of type MeshInstance3D, can't insert key"
-msgstr "ترک از نوع MeshInstance3D نیست؛ نمی‌توانید کلید درج کنید"
+msgstr ""
+"گرهٔ مقصد این ترک از نوع MeshInstance3D نیست؛ نمی‌توانید فریم کلیدی درج کنید"
 
 msgid "Track path is invalid, so can't add a method key."
 msgstr "مسیر ترک معتبر نیست؛ نمی‌توانید کلید متد اضافه کنید."
 
 msgid "Add Method Track Key"
-msgstr "افزودن کلید ترک متد"
+msgstr "افزودن فریم کلیدی به ترک متد"
 
 msgid "Method not found in object:"
 msgstr "متد در شیء پیدا نشد:"
@@ -1871,10 +1873,10 @@ msgid "Animation Scale Keys"
 msgstr "تغییر مقیاس زمانی کلیدهای انیمیشن"
 
 msgid "Animation Set Start Offset"
-msgstr "تنظیم آفست آغاز انیمیشن"
+msgstr "تنظیم آفست شروع صدا در انیمیشن"
 
 msgid "Animation Set End Offset"
-msgstr "تنظیم آفست پایان انیمیشن"
+msgstr "تنظیم آفست پایان صدا در انیمیشن"
 
 msgid "Make Easing Keys"
 msgstr "ساخت کلیدهای نرم‌سازی"
@@ -1883,7 +1885,7 @@ msgid "Animation Add RESET Keys"
 msgstr "افزودن کلیدهای RESET به انیمیشن"
 
 msgid "Bake Animation as Linear Keys"
-msgstr "تبدیل انیمیشن به کلیدهای خطی (Bake)"
+msgstr "بیک کردن انیمیشن به‌صورت فریم‌های کلیدی خطی"
 
 msgid "Create Node"
 msgstr "ساخت گره"
@@ -1897,7 +1899,7 @@ msgid ""
 msgstr "این انیمیشن به یک صحنهٔ واردشده تعلق دارد؛ تغییرات ترک‌های واردشده ذخیره نمی‌شوند.\n\nبرای تغییر این انیمیشن، به تنظیمات پیشرفتهٔ وارد کردن صحنه بروید و انیمیشن را انتخاب کنید.\nبعضی تنظیمات، از جمله تکرار، آنجا در دسترس‌اند. برای افزودن ترک‌های سفارشی، «ذخیره در فایل» و\n«نگه‌داشتن ترک‌های سفارشی» را فعال کنید."
 
 msgid "AnimationPlayer is inactive. The playback will not be processed."
-msgstr "AnimationPlayer غیرفعال است و پخش را پردازش نمی‌کند."
+msgstr "AnimationPlayer غیرفعال است؛ پخش انیمیشن پردازش نمی‌شود."
 
 msgid "Select an AnimationPlayer node to create and edit animations."
 msgstr "برای ساخت و ویرایش انیمیشن‌ها، یک گرهٔ AnimationPlayer انتخاب کنید."
@@ -1924,7 +1926,7 @@ msgid "Toggle method names"
 msgstr "نمایش/پنهان کردن نام متدها"
 
 msgid "Toggle function names in the track editor."
-msgstr "نمایش یا پنهان کردن نام تابع‌ها در ویرایشگر ترک."
+msgstr "نام تابع‌ها را در ویرایشگر ترک نمایش دهید یا پنهان کنید."
 
 msgid "Only show tracks from nodes selected in tree."
 msgstr "فقط ترک‌های گره‌های انتخاب‌شده در درخت را نمایش دهید."
@@ -1938,10 +1940,10 @@ msgid "Group tracks by node or display them as plain list."
 msgstr "ترک‌ها را بر اساس گره گروه‌بندی کنید یا در یک فهرست ساده نمایش دهید."
 
 msgid "Apply snapping to timeline cursor."
-msgstr "چفت‌کردن نشانگر خط زمان."
+msgstr "چفت‌شدن را برای نشانگر خط زمان فعال کنید."
 
 msgid "Apply snapping to selected key(s)."
-msgstr "چفت کردن فریم‌های کلیدی انتخاب‌شده."
+msgstr "چفت‌شدن را برای فریم‌های کلیدی انتخاب‌شده فعال کنید."
 
 msgid "Apply snapping to the nearest integer FPS."
 msgstr "چفت کردن به نزدیک‌ترین مقدار صحیحِ فریم بر ثانیه."
@@ -1977,13 +1979,13 @@ msgid "Animation properties."
 msgstr "ویژگی‌های انیمیشن."
 
 msgid "Copy Tracks..."
-msgstr "کپی ترکها..."
+msgstr "کپی ترک‌ها..."
 
 msgid "Scale Selection..."
-msgstr "تغییر مقیاس کلیدهای انتخاب‌شده..."
+msgstr "تغییر مقیاس زمانی فریم‌های کلیدی انتخاب‌شده..."
 
 msgid "Scale From Cursor..."
-msgstr "تغییر مقیاس از نشانگر..."
+msgstr "تغییر مقیاس زمانی از محل نشانگر..."
 
 msgid "Set Start Offset (Audio)"
 msgstr "تنظیم آفست شروع (صدا)"
@@ -1992,7 +1994,7 @@ msgid "Set End Offset (Audio)"
 msgstr "تنظیم آفست پایان (صدا)"
 
 msgid "Make Easing Selection..."
-msgstr "نرم‌سازی بخش انتخاب‌شده..."
+msgstr "نرم‌سازی فریم‌های کلیدی انتخاب‌شده..."
 
 msgid "Duplicate Selected Keys"
 msgstr "تکثیر فریم‌های کلیدی انتخاب‌شده"
@@ -2028,7 +2030,7 @@ msgid "Go to Previous Keyframe"
 msgstr "رفتن به فریم کلیدی قبلی"
 
 msgid "Add tracks to RESET"
-msgstr "افزودن ترکها به RESET"
+msgstr "افزودن ترک‌ها به RESET"
 
 msgid "Bake Animation..."
 msgstr "بیک کردن انیمیشن..."
@@ -2277,16 +2279,16 @@ msgid "No response."
 msgstr "پاسخی دریافت نشد."
 
 msgid "Can't resolve hostname:"
-msgstr "پیدا کردن آدرس میزبان با این نام ممکن نیست:"
+msgstr "آدرس میزبان با این نام پیدا نشد:"
 
 msgid "Can't resolve."
-msgstr "پیدا کردن آدرس میزبان با این نام ممکن نیست."
+msgstr "آدرس میزبان پیدا نشد."
 
 msgid "Request failed, return code:"
-msgstr "درخواست ناموفق بود. کد بازگشتی:"
+msgstr "درخواست انجام نشد. کد بازگشتی:"
 
 msgid "Request failed."
-msgstr "درخواست ناموفق بود."
+msgstr "درخواست انجام نشد."
 
 msgid "Cannot save response to:"
 msgstr "پاسخ را نمی‌توان در این مسیر ذخیره کرد:"
@@ -2295,13 +2297,13 @@ msgid "Write error."
 msgstr "خطای نوشتن."
 
 msgid "Request failed, too many redirects"
-msgstr "درخواست به‌دلیل تغییرمسیرهای بیش از حد ناموفق بود"
+msgstr "تعداد تغییرمسیرها بیش از حد بود؛ درخواست انجام نشد"
 
 msgid "Redirect loop."
 msgstr "حلقهٔ تغییرمسیر."
 
 msgid "Request failed, timeout"
-msgstr "درخواست ناموفق بود؛ زمان انتظار به پایان رسید"
+msgstr "درخواست انجام نشد؛ زمان انتظار به پایان رسید"
 
 msgid "Timeout."
 msgstr "زمان انتظار به پایان رسید."
@@ -2337,7 +2339,7 @@ msgid "Requesting..."
 msgstr "در حال ارسال درخواست..."
 
 msgid "Error making request"
-msgstr "خطای درخواست"
+msgstr "خطا در ارسال درخواست"
 
 msgid "Idle"
 msgstr "بیکار"
@@ -2383,7 +2385,7 @@ msgid "All"
 msgstr "همه"
 
 msgid "Repository returned with invalid data."
-msgstr "مخزن داده‌های نامعتبر برگرداند."
+msgstr "داده‌های دریافتی از مخزن معتبر نیستند."
 
 msgid "No results for \"%s\"."
 msgstr "نتیجه‌ای برای «%s» پیدا نشد."
@@ -2461,7 +2463,7 @@ msgid ""
 msgstr "پوشهٔ نصب محتوای این دارایی را تغییر دهید."
 
 msgid "Show contents of the asset and conflicting files."
-msgstr "نمایش محتوای دارایی و فایل‌های دارای تداخل."
+msgstr "محتوای دارایی و فایل‌های دارای تداخل را نمایش دهید."
 
 msgid "Contents of the asset:"
 msgstr "محتوای دارایی:"
@@ -2696,7 +2698,9 @@ msgstr "باز نگه داشتن سرور اشکال‌زدایی"
 msgid ""
 "When this option is enabled, the editor debug server will stay open and "
 "listen for new sessions started outside of the editor itself."
-msgstr "با فعال کردن این گزینه، سرور اشکال‌زدایی ویرایشگر باز می‌ماند و منتظر نشست‌های جدیدی می‌ماند که خارج از ویرایشگر شروع می‌شوند."
+msgstr ""
+"با فعال کردن این گزینه، سرور اشکال‌زدایی ویرایشگر باز می‌ماند و منتظر "
+"نشست‌های جدیدی می‌شود که خارج از خود ویرایشگر شروع می‌شوند."
 
 msgid "Customize Run Instances..."
 msgstr "سفارشی‌سازی نمونه‌های اجرا..."
@@ -2770,7 +2774,7 @@ msgid "Updating assets on target device:"
 msgstr "به‌روزرسانی دارایی‌ها در دستگاه مقصد:"
 
 msgid "Syncing headers"
-msgstr "همگام‌سازی سرصفحه‌ها"
+msgstr "همگام‌سازی سرآیندها"
 
 msgid "Getting remote file system"
 msgstr "دریافت سیستم فایل راه دور"
@@ -2815,16 +2819,16 @@ msgid "Average Time (ms)"
 msgstr "میانگین زمان (ms)"
 
 msgid "Frame %"
-msgstr "فریم %"
+msgstr "درصد زمان فریم"
 
 msgid "Physics Frame %"
-msgstr "فریم فیزیک %"
+msgstr "درصد زمان فریم فیزیک"
 
 msgid "Inclusive"
 msgstr "شامل فراخوانی‌ها"
 
 msgid "Self"
-msgstr "خود"
+msgstr "خود تابع"
 
 msgid ""
 "Inclusive: Includes time from other functions called by this function.\n"
@@ -2836,14 +2840,14 @@ msgstr ""
 "شامل فراخوانی‌ها: زمان صرف‌شده در تابع‌های دیگری را که این تابع فراخوانی می‌کند نیز دربرمی‌گیرد.\n"
 "از این گزینه برای پیدا کردن گلوگاه‌ها استفاده کنید.\n"
 "\n"
-"خود: فقط زمان صرف‌شده در خود تابع را محاسبه می‌کند، نه زمان تابع‌های دیگری را که این تابع فراخوانی می‌کند.\n"
+"خود تابع: فقط زمان صرف‌شده در خود تابع را محاسبه می‌کند، نه زمان تابع‌های دیگری را که این تابع فراخوانی می‌کند.\n"
 "از این گزینه برای یافتن تابع‌هایی که به بهینه‌سازی نیاز دارند استفاده کنید."
 
 msgid "Display internal functions"
 msgstr "نمایش تابع‌های داخلی"
 
 msgid "Frame #:"
-msgstr "فریم #:"
+msgstr "شمارهٔ فریم:"
 
 msgid "Name"
 msgstr "نام"
@@ -2864,7 +2868,7 @@ msgid "CPU"
 msgstr "پردازنده (CPU)"
 
 msgid "GPU"
-msgstr "واحد پردازش گرافیکی (GPU)"
+msgstr "پردازندهٔ گرافیکی (GPU)"
 
 msgid "Main Thread"
 msgstr "رشتهٔ اجرای اصلی"
@@ -2885,10 +2889,10 @@ msgid "%s Error:"
 msgstr "خطای %s:"
 
 msgid "%s Source"
-msgstr "منبع %s"
+msgstr "کد منبع %s"
 
 msgid "%s Source:"
-msgstr "منبع %s:"
+msgstr "کد منبع %s:"
 
 msgid "Stack Trace"
 msgstr "ردیابی پشته"
@@ -2990,7 +2994,7 @@ msgid "Show in FileSystem"
 msgstr "نمایش در سیستم فایل"
 
 msgid "View Owners..."
-msgstr "دیدن مالکان..."
+msgstr "نمایش محل‌های استفاده..."
 
 msgid "Misc"
 msgstr "متفرقه"
@@ -3020,7 +3024,7 @@ msgstr "موتور این متد را فراخوانی می‌کند.\nبرای 
 
 msgid ""
 "This method is required to be overridden when extending its base class."
-msgstr "هنگام ارث‌بری از کلاس پایهٔ این متد، باید آن را بازنویسی کنید."
+msgstr "هنگام ارث‌بری از کلاس پایه، باید این متد را بازنویسی کنید."
 
 msgid ""
 "This method has no side effects.\n"
@@ -3119,7 +3123,7 @@ msgid "This class may be changed or removed in future versions."
 msgstr "این کلاس ممکن است در نسخه‌های آینده تغییر کند یا حذف شود."
 
 msgid "Inherits:"
-msgstr "ارث می‌برد از:"
+msgstr "ارث‌بری از:"
 
 msgid "There is currently no description for this class."
 msgstr "هنوز توضیحی برای این کلاس نوشته نشده است."
@@ -3415,22 +3419,22 @@ msgid "Keywords"
 msgstr "کلیدواژه‌ها"
 
 msgid "This class is marked as deprecated."
-msgstr "این کلاس به‌عنوان منسوخ علامت‌گذاری شده است."
+msgstr "این کلاس منسوخ اعلام شده است."
 
 msgid "This class is marked as experimental."
-msgstr "این کلاس به‌عنوان آزمایشی علامت‌گذاری شده است."
+msgstr "این کلاس آزمایشی است."
 
 msgid "Matches the \"%s\" keyword."
 msgstr "با کلیدواژهٔ «%s» مطابقت دارد."
 
 msgid "This member is marked as deprecated."
-msgstr "این عضو به‌عنوان منسوخ علامت‌گذاری شده است."
+msgstr "این عضو منسوخ اعلام شده است."
 
 msgid "This member is marked as experimental."
-msgstr "این عضو به‌عنوان آزمایشی علامت‌گذاری شده است."
+msgstr "این عضو آزمایشی است."
 
 msgid "Open the %s dock."
-msgstr "باز کردن پنل %s."
+msgstr "پنل %s را باز کنید."
 
 msgid "Focus on the %s dock."
 msgstr "تمرکز روی پنل %s."
@@ -3501,7 +3505,7 @@ msgid "Error duplicating directory:"
 msgstr "خطا در تکثیر پوشه:"
 
 msgid "Unable to update dependencies for:"
-msgstr "به‌روزرسانی وابستگی‌های این مورد ممکن نیست:"
+msgstr "وابستگی‌های این مورد به‌روزرسانی نشدند:"
 
 msgid "No name provided."
 msgstr "نامی وارد نشده است."
@@ -3592,7 +3596,7 @@ msgid "Create New"
 msgstr "ساخت مورد جدید"
 
 msgid "Expand Folder"
-msgstr "گسترش پوشه"
+msgstr "باز کردن شاخهٔ پوشه"
 
 msgid "Expand Hierarchy"
 msgstr "گسترش سلسله‌مراتب"
@@ -3724,10 +3728,10 @@ msgid "Gray"
 msgstr "توسی"
 
 msgid "Go to previous selected folder/file."
-msgstr "رفتن به پوشه/فایل انتخاب‌شدهٔ قبلی."
+msgstr "به پوشه یا فایل انتخاب‌شدهٔ قبلی بروید."
 
 msgid "Go to next selected folder/file."
-msgstr "رفتن به پوشه/فایل انتخاب‌شدهٔ بعدی."
+msgstr "به پوشه یا فایل انتخاب‌شدهٔ بعدی بروید."
 
 msgid "Change Split Mode"
 msgstr "تغییر حالت تقسیم نما"
@@ -3777,7 +3781,7 @@ msgid "This group belongs to another scene and can't be edited."
 msgstr "این گروه به صحنهٔ دیگری تعلق دارد و نمی‌توانید آن را ویرایش کنید."
 
 msgid "Copy group name to clipboard."
-msgstr "کپی نام گروه در کلیپ‌بورد."
+msgstr "نام گروه را در کلیپ‌بورد کپی کنید."
 
 msgid "Global Groups"
 msgstr "گروه‌های سراسری"
@@ -3834,7 +3838,7 @@ msgid "Rename"
 msgstr "تغییر نام"
 
 msgid "Add a new group."
-msgstr "افزودن یک گروه جدید."
+msgstr "یک گروه جدید اضافه کنید."
 
 msgid "Filter Groups"
 msgstr "فیلتر گروه‌ها"
@@ -3908,7 +3912,7 @@ msgid ""
 msgstr "برای تغییر تنظیمات وارد کردن، یک فایل منبع را در سیستم فایل یا بازرس انتخاب کنید."
 
 msgid "Make Sub-Resources Unique"
-msgstr "یکتا کردن زیرمنبع‌ها"
+msgstr "ساخت نسخهٔ مستقل از زیرمنبع‌ها"
 
 msgid "Failed to load resource."
 msgstr "منبع بارگذاری نشد."
@@ -3917,7 +3921,7 @@ msgid "(Current)"
 msgstr "(فعلی)"
 
 msgid "Go to previous edited object in history."
-msgstr "رفتن به شیء قبلی در تاریخچهٔ ویرایش."
+msgstr "به شیء ویرایش‌شدهٔ قبلی در تاریخچه بروید."
 
 msgid "Expand Non-Default"
 msgstr "گسترش موارد غیرپیش‌فرض"
@@ -3950,7 +3954,7 @@ msgid "Open Inspector Dock"
 msgstr "باز کردن پنل بازرس"
 
 msgid "Go to next edited object in history."
-msgstr "رفتن به شیء بعدی در تاریخچهٔ ویرایش."
+msgstr "به شیء ویرایش‌شدهٔ بعدی در تاریخچه بروید."
 
 msgid "Save the currently edited resource."
 msgstr "منبع در حال ویرایش را ذخیره کنید."
@@ -3959,7 +3963,7 @@ msgid "Extra resource options."
 msgstr "گزینه‌های بیشتر برای منبع."
 
 msgid "Create a new resource in memory and edit it."
-msgstr "ساخت یک منبع جدید در حافظه و ویرایش آن."
+msgstr "یک منبع جدید در حافظه بسازید و آن را ویرایش کنید."
 
 msgid "Save Resource As..."
 msgstr "ذخیرهٔ منبع به‌عنوان..."
@@ -3974,22 +3978,22 @@ msgid "Open Documentation"
 msgstr "باز کردن مستندات"
 
 msgid "Make Resource Built-In"
-msgstr "درون‌ساخته کردن منبع"
+msgstr "تبدیل به منبع داخلی"
 
 msgid "Filter Properties"
 msgstr "فیلتر ویژگی‌ها"
 
 msgid "Manage object properties."
-msgstr "مدیریت ویژگی‌های شیء."
+msgstr "ویژگی‌های شیء را مدیریت کنید."
 
 msgid "Information"
 msgstr "اطلاعات"
 
 msgid "No parent to instantiate a child at."
-msgstr "گرهٔ والدی وجود ندارد که فرزند در آن نمونه‌سازی شود."
+msgstr "برای نمونه‌سازی یک فرزند، گرهٔ والدی وجود ندارد."
 
 msgid "No parent to instantiate the scenes at."
-msgstr "گرهٔ والدی وجود ندارد که صحنه‌ها در آن نمونه‌سازی شوند."
+msgstr "برای نمونه‌سازی صحنه‌ها، گرهٔ والدی وجود ندارد."
 
 msgid "Error loading scene from %s"
 msgstr "خطا در بارگذاری صحنه از %s"
@@ -4000,7 +4004,9 @@ msgstr "خطا در نمونه‌سازی صحنه از %s"
 msgid ""
 "Cannot instantiate the scene '%s' because the current scene exists within "
 "one of its nodes."
-msgstr "صحنهٔ فعلی درون یکی از گره‌های صحنهٔ «%s» قرار دارد؛ بنابراین نمی‌توان از آن نمونه ساخت."
+msgstr ""
+"نمی‌توان از صحنهٔ «%s» نمونه ساخت، چون صحنهٔ فعلی درون یکی از گره‌های آن "
+"قرار دارد."
 
 msgid "Error loading audio stream from %s"
 msgstr "خطا در بارگذاری جریان صوتی از %s"
@@ -4009,16 +4015,16 @@ msgid "Replace with Branch Scene"
 msgstr "جایگزینی با صحنهٔ شاخه"
 
 msgid "This operation can't be done on the tree root."
-msgstr "این عملیات را نمی‌توان روی ریشهٔ درخت انجام داد."
+msgstr "این کار را نمی‌توان روی ریشهٔ درخت انجام داد."
 
 msgid "Detach Script"
 msgstr "جدا کردن اسکریپت"
 
 msgid "Move Node in Parent"
-msgstr "انتقال گره در والد"
+msgstr "تغییر ترتیب گره در والد"
 
 msgid "Move Nodes in Parent"
-msgstr "انتقال گره‌ها در والد"
+msgstr "تغییر ترتیب گره‌ها در والد"
 
 msgid "Duplicate Node(s)"
 msgstr "تکثیر گره(ها)"
@@ -4129,7 +4135,8 @@ msgid "Can't operate on nodes from a foreign scene!"
 msgstr "نمی‌توان این کار را روی گره‌های صحنه‌ای دیگر انجام داد!"
 
 msgid "Can't operate on nodes the current scene inherits from!"
-msgstr "نمی‌توان این کار را روی گره‌هایی انجام داد که صحنهٔ فعلی از آن‌ها ارث می‌برد!"
+msgstr ""
+"نمی‌توان این کار را روی گره‌هایی انجام داد که صحنهٔ فعلی به ارث برده است!"
 
 msgid "This operation can't be done on instantiated scenes."
 msgstr "نمی‌توان این کار را روی صحنه‌های نمونه‌سازی‌شده انجام داد."
@@ -4144,7 +4151,7 @@ msgid "Set Shader"
 msgstr "تنظیم شیدر"
 
 msgid "Toggle Editable Children"
-msgstr "فعال/غیرفعال کردن امکان ویرایش فرزندان"
+msgstr "فعال یا غیرفعال کردن امکان ویرایش فرزندان"
 
 msgid "Cut Node(s)"
 msgstr "برش گره(ها)"
@@ -4176,14 +4183,13 @@ msgstr "بازنشانی چرخش"
 msgid ""
 "Couldn't save new scene. Likely dependencies (instances) couldn't be "
 "satisfied."
-msgstr ""
-"ذخیرهٔ صحنهٔ جدید ممکن نشد. احتمالاً وابستگی‌ها (نمونه‌ها) برآورده نشده‌اند."
+msgstr "صحنهٔ جدید ذخیره نشد. احتمالاً وابستگی‌ها (نمونه‌ها) تأمین نشده‌اند."
 
 msgid "Error saving scene."
-msgstr "خطا در ذخیره‌سازی صحنه."
+msgstr "صحنه ذخیره نشد."
 
 msgid "Error duplicating scene to save it."
-msgstr "خطا در ساخت کپی از صحنه برای ذخیرهٔ آن."
+msgstr "ساخت کپی از صحنه برای ذخیرهٔ آن با خطا روبه‌رو شد."
 
 msgid "Instantiate Script"
 msgstr "نمونه‌سازی اسکریپت"
@@ -4232,7 +4238,9 @@ msgstr "همهٔ زیرمنبع‌های صحنه"
 msgid ""
 "Filter nodes by entering a part of their name, type (if prefixed with \"type:\" or \"t:\")\n"
 "or group (if prefixed with \"group:\" or \"g:\"). Filtering is case-insensitive."
-msgstr "برای فیلتر کردن گره‌ها، بخشی از نام یا نوع آن‌ها (با پیشوند \"type:\" یا \"t:\")\nیا گروه آن‌ها (با پیشوند \"group:\" یا \"g:\") را وارد کنید. بزرگی و کوچکی حروف در فیلتر تفاوتی ندارد."
+msgstr ""
+"برای فیلتر کردن گره‌ها، بخشی از نام آن‌ها یا نوعشان (با پیشوند \"type:\" یا \"t:\")\n"
+"یا گروهشان (با پیشوند \"group:\" یا \"g:\") را وارد کنید. بزرگی و کوچکی حروف در فیلتر تفاوتی ندارد."
 
 msgid "Filter by Type"
 msgstr "فیلتر بر اساس نوع"
@@ -4253,16 +4261,16 @@ msgid ""
 msgstr "نمی‌توان اسکریپت پیوست کرد: هیچ زبانی ثبت نشده است.\nاحتمالاً هنگام ساخت این ویرایشگر، همهٔ ماژول‌های زبان غیرفعال بوده‌اند."
 
 msgid "Can't paste root node into the same scene."
-msgstr "نمی‌توان گره ریشه را در همان صحنه جای‌گذاری کرد."
+msgstr "نمی‌توان گرهٔ ریشه را در همان صحنه چسباند."
 
 msgid "Paste Node(s) as Sibling of %s"
-msgstr "چسباندن گره(ها) هم‌سطح با %s"
+msgstr "چسباندن گره‌ها هم‌سطح با %s"
 
 msgid "Paste Node(s) as Child of %s"
-msgstr "چسباندن گره(ها) به‌عنوان فرزند %s"
+msgstr "چسباندن گره‌ها به‌عنوان فرزند %s"
 
 msgid "Paste Node(s) as Root"
-msgstr "چسباندن گره(ها) به‌عنوان ریشه"
+msgstr "چسباندن گره‌ها به‌عنوان ریشه"
 
 msgid "<Unnamed> at %s"
 msgstr "<بی‌نام> در %s"
@@ -4319,7 +4327,7 @@ msgid "Delete (No Confirm)"
 msgstr "حذف (بدون تأیید)"
 
 msgid "Add/Create a New Node."
-msgstr "افزودن/ساختن یک گره جدید."
+msgstr "افزودن یا ساختن یک گرهٔ جدید."
 
 msgid ""
 "Instantiate a scene file as a Node. Creates an inherited scene if no root "
@@ -4330,13 +4338,13 @@ msgid "Filter Nodes"
 msgstr "فیلتر گره‌ها"
 
 msgid "Attach a new or existing script to the selected node."
-msgstr "پیوست کردن یک اسکریپت جدید یا موجود به گرهٔ انتخاب‌شده."
+msgstr "یک اسکریپت جدید یا موجود را به گرهٔ انتخاب‌شده پیوست کنید."
 
 msgid "Detach the script from the selected node."
 msgstr "اسکریپت را از گرهٔ انتخاب‌شده جدا کنید."
 
 msgid "Extend the script of the selected node."
-msgstr "ارث‌بری از اسکریپت گرهٔ انتخاب‌شده."
+msgstr "از اسکریپت گرهٔ انتخاب‌شده ارث‌بری کنید."
 
 msgid "Extra scene options."
 msgstr "گزینه‌های بیشتر برای صحنه."
@@ -4385,7 +4393,7 @@ msgid "Creating Mesh Previews"
 msgstr "در حال ساخت پیش‌نمایش‌های مش"
 
 msgid "Thumbnail..."
-msgstr "تصویر کوچک..."
+msgstr "تصویر بندانگشتی..."
 
 msgid "Create New %s"
 msgstr "ساخت %s جدید"
@@ -4467,12 +4475,16 @@ msgstr "منبع متنی در مسیر \"%s\" فضای زیادی روی دیس
 msgid ""
 "This resource can't be saved because it was imported from another file. Make"
 " it unique first."
-msgstr "این منبع از فایل دیگری وارد شده و قابل ذخیره نیست. ابتدا آن را یکتا کنید."
+msgstr ""
+"این منبع از فایل دیگری وارد شده و قابل ذخیره نیست. ابتدا از آن نسخهٔ مستقلی "
+"بسازید."
 
 msgid ""
 "This resource can't be saved because it does not belong to the edited scene."
 " Make it unique first."
-msgstr "این منبع متعلق به صحنهٔ در حال ویرایش نیست و قابل ذخیره نیست. ابتدا آن را یکتا کنید."
+msgstr ""
+"این منبع متعلق به صحنهٔ در حال ویرایش نیست و قابل ذخیره نیست. ابتدا از آن "
+"نسخهٔ مستقلی بسازید."
 
 msgid "Can't open file for writing:"
 msgstr "نمی‌توان فایل را برای نوشتن باز کرد:"
@@ -4487,7 +4499,7 @@ msgid "Can't open file '%s'. The file could have been moved or deleted."
 msgstr "نمی‌توان فایل «%s» را باز کرد. ممکن است جابه‌جا یا حذف شده باشد."
 
 msgid "Error while parsing file '%s'."
-msgstr "خطا هنگام تجزیهٔ فایل «%s»."
+msgstr "هنگام تجزیهٔ فایل «%s» خطایی رخ داد."
 
 msgid "Scene file '%s' appears to be invalid/corrupt."
 msgstr "به نظر می‌رسد فایل صحنهٔ «%s» نامعتبر یا خراب است."
@@ -4510,7 +4522,7 @@ msgid "Analyzing"
 msgstr "در حال بررسی"
 
 msgid "Creating Thumbnail"
-msgstr "ایجاد تصویر بندانگشتی"
+msgstr "در حال ساخت تصویر بندانگشتی"
 
 msgid "This operation can't be done without a tree root."
 msgstr "برای این کار باید گرهٔ ریشه وجود داشته باشد."
@@ -4538,7 +4550,7 @@ msgid "Save scene before running..."
 msgstr "ذخیره صحنه پیش از اجرا..."
 
 msgid "Merge With Existing"
-msgstr "یکی کردن با نمونهٔ موجود"
+msgstr "ادغام با کتابخانهٔ موجود"
 
 msgid "Apply MeshInstance Transforms"
 msgstr "اعمال تبدیل‌های MeshInstance"
@@ -4547,7 +4559,7 @@ msgid "Can't load MeshLibrary for merging!"
 msgstr "نمی‌توان MeshLibrary را برای ادغام بارگذاری کرد!"
 
 msgid "Error saving MeshLibrary!"
-msgstr "خطا در ذخیره‌سازی MeshLibrary!"
+msgstr "MeshLibrary ذخیره نشد!"
 
 msgid ""
 "An error occurred while trying to save the editor layout.\n"
@@ -4685,13 +4697,13 @@ msgid "Save modified resources before closing?"
 msgstr "منابع تغییریافته پیش از بسته شدن ذخیره شوند؟"
 
 msgid "Save changes to the following scene(s) before reloading?"
-msgstr "تغییرات صحنه(های) زیر پیش از بارگذاری دوباره ذخیره شوند؟"
+msgstr "پیش از بارگذاری دوباره، تغییرات صحنه‌های زیر ذخیره شوند؟"
 
 msgid "Save changes to the following scene(s) before quitting?"
-msgstr "تغییرات صحنه(های) زیر پیش از خروج ذخیره شوند؟"
+msgstr "پیش از خروج، تغییرات صحنه‌های زیر ذخیره شوند؟"
 
 msgid "Save changes to the following scene(s) before opening Project Manager?"
-msgstr "تغییرات صحنه(های) زیر پیش از باز کردن مدیر پروژه ذخیره شوند؟"
+msgstr "پیش از باز کردن مدیر پروژه، تغییرات صحنه‌های زیر ذخیره شوند؟"
 
 msgid ""
 "This option is deprecated. Situations where refresh must be forced are now "
@@ -4702,7 +4714,7 @@ msgid "Pick a Main Scene"
 msgstr "یک صحنهٔ اصلی انتخاب کنید"
 
 msgid "This operation can't be done without a scene."
-msgstr "این عملیات بدون صحنه قابل انجام نیست."
+msgstr "برای این کار باید صحنه‌ای وجود داشته باشد."
 
 msgid "Export Mesh Library"
 msgstr "خروجی گرفتن از کتابخانهٔ مش"
@@ -4714,10 +4726,10 @@ msgid "Quick Open Color Palette..."
 msgstr "باز کردن سریع پالت رنگ..."
 
 msgid "Unable to enable addon plugin at: '%s' parsing of config failed."
-msgstr "افزونه در مسیر «%s» فعال نشد: تجزیهٔ پیکربندی ناموفق بود."
+msgstr "افزونه در مسیر «%s» فعال نشد: تجزیهٔ فایل پیکربندی با خطا روبه‌رو شد."
 
 msgid "Unable to find script field for addon plugin at: '%s'."
-msgstr "فیلد اسکریپت افزونه در مسیر «%s» پیدا نشد."
+msgstr "فیلد «script» برای افزونهٔ مسیر «%s» پیدا نشد."
 
 msgid "Unable to load addon script from path: '%s'."
 msgstr "نمی‌توان اسکریپت افزونه را از مسیر «%s» بارگذاری کرد."
@@ -4774,10 +4786,10 @@ msgid ""
 msgstr "امکان استفاده از چند پنجره وجود ندارد، چون گزینهٔ «رابط کاربری > چند پنجره > فعال کردن» در تنظیمات ویرایشگر غیرفعال است."
 
 msgid "No Recent Scenes"
-msgstr "صحنه‌ای در فهرست اخیر نیست"
+msgstr "فهرست صحنه‌های اخیر خالی است"
 
 msgid "Clear Recent Scenes"
-msgstr "پاک کردن صحنه‌های اخیر"
+msgstr "پاک کردن فهرست صحنه‌های اخیر"
 
 msgid "There is no defined scene to run."
 msgstr "هیچ صحنه‌ای برای اجرا تعیین نشده است."
@@ -4811,15 +4823,21 @@ msgstr "هنوز صحنهٔ اصلی را انتخاب نکرده‌اید. می
 msgid ""
 "Selected scene '%s' does not exist. Select a valid one?\n"
 "You can change it later in \"Project Settings\" under the 'application' category."
-msgstr "صحنهٔ انتخاب‌شدهٔ «%s» وجود ندارد. یک صحنهٔ معتبر انتخاب می‌کنید؟\nبعداً می‌توانید آن را در بخش «برنامه» از «تنظیمات پروژه» تغییر دهید."
+msgstr ""
+"صحنهٔ انتخاب‌شدهٔ «%s» وجود ندارد. می‌خواهید صحنهٔ معتبری انتخاب کنید؟\n"
+"بعداً می‌توانید آن را در بخش «برنامه» از «تنظیمات پروژه» تغییر دهید."
 
 msgid ""
 "Selected scene '%s' is not a scene file. Select a valid one?\n"
 "You can change it later in \"Project Settings\" under the 'application' category."
-msgstr "«%s» یک فایل صحنه نیست. یک فایل صحنهٔ معتبر انتخاب می‌کنید؟\nبعداً می‌توانید آن را در بخش «برنامه» از «تنظیمات پروژه» تغییر دهید."
+msgstr ""
+"فایل انتخاب‌شدهٔ «%s» فایل صحنه نیست. می‌خواهید فایل صحنهٔ معتبری انتخاب کنید؟\n"
+"بعداً می‌توانید آن را در بخش «برنامه» از «تنظیمات پروژه» تغییر دهید."
 
 msgid "User data dir '%s' is not valid. Change to a valid one?"
-msgstr "پوشهٔ داده‌های کاربر «%s» معتبر نیست. آن را به یک پوشهٔ معتبر تغییر می‌دهید؟"
+msgstr ""
+"پوشهٔ داده‌های کاربر «%s» معتبر نیست. می‌خواهید پوشهٔ معتبری جایگزین آن "
+"کنید؟"
 
 msgid ""
 "Cannot run the script because it contains errors, check the output log."
@@ -4831,7 +4849,9 @@ msgstr "این اسکریپت از EditorScript ارث‌بری نمی‌کند 
 msgid ""
 "Cannot run the script because it's not a tool script (add the @tool "
 "annotation at the top)."
-msgstr "این اسکریپت در حالت ابزار نیست و اجرا نمی‌شود (`@tool` را به ابتدای آن اضافه کنید)."
+msgstr ""
+"این اسکریپت در حالت ابزار نیست و اجرا نمی‌شود (حاشیه‌نویسی @tool را به "
+"ابتدای آن اضافه کنید)."
 
 msgid ""
 "Cannot run the script because it's not a tool script (add the [Tool] "
@@ -4954,7 +4974,7 @@ msgid "Open Editor Settings Folder"
 msgstr "باز کردن پوشهٔ تنظیمات ویرایشگر"
 
 msgid "Manage Editor Features..."
-msgstr "مدیریت ویژگی‌های ویرایشگر..."
+msgstr "مدیریت قابلیت‌های ویرایشگر..."
 
 msgid "Manage Export Templates..."
 msgstr "مدیریت قالب‌های خروجی..."
@@ -4969,16 +4989,16 @@ msgid "Main Menu"
 msgstr "منوی اصلی"
 
 msgid "Lock Selected Node(s)"
-msgstr "قفل کردن گره(های) انتخاب‌شده"
+msgstr "قفل کردن گره‌های انتخاب‌شده"
 
 msgid "Unlock Selected Node(s)"
-msgstr "باز کردن قفل گره(های) انتخاب‌شده"
+msgstr "باز کردن قفل گره‌های انتخاب‌شده"
 
 msgid "Group Selected Node(s)"
-msgstr "گروه‌بندی گره(های) انتخاب‌شده"
+msgstr "گروه‌بندی گره‌های انتخاب‌شده"
 
 msgid "Ungroup Selected Node(s)"
-msgstr "خارج کردن گره(های) انتخاب‌شده از گروه"
+msgstr "خارج کردن گره‌های انتخاب‌شده از گروه"
 
 msgid "Pan View"
 msgstr "جابه‌جایی نما"

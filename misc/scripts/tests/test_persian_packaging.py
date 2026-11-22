@@ -173,7 +173,13 @@ class MacOSPackageTests(unittest.TestCase):
                     },
                     output,
                 )
+            # The real SCons template includes these unused architecture plists.
+            # A signed ZIP must not depend on extended attributes for either one.
+            for name in ("Info_arm64.plist", "Info_x86_64.plist"):
+                (contents / name).write_bytes(b"unused architecture template")
             macos.configure(bundle)
+            for name in ("Info_arm64.plist", "Info_x86_64.plist"):
+                self.assertFalse((contents / name).exists())
             with (contents / "Info.plist").open("rb") as source:
                 info = plistlib.load(source)
             self.assertEqual(info["LSMinimumSystemVersion"], "11.0")
@@ -203,6 +209,8 @@ class MacOSPackageTests(unittest.TestCase):
             manifest = json.loads((target / "build-info.json").read_text(encoding="utf-8"))
             smoke.verify_manifest(target, manifest)
             self.assertEqual(manifest["architecture"], "universal")
+            for name in ("Info_arm64.plist", "Info_x86_64.plist"):
+                self.assertNotIn("Godot-Persian.app/Contents/" + name, manifest["files"])
             self.assertEqual(manifest["executable"], "Godot-Persian.app/Contents/MacOS/Godot")
             self.assertTrue((target / "_sc_").is_file())
             self.assertFalse((target / "Godot-Persian.app/Contents/MacOS/_sc_").exists())
