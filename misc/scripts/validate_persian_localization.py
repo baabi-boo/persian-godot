@@ -49,6 +49,40 @@ def key(entry: polib.POEntry) -> tuple[str, str, str]:
     return (entry.msgctxt or "", entry.msgid, entry.msgid_plural or "")
 
 
+def shared_domain_conflicts() -> list[dict[str, Any]]:
+    """Check catalogs merged into one runtime domain before expensive builds.
+
+    The editor and common controls both load into godot.editor. Their keys are
+    (context, singular source), so different translations or plural definitions
+    would depend on load order even when each catalog validates independently.
+    """
+    messages: dict[tuple[str, str], tuple[str, tuple[Any, ...]]] = {}
+    conflicts = []
+    for category in ("editor", "extractable"):
+        for entry in polib.pofile(str(CATALOGS[category])):
+            if entry.obsolete:
+                continue
+            runtime_key = (entry.msgctxt or "", entry.msgid)
+            value = (
+                entry.msgid_plural or "",
+                entry.msgstr,
+                tuple(sorted((str(index), text) for index, text in entry.msgstr_plural.items())),
+            )
+            previous = messages.get(runtime_key)
+            if previous is not None and previous[1] != value:
+                conflicts.append(
+                    {
+                        "domain": "godot.editor",
+                        "context": runtime_key[0],
+                        "msgid": entry.msgid,
+                        "catalogs": [previous[0], category],
+                    }
+                )
+            else:
+                messages[runtime_key] = (category, value)
+    return conflicts
+
+
 def extract_templates(destination: Path) -> None:
     env = os.environ.copy()
     env["GODOT_PERSIAN_TEMPLATE_DIR"] = str(destination)
@@ -252,7 +286,13 @@ def main() -> int:
         if args.templates is None:
             extract_templates(directory)
         results = {name: validate_catalog(name, polib.pofile(str(directory / f"{name}.pot"))) for name in CATALOGS}
-    report = {"schema_version": 1, "catalogs": results, "built_in_reference_required": args.require_docs}
+    conflicts = shared_domain_conflicts()
+    report = {
+        "schema_version": 1,
+        "catalogs": results,
+        "built_in_reference_required": args.require_docs,
+        "runtime_domain_conflicts": conflicts,
+    }
     failed = []
     for name, result in results.items():
         print(
@@ -267,6 +307,9 @@ def main() -> int:
             or (mandatory and result["missing_messages"])
         ):
             failed.append(name)
+    if conflicts:
+        failed.append("runtime_domains")
+        print(f"Conflicting translations in shared runtime domains: {len(conflicts)}", file=sys.stderr)
     report["passed"] = not failed
     report["failed_categories"] = failed
     if args.report:

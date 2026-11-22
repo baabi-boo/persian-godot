@@ -65,6 +65,48 @@ class FormattingTests(unittest.TestCase):
         )
 
 
+class SharedDomainTests(unittest.TestCase):
+    def check_catalogs(self, editor_entry, common_entry):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = {}
+            for category, entry in (("editor", editor_entry), ("extractable", common_entry)):
+                catalog = polib.POFile()
+                catalog.append(entry)
+                paths[category] = Path(directory) / f"{category}.po"
+                catalog.save(str(paths[category]))
+            with patch.dict(validator.CATALOGS, paths):
+                return validator.shared_domain_conflicts()
+
+    def test_shared_file_label_must_not_depend_on_catalog_load_order(self):
+        conflicts = self.check_catalogs(
+            polib.POEntry(msgid="File:", msgstr="فایل:"),
+            polib.POEntry(msgid="File:", msgstr="پرونده:"),
+        )
+        self.assertEqual([entry["msgid"] for entry in conflicts], ["File:"])
+        self.assertFalse(
+            self.check_catalogs(
+                polib.POEntry(msgid="File:", msgstr="فایل:"),
+                polib.POEntry(msgid="File:", msgstr="فایل:"),
+            )
+        )
+
+    def test_distinct_contexts_can_have_distinct_translations(self):
+        self.assertFalse(
+            self.check_catalogs(
+                polib.POEntry(msgid="Space", msgctxt="physics", msgstr="فضا"),
+                polib.POEntry(msgid="Space", msgctxt="keyboard", msgstr="فاصله"),
+            )
+        )
+
+    def test_plural_disagreement_in_shared_domain_is_rejected(self):
+        self.assertTrue(
+            self.check_catalogs(
+                polib.POEntry(msgid="%d file", msgid_plural="%d files", msgstr_plural={0: "%d فایل", 1: "%d فایل"}),
+                polib.POEntry(msgid="%d file", msgid_plural="%d files", msgstr_plural={0: "%d فایل", 1: "%d پرونده"}),
+            )
+        )
+
+
 class ExtractionTests(unittest.TestCase):
     def test_class_extractor_preserves_line_number_parser(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -252,7 +252,7 @@ jobs:
             --entitlements misc/dist/macos/editor.entitlements \
             --sign - bin/godot_macos_editor_persian.app
           codesign --verify --deep --strict bin/godot_macos_editor_persian.app
-          lipo -verify_arch x86_64 arm64 bin/godot_macos_editor_persian.app/Contents/MacOS/Godot
+          lipo bin/godot_macos_editor_persian.app/Contents/MacOS/Godot -verify_arch x86_64 arm64
       - name: ذخیرهٔ کش ساخت
         uses: ./.github/actions/godot-cache-save
         with:

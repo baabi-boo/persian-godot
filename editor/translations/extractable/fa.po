@@ -75,7 +75,7 @@ msgid "Toggle the visibility of hidden files."
 msgstr "تغییر پدیدار بودن فایل‌های مخفی شده."
 
 msgid "File:"
-msgstr "پرونده:"
+msgstr "فایل:"
 
 msgid "Create Folder"
 msgstr "ساخت پوشه"
@@ -124,7 +124,7 @@ msgstr "(دیگر)"
 
 #: core/os/os.h
 msgid "Open in File Manager"
-msgstr "باز کردن در مدیر پرونده"
+msgstr "باز کردن در مدیر فایل"
 
 #: core/os/os.h
 msgid "Show in File Manager"
@@ -204,7 +204,7 @@ msgstr "ذخیرهٔ پالت رنگ"
 
 #: scene/gui/color_picker.cpp
 msgid "The changes to this palette have not been saved to a file."
-msgstr "تغییرات این پالت در پرونده‌ای ذخیره نشده‌اند."
+msgstr "تغییرات این پالت هنوز در فایل ذخیره نشده‌اند."
 
 #: scene/gui/color_picker.cpp
 msgid "Save the current color palette to reuse later."
@@ -386,7 +386,7 @@ msgstr "شما اجازهٔ دسترسی به محتویات این پوشه ر�
 
 #: scene/gui/file_dialog.cpp
 msgid "All Files"
-msgstr "همهٔ پرونده‌ها"
+msgstr "همهٔ فایل‌ها"
 
 #: scene/gui/file_dialog.cpp
 msgid "Drive"
@@ -626,7 +626,7 @@ msgstr "خط تیرهٔ اختیاری (SHY)"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Emoji & Symbols"
-msgstr "شکلک‌ها و نمادها"
+msgstr "ایموجی و نمادها"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Text Writing Direction"
