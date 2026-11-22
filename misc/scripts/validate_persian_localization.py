@@ -70,14 +70,12 @@ def shared_domain_conflicts() -> list[dict[str, Any]]:
             )
             previous = messages.get(runtime_key)
             if previous is not None and previous[1] != value:
-                conflicts.append(
-                    {
-                        "domain": "godot.editor",
-                        "context": runtime_key[0],
-                        "msgid": entry.msgid,
-                        "catalogs": [previous[0], category],
-                    }
-                )
+                conflicts.append({
+                    "domain": "godot.editor",
+                    "context": runtime_key[0],
+                    "msgid": entry.msgid,
+                    "catalogs": [previous[0], category],
+                })
             else:
                 messages[runtime_key] = (category, value)
     return conflicts
