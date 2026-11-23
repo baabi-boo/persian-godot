@@ -392,7 +392,7 @@ msgid "Dynamic Fonts"
 msgstr "فونت‌های پویا"
 
 msgid "Use Oversampling"
-msgstr "استفاده از بیش‌نمونه‌گیری"
+msgstr "استفاده از بیش‌نمونه‌برداری"
 
 msgid "Rendering Device"
 msgstr "دستگاه رندر"
@@ -1049,7 +1049,7 @@ msgid "Hinting"
 msgstr "هینتینگ فونت"
 
 msgid "Oversampling"
-msgstr "بیش‌نمونه‌گیری"
+msgstr "بیش‌نمونه‌برداری"
 
 msgid "Metadata Overrides"
 msgstr "مقادیر جایگزین فراداده"
@@ -1599,7 +1599,7 @@ msgid "AABB"
 msgstr "AABB"
 
 msgid "Decal"
-msgstr "دیکال"
+msgstr "دکال"
 
 msgid "Fog Volume"
 msgstr "حجم مه"
@@ -1866,7 +1866,7 @@ msgid "Environment"
 msgstr "محیط"
 
 msgid "Icon"
-msgstr "آیکن"
+msgstr "آیکون"
 
 msgid "Mouse Cursor"
 msgstr "نشانگر ماوس"
@@ -2622,7 +2622,7 @@ msgid "Interp to End"
 msgstr "درون‌یابی تا پایان عمر"
 
 msgid "Interpolate"
-msgstr "میان‌یابی"
+msgstr "درون‌یابی"
 
 msgid "Base Size"
 msgstr "اندازهٔ پایه"
@@ -2805,7 +2805,7 @@ msgid "Rotates"
 msgstr "چرخش با مسیر"
 
 msgid "Cubic Interp"
-msgstr "میان‌یابی مکعبی"
+msgstr "درون‌یابی مکعبی"
 
 msgid "Sync to Physics"
 msgstr "همگام‌سازی با فیزیک"
@@ -3397,7 +3397,7 @@ msgid "Text Behavior"
 msgstr "رفتار متن"
 
 msgid "Icon Behavior"
-msgstr "رفتار آیکن"
+msgstr "رفتار آیکون"
 
 msgid "Use Top Left"
 msgstr "استفاده از گوشهٔ بالا چپ"
@@ -3445,7 +3445,7 @@ msgid "Tooltip"
 msgstr "راهنمای شناور"
 
 msgid "Focus"
-msgstr "تمرکز"
+msgstr "فوکوس"
 
 msgid "Neighbor Left"
 msgstr "همسایهٔ چپ"
@@ -3463,7 +3463,7 @@ msgid "Previous"
 msgstr "قبلی"
 
 msgid "Mouse"
-msgstr "موس"
+msgstr "ماوس"
 
 msgid "Shortcut Context"
 msgstr "محدودهٔ میانبر"
@@ -3529,7 +3529,7 @@ msgid "Max Columns"
 msgstr "حداکثر تعداد ستون‌ها"
 
 msgid "Icon Scale"
-msgstr "مقیاس آیکن"
+msgstr "مقیاس آیکون"
 
 msgid "Visible Characters"
 msgstr "نویسه‌های نمایان"
@@ -3859,7 +3859,7 @@ msgid "Particles Anim Loop"
 msgstr "تکرار انیمیشن ذرات"
 
 msgid "Load Path"
-msgstr "مسیر بارگیری"
+msgstr "مسیر بارگذاری"
 
 msgid "Up Vector"
 msgstr "بردار بالا"
@@ -4132,7 +4132,7 @@ msgid "Embedded Border"
 msgstr "حاشیهٔ پنجرهٔ توکار"
 
 msgid "Embedded Unfocused Border"
-msgstr "حاشیهٔ پنجرهٔ توکار بدون تمرکز"
+msgstr "حاشیهٔ پنجرهٔ توکار بدون فوکوس"
 
 msgid "Title Outline Size"
 msgstr "اندازهٔ خط دور عنوان"
@@ -4180,7 +4180,7 @@ msgid "Scrollbar V Separation"
 msgstr "فاصلهٔ عمودی نوار پیمایش"
 
 msgid "Icon Margin"
-msgstr "حاشیهٔ آیکن"
+msgstr "حاشیهٔ آیکون"
 
 msgid "Margin Left"
 msgstr "حاشیهٔ چپ"
@@ -4470,7 +4470,7 @@ msgstr "آستانهٔ کشیدن"
 
 #: core/config/project_settings.cpp
 msgid "Auto Focus Strategy"
-msgstr "روش تمرکز خودکار"
+msgstr "روش فوکوس خودکار"
 
 #: core/config/project_settings.cpp
 msgid "Max Resource Descriptors"
@@ -4522,7 +4522,7 @@ msgstr "چاپ در stdout"
 
 #: core/input/input.cpp
 msgid "Ignore Joypad on Unfocused Application"
-msgstr "نادیده‌گرفتن دستهٔ بازی وقتی برنامه در تمرکز نیست"
+msgstr "نادیده گرفتن دستهٔ بازی وقتی برنامه فوکوس ندارد"
 
 #: core/input/input.cpp
 msgid "Legacy Just Pressed Behavior"
@@ -4574,11 +4574,11 @@ msgstr "شکل سلول"
 
 #: core/math/a_star_grid_2d.cpp
 msgid "Default Compute Heuristic"
-msgstr "تابع ابتکاری پیش‌فرض محاسبه"
+msgstr "روش ابتکاری پیش‌فرض محاسبهٔ هزینه"
 
 #: core/math/a_star_grid_2d.cpp
 msgid "Default Estimate Heuristic"
-msgstr "تابع ابتکاری پیش‌فرض تخمین"
+msgstr "روش ابتکاری پیش‌فرض تخمین هزینه"
 
 #: core/register_core_types.cpp
 msgid "Connect Timeout Seconds"
@@ -4618,7 +4618,7 @@ msgstr "حساس به بزرگی و کوچکی حروف"
 
 #: core/string/fuzzy_search.cpp
 msgid "Filter Low Scores"
-msgstr "فیلترکردن امتیازهای پایین"
+msgstr "کنار گذاشتن نتایج با امتیاز پایین"
 
 #: core/string/fuzzy_search.cpp
 msgid "Filter Factor"
@@ -4940,7 +4940,7 @@ msgstr "حفظ حالت استراحت سراسری برای استخوان‌ه
 #: editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp
 #: scene/3d/retarget_modifier_3d.cpp
 msgid "Copy Bone Skin Scale"
-msgstr "کپی‌کردن مقیاس پوست استخوان"
+msgstr "کپی مقیاس اسکین استخوان"
 
 #: editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp
 #: scene/3d/retarget_modifier_3d.cpp
@@ -5210,11 +5210,11 @@ msgstr "غیرفعال‌سازی اجباری فشرده‌سازی"
 
 #: editor/import/3d/resource_importer_scene.cpp modules/gltf/gltf_state.cpp
 msgid "Skins"
-msgstr "پوست‌ها"
+msgstr "اسکین‌ها"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Use Named Skins"
-msgstr "استفاده از پوست‌های نام‌گذاری‌شده"
+msgstr "اتصال اسکین با نام استخوان‌ها"
 
 #: editor/import/3d/resource_importer_scene.cpp
 msgid "Remove Immutable Tracks"
@@ -5592,11 +5592,11 @@ msgstr "تبدیل منابع متنی به دودویی"
 
 #: editor/scene/3d/bone_map_editor_plugin.cpp
 msgid "Current Group Idx"
-msgstr "اندیس گروه کنونی"
+msgstr "اندیس گروه فعلی"
 
 #: editor/scene/3d/bone_map_editor_plugin.cpp
 msgid "Current Bone Idx"
-msgstr "اندیس استخوان کنونی"
+msgstr "اندیس استخوان فعلی"
 
 #: editor/scene/3d/gizmos/particles_3d_emission_shape_gizmo_plugin.cpp
 msgid "Particles Emission Shape"
@@ -5700,7 +5700,7 @@ msgstr "پیمایش تاریخچه با دکمه‌های اضافی ماوس"
 
 #: editor/settings/editor_settings.cpp
 msgid "Save on Focus Loss"
-msgstr "ذخیره هنگام از دست‌رفتن تمرکز"
+msgstr "ذخیره هنگام از دست دادن فوکوس"
 
 #: editor/settings/editor_settings.cpp
 msgid "Accept Dialog Cancel OK Buttons"
@@ -5712,7 +5712,7 @@ msgstr "نمایش خطاهای داخلی در اعلان‌های گذرا"
 
 #: editor/settings/editor_settings.cpp
 msgid "Import Resources When Unfocused"
-msgstr "وارد کردن منابع وقتی ویرایشگر در تمرکز نیست"
+msgstr "وارد کردن منابع وقتی ویرایشگر فوکوس ندارد"
 
 #: editor/settings/editor_settings.cpp main/main.cpp
 msgid "V-Sync Mode"
@@ -5852,7 +5852,7 @@ msgstr "نمایش تصویر بندانگشتی هنگام مکث نشانگر"
 
 #: editor/settings/editor_settings.cpp
 msgid "Auto Select Current Scene File"
-msgstr "انتخاب خودکار فایل صحنهٔ کنونی"
+msgstr "انتخاب خودکار فایل صحنهٔ فعلی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Restore Windows on Load"
@@ -6129,7 +6129,7 @@ msgstr "تأخیر تکمیل کد"
 
 #: editor/settings/editor_settings.cpp
 msgid "Put Callhint Tooltip Below Current Line"
-msgstr "نمایش راهنمای فراخوانی زیر خط کنونی"
+msgstr "نمایش راهنمای فراخوانی زیر خط فعلی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Complete File Paths"
@@ -6509,7 +6509,7 @@ msgstr "ساخت ترک‌های بازنشانی به‌صورت پیش‌فر�
 
 #: editor/settings/editor_settings.cpp
 msgid "Insert at Current Time"
-msgstr "درج در زمان کنونی"
+msgstr "افزودن در زمان فعلی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Onion Layers Past Color"
@@ -7603,7 +7603,7 @@ msgstr "تانسور لختی"
 
 #: modules/gltf/extensions/physics/gltf_physics_shape.cpp
 msgid "Is Trigger"
-msgstr "محرک است"
+msgstr "استفاده به‌عنوان تریگر"
 
 #: modules/gltf/gltf_document.cpp
 msgid "Fallback Image Format"
@@ -9410,7 +9410,7 @@ msgstr "گزینه‌های سفارشی"
 
 #: platform/macos/export/export_plugin.cpp
 msgid "Notarization"
-msgstr "تأیید رسمی برنامه"
+msgstr "تأیید برنامه توسط اپل"
 
 #: platform/macos/export/export_plugin.cpp
 msgid "API UUID"
@@ -10797,7 +10797,7 @@ msgstr "مسیر منبع"
 
 #: scene/3d/physics/area_3d.cpp
 msgid "Reverb Bus"
-msgstr "گذرگاه بازآوایی"
+msgstr "گذرگاه ریورب"
 
 #: scene/3d/physics/area_3d.cpp
 msgid "Uniformity"
@@ -11288,7 +11288,7 @@ msgstr "شفافیت"
 
 #: scene/3d/visual_instance_3d.cpp
 msgid "Extra Cull Margin"
-msgstr "حاشیهٔ اضافی تشخیص نمایانی"
+msgstr "حاشیهٔ اضافی محدودهٔ نمایش"
 
 #: scene/3d/visual_instance_3d.cpp
 msgid "LOD Bias"
@@ -11403,7 +11403,7 @@ msgstr "درخواست رفتن به زمان"
 
 #: scene/animation/animation_blend_tree.h
 msgid "Current State"
-msgstr "حالت کنونی"
+msgstr "حالت فعلی"
 
 #: scene/animation/animation_mixer.cpp
 msgid "Root Motion"
@@ -11946,7 +11946,7 @@ msgstr "مقیاس‌بندی منوها"
 
 #: scene/gui/graph_node.cpp
 msgid "Slots Focus Mode"
-msgstr "حالت تمرکز جایگاه‌ها"
+msgstr "حالت فوکوس جایگاه‌ها"
 
 #: scene/gui/item_list.cpp scene/gui/option_button.cpp scene/gui/tree.cpp
 msgid "Allow Reselect"
@@ -12094,7 +12094,7 @@ msgstr "فعال‌بودن انتخاب"
 #: scene/gui/line_edit.cpp scene/gui/rich_text_label.cpp
 #: scene/gui/text_edit.cpp
 msgid "Deselect on Focus Loss Enabled"
-msgstr "فعال‌بودن لغو انتخاب هنگام ازدست‌رفتن تمرکز"
+msgstr "لغو انتخاب هنگام از دست دادن فوکوس"
 
 #: scene/gui/line_edit.cpp scene/gui/rich_text_label.cpp
 #: scene/gui/text_edit.cpp
@@ -12107,7 +12107,7 @@ msgstr "نمایش نویسه‌های کنترلی"
 
 #: scene/gui/line_edit.cpp scene/gui/spin_box.cpp
 msgid "Select All on Focus"
-msgstr "انتخاب همه هنگام دریافت تمرکز"
+msgstr "انتخاب همه هنگام گرفتن فوکوس"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Virtual Keyboard"
@@ -12115,7 +12115,7 @@ msgstr "صفحه‌کلید مجازی"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Show on Focus"
-msgstr "نمایش هنگام دریافت تمرکز"
+msgstr "نمایش هنگام گرفتن فوکوس"
 
 #: scene/gui/line_edit.cpp scene/gui/text_edit.cpp
 msgid "Blink Interval"
@@ -12324,11 +12324,11 @@ msgstr "گام سفارشی"
 
 #: scene/gui/scroll_container.cpp
 msgid "Follow Focus"
-msgstr "دنبال‌کردن تمرکز"
+msgstr "دنبال کردن کنترل دارای فوکوس"
 
 #: scene/gui/scroll_container.cpp
 msgid "Draw Focus Border"
-msgstr "رسم کادر تمرکز"
+msgstr "نمایش کادر فوکوس"
 
 #: scene/gui/scroll_container.cpp
 msgid "Scrollbar"
@@ -12448,7 +12448,7 @@ msgstr "هدف ماوس"
 
 #: scene/gui/tab_bar.cpp scene/gui/tab_container.cpp
 msgid "Current Tab"
-msgstr "زبانهٔ کنونی"
+msgstr "زبانهٔ فعلی"
 
 #: scene/gui/tab_bar.cpp scene/gui/tab_container.cpp
 msgid "Tab Alignment"
@@ -12508,7 +12508,7 @@ msgstr "موقعیت زبانه‌ها"
 
 #: scene/gui/tab_container.cpp
 msgid "Tabs Visible"
-msgstr "نمایانی زبانه‌ها"
+msgstr "نمایش زبانه‌ها"
 
 #: scene/gui/tab_container.cpp
 msgid "Use Hidden Tabs for Min Size"
@@ -12516,7 +12516,7 @@ msgstr "محاسبهٔ حداقل اندازه با زبانه‌های پنها
 
 #: scene/gui/tab_container.cpp
 msgid "Tab Focus Mode"
-msgstr "حالت تمرکز زبانه"
+msgstr "حالت فوکوس زبانه"
 
 #: scene/gui/text_edit.cpp
 msgid "Empty Selection Clipboard Enabled"
@@ -12584,11 +12584,11 @@ msgstr "فاصله‌ها"
 
 #: scene/gui/text_edit.cpp
 msgid "Text Edit Idle Detect (sec)"
-msgstr "مهلت تشخیص بی‌کاری ویرایش متن (ثانیه)"
+msgstr "مهلت تشخیص توقف ویرایش متن (ثانیه)"
 
 #: scene/gui/text_edit.cpp
 msgid "Text Edit Undo Stack Max Size"
-msgstr "حداکثر اندازهٔ تاریخچهٔ واگرد متن"
+msgstr "حداکثر اندازهٔ تاریخچهٔ بازگردانی متن"
 
 #: scene/gui/texture_button.cpp
 msgctxt "Ordinary"
@@ -12601,7 +12601,7 @@ msgstr "قرارگرفتن نشانگر"
 
 #: scene/gui/texture_button.cpp
 msgid "Focused"
-msgstr "دارای تمرکز"
+msgstr "دارای فوکوس"
 
 #: scene/gui/texture_button.cpp
 msgid "Click Mask"
@@ -12637,7 +12637,7 @@ msgstr "حداقل ارتفاع سفارشی"
 
 #: scene/gui/tree.cpp
 msgid "Column Titles Visible"
-msgstr "نمایانی عنوان ستون‌ها"
+msgstr "نمایش عنوان ستون‌ها"
 
 #: scene/gui/tree.cpp
 msgid "Hide Folding"
@@ -12717,7 +12717,7 @@ msgstr "برش فرزندان"
 
 #: scene/main/canvas_item.cpp
 msgid "Oversampling with Scale"
-msgstr "فرانمونه‌برداری متناسب با مقیاس"
+msgstr "بیش‌نمونه‌برداری متناسب با مقیاس"
 
 #: scene/main/canvas_item.cpp servers/rendering/shader_types.cpp
 msgid "Diffuse"
@@ -12729,11 +12729,11 @@ msgstr "درخشندگی"
 
 #: scene/main/http_request.cpp
 msgid "Keep Partial Download"
-msgstr "نگه‌داشتن بارگیری ناقص"
+msgstr "نگه‌داشتن دانلود ناقص"
 
 #: scene/main/http_request.cpp
 msgid "Append to Download File"
-msgstr "افزودن به فایل بارگیری"
+msgstr "افزودن به فایل دانلود"
 
 #: scene/main/http_request.cpp
 msgid "Accept Gzip"
@@ -12793,7 +12793,7 @@ msgstr "ریشهٔ صحنهٔ در حال ویرایش"
 
 #: scene/main/scene_tree.cpp
 msgid "Current Scene"
-msgstr "صحنهٔ کنونی"
+msgstr "صحنهٔ فعلی"
 
 #: scene/main/scene_tree.cpp
 msgid "Root"
@@ -12953,7 +12953,7 @@ msgstr "ضریب مقیاس‌بندی سه‌بعدی"
 #: scene/main/viewport.cpp servers/rendering/rendering_server.cpp
 #: servers/rendering/storage/render_scene_buffers.cpp
 msgid "Texture Mipmap Bias"
-msgstr "اریبی Mipmap بافت"
+msgstr "سوگیری سطح میپ‌مپ بافت"
 
 #: scene/main/viewport.cpp servers/rendering/rendering_server.cpp
 #: servers/rendering/storage/render_scene_buffers.cpp
@@ -13006,7 +13006,7 @@ msgstr "ماسک فیلتر لایه‌های بوم"
 
 #: scene/main/viewport.cpp
 msgid "Oversampling Override"
-msgstr "ضریب جایگزین فرانمونه‌برداری"
+msgstr "ضریب جایگزین بیش‌نمونه‌برداری"
 
 #: scene/main/viewport.cpp
 msgid "Size 2D Override Stretch"
@@ -13034,7 +13034,7 @@ msgstr "تنظیم اندازه مطابق کنترل‌ها"
 
 #: scene/main/window.cpp
 msgid "Transient to Focused"
-msgstr "وابستگی موقت به پنجرهٔ دارای تمرکز"
+msgstr "وابستگی موقت به پنجرهٔ دارای فوکوس"
 
 #: scene/main/window.cpp
 msgid "Unresizable"
@@ -13042,7 +13042,7 @@ msgstr "غیرقابل تغییر اندازه"
 
 #: scene/main/window.cpp
 msgid "Unfocusable"
-msgstr "غیرقابل تمرکز"
+msgstr "بدون امکان گرفتن فوکوس"
 
 #: scene/main/window.cpp
 msgid "Popup Window"
@@ -13143,7 +13143,7 @@ msgstr "لغزش روی شیب"
 
 #: scene/resources/2d/shape_2d.cpp scene/resources/3d/shape_3d.cpp
 msgid "Custom Solver Bias"
-msgstr "اریبی سفارشی حل‌گر"
+msgstr "سوگیری سفارشی حل‌گر"
 
 #: scene/resources/2d/skeleton/skeleton_modification_2d.cpp
 msgid "Execution Mode"
@@ -13634,7 +13634,7 @@ msgstr "فاصلهٔ لایهٔ ۰"
 
 #: scene/resources/environment.cpp
 msgid "Probe Bias"
-msgstr "اریبی کاوشگر"
+msgstr "سوگیری کاوشگر"
 
 #: scene/resources/environment.cpp
 msgid "Levels"
@@ -14364,7 +14364,7 @@ msgstr "رنگ فونت زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Font Focus Color"
-msgstr "رنگ فونت هنگام تمرکز"
+msgstr "رنگ فونت هنگام فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Font Hover Pressed Color"
@@ -14376,27 +14376,27 @@ msgstr "رنگ فونت در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Normal Color"
-msgstr "رنگ عادی آیکن"
+msgstr "رنگ عادی آیکون"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Pressed Color"
-msgstr "رنگ آیکن در حالت فشرده"
+msgstr "رنگ آیکون در حالت فشرده"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Hover Color"
-msgstr "رنگ آیکن زیر نشانگر"
+msgstr "رنگ آیکون زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Hover Pressed Color"
-msgstr "رنگ آیکن در حالت فشرده زیر نشانگر"
+msgstr "رنگ آیکون در حالت فشرده زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Focus Color"
-msgstr "رنگ آیکن هنگام تمرکز"
+msgstr "رنگ آیکون هنگام فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Disabled Color"
-msgstr "رنگ آیکن در حالت غیرفعال"
+msgstr "رنگ آیکون در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "H Separation"
@@ -14404,7 +14404,7 @@ msgstr "فاصلهٔ افقی"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Max Width"
-msgstr "بیشترین عرض آیکن"
+msgstr "حداکثر عرض آیکون"
 
 #: scene/theme/default_theme.cpp
 msgid "Align to Largest Stylebox"
@@ -14588,7 +14588,7 @@ msgstr "ناحیهٔ کد جمع‌شده"
 
 #: scene/theme/default_theme.cpp
 msgid "Folded EOL Icon"
-msgstr "آیکن پایان خط جمع‌شده"
+msgstr "آیکون پایان خط جمع‌شده"
 
 #: scene/theme/default_theme.cpp
 msgid "Completion Color BG"
@@ -14648,7 +14648,7 @@ msgstr "عرض نوار پیمایش تکمیل کد"
 
 #: scene/theme/default_theme.cpp
 msgid "Scroll Focus"
-msgstr "نوار پیمایش دارای تمرکز"
+msgstr "نوار پیمایش دارای فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Grabber Highlight"
@@ -14776,35 +14776,35 @@ msgstr "پس‌زمینهٔ دکمهٔ پایین در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Icon Modulate"
-msgstr "تعدیل رنگ آیکن بالا"
+msgstr "تعدیل رنگ آیکون بالا"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Hover Icon Modulate"
-msgstr "تعدیل رنگ آیکن بالا زیر نشانگر"
+msgstr "تعدیل رنگ آیکون بالا زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Pressed Icon Modulate"
-msgstr "تعدیل رنگ آیکن بالا در حالت فشرده"
+msgstr "تعدیل رنگ آیکون بالا در حالت فشرده"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Disabled Icon Modulate"
-msgstr "تعدیل رنگ آیکن بالا در حالت غیرفعال"
+msgstr "تعدیل رنگ آیکون بالا در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Icon Modulate"
-msgstr "تعدیل رنگ آیکن پایین"
+msgstr "تعدیل رنگ آیکون پایین"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Hover Icon Modulate"
-msgstr "تعدیل رنگ آیکن پایین زیر نشانگر"
+msgstr "تعدیل رنگ آیکون پایین زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Pressed Icon Modulate"
-msgstr "تعدیل رنگ آیکن پایین در حالت فشرده"
+msgstr "تعدیل رنگ آیکون پایین در حالت فشرده"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Disabled Icon Modulate"
-msgstr "تعدیل رنگ آیکن پایین در حالت غیرفعال"
+msgstr "تعدیل رنگ آیکون پایین در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Field and Buttons Separator"
@@ -14828,7 +14828,7 @@ msgstr "عرض دکمه‌ها"
 
 #: scene/theme/default_theme.cpp
 msgid "Set Min Buttons Width From Icons"
-msgstr "تعیین کمترین عرض دکمه‌ها بر اساس آیکن‌ها"
+msgstr "تعیین حداقل عرض دکمه‌ها بر اساس آیکون‌ها"
 
 #: scene/theme/default_theme.cpp
 msgid "Scroll Hint Vertical"
@@ -14992,11 +14992,11 @@ msgstr "نمایش محتوای بسته در منو"
 
 #: scene/theme/default_theme.cpp
 msgid "Folder Icon Color"
-msgstr "رنگ آیکن پوشه"
+msgstr "رنگ آیکون پوشه"
 
 #: scene/theme/default_theme.cpp
 msgid "File Icon Color"
-msgstr "رنگ آیکن فایل"
+msgstr "رنگ آیکون فایل"
 
 #: scene/theme/default_theme.cpp
 msgid "File Disabled Color"
@@ -15060,7 +15060,7 @@ msgstr "پنل انتخاب‌شده"
 
 #: scene/theme/default_theme.cpp
 msgid "Panel Focus"
-msgstr "پنل دارای تمرکز"
+msgstr "پنل دارای فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Titlebar"
@@ -15100,11 +15100,11 @@ msgstr "زیر نشانگر و انتخاب‌شده"
 
 #: scene/theme/default_theme.cpp
 msgid "Hovered Selected Focus"
-msgstr "زیر نشانگر، انتخاب‌شده و دارای تمرکز"
+msgstr "زیر نشانگر، انتخاب‌شده و دارای فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Selected Focus"
-msgstr "انتخاب‌شده و دارای تمرکز"
+msgstr "انتخاب‌شده و دارای فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Cursor"
@@ -15112,7 +15112,7 @@ msgstr "نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Cursor Unfocused"
-msgstr "نشانگر بدون تمرکز"
+msgstr "نشانگر بدون فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Button Hover"
@@ -15232,7 +15232,7 @@ msgstr "فاصلهٔ افقی علامت انتخاب"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon H Separation"
-msgstr "فاصلهٔ افقی آیکن"
+msgstr "فاصلهٔ افقی آیکون"
 
 #: scene/theme/default_theme.cpp
 msgid "Relationship Line Width"
@@ -15284,7 +15284,7 @@ msgstr "زبانهٔ غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Tab Focus"
-msgstr "زبانهٔ دارای تمرکز"
+msgstr "زبانهٔ دارای فوکوس"
 
 #: scene/theme/default_theme.cpp
 msgid "Tabbar Background"
@@ -15308,15 +15308,15 @@ msgstr "رنگ علامت رهاسازی"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Selected Color"
-msgstr "رنگ آیکن انتخاب‌شده"
+msgstr "رنگ آیکون انتخاب‌شده"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Hovered Color"
-msgstr "رنگ آیکن زیر نشانگر"
+msgstr "رنگ آیکون زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Unselected Color"
-msgstr "رنگ آیکن انتخاب‌نشده"
+msgstr "رنگ آیکون انتخاب‌نشده"
 
 #: scene/theme/default_theme.cpp
 msgid "Side Margin"
@@ -15324,7 +15324,7 @@ msgstr "حاشیهٔ کناری"
 
 #: scene/theme/default_theme.cpp
 msgid "Icon Separation"
-msgstr "فاصلهٔ آیکن"
+msgstr "فاصلهٔ آیکون"
 
 #: scene/theme/default_theme.cpp
 msgid "Button Highlight"
@@ -15356,19 +15356,19 @@ msgstr "قرارگیری دستگیره‌های لغزنده بر اساس مر
 
 #: scene/theme/default_theme.cpp
 msgid "Sample Focus"
-msgstr "تمرکز نمونه"
+msgstr "کادر فوکوس نمونه"
 
 #: scene/theme/default_theme.cpp
 msgid "Picker Focus Rectangle"
-msgstr "مستطیل تمرکز انتخابگر"
+msgstr "کادر فوکوس مستطیلی انتخابگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Picker Focus Circle"
-msgstr "دایرهٔ تمرکز انتخابگر"
+msgstr "کادر فوکوس دایره‌ای انتخابگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Focused not Editing Cursor Color"
-msgstr "رنگ نشانگر دارای تمرکز خارج از حالت ویرایش"
+msgstr "رنگ نشانگر دارای فوکوس خارج از حالت ویرایش"
 
 #: scene/theme/default_theme.cpp
 msgid "Menu Option"
@@ -15448,7 +15448,7 @@ msgstr "پیش‌زمینهٔ پیش‌تنظیم"
 
 #: scene/theme/default_theme.cpp
 msgid "Preset Focus"
-msgstr "تمرکز پیش‌تنظیم"
+msgstr "کادر فوکوس پیش‌تنظیم"
 
 #: scene/theme/default_theme.cpp
 msgid "Preset BG"
@@ -15688,7 +15688,7 @@ msgstr "مقادیر جایگزین"
 
 #: scene/theme/theme_db.cpp
 msgid "Stylebox"
-msgstr "جعبهٔ سبک"
+msgstr "استایل‌باکس"
 
 #: scene/theme/theme_db.cpp
 msgid "Sound"
@@ -15827,7 +15827,7 @@ msgstr "کیفیت صدا"
 
 #: servers/movie_writer/movie_writer.cpp
 msgid "Encoding Speed"
-msgstr "سرعت رمزگذاری"
+msgstr "سرعت کدگذاری"
 
 #: servers/movie_writer/movie_writer.cpp
 msgid "Keyframe Interval"
@@ -16515,7 +16515,7 @@ msgstr "بیشترین تعداد عناصر قابل رندر"
 
 #: servers/rendering/rendering_server.cpp
 msgid "Max Decals"
-msgstr "بیشترین تعداد برچسب‌های سطحی"
+msgstr "حداکثر تعداد دکال‌ها"
 
 #: servers/rendering/rendering_server.cpp
 msgid "Max Lights per Object"
@@ -16798,7 +16798,7 @@ msgstr "مرکز نمایشگری که نشانگر ماوس در آن است"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp scene/main/window.cpp
 msgid "Center of Screen With Keyboard Focus"
-msgstr "مرکز نمایشگری که تمرکز صفحه‌کلید در آن است"
+msgstr "مرکز نمایشگری که فوکوس صفحه‌کلید در آن است"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp scene/2d/audio_stream_player_2d.cpp
@@ -17372,7 +17372,7 @@ msgstr "جایگزینی محور"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp
 msgid "Use Retarget Modifier"
-msgstr "استفاده از اصلاحگر هدف‌گذاری مجدد"
+msgstr "استفاده از اصلاحگر تطبیق اسکلت"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/import/3d/post_import_plugin_skeleton_track_organizer.cpp
@@ -17966,7 +17966,7 @@ msgstr "نمایشگر دارای نشانگر ماوس"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/settings/editor_settings.cpp
 msgid "Screen With Keyboard Focus"
-msgstr "نمایشگر دارای تمرکز صفحه‌کلید"
+msgstr "نمایشگر دارای فوکوس صفحه‌کلید"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/settings/editor_settings.cpp
@@ -18076,7 +18076,7 @@ msgstr "با حروف بزرگ آغازین (مثلاً \"Z Index\")"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/settings/editor_settings.cpp
 msgid "Localized (e.g. \"Z Index\")"
-msgstr "بومی‌شده (مثلاً \"Z Index\")"
+msgstr "ترجمه‌شده (مثلاً \"Z Index\")"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/settings/editor_settings.cpp scene/gui/color_picker.cpp
@@ -19990,7 +19990,7 @@ msgstr "توزیع"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
 msgid "universal"
-msgstr "همگانی"
+msgstr "هر دو معماری مک (universal)"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
@@ -20176,7 +20176,7 @@ msgstr "بله"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
 msgid "Built-in (ad-hoc only)"
-msgstr "داخلی (فقط امضای موردی)"
+msgstr "داخلی (فقط امضای محلی)"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: platform/macos/export/export_plugin.cpp
@@ -20446,7 +20446,7 @@ msgstr "اجسام توپر"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/2d/physics/rigid_body_2d.cpp scene/3d/physics/rigid_body_3d.cpp
 msgid "Kinematic"
-msgstr "جنبشی"
+msgstr "کینماتیک"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/2d/physics/rigid_body_2d.cpp
@@ -21768,7 +21768,7 @@ msgstr "بخش‌بندی‌های سایهٔ نور جهت‌دار"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/viewport.cpp
 msgid "Decal Atlas"
-msgstr "اطلس برچسب سطحی"
+msgstr "اطلس دکال"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/viewport.cpp
@@ -21803,7 +21803,7 @@ msgstr "خوشهٔ SpotLight3D"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/viewport.cpp
 msgid "Decal Cluster"
-msgstr "خوشهٔ برچسب سطحی"
+msgstr "خوشهٔ دکال"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/viewport.cpp

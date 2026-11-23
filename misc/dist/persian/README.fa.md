@@ -78,8 +78,8 @@ chmod +x godot.linuxbsd.editor.x86_64.persian
 همراه با بقیهٔ فایل‌های بسته در پوشه‌ای نگه دارید که اجازهٔ نوشتن در آن دارید؛
 تنظیمات و کش در پوشهٔ `editor_data` کنار برنامه ذخیره می‌شوند.
 
-این برنامه امضای محلی (ad-hoc) دارد، اما با Developer ID امضا یا توسط اپل
-notarize نشده است. اگر macOS جلوی اجرای آن را گرفت، یک بار برنامه را باز کنید،
+این برنامه امضای محلی (ad-hoc) دارد، اما با Developer ID امضا نشده و تأیید اپل
+(notarization) را ندارد. اگر macOS جلوی اجرای آن را گرفت، یک بار برنامه را باز کنید،
 سپس در **System Settings → Privacy & Security** گزینهٔ **Open Anyway** را بزنید.
 در نسخه‌های قدیمی‌تر macOS، این گزینه در **System Preferences → Security & Privacy**
 قرار دارد.

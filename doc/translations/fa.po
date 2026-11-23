@@ -120,7 +120,7 @@ msgstr "پیش‌فرض"
 
 #: doc/tools/make_rst.py
 msgid "Setter"
-msgstr "تنظیم‌کننده"
+msgstr "تابع تنظیم مقدار"
 
 #: doc/tools/make_rst.py
 msgid "value"
@@ -128,12 +128,12 @@ msgstr "مقدار"
 
 #: doc/tools/make_rst.py
 msgid "Getter"
-msgstr "دریافت‌کننده"
+msgstr "تابع دریافت مقدار"
 
 #: doc/tools/make_rst.py
 msgid ""
 "This method should typically be overridden by the user to have any effect."
-msgstr "معمولاً کاربر باید این متد را بازنویسی کند تا اثری داشته باشد."
+msgstr "معمولاً باید این متد را بازنویسی کنید تا کاری انجام دهد."
 
 #: doc/tools/make_rst.py
 msgid ""
@@ -146,8 +146,8 @@ msgstr ""
 msgid ""
 "This method accepts any number of arguments after the ones described here."
 msgstr ""
-"این متد پس از آرگومان‌های شرح‌داده‌شده در اینجا، هر تعداد آرگومان دیگری را "
-"می‌پذیرد."
+"این متد بعد از آرگومان‌هایی که اینجا توضیح داده شده‌اند، هر تعداد آرگومان "
+"دیگر را هم می‌پذیرد."
 
 #: doc/tools/make_rst.py
 msgid "This method is used to construct a type."
@@ -158,25 +158,26 @@ msgid ""
 "This method doesn't need an instance to be called, so it can be called "
 "directly using the class name."
 msgstr ""
-"فراخوانی این متد به نمونه نیاز ندارد؛ بنابراین می‌توان آن را مستقیماً با نام"
-" کلاس فراخوانی کرد."
+"برای فراخوانی این متد نیازی به ساخت نمونه نیست؛ می‌توانید آن را مستقیم با نام"
+" کلاس فراخوانی کنید."
 
 #: doc/tools/make_rst.py
 msgid ""
 "This method describes a valid operator to use with this type as left-hand "
 "operand."
 msgstr ""
-"این متد یک عملگر معتبر را توصیف می‌کند که می‌توان این نوع را به‌عنوان عملوند"
-" سمت چپ آن به کار برد."
+"این متد عملگری را توضیح می‌دهد که می‌توانید با این نوع به‌عنوان عملوند سمت چپ"
+" به کار ببرید."
 
 #: doc/tools/make_rst.py
 msgid "This value is an integer composed as a bitmask of the following flags."
 msgstr ""
-"این مقدار، عدد صحیحی است که از ترکیب بیت‌ماسک پرچم‌های زیر ساخته شده است."
+"این مقدار یک عدد صحیح است که از ترکیب پرچم‌های زیر به‌صورت بیت‌ماسک ساخته "
+"می‌شود."
 
 #: doc/tools/make_rst.py
 msgid "No return value."
-msgstr "مقداری برگردانده نمی‌شود."
+msgstr "مقداری برنمی‌گرداند."
 
 #: doc/tools/make_rst.py
 msgid ""
@@ -5934,9 +5935,9 @@ msgid ""
 "The hint string can be set to [code]\"monospace\"[/code] to force the input field to use a monospaced font.\n"
 "If the hint string [code]\"no_wrap\"[/code] is set, the input field will not wrap lines at boundaries, instead resorting to making the area scrollable."
 msgstr ""
-"نشان می‌دهد که یک ویژگی [String]، متنی دارای شکست خط است. هنگام ویرایش آن، کادر ورودی متنی نمایش داده می‌شود که می‌توان در آن شکست خط وارد کرد.\n"
-"برای اجبار کادر ورودی به استفاده از قلم تک‌عرض، می‌توان رشتهٔ راهنما را روی [code]\"monospace\"[/code] تنظیم کرد.\n"
-"اگر رشتهٔ راهنمای [code]\"no_wrap\"[/code] تنظیم شود، کادر ورودی خط‌ها را در مرز خود نمی‌شکند و به‌جای آن، ناحیه را پیمایش‌پذیر می‌کند."
+"مشخص می‌کند که ویژگی [String] متنی چندخطی است. برای ویرایش آن، کادری نمایش داده می‌شود که می‌توانید در آن سطر تازه وارد کنید.\n"
+"اگر رشتهٔ راهنما را روی [code]\"monospace\"[/code] بگذارید، کادر ورودی از فونت هم‌عرض استفاده می‌کند.\n"
+"اگر رشتهٔ راهنما [code]\"no_wrap\"[/code] باشد، سطرها در لبهٔ کادر شکسته نمی‌شوند و به‌جای آن می‌توانید در کادر پیمایش کنید."
 
 #: doc/classes/@GlobalScope.xml
 msgid "Hints that a [String] property is an [Expression]."
@@ -5947,9 +5948,8 @@ msgid ""
 "Hints that a [String] property should show a placeholder text on its input "
 "field, if empty. The hint string is the placeholder text to use."
 msgstr ""
-"نشان می‌دهد که یک ویژگی [String]، در صورت خالی بودن باید متن جای‌نگهدار را "
-"در کادر ورودی خود نمایش دهد. رشتهٔ راهنما همان متن جای‌نگهدار مورد استفاده "
-"است."
+"مشخص می‌کند که اگر ویژگی [String] خالی باشد، کادر ورودی آن متن راهنما نشان "
+"دهد. متن این راهنما را در رشتهٔ راهنما بنویسید."
 
 #: doc/classes/@GlobalScope.xml
 msgid ""
@@ -6449,8 +6449,8 @@ msgid ""
 "Inserting an animation key frame of this property will automatically "
 "increment the value, allowing to easily keyframe multiple values in a row."
 msgstr ""
-"درج یک فریم کلیدی پویانمایی برای این ویژگی، مقدار آن را خودکار افزایش می‌دهد"
-" و بدین‌ترتیب می‌توان به‌آسانی چند مقدار پیاپی را به فریم کلیدی تبدیل کرد."
+"با درج فریم کلیدی انیمیشن برای این ویژگی، مقدار آن خودکار افزایش می‌یابد؛ به "
+"این شکل می‌توانید برای چند مقدار پیاپی به‌راحتی فریم کلیدی بسازید."
 
 #: doc/classes/@GlobalScope.xml
 msgid ""
@@ -7442,8 +7442,8 @@ msgid ""
 "Returns the label used for built-in text.\n"
 "[b]Warning:[/b] This is a required internal node, removing and freeing it may cause a crash. If you wish to hide it or any of its children, use their [member CanvasItem.visible] property."
 msgstr ""
-"برچسب مورد استفاده برای متن داخلی را برمی‌گرداند.\n"
-"[b]هشدار:[/b] این یک گرهٔ داخلی ضروری است؛ حذف و آزاد کردن آن ممکن است باعث خرابی برنامه شود. اگر می‌خواهید آن یا هرکدام از فرزندانش را پنهان کنید، از ویژگی [member CanvasItem.visible] آن‌ها استفاده کنید."
+"برچسبی را برمی‌گرداند که متن داخلی را نمایش می‌دهد.\n"
+"[b]هشدار:[/b] این گرهٔ داخلی برای کارکرد برنامه لازم است. حذف و آزاد کردن آن ممکن است باعث بسته‌شدن ناگهانی برنامه شود. برای پنهان کردن آن یا فرزندانش، از ویژگی [member CanvasItem.visible] آن‌ها استفاده کنید."
 
 #: doc/classes/AcceptDialog.xml
 msgid ""
@@ -7789,7 +7789,7 @@ msgstr "تعداد اقلام فهرست را تنظیم می‌کند."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Sets list/tree item expanded status."
-msgstr "وضعیت باز بودن قلم فهرست/درخت را تنظیم می‌کند."
+msgstr "وضعیت باز بودن آیتم در فهرست یا درخت را تنظیم می‌کند."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Sets the position of the element in the list."
@@ -7801,7 +7801,7 @@ msgstr "سطح سلسله‌مراتبی عنصر در فهرست را تنظی�
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Sets list/tree item selected status."
-msgstr "وضعیت انتخاب قلم فهرست/درخت را تنظیم می‌کند."
+msgstr "وضعیت انتخاب آیتم در فهرست یا درخت را تنظیم می‌کند."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Sets the orientation of the list elements."
@@ -7877,7 +7877,7 @@ msgstr "بازهٔ y نوار پیمایش را تنظیم می‌کند."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Sets the list of keyboard shortcuts used by element."
-msgstr "فهرست میان‌برهای صفحه‌کلید مورد استفادهٔ عنصر را تنظیم می‌کند."
+msgstr "فهرست میان‌برهای صفحه‌کلید عنصر را تنظیم می‌کند."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Sets human-readable description of the current checked state."
@@ -8066,7 +8066,7 @@ msgstr "عنصر نمای درختی."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Tree view item element."
-msgstr "عنصر قلم نمای درختی."
+msgstr "عنصرِ آیتم در نمای درختی."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "List element."
@@ -8074,7 +8074,7 @@ msgstr "عنصر فهرست."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "List item element."
-msgstr "عنصر قلم فهرست."
+msgstr "عنصرِ آیتم فهرست."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "List view element."
@@ -8082,7 +8082,7 @@ msgstr "عنصر نمای فهرست."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "List view item element."
-msgstr "عنصر قلم نمای فهرست."
+msgstr "عنصرِ آیتم در نمای فهرست."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Tab bar element."
@@ -8090,7 +8090,7 @@ msgstr "عنصر نوار زبانه‌ها."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Tab bar item element."
-msgstr "عنصر قلم نوار زبانه‌ها."
+msgstr "عنصرِ آیتم در نوار زبانه‌ها."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Tab panel element."
@@ -8106,15 +8106,15 @@ msgstr "عنصر منوی بازشو."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Popup menu item element."
-msgstr "عنصر قلم منوی بازشو."
+msgstr "عنصرِ آیتم در منوی بازشو."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Popup menu check button item element."
-msgstr "عنصر قلمِ دکمهٔ تغییر وضعیت در منوی بازشو."
+msgstr "عنصرِ آیتم تیک‌زدنی در منوی بازشو."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Popup menu radio button item element."
-msgstr "عنصر قلمِ دکمهٔ رادیویی در منوی بازشو."
+msgstr "عنصرِ آیتم تک‌انتخابی (رادیویی) در منوی بازشو."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Image element."
@@ -8174,7 +8174,7 @@ msgstr "عنصر از ابزارهای دسترس‌پذیری پنهان است
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Element supports multiple item selection."
-msgstr "عنصر از انتخاب چند قلم پشتیبانی می‌کند."
+msgstr "این عنصر از انتخاب چند آیتم پشتیبانی می‌کند."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "Element require user input."
@@ -8373,7 +8373,7 @@ msgstr ""
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "The amount by which to scroll. A single item of a list, line of text."
-msgstr "مقدار پیمایش: یک قلم فهرست یا یک خط متن."
+msgstr "مقدار پیمایش؛ مثلاً یک آیتم فهرست یا یک سطر متن."
 
 #: doc/classes/AccessibilityServer.xml doc/classes/DisplayServer.xml
 msgid "The amount by which to scroll. A single page."
@@ -8767,9 +8767,10 @@ msgid ""
 " for example on moving platforms. Do [b]not[/b] use together with [method "
 "PhysicsBody2D.move_and_collide]."
 msgstr ""
-"اگر [code]true[/code] باشد، حرکت جسم با فریم فیزیک همگام می‌شود. این برای "
-"پویانمایی حرکت با [AnimationPlayer]، مثلاً در سکوهای متحرک، مفید است. آن را "
-"هم‌زمان با [method PhysicsBody2D.move_and_collide] استفاده [b]نکنید[/b]."
+"اگر [code]true[/code] باشد، حرکت جسم با فریم فیزیک همگام می‌شود. این گزینه "
+"برای حرکت دادن جسم با [AnimationPlayer]، مثلاً در سکوهای متحرک، به کار "
+"می‌آید. آن را هم‌زمان با [method PhysicsBody2D.move_and_collide] استفاده "
+"[b]نکنید[/b]."
 
 #: doc/classes/AnimatableBody3D.xml
 msgid ""
@@ -8830,15 +8831,15 @@ msgid ""
 " for example on moving platforms. Do [b]not[/b] use together with [method "
 "PhysicsBody3D.move_and_collide]."
 msgstr ""
-"اگر [code]true[/code] باشد، حرکت جسم با فریم فیزیک همگام می‌شود. این برای "
-"پویانمایی حرکت با [AnimationPlayer]، مثلاً در سکوهای متحرک، مفید است. آن را "
-"هم‌زمان با [method PhysicsBody3D.move_and_collide] استفاده [b]نکنید[/b]."
+"اگر [code]true[/code] باشد، حرکت جسم با فریم فیزیک همگام می‌شود. این گزینه "
+"برای حرکت دادن جسم با [AnimationPlayer]، مثلاً در سکوهای متحرک، به کار "
+"می‌آید. آن را هم‌زمان با [method PhysicsBody3D.move_and_collide] استفاده "
+"[b]نکنید[/b]."
 
 #: doc/classes/AnimatedSprite2D.xml
 msgid ""
 "Sprite node that contains multiple textures as frames to play for animation."
-msgstr ""
-"گرهٔ اسپرایت که چند بافت را به‌عنوان فریم برای پخش پویانمایی در بر دارد."
+msgstr "گرهٔ اسپرایتی که چند بافت را به‌عنوان فریم‌های انیمیشن نگه می‌دارد."
 
 #: doc/classes/AnimatedSprite2D.xml
 msgid ""
@@ -8849,16 +8850,15 @@ msgid ""
 "[SpriteFrames] resource can be configured in the editor via the SpriteFrames"
 " bottom panel."
 msgstr ""
-"[AnimatedSprite2D] شبیه گرهٔ [Sprite2D] است، با این تفاوت که چند بافت را "
-"به‌عنوان فریم‌های پویانمایی نگه می‌دارد. پویانمایی‌ها با استفاده از منبع "
-"[SpriteFrames] ساخته می‌شوند که امکان درون‌ریزی فایل‌های تصویر (یا پوشهٔ "
-"حاوی آن‌ها) را برای فراهم کردن فریم‌های پویانمایی اسپرایت می‌دهد. منبع "
-"[SpriteFrames] را می‌توان در ویرایشگر از طریق صفحهٔ پایینی SpriteFrames "
-"پیکربندی کرد."
+"[AnimatedSprite2D] شبیه گرهٔ [Sprite2D] است، اما چند بافت را به‌عنوان "
+"فریم‌های انیمیشن نگه می‌دارد. انیمیشن‌ها را با منبع [SpriteFrames] می‌سازید. "
+"با این منبع می‌توانید فایل‌های تصویر یا پوشهٔ آن‌ها را وارد کنید تا فریم‌های "
+"انیمیشن اسپرایت را بسازید. برای تنظیم منبع [SpriteFrames] در ویرایشگر، از پنل"
+" SpriteFrames در پایین صفحه استفاده کنید."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimationPlayer.xml
 msgid "2D Sprite animation"
-msgstr "پویانمایی اسپرایت دوبعدی"
+msgstr "انیمیشن اسپرایت دوبعدی"
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/Area2D.xml
 #: doc/classes/AudioStreamPlayer.xml doc/classes/Button.xml
@@ -8875,8 +8875,8 @@ msgid ""
 "Returns the actual playing speed of current animation or [code]0[/code] if not playing. This speed is the [member speed_scale] property multiplied by [code]custom_speed[/code] argument specified when calling the [method play] method.\n"
 "Returns a negative value if the current animation is playing backwards."
 msgstr ""
-"سرعت واقعی پخش پویانمایی فعلی را برمی‌گرداند؛ اگر پخش نمی‌شود، [code]0[/code] برمی‌گرداند. این سرعت، حاصل ضرب ویژگی [member speed_scale] در آرگومان [code]custom_speed[/code] است که هنگام فراخوانی متد [method play] مشخص شده است.\n"
-"اگر پویانمایی فعلی رو به عقب پخش شود، مقدار منفی برمی‌گرداند."
+"سرعت واقعی پخش انیمیشن فعلی را برمی‌گرداند. اگر انیمیشنی در حال پخش نباشد، [code]0[/code] برمی‌گرداند. این سرعت از ضرب ویژگی [member speed_scale] در آرگومان [code]custom_speed[/code] به دست می‌آید که هنگام فراخوانی [method play] مشخص کرده‌اید.\n"
+"اگر انیمیشن از آخر به اول پخش شود، مقدار بازگشتی منفی است."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 #: doc/classes/AnimationPlayer.xml
@@ -8884,8 +8884,8 @@ msgid ""
 "Returns [code]true[/code] if an animation is currently playing (even if "
 "[member speed_scale] and/or [code]custom_speed[/code] are [code]0[/code])."
 msgstr ""
-"اگر در حال حاضر یک پویانمایی در حال پخش باشد، [code]true[/code] برمی‌گرداند؛"
-" حتی اگر [member speed_scale] و/یا [code]custom_speed[/code] برابر با "
+"اگر انیمیشنی در حال پخش باشد، [code]true[/code] برمی‌گرداند؛ حتی اگر یکی از "
+"مقدارهای [member speed_scale] یا [code]custom_speed[/code] یا هر دوی آن‌ها "
 "[code]0[/code] باشند."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
@@ -8893,24 +8893,24 @@ msgid ""
 "Pauses the currently playing animation. The [member frame] and [member frame_progress] will be kept and calling [method play] or [method play_backwards] without arguments will resume the animation from the current playback position.\n"
 "See also [method stop]."
 msgstr ""
-"پویانماییِ در حال پخش را مکث می‌کند. [member frame] و [member frame_progress] حفظ می‌شوند و فراخوانی [method play] یا [method play_backwards] بدون آرگومان، پویانمایی را از موقعیت فعلی پخش ادامه می‌دهد.\n"
-"همچنین [method stop] را ببینید."
+"پخش انیمیشن فعلی را موقتاً متوقف می‌کند. مقدارهای [member frame] و [member frame_progress] حفظ می‌شوند. با فراخوانی [method play] یا [method play_backwards] بدون آرگومان، پخش از همان نقطه ادامه پیدا می‌کند.\n"
+"[method stop] را هم ببینید."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid ""
 "Plays the animation with key [param name]. If [param custom_speed] is negative and [param from_end] is [code]true[/code], the animation will play backwards (which is equivalent to calling [method play_backwards]).\n"
 "If this method is called with that same animation [param name], or with no [param name] parameter, the assigned animation will resume playing if it was paused."
 msgstr ""
-"پویانمایی با کلید [param name] را پخش می‌کند. اگر [param custom_speed] منفی و [param from_end] برابر با [code]true[/code] باشد، پویانمایی رو به عقب پخش می‌شود؛ این معادل فراخوانی [method play_backwards] است.\n"
-"اگر این متد با همان [param name] پویانمایی، یا بدون پارامتر [param name] فراخوانی شود، پخش پویانمایی اختصاص‌یافته در صورت مکث بودن از سر گرفته می‌شود."
+"انیمیشن با کلید [param name] را پخش می‌کند. اگر [param custom_speed] منفی و [param from_end] برابر با [code]true[/code] باشد، انیمیشن از آخر به اول پخش می‌شود؛ این کار معادل فراخوانی [method play_backwards] است.\n"
+"اگر پخش انیمیشن مکث شده باشد، با فراخوانی این متد با همان [param name] یا بدون پارامتر [param name]، پخش همان انیمیشن ادامه پیدا می‌کند."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid ""
 "Plays the animation with key [param name] in reverse.\n"
 "This method is a shorthand for [method play] with [code]custom_speed = -1.0[/code] and [code]from_end = true[/code], so see its description for more information."
 msgstr ""
-"پویانمایی با کلید [param name] را به‌صورت معکوس پخش می‌کند.\n"
-"این متد شکل کوتاه‌شدهٔ [method play] با [code]custom_speed = -1.0[/code] و [code]from_end = true[/code] است؛ برای اطلاعات بیشتر توضیح آن را ببینید."
+"انیمیشن با کلید [param name] را از آخر به اول پخش می‌کند.\n"
+"این متد شکل کوتاه فراخوانی [method play] با [code]custom_speed = -1.0[/code] و [code]from_end = true[/code] است. برای جزئیات بیشتر، توضیح آن متد را ببینید."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid ""
@@ -8942,9 +8942,9 @@ msgid ""
 "[code]0[/code] and the [code]custom_speed[/code] is reset to "
 "[code]1.0[/code]. See also [method pause]."
 msgstr ""
-"پویانماییِ در حال پخش را متوقف می‌کند. موقعیت پویانمایی به [code]0[/code] و "
-"[code]custom_speed[/code] به [code]1.0[/code] بازنشانی می‌شود. همچنین "
-"[method pause] را ببینید."
+"پخش انیمیشن فعلی را متوقف می‌کند. موقعیت پخش به [code]0[/code] و مقدار "
+"[code]custom_speed[/code] به [code]1.0[/code] برمی‌گردد. [method pause] را هم"
+" ببینید."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid ""
@@ -8952,13 +8952,13 @@ msgid ""
 "value is changed, the [member frame] counter and the [member frame_progress]"
 " are reset."
 msgstr ""
-"پویانمایی فعلی از منبع [member sprite_frames]. اگر این مقدار تغییر کند، "
-"شمارندهٔ [member frame] و [member frame_progress] بازنشانی می‌شوند."
+"انیمیشن فعلی از منبع [member sprite_frames]. با تغییر این مقدار، شمارندهٔ "
+"[member frame] و مقدار [member frame_progress] بازنشانی می‌شوند."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 #: doc/classes/AnimationPlayer.xml
 msgid "The key of the animation to play when the scene loads."
-msgstr "کلید پویانمایی‌ای که هنگام بارگذاری صحنه پخش می‌شود."
+msgstr "کلید انیمیشنی که هنگام بارگذاری صحنه پخش می‌شود."
 
 #: doc/classes/AnimatedSprite2D.xml
 msgid ""
@@ -8986,9 +8986,9 @@ msgid ""
 "[member frame_progress]. If this is not desired, use [method "
 "set_frame_and_progress]."
 msgstr ""
-"نمایهٔ فریم پویانماییِ نمایش‌داده‌شده. تنظیم این ویژگی، [member "
-"frame_progress] را نیز بازنشانی می‌کند. اگر این رفتار را نمی‌خواهید، از "
-"[method set_frame_and_progress] استفاده کنید."
+"اندیس فریمی از انیمیشن که اکنون نمایش داده می‌شود. با تغییر این ویژگی، "
+"[member frame_progress] هم بازنشانی می‌شود. اگر نمی‌خواهید این مقدار بازنشانی"
+" شود، از [method set_frame_and_progress] استفاده کنید."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid ""
@@ -8996,9 +8996,9 @@ msgid ""
 "current frame transitions to the next frame. If the animation is playing "
 "backwards, the value transitions from [code]1.0[/code] to [code]0.0[/code]."
 msgstr ""
-"مقدار پیشرفت بین [code]0.0[/code] و [code]1.0[/code] تا زمانی که فریم فعلی "
-"به فریم بعدی گذار کند. اگر پویانمایی رو به عقب پخش شود، مقدار از "
-"[code]1.0[/code] به [code]0.0[/code] تغییر می‌کند."
+"میزان پیشرفت از [code]0.0[/code] تا [code]1.0[/code] پیش از رفتن به فریم "
+"بعدی. اگر انیمیشن معکوس پخش شود، این مقدار از [code]1.0[/code] به "
+"[code]0.0[/code] تغییر می‌کند."
 
 #: doc/classes/AnimatedSprite2D.xml
 msgid "The texture's drawing offset."
@@ -9010,8 +9010,8 @@ msgid ""
 "The speed scaling ratio. For example, if this value is [code]1[/code], then the animation plays at normal speed. If it's [code]0.5[/code], then it plays at half speed. If it's [code]2[/code], then it plays at double speed.\n"
 "If set to a negative value, the animation is played in reverse. If set to [code]0[/code], the animation will not advance."
 msgstr ""
-"نسبت تغییر مقیاس سرعت. برای مثال، اگر این مقدار [code]1[/code] باشد، پویانمایی با سرعت عادی پخش می‌شود. اگر [code]0.5[/code] باشد، با نصف سرعت پخش می‌شود و اگر [code]2[/code] باشد، با دو برابر سرعت پخش می‌شود.\n"
-"اگر روی مقداری منفی تنظیم شود، پویانمایی معکوس پخش می‌شود. اگر روی [code]0[/code] تنظیم شود، پویانمایی پیش نمی‌رود."
+"ضریب سرعت پخش. مثلاً با مقدار [code]1[/code]، انیمیشن با سرعت عادی پخش می‌شود؛ با [code]0.5[/code]، با نصف سرعت و با [code]2[/code]، با دو برابر سرعت.\n"
+"مقدار منفی، انیمیشن را از آخر به اول پخش می‌کند. با مقدار [code]0[/code]، پخش انیمیشن جلو نمی‌رود."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid ""
@@ -9019,8 +9019,9 @@ msgid ""
 "option to load, edit, clear, make unique and save the states of the "
 "[SpriteFrames] resource."
 msgstr ""
-"منبع [SpriteFrames] حاوی پویانمایی یا پویانمایی‌ها. امکان بارگذاری، ویرایش، "
-"پاک کردن، یکتا کردن و ذخیرهٔ وضعیت‌های منبع [SpriteFrames] را فراهم می‌کند."
+"منبع [SpriteFrames] که انیمیشن‌ها را نگه می‌دارد. می‌توانید وضعیت‌های منبع "
+"[SpriteFrames] را بارگذاری، ویرایش، پاک یا ذخیره کنید، یا از آن نسخه‌ای مستقل"
+" بسازید."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid "Emitted when [member animation] changes."
@@ -9031,12 +9032,12 @@ msgid ""
 "Emitted when the animation reaches the end, or the start if it is played in reverse. When the animation finishes, it pauses the playback.\n"
 "[b]Note:[/b] This signal is not emitted if an animation is looping."
 msgstr ""
-"هنگامی منتشر می‌شود که پویانمایی به پایان برسد، یا در صورت پخش معکوس، به آغاز برسد. با پایان پویانمایی، پخش مکث می‌شود.\n"
-"[b]نکته:[/b] اگر پویانمایی تکرارشونده باشد، این سیگنال منتشر نمی‌شود."
+"وقتی انیمیشن به پایان می‌رسد، یا در پخش معکوس به آغاز می‌رسد، این سیگنال فرستاده می‌شود. در این نقطه، پخش مکث می‌شود.\n"
+"[b]نکته:[/b] اگر انیمیشن تکرارشونده باشد، این سیگنال فرستاده نمی‌شود."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid "Emitted when the animation loops."
-msgstr "هنگام تکرار پویانمایی منتشر می‌شود."
+msgstr "وقتی پخش انیمیشن وارد دور بعدی می‌شود، این سیگنال فرستاده می‌شود."
 
 #: doc/classes/AnimatedSprite2D.xml doc/classes/AnimatedSprite3D.xml
 msgid "Emitted when [member frame] changes."
@@ -9050,8 +9051,8 @@ msgstr "هنگام تغییر [member sprite_frames] منتشر می‌شود."
 msgid ""
 "2D sprite node in 3D world, that can use multiple 2D textures for animation."
 msgstr ""
-"گرهٔ اسپرایت دوبعدی در جهان سه‌بعدی که می‌تواند از چند بافت دوبعدی برای "
-"پویانمایی استفاده کند."
+"گرهٔ اسپرایت دوبعدی در دنیای سه‌بعدی که می‌تواند با چند بافت دوبعدی، انیمیشن "
+"پخش کند."
 
 #: doc/classes/AnimatedSprite3D.xml
 msgid ""
@@ -9062,16 +9063,15 @@ msgid ""
 "for the sprite. The [SpriteFrames] resource can be configured in the editor "
 "via the SpriteFrames bottom panel."
 msgstr ""
-"[AnimatedSprite3D] شبیه گرهٔ [Sprite3D] است، با این تفاوت که چند بافت را "
-"به‌عنوان [member sprite_frames] پویانمایی نگه می‌دارد. پویانمایی‌ها با "
-"استفاده از منبع [SpriteFrames] ساخته می‌شوند که امکان درون‌ریزی فایل‌های "
-"تصویر (یا پوشهٔ حاوی آن‌ها) را برای فراهم کردن فریم‌های پویانمایی اسپرایت "
-"می‌دهد. منبع [SpriteFrames] را می‌توان در ویرایشگر از طریق صفحهٔ پایینی "
-"SpriteFrames پیکربندی کرد."
+"[AnimatedSprite3D] شبیه گرهٔ [Sprite3D] است، اما چند بافت را در [member "
+"sprite_frames] به‌عنوان فریم‌های انیمیشن نگه می‌دارد. انیمیشن‌ها را با منبع "
+"[SpriteFrames] می‌سازید. با این منبع می‌توانید فایل‌های تصویر یا پوشهٔ آن‌ها "
+"را وارد کنید تا فریم‌های انیمیشن اسپرایت را بسازید. برای تنظیم منبع "
+"[SpriteFrames] در ویرایشگر، از پنل SpriteFrames در پایین صفحه استفاده کنید."
 
 #: doc/classes/AnimatedSprite3D.xml
 msgid "2D Sprite animation (also applies to 3D)"
-msgstr "پویانمایی اسپرایت دوبعدی؛ برای سه‌بعدی نیز کاربرد دارد"
+msgstr "انیمیشن اسپرایت دوبعدی (برای اسپرایت سه‌بعدی هم کاربرد دارد)"
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
@@ -9083,7 +9083,7 @@ msgstr ""
 
 #: doc/classes/AnimatedTexture.xml
 msgid "Proxy texture for simple frame-based animations."
-msgstr "بافت واسط برای پویانمایی‌های سادهٔ مبتنی بر فریم."
+msgstr "بافت واسط برای انیمیشن‌های ساده‌ای که از فریم‌ها ساخته می‌شوند."
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
@@ -9122,8 +9122,8 @@ msgid ""
 "Assigns a [Texture2D] to the given frame. Frame IDs start at 0, so the first frame has ID 0, and the last frame of the animation has ID [member frames] - 1.\n"
 "You can define any number of textures up to [constant MAX_FRAMES], but keep in mind that only frames from 0 to [member frames] - 1 will be part of the animation."
 msgstr ""
-"یک [Texture2D] به فریم داده‌شده اختصاص می‌دهد. شناسه‌های فریم از ۰ آغاز می‌شوند؛ بنابراین شناسهٔ نخستین فریم ۰ و شناسهٔ آخرین فریم پویانمایی برابر با [member frames] - 1 است.\n"
-"می‌توانید هر تعداد بافت تا سقف [constant MAX_FRAMES] تعریف کنید، اما به یاد داشته باشید که فقط فریم‌های ۰ تا [member frames] - 1 بخشی از پویانمایی خواهند بود."
+"یک [Texture2D] به فریم مشخص‌شده اختصاص می‌دهد. شناسهٔ فریم‌ها از ۰ شروع می‌شود؛ پس شناسهٔ فریم اول ۰ و شناسهٔ آخرین فریم انیمیشن [member frames] - 1 است.\n"
+"می‌توانید تا [constant MAX_FRAMES] بافت تعریف کنید، اما فقط فریم‌های ۰ تا [member frames] - 1 در انیمیشن استفاده می‌شوند."
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
@@ -9142,10 +9142,10 @@ msgid ""
 "for the animation to take new frames into account. The maximum number of "
 "frames is [constant MAX_FRAMES]."
 msgstr ""
-"تعداد فریم‌های مورد استفاده در پویانمایی. اگرچه می‌توانید فریم‌ها را به‌طور "
-"مستقل با [method set_frame_texture] ایجاد کنید، باید این مقدار را تنظیم کنید"
-" تا پویانمایی فریم‌های جدید را در نظر بگیرد. بیشترین تعداد فریم [constant "
-"MAX_FRAMES] است."
+"تعداد فریم‌های انیمیشن. می‌توانید فریم‌ها را جداگانه با [method "
+"set_frame_texture] بسازید، اما باید این مقدار را هم تنظیم کنید تا فریم‌های "
+"تازه در انیمیشن به حساب بیایند. حداکثر تعداد فریم‌ها [constant MAX_FRAMES] "
+"است."
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
@@ -9153,9 +9153,9 @@ msgid ""
 "back to the first frame after reaching the end. Note that reaching the end "
 "will not set [member pause] to [code]true[/code]."
 msgstr ""
-"اگر [code]true[/code] باشد، پویانمایی فقط یک بار پخش می‌شود و پس از رسیدن به"
-" پایان، به نخستین فریم بازنمی‌گردد. توجه کنید که رسیدن به پایان، [member "
-"pause] را روی [code]true[/code] تنظیم نمی‌کند."
+"اگر [code]true[/code] باشد، انیمیشن فقط یک بار پخش می‌شود و در پایان دوباره "
+"از فریم اول شروع نمی‌شود. رسیدن به پایان، مقدار [member pause] را به "
+"[code]true[/code] تغییر نمی‌دهد."
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
@@ -9163,32 +9163,31 @@ msgid ""
 "at [member current_frame]). The animation will continue from where it was "
 "paused when changing this property to [code]false[/code]."
 msgstr ""
-"اگر [code]true[/code] باشد، پویانمایی در موقعیت فعلی خود، یعنی در [member "
-"current_frame]، مکث می‌شود. با تغییر این ویژگی به [code]false[/code]، "
-"پویانمایی از همان محل مکث ادامه می‌یابد."
+"اگر [code]true[/code] باشد، پخش انیمیشن در فریم فعلی، یعنی [member "
+"current_frame]، مکث می‌شود. وقتی این ویژگی را به [code]false[/code] تغییر "
+"دهید، پخش از همان نقطه ادامه پیدا می‌کند."
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
 "The animation speed is multiplied by this value. If set to a negative value,"
 " the animation is played in reverse."
 msgstr ""
-"سرعت پویانمایی در این مقدار ضرب می‌شود. اگر روی مقدار منفی تنظیم شود، "
-"پویانمایی به‌صورت معکوس پخش می‌شود."
+"سرعت انیمیشن در این مقدار ضرب می‌شود. مقدار منفی، انیمیشن را از آخر به اول "
+"پخش می‌کند."
 
 #: doc/classes/AnimatedTexture.xml
 msgid ""
 "The maximum number of frames supported by [AnimatedTexture]. If you need "
 "more frames in your animation, use [AnimationPlayer] or [AnimatedSprite2D]."
 msgstr ""
-"بیشترین تعداد فریم پشتیبانی‌شده توسط [AnimatedTexture]. اگر پویانمایی شما به"
-" فریم‌های بیشتری نیاز دارد، از [AnimationPlayer] یا [AnimatedSprite2D] "
-"استفاده کنید."
+"حداکثر تعداد فریم‌های [AnimatedTexture]. اگر انیمیشن شما فریم‌های بیشتری "
+"دارد، از [AnimationPlayer] یا [AnimatedSprite2D] استفاده کنید."
 
 #: doc/classes/Animation.xml
 msgid "Holds data that can be used to animate anything in the engine."
 msgstr ""
-"داده‌هایی را نگه می‌دارد که می‌توان از آن‌ها برای پویانمایی هر چیزی در موتور"
-" استفاده کرد."
+"داده‌هایی را نگه می‌دارد که می‌توانید با آن‌ها برای هر چیزی در موتور انیمیشن "
+"بسازید."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9246,39 +9245,39 @@ msgstr ""
 
 #: doc/classes/Animation.xml doc/classes/AnimationPlayer.xml
 msgid "Animation documentation index"
-msgstr "نمایهٔ مستندات پویانمایی"
+msgstr "فهرست مستندات انیمیشن"
 
 #: doc/classes/Animation.xml
 msgid "Adds a marker to this Animation."
-msgstr "یک نشانگر به این پویانمایی اضافه می‌کند."
+msgstr "یک نشانگر به این انیمیشن اضافه می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Adds a track to the Animation."
-msgstr "یک نوار به پویانمایی اضافه می‌کند."
+msgstr "یک ترک به انیمیشن اضافه می‌کند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns the animation name at the key identified by [param key_idx]. The "
 "[param track_idx] must be the index of an Animation Track."
 msgstr ""
-"نام پویانمایی را در کلید مشخص‌شده با [param key_idx] برمی‌گرداند. [param "
-"track_idx] باید نمایهٔ یک نوار پویانمایی باشد."
+"نام انیمیشن را از فریم کلیدی با اندیس [param key_idx] می‌گیرد. [param "
+"track_idx] باید اندیس یک ترک انیمیشن باشد."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Inserts a key with value [param animation] at the given [param time] (in "
 "seconds). The [param track_idx] must be the index of an Animation Track."
 msgstr ""
-"کلیدی با مقدار [param animation] در [param time] داده‌شده (برحسب ثانیه) درج "
-"می‌کند. [param track_idx] باید نمایهٔ یک نوار پویانمایی باشد."
+"یک فریم کلیدی با مقدار [param animation] در زمان [param time]، بر حسب ثانیه، "
+"درج می‌کند. [param track_idx] باید اندیس یک ترک انیمیشن باشد."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Sets the key identified by [param key_idx] to value [param animation]. The "
 "[param track_idx] must be the index of an Animation Track."
 msgstr ""
-"کلید مشخص‌شده با [param key_idx] را روی مقدار [param animation] تنظیم "
-"می‌کند. [param track_idx] باید نمایهٔ یک نوار پویانمایی باشد."
+"مقدار فریم کلیدی با اندیس [param key_idx] را روی [param animation] می‌گذارد. "
+"[param track_idx] باید اندیس یک ترک انیمیشن باشد."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9317,7 +9316,7 @@ msgid ""
 "Returns [code]true[/code] if the track at [param track_idx] will be blended "
 "with other animations."
 msgstr ""
-"اگر نوار در [param track_idx] با پویانمایی‌های دیگر آمیخته شود، "
+"اگر ترک با اندیس [param track_idx] با انیمیشن‌های دیگر ترکیب شود، "
 "[code]true[/code] برمی‌گرداند."
 
 #: doc/classes/Animation.xml
@@ -9350,9 +9349,8 @@ msgid ""
 "[code]true[/code], the audio playback volume changes depending on the blend "
 "value."
 msgstr ""
-"تعیین می‌کند که آیا نوار با پویانمایی‌های دیگر آمیخته می‌شود. اگر "
-"[code]true[/code] باشد، بلندی صدای پخش با توجه به مقدار آمیختگی تغییر "
-"می‌کند."
+"مشخص می‌کند که ترک با انیمیشن‌های دیگر ترکیب شود یا نه. اگر [code]true[/code]"
+" باشد، بلندی صدای پخش با توجه به مقدار ترکیب تغییر می‌کند."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9434,7 +9432,8 @@ msgstr ""
 #: doc/classes/Animation.xml
 msgid "Clear the animation (clear all tracks and reset all)."
 msgstr ""
-"پویانمایی را پاک می‌کند؛ همهٔ نوارها را پاک و همه‌چیز را بازنشانی می‌کند."
+"انیمیشن را پاک می‌کند: همهٔ ترک‌ها حذف می‌شوند و همهٔ مقدارها به حالت اولیه "
+"برمی‌گردند."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9449,15 +9448,14 @@ msgid ""
 "Adds a new track to [param to_animation] that is a copy of the given track "
 "from this animation."
 msgstr ""
-"نوار جدیدی به [param to_animation] اضافه می‌کند که رونوشت نوار داده‌شده از "
-"این پویانمایی است."
+"یک ترک به [param to_animation] اضافه می‌کند که کپی ترک مشخص‌شده در این "
+"انیمیشن است."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns the index of the specified track. If the track is not found, return "
 "-1."
-msgstr ""
-"نمایهٔ نوار مشخص‌شده را برمی‌گرداند. اگر نوار پیدا نشود، -1 برمی‌گرداند."
+msgstr "اندیس ترک مشخص‌شده را برمی‌گرداند. اگر ترک پیدا نشود، -1 برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the name of the marker located at the given time."
@@ -9469,7 +9467,8 @@ msgstr "رنگ نشانگر داده‌شده را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns every marker in this Animation, sorted ascending by time."
-msgstr "همهٔ نشانگرهای این پویانمایی را به‌ترتیب صعودی زمان برمی‌گرداند."
+msgstr ""
+"همهٔ نشانگرهای این انیمیشن را به‌ترتیب زمان، از زودتر به دیرتر، برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the given marker's time."
@@ -9480,40 +9479,40 @@ msgid ""
 "Returns the closest marker that comes after the given time. If no such "
 "marker exists, an empty string is returned."
 msgstr ""
-"نزدیک‌ترین نشانگرِ پس از زمان داده‌شده را برمی‌گرداند. اگر چنین نشانگری وجود"
-" نداشته باشد، رشتهٔ خالی برگردانده می‌شود."
+"نزدیک‌ترین نشانگر بعد از زمان مشخص‌شده را برمی‌گرداند. اگر چنین نشانگری "
+"نباشد، رشتهٔ خالی برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns the closest marker that comes before the given time. If no such "
 "marker exists, an empty string is returned."
 msgstr ""
-"نزدیک‌ترین نشانگرِ پیش از زمان داده‌شده را برمی‌گرداند. اگر چنین نشانگری "
-"وجود نداشته باشد، رشتهٔ خالی برگردانده می‌شود."
+"نزدیک‌ترین نشانگر قبل از زمان مشخص‌شده را برمی‌گرداند. اگر چنین نشانگری "
+"نباشد، رشتهٔ خالی برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the amount of tracks in the animation."
-msgstr "تعداد نوارهای پویانمایی را برمی‌گرداند."
+msgstr "تعداد ترک‌های انیمیشن را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns [code]true[/code] if this Animation contains a marker with the given"
 " name."
 msgstr ""
-"اگر این پویانمایی نشانگری با نام داده‌شده داشته باشد، [code]true[/code] "
+"اگر این انیمیشن نشانگری با نام مشخص‌شده داشته باشد، [code]true[/code] "
 "برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the method name of a method track."
-msgstr "نام متدِ یک نوار متد را برمی‌گرداند."
+msgstr "نام متد در یک ترک فراخوانی متد را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns the arguments values to be called on a method track for a given key "
 "in a given track."
 msgstr ""
-"مقدارهای آرگومان‌هایی را که برای کلید داده‌شده در نوار مشخص باید روی یک نوار"
-" متد فراخوانی شوند برمی‌گرداند."
+"مقدار آرگومان‌های فراخوانی متد را برای فریم کلیدی مشخص‌شده در ترک مشخص‌شده "
+"برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9521,13 +9520,13 @@ msgid ""
 "as many keys as are necessary to keep the animation within the specified "
 "bounds."
 msgstr ""
-"پویانمایی و همهٔ نوارهایش را درجا بهینه می‌کند. فقط آن تعداد کلید را نگه "
-"می‌دارد که برای باقی ماندن پویانمایی در محدوده‌های مشخص‌شده ضروری باشند."
+"همین انیمیشن و همهٔ ترک‌هایش را بهینه می‌کند. فقط فریم‌های کلیدی لازم را نگه "
+"می‌دارد تا انیمیشن در محدوده‌های مشخص‌شده باقی بماند."
 
 #: doc/classes/Animation.xml
 msgid "Inserts a key in a given 3D position track. Returns the key index."
 msgstr ""
-"کلیدی در نوار موقعیت سه‌بعدیِ داده‌شده درج می‌کند. نمایهٔ کلید را "
+"یک فریم کلیدی در ترک موقعیت سه‌بعدی مشخص‌شده درج می‌کند و اندیس آن را "
 "برمی‌گرداند."
 
 #: doc/classes/Animation.xml
@@ -9535,34 +9534,35 @@ msgid ""
 "Returns the interpolated position value at the given time (in seconds). The [param track_idx] must be the index of a 3D position track.\n"
 "[b]Note:[/b] If [param backward] is [code]true[/code], the keys are retrieved on the reversed timeline. See also [method value_track_interpolate]."
 msgstr ""
-"مقدار درون‌یابی‌شدهٔ موقعیت را در زمان داده‌شده (برحسب ثانیه) برمی‌گرداند. [param track_idx] باید نمایهٔ یک نوار موقعیت سه‌بعدی باشد.\n"
-"[b]نکته:[/b] اگر [param backward] برابر با [code]true[/code] باشد، کلیدها روی خط زمان معکوس بازیابی می‌شوند. همچنین [method value_track_interpolate] را ببینید."
+"مقدار موقعیت را در زمان مشخص‌شده، بر حسب ثانیه، با درون‌یابی به دست می‌آورد و برمی‌گرداند. [param track_idx] باید اندیس یک ترک موقعیت سه‌بعدی باشد.\n"
+"[b]نکته:[/b] اگر [param backward] برابر با [code]true[/code] باشد، فریم‌های کلیدی از خط زمانی معکوس گرفته می‌شوند. [method value_track_interpolate] را هم ببینید."
 
 #: doc/classes/Animation.xml
 msgid "Removes the marker with the given name from this Animation."
-msgstr "نشانگر دارای نام داده‌شده را از این پویانمایی حذف می‌کند."
+msgstr "نشانگر با نام مشخص‌شده را از این انیمیشن حذف می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Removes a track by specifying the track index."
-msgstr "با مشخص کردن نمایهٔ نوار، آن را حذف می‌کند."
+msgstr "ترک را با اندیس مشخص‌شده حذف می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Inserts a key in a given 3D rotation track. Returns the key index."
 msgstr ""
-"کلیدی در نوار چرخش سه‌بعدیِ داده‌شده درج می‌کند. نمایهٔ کلید را برمی‌گرداند."
+"یک فریم کلیدی در ترک چرخش سه‌بعدی مشخص‌شده درج می‌کند و اندیس آن را "
+"برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns the interpolated rotation value at the given time (in seconds). The [param track_idx] must be the index of a 3D rotation track.\n"
 "[b]Note:[/b] If [param backward] is [code]true[/code], the keys are retrieved on the reversed timeline. See also [method value_track_interpolate]."
 msgstr ""
-"مقدار درون‌یابی‌شدهٔ چرخش را در زمان داده‌شده (برحسب ثانیه) برمی‌گرداند. [param track_idx] باید نمایهٔ یک نوار چرخش سه‌بعدی باشد.\n"
-"[b]نکته:[/b] اگر [param backward] برابر با [code]true[/code] باشد، کلیدها روی خط زمان معکوس بازیابی می‌شوند. همچنین [method value_track_interpolate] را ببینید."
+"مقدار چرخش را در زمان مشخص‌شده، بر حسب ثانیه، با درون‌یابی به دست می‌آورد و برمی‌گرداند. [param track_idx] باید اندیس یک ترک چرخش سه‌بعدی باشد.\n"
+"[b]نکته:[/b] اگر [param backward] برابر با [code]true[/code] باشد، فریم‌های کلیدی از خط زمانی معکوس گرفته می‌شوند. [method value_track_interpolate] را هم ببینید."
 
 #: doc/classes/Animation.xml
 msgid "Inserts a key in a given 3D scale track. Returns the key index."
 msgstr ""
-"کلیدی در نوار مقیاس سه‌بعدیِ داده‌شده درج می‌کند. نمایهٔ کلید را "
+"یک فریم کلیدی در ترک مقیاس سه‌بعدی مشخص‌شده درج می‌کند و اندیس آن را "
 "برمی‌گرداند."
 
 #: doc/classes/Animation.xml
@@ -9570,8 +9570,8 @@ msgid ""
 "Returns the interpolated scale value at the given time (in seconds). The [param track_idx] must be the index of a 3D scale track.\n"
 "[b]Note:[/b] If [param backward] is [code]true[/code], the keys are retrieved on the reversed timeline. See also [method value_track_interpolate]."
 msgstr ""
-"مقدار درون‌یابی‌شدهٔ مقیاس را در زمان داده‌شده (برحسب ثانیه) برمی‌گرداند. [param track_idx] باید نمایهٔ یک نوار مقیاس سه‌بعدی باشد.\n"
-"[b]نکته:[/b] اگر [param backward] برابر با [code]true[/code] باشد، کلیدها روی خط زمان معکوس بازیابی می‌شوند. همچنین [method value_track_interpolate] را ببینید."
+"مقدار مقیاس را در زمان مشخص‌شده، بر حسب ثانیه، با درون‌یابی به دست می‌آورد و برمی‌گرداند. [param track_idx] باید اندیس یک ترک مقیاس سه‌بعدی باشد.\n"
+"[b]نکته:[/b] اگر [param backward] برابر با [code]true[/code] باشد، فریم‌های کلیدی از خط زمانی معکوس گرفته می‌شوند. [method value_track_interpolate] را هم ببینید."
 
 #: doc/classes/Animation.xml
 msgid "Sets the given marker's color."
@@ -9584,165 +9584,162 @@ msgid ""
 "If [param backward] is [code]true[/code], the direction is reversed in methods that rely on one directional processing.\n"
 "For example, in case [param find_mode] is [constant FIND_MODE_NEAREST], if there is no key in the current position just after seeked, the first key found is retrieved by searching before the position, but if [param backward] is [code]true[/code], the first key found is retrieved after the position."
 msgstr ""
-"نمایهٔ کلید را بر اساس زمان در نوار داده‌شده پیدا می‌کند. به‌صورت اختیاری، می‌تواند فقط در صورت وجود زمان تقریبی/دقیق آن را پیدا کند.\n"
-"اگر [param limit] برابر با [code]true[/code] باشد، کلیدهای خارج از محدودهٔ پویانمایی را برنمی‌گرداند.\n"
-"اگر [param backward] برابر با [code]true[/code] باشد، جهت در متدهایی که به پردازش یک‌جهته متکی‌اند معکوس می‌شود.\n"
-"برای مثال، اگر [param find_mode] برابر با [constant FIND_MODE_NEAREST] باشد و درست پس از رفتن به موقعیت مورد نظر، کلیدی در موقعیت فعلی وجود نداشته باشد، نخستین کلیدِ یافت‌شده با جست‌وجو در پیش از آن موقعیت بازیابی می‌شود؛ اما اگر [param backward] برابر با [code]true[/code] باشد، نخستین کلیدِ یافت‌شده در پس از آن موقعیت بازیابی می‌شود."
+"اندیس فریم کلیدی را بر اساس زمان در ترک مشخص‌شده پیدا می‌کند. می‌توانید جست‌وجو را به تطابق تقریبی یا دقیق زمان محدود کنید.\n"
+"اگر [param limit] برابر با [code]true[/code] باشد، فریم‌های کلیدی خارج از محدودهٔ انیمیشن را برنمی‌گرداند.\n"
+"اگر [param backward] برابر با [code]true[/code] باشد، جهت در روش‌هایی که فقط در یک جهت پردازش می‌کنند معکوس می‌شود.\n"
+"مثلاً اگر [param find_mode] برابر با [constant FIND_MODE_NEAREST] باشد و بلافاصله پس از رفتن به زمان موردنظر، فریم کلیدی‌ای در آن نقطه نباشد، جست‌وجو از آن نقطه به عقب می‌رود و اولین فریم کلیدی را برمی‌گرداند. اما اگر [param backward] برابر با [code]true[/code] باشد، اولین فریم کلیدی بعد از آن نقطه را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns [code]true[/code] if the track at [param track_idx] wraps the "
 "interpolation loop. New tracks wrap the interpolation loop by default."
 msgstr ""
-"اگر نوار در [param track_idx]، درون‌یابی را در مرز چرخه به ابتدا پیوند دهد، "
-"[code]true[/code] برمی‌گرداند. نوارهای جدید به‌طور پیش‌فرض این پیوند "
-"درون‌یابی را در مرز چرخه انجام می‌دهند."
+"اگر ترک با اندیس [param track_idx] در پایان چرخه، درون‌یابی را به ابتدای چرخه"
+" وصل کند، [code]true[/code] برمی‌گرداند. این رفتار در ترک‌های تازه به‌طور "
+"پیش‌فرض فعال است."
 
 #: doc/classes/Animation.xml
 msgid "Returns the interpolation type of a given track."
-msgstr "نوع درون‌یابیِ نوار داده‌شده را برمی‌گرداند."
+msgstr "نوع درون‌یابی ترک مشخص‌شده را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the number of keys in a given track."
-msgstr "تعداد کلیدهای نوار داده‌شده را برمی‌گرداند."
+msgstr "تعداد فریم‌های کلیدی ترک مشخص‌شده را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the time at which the key is located."
-msgstr "زمانی را که کلید در آن قرار دارد برمی‌گرداند."
+msgstr "زمان فریم کلیدی را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns the transition curve (easing) for a specific key (see the built-in "
 "math function [method @GlobalScope.ease])."
 msgstr ""
-"منحنی گذار (نرم‌سازی) یک کلید مشخص را برمی‌گرداند؛ تابع ریاضی داخلی [method "
+"منحنی نرم‌سازی یک فریم کلیدی مشخص را برمی‌گرداند؛ تابع ریاضی داخلی [method "
 "@GlobalScope.ease] را ببینید."
 
 #: doc/classes/Animation.xml
 msgid "Returns the value of a given key in a given track."
-msgstr "مقدار کلید داده‌شده در نوار مشخص را برمی‌گرداند."
+msgstr "مقدار فریم کلیدی مشخص‌شده در ترک مشخص‌شده را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Gets the path of a track. For more information on the path format, see "
 "[method track_set_path]."
 msgstr ""
-"مسیر یک نوار را می‌گیرد. برای اطلاعات بیشتر دربارهٔ قالب مسیر، [method "
-"track_set_path] را ببینید."
+"مسیر یک ترک را می‌گیرد. برای جزئیات قالب مسیر، [method track_set_path] را "
+"ببینید."
 
 #: doc/classes/Animation.xml
 msgid "Gets the type of a track."
-msgstr "نوع یک نوار را می‌گیرد."
+msgstr "نوع ترک را می‌گیرد."
 
 #: doc/classes/Animation.xml
 msgid "Inserts a generic key in a given track. Returns the key index."
 msgstr ""
-"یک کلید عمومی در نوار داده‌شده درج می‌کند. نمایهٔ کلید را برمی‌گرداند."
+"یک فریم کلیدی عمومی در ترک مشخص‌شده درج می‌کند و اندیس آن را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns [code]true[/code] if the track is compressed, [code]false[/code] "
 "otherwise. See also [method compress]."
 msgstr ""
-"اگر نوار فشرده باشد، [code]true[/code] و در غیر این صورت، [code]false[/code]"
-" برمی‌گرداند. همچنین [method compress] را ببینید."
+"اگر ترک فشرده شده باشد، [code]true[/code] و در غیر این صورت "
+"[code]false[/code] برمی‌گرداند. [method compress] را هم ببینید."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns [code]true[/code] if the track at index [param track_idx] is "
 "enabled."
 msgstr ""
-"اگر نوار با نمایهٔ [param track_idx] فعال باشد، [code]true[/code] "
-"برمی‌گرداند."
+"اگر ترک با اندیس [param track_idx] فعال باشد، [code]true[/code] برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns [code]true[/code] if the given track is imported. Else, return "
 "[code]false[/code]."
 msgstr ""
-"اگر نوار داده‌شده درون‌ریزی شده باشد، [code]true[/code] برمی‌گرداند. در غیر "
-"این صورت، [code]false[/code] برمی‌گرداند."
+"اگر ترک مشخص‌شده وارد شده باشد، [code]true[/code] و در غیر این صورت "
+"[code]false[/code] برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid "Moves a track down."
-msgstr "یک نوار را پایین می‌برد."
+msgstr "یک ترک را پایین می‌برد."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Changes the index position of track [param track_idx] to the one defined in "
 "[param to_idx]."
 msgstr ""
-"جایگاه نمایهٔ نوار [param track_idx] را به جایگاه تعریف‌شده در [param "
-"to_idx] تغییر می‌دهد."
+"جایگاه ترک با اندیس [param track_idx] را به [param to_idx] تغییر می‌دهد."
 
 #: doc/classes/Animation.xml
 msgid "Moves a track up."
-msgstr "یک نوار را بالا می‌برد."
+msgstr "یک ترک را بالا می‌برد."
 
 #: doc/classes/Animation.xml
 msgid "Removes a key by index in a given track."
-msgstr "کلیدی را بر اساس نمایه از نوار داده‌شده حذف می‌کند."
+msgstr "فریم کلیدی را با اندیس مشخص‌شده از ترک مشخص‌شده حذف می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Removes a key at [param time] in a given track."
-msgstr "کلید واقع در [param time] را از نوار داده‌شده حذف می‌کند."
+msgstr "فریم کلیدی زمان [param time] را از ترک مشخص‌شده حذف می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Enables/disables the given track. Tracks are enabled by default."
 msgstr ""
-"نوار داده‌شده را فعال/غیرفعال می‌کند. نوارها به‌طور پیش‌فرض فعال هستند."
+"ترک مشخص‌شده را فعال یا غیرفعال می‌کند. ترک‌ها به‌طور پیش‌فرض فعال هستند."
 
 #: doc/classes/Animation.xml
 msgid "Sets the given track as imported or not."
-msgstr "تعیین می‌کند که نوار داده‌شده درون‌ریزی‌شده محسوب شود یا نه."
+msgstr "مشخص می‌کند که ترک، واردشده محسوب شود یا نه."
 
 #: doc/classes/Animation.xml
 msgid ""
 "If [code]true[/code], the track at [param track_idx] wraps the interpolation loop.\n"
 "[b]Note:[/b] If [param interpolation] is [code]true[/code], the animation interpolates between the last and first key of the track. If the last key is placed exactly at the end of the animation, it is ignored as being placed outside the looped animation range."
 msgstr ""
-"اگر [code]true[/code] باشد، نوار در [param track_idx]، درون‌یابی را در مرز چرخه به ابتدا پیوند می‌دهد.\n"
-"[b]نکته:[/b] اگر [param interpolation] برابر با [code]true[/code] باشد، پویانمایی بین آخرین و نخستین کلید نوار درون‌یابی می‌کند. اگر آخرین کلید دقیقاً در انتهای پویانمایی قرار گرفته باشد، به‌عنوان کلیدی خارج از محدودهٔ پویانمایی تکرارشونده نادیده گرفته می‌شود."
+"اگر [code]true[/code] باشد، ترک با اندیس [param track_idx] در پایان چرخه، درون‌یابی را به ابتدای چرخه وصل می‌کند.\n"
+"[b]نکته:[/b] اگر [param interpolation] برابر با [code]true[/code] باشد، انیمیشن بین آخرین و اولین فریم کلیدی ترک درون‌یابی می‌کند. اگر آخرین فریم کلیدی دقیقاً در انتهای انیمیشن باشد، خارج از محدودهٔ چرخه به حساب می‌آید و نادیده گرفته می‌شود."
 
 #: doc/classes/Animation.xml
 msgid "Sets the interpolation type of a given track."
-msgstr "نوع درون‌یابیِ نوار داده‌شده را تنظیم می‌کند."
+msgstr "نوع درون‌یابی ترک مشخص‌شده را تنظیم می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Sets the time of an existing key."
-msgstr "زمان یک کلید موجود را تنظیم می‌کند."
+msgstr "زمان یک فریم کلیدی موجود را تنظیم می‌کند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Sets the transition curve (easing) for a specific key (see the built-in math"
 " function [method @GlobalScope.ease])."
 msgstr ""
-"منحنی گذار (نرم‌سازی) یک کلید مشخص را تنظیم می‌کند؛ تابع ریاضی داخلی [method"
-" @GlobalScope.ease] را ببینید."
+"منحنی نرم‌سازی یک فریم کلیدی مشخص را تنظیم می‌کند؛ تابع ریاضی داخلی [method "
+"@GlobalScope.ease] را ببینید."
 
 #: doc/classes/Animation.xml
 msgid "Sets the value of an existing key."
-msgstr "مقدار یک کلید موجود را تنظیم می‌کند."
+msgstr "مقدار یک فریم کلیدی موجود را تنظیم می‌کند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Sets the path of a track. Paths must be valid scene-tree paths to a node and must be specified starting from the [member AnimationMixer.root_node] that will reproduce the animation. Tracks that control properties or bones must append their name after the path, separated by [code]\":\"[/code].\n"
 "For example, [code]\"character/skeleton:ankle\"[/code] or [code]\"character/mesh:transform/local\"[/code]."
 msgstr ""
-"مسیر یک نوار را تنظیم می‌کند. مسیرها باید مسیرهای معتبر درخت صحنه به یک گره باشند و از [member AnimationMixer.root_node] که پویانمایی را پخش خواهد کرد آغاز شوند. نوارهایی که ویژگی‌ها یا استخوان‌ها را کنترل می‌کنند، باید نام آن‌ها را پس از مسیر و با جداکنندهٔ [code]\":\"[/code] اضافه کنند.\n"
-"برای مثال، [code]\"character/skeleton:ankle\"[/code] یا [code]\"character/mesh:transform/local\"[/code]."
+"مسیر یک ترک را تنظیم می‌کند. مسیر باید در درخت صحنه به گره‌ای معتبر برسد و از [member AnimationMixer.root_node] که انیمیشن را پخش می‌کند شروع شود. برای ترک‌هایی که ویژگی یا استخوان را کنترل می‌کنند، نام آن ویژگی یا استخوان را با جداکنندهٔ [code]\":\"[/code] به انتهای مسیر اضافه کنید.\n"
+"مثلاً [code]\"character/skeleton:ankle\"[/code] یا [code]\"character/mesh:transform/local\"[/code]."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Swaps the track [param track_idx]'s index position with the track [param "
 "with_idx]."
 msgstr ""
-"جایگاه نمایهٔ نوار [param track_idx] را با نوار [param with_idx] جابه‌جا "
-"می‌کند."
+"جایگاه ترک با اندیس [param track_idx] را با ترک [param with_idx] عوض می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Returns the update mode of a value track."
-msgstr "حالت به‌روزرسانی یک نوار مقدار را برمی‌گرداند."
+msgstr "حالت به‌روزرسانی یک ترک مقدار را برمی‌گرداند."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9750,29 +9747,29 @@ msgid ""
 "If [param backward] is [code]true[/code], the keys are retrieved on the reversed timeline, so the base key is the key after [param time_sec]. This changes the result only for [constant UPDATE_DISCRETE] and [constant INTERPOLATION_NEAREST]; the other interpolation types give the same result as forward.\n"
 "[b]Note:[/b] [AnimationMixer] always passes [code]false[/code] for continuous tracks with playback API."
 msgstr ""
-"مقدار درون‌یابی‌شده را در زمان داده‌شده (برحسب ثانیه) برمی‌گرداند. [param track_idx] باید نمایهٔ یک نوار مقدار باشد.\n"
-"اگر [param backward] برابر با [code]true[/code] باشد، کلیدها روی خط زمان معکوس بازیابی می‌شوند؛ بنابراین کلید پایه، کلیدِ پس از [param time_sec] است. این فقط نتیجهٔ [constant UPDATE_DISCRETE] و [constant INTERPOLATION_NEAREST] را تغییر می‌دهد؛ دیگر انواع درون‌یابی همان نتیجهٔ حالت رو به جلو را می‌دهند.\n"
-"[b]نکته:[/b] [AnimationMixer] هنگام استفاده از API پخش، برای نوارهای پیوسته همیشه [code]false[/code] را ارسال می‌کند."
+"مقدار درون‌یابی‌شده را در زمان مشخص‌شده، بر حسب ثانیه، برمی‌گرداند. [param track_idx] باید اندیس یک ترک مقدار باشد.\n"
+"اگر [param backward] برابر با [code]true[/code] باشد، فریم‌های کلیدی از خط زمانی معکوس گرفته می‌شوند؛ پس فریم کلیدی پایه، اولین فریم کلیدی بعد از [param time_sec] است. این کار فقط نتیجهٔ [constant UPDATE_DISCRETE] و [constant INTERPOLATION_NEAREST] را تغییر می‌دهد. بقیهٔ روش‌های درون‌یابی همان نتیجهٔ پخش رو به جلو را می‌دهند.\n"
+"[b]نکته:[/b] [AnimationMixer] هنگام کار با API پخش، برای ترک‌های پیوسته همیشه مقدار [code]false[/code] را می‌فرستد."
 
 #: doc/classes/Animation.xml
 msgid "Sets the update mode of a value track."
-msgstr "حالت به‌روزرسانی یک نوار مقدار را تنظیم می‌کند."
+msgstr "حالت به‌روزرسانی یک ترک مقدار را تنظیم می‌کند."
 
 #: doc/classes/Animation.xml
 msgid ""
 "Returns [code]true[/code] if the capture track is included. This is a cached"
 " readonly value for performance."
 msgstr ""
-"اگر نوار ثبت مقدار وجود داشته باشد، [code]true[/code] برمی‌گرداند. این یک "
-"مقدار فقط‌خواندنی است که برای کارایی در نهانگاه نگهداری می‌شود."
+"اگر ترک ثبت مقدار وجود داشته باشد، [code]true[/code] برمی‌گرداند. این مقدار "
+"فقط‌خواندنی است و برای سرعت بیشتر در کش نگه داشته می‌شود."
 
 #: doc/classes/Animation.xml
 msgid ""
 "The total length of the animation (in seconds).\n"
 "[b]Note:[/b] Length is not delimited by the last key, as this one may be before or after the end to ensure correct interpolation and looping."
 msgstr ""
-"طول کل پویانمایی برحسب ثانیه.\n"
-"[b]نکته:[/b] طول را آخرین کلید محدود نمی‌کند، زیرا این کلید ممکن است برای تضمین درون‌یابی و تکرار درست، پیش یا پس از انتها قرار داشته باشد."
+"مدت کل انیمیشن، بر حسب ثانیه.\n"
+"[b]نکته:[/b] آخرین فریم کلیدی، انتهای انیمیشن را تعیین نمی‌کند؛ برای درون‌یابی و تکرار درست، این فریم می‌تواند قبل یا بعد از انتهای انیمیشن باشد."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9780,13 +9777,13 @@ msgid ""
 "animation playback. This indicates whether and how the animation should be "
 "restarted, and is also used to correctly interpolate animation cycles."
 msgstr ""
-"رفتار دو سر خط زمان پویانمایی را هنگام پخش تعیین می‌کند. این مشخص می‌کند که "
-"پویانمایی آیا و چگونه باید دوباره آغاز شود و برای درون‌یابی درست چرخه‌های "
-"پویانمایی نیز استفاده می‌شود."
+"رفتار پخش را در ابتدا و انتهای خط زمانی انیمیشن مشخص می‌کند: انیمیشن دوباره "
+"شروع شود یا نه، و اگر شد چگونه تکرار شود. این گزینه برای درون‌یابی درست "
+"چرخه‌های انیمیشن هم به کار می‌رود."
 
 #: doc/classes/Animation.xml
 msgid "The animation step value."
-msgstr "مقدار گام پویانمایی."
+msgstr "مقدار گام انیمیشن."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9796,32 +9793,33 @@ msgid ""
 "track types instead of [constant TYPE_VALUE] is recommended for performance "
 "reasons."
 msgstr ""
-"نوارهای مقدار، مقدارهای ویژگی‌های گره را تنظیم می‌کنند، اما فقط ویژگی‌هایی "
-"را که قابل درون‌یابی باشند. برای موقعیت/چرخش/مقیاس سه‌بعدی، به‌دلایل کارایی "
-"توصیه می‌شود به‌جای [constant TYPE_VALUE] از انواع اختصاصی نوارِ [constant "
+"ترک‌های مقدار، مقدار ویژگی‌های گره را تنظیم می‌کنند، اما فقط ویژگی‌هایی که "
+"امکان درون‌یابی دارند. برای موقعیت، چرخش و مقیاس سه‌بعدی، بهتر است برای "
+"کارایی بیشتر به‌جای [constant TYPE_VALUE] از ترک‌های اختصاصی [constant "
 "TYPE_POSITION_3D]، [constant TYPE_ROTATION_3D] و [constant TYPE_SCALE_3D] "
 "استفاده کنید."
 
 #: doc/classes/Animation.xml
 msgid "3D position track (values are stored in [Vector3]s)."
-msgstr "نوار موقعیت سه‌بعدی؛ مقدارها در [Vector3] ذخیره می‌شوند."
+msgstr "ترک موقعیت سه‌بعدی؛ مقدارها در [Vector3] ذخیره می‌شوند."
 
 #: doc/classes/Animation.xml
 msgid "3D rotation track (values are stored in [Quaternion]s)."
-msgstr "نوار چرخش سه‌بعدی؛ مقدارها در [Quaternion] ذخیره می‌شوند."
+msgstr "ترک چرخش سه‌بعدی؛ مقدارها در [Quaternion] ذخیره می‌شوند."
 
 #: doc/classes/Animation.xml
 msgid "3D scale track (values are stored in [Vector3]s)."
-msgstr "نوار مقیاس سه‌بعدی؛ مقدارها در [Vector3] ذخیره می‌شوند."
+msgstr "ترک مقیاس سه‌بعدی؛ مقدارها در [Vector3] ذخیره می‌شوند."
 
 #: doc/classes/Animation.xml
 msgid "Blend shape track."
-msgstr "نوار شکل آمیخته."
+msgstr "ترک شکل ترکیبی."
 
 #: doc/classes/Animation.xml
 msgid "Method tracks call functions with given arguments per key."
 msgstr ""
-"نوارهای متد، توابع را با آرگومان‌های مشخص‌شده برای هر کلید فراخوانی می‌کنند."
+"ترک‌های فراخوانی متد، تابع‌ها را با آرگومان‌های مشخص‌شده در هر فریم کلیدی "
+"فراخوانی می‌کنند."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9829,9 +9827,9 @@ msgid ""
 "also be used to animate sub-properties of vectors and colors (e.g. alpha "
 "value of a [Color])."
 msgstr ""
-"نوارهای بزیه برای درون‌یابی یک مقدار با استفاده از منحنی‌های سفارشی به کار "
-"می‌روند. از آن‌ها می‌توان برای پویانمایی زیر‌ویژگی‌های بردارها و رنگ‌ها نیز "
-"استفاده کرد؛ برای مثال مقدار آلفای یک [Color]."
+"ترک‌های بزیه با منحنی‌های سفارشی، یک مقدار را درون‌یابی می‌کنند. با آن‌ها "
+"می‌توانید زیر‌ویژگی‌های بردارها و رنگ‌ها را هم انیمیشن‌سازی کنید؛ مثلاً مقدار"
+" آلفای یک [Color] را."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9839,14 +9837,14 @@ msgid ""
 "[AudioStreamPlayer]. The stream can be trimmed and previewed in the "
 "animation."
 msgstr ""
-"نوارهای صوتی برای پخش جریان صوتی با هر یک از انواع [AudioStreamPlayer] "
-"استفاده می‌شوند. می‌توان جریان را در پویانمایی برش داد و پیش‌نمایش کرد."
+"ترک‌های صوتی، صدا را با هر یک از انواع [AudioStreamPlayer] پخش می‌کنند. "
+"می‌توانید بخش‌هایی از جریان صوتی را در انیمیشن برش دهید و پیش‌نمایش آن را "
+"بشنوید."
 
 #: doc/classes/Animation.xml
 msgid "Animation tracks play animations in other [AnimationPlayer] nodes."
 msgstr ""
-"نوارهای پویانمایی، پویانمایی‌ها را در گره‌های دیگر [AnimationPlayer] پخش "
-"می‌کنند."
+"ترک‌های انیمیشن، انیمیشن‌های گره‌های دیگر [AnimationPlayer] را پخش می‌کنند."
 
 #: doc/classes/Animation.xml
 msgid "No interpolation (nearest value)."
@@ -9861,8 +9859,8 @@ msgid ""
 "Cubic interpolation. This looks smoother than linear interpolation, but is more expensive to interpolate. Stick to [constant INTERPOLATION_LINEAR] for complex 3D animations imported from external software, even if it requires using a higher animation framerate in return.\n"
 "[b]Note:[/b] If the last and first keys have different values and are close to the ends of the track, a huge overshoot in interpolation may occur if [method track_set_interpolation_loop_wrap] is set to [code]true[/code]."
 msgstr ""
-"درون‌یابی درجه‌سه. از درون‌یابی خطی روان‌تر به نظر می‌رسد، اما محاسبهٔ آن پرهزینه‌تر است. برای پویانمایی‌های پیچیدهٔ سه‌بعدیِ درون‌ریزی‌شده از نرم‌افزارهای بیرونی، از [constant INTERPOLATION_LINEAR] استفاده کنید، حتی اگر در مقابل لازم باشد نرخ فریم پویانمایی را افزایش دهید.\n"
-"[b]نکته:[/b] اگر آخرین و نخستین کلید مقدارهای متفاوتی داشته باشند و به دو سر نوار نزدیک باشند، در صورت تنظیم [method track_set_interpolation_loop_wrap] روی [code]true[/code] ممکن است درون‌یابی دچار فراجهش بسیار بزرگی شود."
+"درون‌یابی درجه‌سه. نتیجه از درون‌یابی خطی نرم‌تر به نظر می‌رسد، اما محاسبهٔ آن هزینهٔ بیشتری دارد. برای انیمیشن‌های سه‌بعدی پیچیده‌ای که از نرم‌افزارهای دیگر وارد کرده‌اید، از [constant INTERPOLATION_LINEAR] استفاده کنید، حتی اگر لازم باشد نرخ فریم انیمیشن را بالاتر ببرید.\n"
+"[b]نکته:[/b] اگر اولین و آخرین فریم کلیدی مقدارهای متفاوتی داشته باشند و نزدیک ابتدا و انتهای ترک باشند، فعال کردن [method track_set_interpolation_loop_wrap] با مقدار [code]true[/code] ممکن است باعث شود منحنی درون‌یابی خیلی بیشتر از مقدارهای دو سر آن بالا یا پایین برود."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9870,7 +9868,7 @@ msgid ""
 "[b]Note:[/b] The result value is always normalized and may not match the key value."
 msgstr ""
 "درون‌یابی خطی با چرخش از کوتاه‌ترین مسیر.\n"
-"[b]نکته:[/b] مقدار نتیجه همیشه نرمال‌سازی می‌شود و ممکن است با مقدار کلید برابر نباشد."
+"[b]نکته:[/b] مقدار نتیجه همیشه نرمال می‌شود و ممکن است با مقدار فریم کلیدی برابر نباشد."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9878,7 +9876,7 @@ msgid ""
 "[b]Note:[/b] The result value is always normalized and may not match the key value."
 msgstr ""
 "درون‌یابی درجه‌سه با چرخش از کوتاه‌ترین مسیر.\n"
-"[b]نکته:[/b] مقدار نتیجه همیشه نرمال‌سازی می‌شود و ممکن است با مقدار کلید برابر نباشد."
+"[b]نکته:[/b] مقدار نتیجه همیشه نرمال می‌شود و ممکن است با مقدار فریم کلیدی برابر نباشد."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9888,10 +9886,11 @@ msgid ""
 " on each side of the current segment, so it is slightly more expensive than "
 "cubic interpolation."
 msgstr ""
-"درون‌یابی آکیمای اصلاح‌شده. مانند [constant INTERPOLATION_CUBIC]، منحنی "
-"همواری از میان کلیدها تولید می‌کند، اما فراجهش کمتری دارد و جایی که سه یا "
-"چند کلید مجاور مقدار یکسانی دارند تخت می‌ماند. از دو کلید در هر سوی قطعهٔ "
-"فعلی استفاده می‌کند، بنابراین اندکی پرهزینه‌تر از درون‌یابی درجه‌سه است."
+"درون‌یابی آکیمای اصلاح‌شده. مثل [constant INTERPOLATION_CUBIC]، منحنی همواری "
+"از فریم‌های کلیدی عبور می‌دهد، اما کمتر از محدودهٔ مقدارها فراتر می‌رود. وقتی"
+" سه یا چند فریم کلیدی کنار هم مقدار یکسانی دارند، منحنی صاف می‌ماند. این روش "
+"از دو فریم کلیدی در هر طرف بخش فعلی استفاده می‌کند، پس کمی هزینهٔ پردازشی "
+"بیشتری از درون‌یابی درجه‌سه دارد."
 
 #: doc/classes/Animation.xml
 msgid ""
@@ -9899,7 +9898,7 @@ msgid ""
 "[b]Note:[/b] The result value is always normalized and may not match the key value."
 msgstr ""
 "درون‌یابی آکیمای اصلاح‌شده با چرخش از کوتاه‌ترین مسیر.\n"
-"[b]نکته:[/b] مقدار نتیجه همیشه نرمال‌سازی می‌شود و ممکن است با مقدار کلید برابر نباشد."
+"[b]نکته:[/b] مقدار نتیجه همیشه نرمال می‌شود و ممکن است با مقدار فریم کلیدی برابر نباشد."
 
 #: doc/classes/Animation.xml
 msgid "Update between keyframes and hold the value."
@@ -9924,66 +9923,71 @@ msgstr ""
 
 #: doc/classes/Animation.xml
 msgid "At both ends of the animation, the animation will stop playing."
-msgstr "در هر دو انتهای پویانمایی، پخش متوقف می‌شود."
+msgstr "با رسیدن به ابتدا یا انتهای انیمیشن، پخش متوقف می‌شود."
 
 #: doc/classes/Animation.xml
 msgid ""
 "At both ends of the animation, the animation will be repeated without "
 "changing the playback direction."
-msgstr "در هر دو انتهای پویانمایی، بدون تغییر جهت پخش تکرار می‌شود."
+msgstr ""
+"با رسیدن به ابتدا یا انتهای انیمیشن، پخش بدون تغییر جهت دوباره تکرار می‌شود."
 
 #: doc/classes/Animation.xml
 msgid "Repeats playback and reverse playback at both ends of the animation."
-msgstr "در دو انتهای پویانمایی، پخش رو به جلو و پخش معکوس را تکرار می‌کند."
+msgstr ""
+"با رسیدن به هر انتهای انیمیشن، جهت پخش عوض می‌شود و انیمیشن به‌صورت "
+"رفت‌وبرگشتی تکرار می‌شود."
 
 #: doc/classes/Animation.xml
 msgid "This flag indicates that the animation proceeds without any looping."
-msgstr "این پرچم نشان می‌دهد که پویانمایی بدون تکرار پیش می‌رود."
+msgstr "این پرچم نشان می‌دهد که انیمیشن بدون تکرار پیش می‌رود."
 
 #: doc/classes/Animation.xml
 msgid ""
 "This flag indicates that the animation has reached the end of the animation "
 "and just after loop processed."
 msgstr ""
-"این پرچم نشان می‌دهد که پویانمایی به انتهای خود رسیده و به‌تازگی پردازش "
-"بازگشت به ابتدای چرخه انجام شده است."
+"این پرچم نشان می‌دهد که انیمیشن به انتها رسیده و پردازش تکرار تازه انجام شده "
+"است."
 
 #: doc/classes/Animation.xml
 msgid ""
 "This flag indicates that the animation has reached the start of the "
 "animation and just after loop processed."
 msgstr ""
-"این پرچم نشان می‌دهد که پویانمایی به ابتدای خود رسیده و به‌تازگی پردازش "
-"بازگشت به انتهای چرخه انجام شده است."
+"این پرچم نشان می‌دهد که انیمیشن به ابتدا رسیده و پردازش تکرار تازه انجام شده "
+"است."
 
 #: doc/classes/Animation.xml
 msgid "Finds the nearest time key."
-msgstr "کلیدی را که از نظر زمانی نزدیک‌تر است پیدا می‌کند."
+msgstr "نزدیک‌ترین فریم کلیدی را از نظر زمان پیدا می‌کند."
 
 #: doc/classes/Animation.xml
 msgid "Finds only the key with approximating the time."
-msgstr "فقط کلیدی را پیدا می‌کند که زمانش تقریباً مطابق باشد."
+msgstr ""
+"فقط فریم کلیدی‌ای را پیدا می‌کند که زمانش تقریباً با زمان موردنظر برابر باشد."
 
 #: doc/classes/Animation.xml
 msgid "Finds only the key with matching the time."
-msgstr "فقط کلیدی را پیدا می‌کند که زمانش دقیقاً مطابق باشد."
+msgstr ""
+"فقط فریم کلیدی‌ای را پیدا می‌کند که زمانش دقیقاً با زمان موردنظر برابر باشد."
 
 #: doc/classes/AnimationLibrary.xml
 msgid "Container for [Animation] resources."
-msgstr "ظرفی برای منابع [Animation]."
+msgstr "نگه‌دارندهٔ منابع [Animation]."
 
 #: doc/classes/AnimationLibrary.xml
 msgid ""
 "An animation library stores a set of animations accessible through "
 "[StringName] keys, for use with [AnimationPlayer] nodes."
 msgstr ""
-"کتابخانهٔ پویانمایی، مجموعه‌ای از پویانمایی‌ها را برای استفاده با گره‌های "
-"[AnimationPlayer] ذخیره می‌کند که از طریق کلیدهای [StringName] در دسترس "
-"هستند."
+"کتابخانهٔ انیمیشن، مجموعه‌ای از انیمیشن‌ها را برای کار با گره‌های "
+"[AnimationPlayer] نگه می‌دارد. با کلیدهای [StringName] به این انیمیشن‌ها "
+"دسترسی دارید."
 
 #: doc/classes/AnimationLibrary.xml
 msgid "Animation tutorial index"
-msgstr "نمایهٔ آموزش‌های پویانمایی"
+msgstr "فهرست آموزش‌های انیمیشن"
 
 #: doc/classes/AnimationLibrary.xml
 msgid ""
@@ -9998,8 +10002,8 @@ msgid ""
 "Returns the [Animation] with the key [param name]. If the animation does not"
 " exist, [code]null[/code] is returned and an error is logged."
 msgstr ""
-"[Animation] دارای کلید [param name] را برمی‌گرداند. اگر پویانمایی وجود "
-"نداشته باشد، [code]null[/code] برگردانده و خطایی ثبت می‌شود."
+"[Animation] با کلید [param name] را برمی‌گرداند. اگر انیمیشن وجود نداشته "
+"باشد، [code]null[/code] برمی‌گرداند و خطایی ثبت می‌کند."
 
 #: doc/classes/AnimationLibrary.xml
 msgid "Returns the keys for the [Animation]s stored in the library."
@@ -10038,8 +10042,8 @@ msgid ""
 "Emitted when there's a change in one of the animations, e.g. tracks are added, moved or have changed paths. [param anim_name] is the key of the animation that was changed.\n"
 "See also [signal Resource.changed], which this acts as a relay for."
 msgstr ""
-"هنگامی منتشر می‌شود که یکی از پویانمایی‌ها تغییر کند؛ برای مثال، نوارها اضافه یا جابه‌جا شوند یا مسیرشان تغییر کند. [param anim_name] کلید پویانماییِ تغییریافته است.\n"
-"همچنین [signal Resource.changed] را ببینید که این سیگنال نقش انتقال‌دهندهٔ آن را دارد."
+"وقتی یکی از انیمیشن‌ها تغییر می‌کند، این سیگنال فرستاده می‌شود؛ مثلاً با اضافه یا جابه‌جا شدن ترک‌ها، یا تغییر مسیر آن‌ها. [param anim_name] کلید انیمیشنی است که تغییر کرده است.\n"
+"این سیگنال، [signal Resource.changed] را منتقل می‌کند؛ توضیح آن را هم ببینید."
 
 #: doc/classes/AnimationLibrary.xml
 msgid ""
@@ -10066,16 +10070,16 @@ msgid ""
 "Base class for [AnimationPlayer] and [AnimationTree] to manage animation lists. It also has general properties and methods for playback and blending.\n"
 "After instantiating the playback information data within the extended class, the blending is processed by the [AnimationMixer]."
 msgstr ""
-"کلاس پایهٔ [AnimationPlayer] و [AnimationTree] برای مدیریت فهرست‌های پویانمایی. ویژگی‌ها و متدهای عمومی پخش و آمیختن را نیز دارد.\n"
-"پس از نمونه‌سازی داده‌های اطلاعات پخش در کلاس مشتق‌شده، پردازش آمیختن توسط [AnimationMixer] انجام می‌شود."
+"کلاس پایهٔ [AnimationPlayer] و [AnimationTree] برای مدیریت فهرست‌های انیمیشن. ویژگی‌ها و متدهای عمومی پخش و ترکیب انیمیشن‌ها را هم دارد.\n"
+"بعد از ساخت داده‌های اطلاعات پخش در کلاس مشتق‌شده، [AnimationMixer] کار ترکیب را انجام می‌دهد."
 
 #: doc/classes/AnimationMixer.xml
 msgid "Migrating Animations from Godot 4.0 to 4.3"
-msgstr "مهاجرت پویانمایی‌ها از گودوت ۴٫۰ به ۴٫۳"
+msgstr "انتقال انیمیشن‌ها از گودوت ۴٫۰ به ۴٫۳"
 
 #: doc/classes/AnimationMixer.xml
 msgid "A virtual function for processing after getting a key during playback."
-msgstr "تابعی مجازی برای پردازش پس از دریافت کلید هنگام پخش."
+msgstr "تابع مجازی برای پردازش پس از گرفتن فریم کلیدی هنگام پخش."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10100,7 +10104,7 @@ msgstr ""
 #: doc/classes/AnimationMixer.xml
 msgid "Manually advance the animations by the specified time (in seconds)."
 msgstr ""
-"پویانمایی‌ها را به‌صورت دستی به‌اندازهٔ زمان مشخص‌شده (برحسب ثانیه) جلو "
+"انیمیشن‌ها را به‌اندازهٔ زمان مشخص‌شده، بر حسب ثانیه، به‌صورت دستی جلو "
 "می‌برد."
 
 #: doc/classes/AnimationMixer.xml
@@ -10118,9 +10122,9 @@ msgid ""
 "[AnimationMixer] caches animated nodes. It may not notice if a node "
 "disappears; [method clear_caches] forces it to update the cache again."
 msgstr ""
-"[AnimationMixer] گره‌های پویانمایی‌شده را در نهانگاه نگه می‌دارد. ممکن است "
-"ناپدید شدن یک گره را تشخیص ندهد؛ [method clear_caches] آن را وادار می‌کند "
-"نهانگاه را دوباره به‌روزرسانی کند."
+"[AnimationMixer] گره‌هایی را که انیمیشن روی آن‌ها اجرا می‌شود در کش نگه "
+"می‌دارد. ممکن است حذف شدن یک گره را تشخیص ندهد؛ با [method clear_caches] "
+"می‌توانید آن را وادار کنید کش را دوباره به‌روز کند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10142,8 +10146,8 @@ msgid ""
 "Returns the first [AnimationLibrary] with key [param name] or [code]null[/code] if not found.\n"
 "To get the [AnimationMixer]'s global animation library, use [code]get_animation_library(\"\")[/code]."
 msgstr ""
-"نخستین [AnimationLibrary] با کلید [param name] را برمی‌گرداند؛ اگر پیدا نشود، [code]null[/code] برمی‌گرداند.\n"
-"برای دریافت کتابخانهٔ پویانمایی سراسریِ [AnimationMixer]، از [code]get_animation_library(\"\")[/code] استفاده کنید."
+"اولین [AnimationLibrary] با کلید [param name] را برمی‌گرداند. اگر پیدا نشود، [code]null[/code] برمی‌گرداند.\n"
+"برای گرفتن کتابخانهٔ سراسری انیمیشن‌های [AnimationMixer]، از [code]get_animation_library(\"\")[/code] استفاده کنید."
 
 #: doc/classes/AnimationMixer.xml
 msgid "Returns the list of stored library keys."
@@ -10151,7 +10155,7 @@ msgstr "فهرست کلیدهای کتابخانه‌های ذخیره‌شده 
 
 #: doc/classes/AnimationMixer.xml
 msgid "Returns the list of stored animation keys."
-msgstr "فهرست کلیدهای پویانمایی‌های ذخیره‌شده را برمی‌گرداند."
+msgstr "فهرست کلیدهای انیمیشن‌های ذخیره‌شده را برمی‌گرداند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10453,16 +10457,15 @@ msgstr ""
 
 #: doc/classes/AnimationMixer.xml
 msgid "If [code]true[/code], the [AnimationMixer] will be processing."
-msgstr ""
-"اگر [code]true[/code] باشد، [AnimationMixer] پردازش را انجام خواهد داد."
+msgstr "اگر [code]true[/code] باشد، [AnimationMixer] پردازش می‌کند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
 "The number of possible simultaneous sounds for each of the assigned AudioStreamPlayers.\n"
 "For example, if this value is [code]32[/code] and the animation has two audio tracks, the two [AudioStreamPlayer]s assigned can play simultaneously up to [code]32[/code] voices each."
 msgstr ""
-"تعداد صداهای هم‌زمان ممکن برای هریک از AudioStreamPlayerهای اختصاص‌یافته.\n"
-"برای مثال، اگر این مقدار [code]32[/code] باشد و پویانمایی دو نوار صوتی داشته باشد، دو [AudioStreamPlayer] اختصاص‌یافته می‌توانند هرکدام تا [code]32[/code] صدا را هم‌زمان پخش کنند."
+"تعداد صداهایی که هر یک از AudioStreamPlayerهای اختصاص‌یافته می‌تواند هم‌زمان پخش کند.\n"
+"مثلاً اگر این مقدار [code]32[/code] باشد و انیمیشن دو ترک صوتی داشته باشد، هر یک از دو [AudioStreamPlayer] می‌تواند تا [code]32[/code] صدا را هم‌زمان پخش کند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10476,11 +10479,11 @@ msgstr ""
 
 #: doc/classes/AnimationMixer.xml
 msgid "The call mode used for \"Call Method\" tracks."
-msgstr "حالت فراخوانی مورد استفاده برای نوارهای «فراخوانی متد»."
+msgstr "روش فراخوانی در ترک‌های «فراخوانی متد»."
 
 #: doc/classes/AnimationMixer.xml
 msgid "The process notification in which to update animations."
-msgstr "اعلان پردازشی که پویانمایی‌ها در آن به‌روزرسانی می‌شوند."
+msgstr "اعلان پردازشی که انیمیشن‌ها هنگام آن به‌روز می‌شوند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10503,8 +10506,8 @@ msgid ""
 "This is used by the editor. If set to [code]true[/code], the scene will be saved with the effects of the reset animation (the animation with the key [code]\"RESET\"[/code]) applied as if it had been seeked to time 0, with the editor keeping the values that the scene had before saving.\n"
 "This makes it more convenient to preview and edit animations in the editor, as changes to the scene will not be saved as long as they are set in the reset animation."
 msgstr ""
-"ویرایشگر از این ویژگی استفاده می‌کند. اگر روی [code]true[/code] تنظیم شود، صحنه با اعمال اثرهای پویانمایی بازنشانی (پویانمایی دارای کلید [code]\"RESET\"[/code]) ذخیره می‌شود، چنان‌که گویی به زمان ۰ آن رفته‌ایم؛ درعین‌حال، ویرایشگر مقدارهایی را که صحنه پیش از ذخیره داشت حفظ می‌کند.\n"
-"این کار پیش‌نمایش و ویرایش پویانمایی‌ها را در ویرایشگر آسان‌تر می‌کند، زیرا تغییرهای صحنه تا زمانی که در پویانمایی بازنشانی تنظیم شده باشند ذخیره نمی‌شوند."
+"ویرایشگر از این ویژگی استفاده می‌کند. اگر [code]true[/code] باشد، صحنه با مقدارهای زمان ۰ انیمیشن بازنشانی، یعنی انیمیشن با کلید [code]\"RESET\"[/code]، ذخیره می‌شود. در همان حال، ویرایشگر مقدارهایی را که صحنه قبل از ذخیره داشت نگه می‌دارد.\n"
+"به این شکل، پیش‌نمایش و ویرایش انیمیشن‌ها راحت‌تر می‌شود: تغییرهایی که در صحنه می‌بینید ذخیره نمی‌شوند، به شرطی که مقدارشان در انیمیشن بازنشانی تنظیم شده باشد."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10512,9 +10515,9 @@ msgid ""
 "as a local translation value before blending. In other words, it is treated "
 "like the translation is done after the rotation."
 msgstr ""
-"اگر [code]true[/code] باشد، مقدار [method get_root_motion_position] پیش از "
-"آمیختن به‌صورت جابه‌جایی محلی استخراج می‌شود. به بیان دیگر، چنان رفتار "
-"می‌شود که گویی جابه‌جایی پس از چرخش انجام شده است."
+"اگر [code]true[/code] باشد، مقدار [method get_root_motion_position] قبل از "
+"ترکیب به‌صورت جابه‌جایی محلی استخراج می‌شود؛ یعنی انگار جابه‌جایی بعد از چرخش"
+" انجام شده باشد."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10526,31 +10529,31 @@ msgstr ""
 
 #: doc/classes/AnimationMixer.xml
 msgid "The node which node path references will travel from."
-msgstr "گره‌ای که پیمایش ارجاع‌های مسیر گره از آن آغاز می‌شود."
+msgstr "گره‌ای که مسیرهای ارجاع به گره‌ها از آن شروع می‌شوند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
 "Notifies when an animation finished playing.\n"
 "[b]Note:[/b] This signal is not emitted if an animation is looping."
 msgstr ""
-"پایان یافتن پخش یک پویانمایی را اعلام می‌کند.\n"
-"[b]نکته:[/b] اگر پویانمایی تکرارشونده باشد، این سیگنال منتشر نمی‌شود."
+"پایان پخش انیمیشن را اعلام می‌کند.\n"
+"[b]نکته:[/b] اگر انیمیشن تکرارشونده باشد، این سیگنال فرستاده نمی‌شود."
 
 #: doc/classes/AnimationMixer.xml
 msgid "Notifies when the animation libraries have changed."
-msgstr "تغییر کتابخانه‌های پویانمایی را اعلام می‌کند."
+msgstr "تغییر کتابخانه‌های انیمیشن را اعلام می‌کند."
 
 #: doc/classes/AnimationMixer.xml
 msgid "Notifies when an animation list is changed."
-msgstr "تغییر فهرست پویانمایی را اعلام می‌کند."
+msgstr "تغییر فهرست انیمیشن‌ها را اعلام می‌کند."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
 "Notifies when an animation starts playing.\n"
 "[b]Note:[/b] This signal is not emitted if an animation is looping."
 msgstr ""
-"آغاز پخش یک پویانمایی را اعلام می‌کند.\n"
-"[b]نکته:[/b] اگر پویانمایی تکرارشونده باشد، این سیگنال منتشر نمی‌شود."
+"شروع پخش انیمیشن را اعلام می‌کند.\n"
+"[b]نکته:[/b] اگر انیمیشن تکرارشونده باشد، این سیگنال فرستاده نمی‌شود."
 
 #: doc/classes/AnimationMixer.xml
 msgid ""
@@ -10747,10 +10750,10 @@ msgid ""
 " memory used for your animation nodes, given a resource can be reused in "
 "multiple trees."
 msgstr ""
-"هنگام ارث‌بری از [AnimationRootNode]، این متد مجازی را پیاده‌سازی کنید تا "
-"مقدار پیش‌فرض یک [param parameter] را برگرداند. با توجه به امکان استفادهٔ "
-"دوباره از یک منبع در چند درخت، پارامترها حافظهٔ محلی سفارشیِ مورد استفادهٔ "
-"گره‌های پویانمایی شما هستند."
+"وقتی از [AnimationRootNode] ارث‌بری می‌کنید، این متد مجازی را پیاده‌سازی کنید"
+" تا مقدار پیش‌فرض [param parameter] را برگرداند. چون یک منبع می‌تواند در چند "
+"درخت استفاده شود، پارامترها حافظهٔ محلی و سفارشی گره‌های انیمیشن شما را فراهم"
+" می‌کنند."
 
 #: doc/classes/AnimationNode.xml
 msgid ""
@@ -10760,11 +10763,10 @@ msgid ""
 "reused in multiple trees. Format is similar to [method "
 "Object.get_property_list]."
 msgstr ""
-"هنگام ارث‌بری از [AnimationRootNode]، این متد مجازی را پیاده‌سازی کنید تا "
-"فهرست ویژگی‌های این گرهٔ پویانمایی را برگرداند. با توجه به امکان استفادهٔ "
-"دوباره از یک منبع در چند درخت، پارامترها حافظهٔ محلی سفارشیِ مورد استفادهٔ "
-"گره‌های پویانمایی شما هستند. قالب آن مشابه [method Object.get_property_list]"
-" است."
+"وقتی از [AnimationRootNode] ارث‌بری می‌کنید، این متد مجازی را پیاده‌سازی کنید"
+" تا فهرست ویژگی‌های این گرهٔ انیمیشن را برگرداند. چون یک منبع می‌تواند در چند"
+" درخت استفاده شود، پارامترها حافظهٔ محلی و سفارشی گره‌های انیمیشن شما را "
+"فراهم می‌کنند. قالب فهرست شبیه [method Object.get_property_list] است."
 
 #: doc/classes/AnimationNode.xml
 msgid ""
@@ -10783,10 +10785,10 @@ msgid ""
 "local memory used for your animation nodes, given a resource can be reused "
 "in multiple trees."
 msgstr ""
-"هنگام ارث‌بری از [AnimationRootNode]، این متد مجازی را پیاده‌سازی کنید تا "
-"مشخص کند آیا [param parameter] فقط‌خواندنی است. با توجه به امکان استفادهٔ "
-"دوباره از یک منبع در چند درخت، پارامترها حافظهٔ محلی سفارشیِ مورد استفادهٔ "
-"گره‌های پویانمایی شما هستند."
+"وقتی از [AnimationRootNode] ارث‌بری می‌کنید، این متد مجازی را پیاده‌سازی کنید"
+" تا مشخص کند [param parameter] فقط‌خواندنی است یا نه. چون یک منبع می‌تواند در"
+" چند درخت استفاده شود، پارامترها حافظهٔ محلی و سفارشی گره‌های انیمیشن شما را "
+"فراهم می‌کنند."
 
 #: doc/classes/AnimationNode.xml
 msgid ""
@@ -10875,9 +10877,8 @@ msgid ""
 "Gets the value of a parameter. Parameters are custom local memory used for "
 "your animation nodes, given a resource can be reused in multiple trees."
 msgstr ""
-"مقدار یک پارامتر را می‌گیرد. با توجه به امکان استفادهٔ دوباره از یک منبع در "
-"چند درخت، پارامترها حافظهٔ محلی سفارشیِ مورد استفادهٔ گره‌های پویانمایی شما "
-"هستند."
+"مقدار یک پارامتر را می‌گیرد. چون یک منبع می‌تواند در چند درخت استفاده شود، "
+"پارامترها حافظهٔ محلی و سفارشی گره‌های انیمیشن شما را فراهم می‌کنند."
 
 #: doc/classes/AnimationNode.xml
 msgid ""
@@ -11076,8 +11077,8 @@ msgid ""
 "Animation to use as an output. It is one of the animations provided by "
 "[member AnimationTree.anim_player]."
 msgstr ""
-"پویانمایی مورد استفاده به‌عنوان خروجی. یکی از پویانمایی‌های فراهم‌شده توسط "
-"[member AnimationTree.anim_player] است."
+"انیمیشنی که در خروجی پخش می‌شود. این انیمیشن یکی از انیمیشن‌های [member "
+"AnimationTree.anim_player] است."
 
 #: doc/classes/AnimationNodeAnimation.xml
 msgid ""
@@ -12734,9 +12735,10 @@ msgid ""
 "enabled, state changes to the next input after playing the animation once. "
 "If enabled for the last input state, it loops to the first."
 msgstr ""
-"پیشروی خودکار را برای اندیس [param input] داده‌شده فعال یا غیرفعال می‌کند. "
-"اگر فعال باشد، حالت پس از یک بار پخش پویانمایی به ورودی بعدی تغییر می‌کند. "
-"اگر برای آخرین حالت ورودی فعال باشد، چرخه به ورودی نخست بازمی‌گردد."
+"رفتن خودکار به ورودی بعدی را برای اندیس [param input] فعال یا غیرفعال می‌کند."
+" اگر فعال باشد، پس از یک بار پخش انیمیشن، حالت به ورودی بعدی تغییر می‌کند. "
+"اگر این گزینه برای آخرین حالت ورودی فعال باشد، پخش دوباره به ورودی اول "
+"برمی‌گردد."
 
 #: doc/classes/AnimationNodeTransition.xml
 msgid ""
@@ -12819,8 +12821,7 @@ msgstr ""
 
 #: doc/classes/AnimationPlayer.xml
 msgid "Returns the call mode used for \"Call Method\" tracks."
-msgstr ""
-"حالت فراخوانی مورد استفاده برای نوارهای «فراخوانی متد» را برمی‌گرداند."
+msgstr "روش فراخوانی در ترک‌های «فراخوانی متد» را برمی‌گرداند."
 
 #: doc/classes/AnimationPlayer.xml doc/classes/AnimationPlayer.xml
 #: doc/classes/AnimationTree.xml doc/classes/AnimationTree.xml
@@ -12996,8 +12997,7 @@ msgstr ""
 
 #: doc/classes/AnimationPlayer.xml
 msgid "Sets the call mode used for \"Call Method\" tracks."
-msgstr ""
-"حالت فراخوانی مورد استفاده برای نوارهای «فراخوانی متد» را تنظیم می‌کند."
+msgstr "روش فراخوانی در ترک‌های «فراخوانی متد» را تنظیم می‌کند."
 
 #: doc/classes/AnimationPlayer.xml doc/classes/AnimationTree.xml
 msgid "Sets the process notification in which to update animations."
@@ -13191,12 +13191,12 @@ msgid ""
 "The path to the [Node] used to evaluate the [AnimationNode] [Expression] if "
 "one is not explicitly specified internally."
 msgstr ""
-"مسیر [Node] مورد استفاده برای ارزیابی [Expression] مربوط به [AnimationNode]،"
-" در صورتی که در داخل به‌صراحت تعیین نشده باشد."
+"مسیر [Node] برای ارزیابی [Expression] در [AnimationNode]؛ وقتی گره‌ای در داخل"
+" به‌صراحت مشخص نشده باشد، از این مسیر استفاده می‌شود."
 
 #: doc/classes/AnimationTree.xml
 msgid "The path to the [AnimationPlayer] used for animating."
-msgstr "مسیر [AnimationPlayer] مورد استفاده برای پویانمایی."
+msgstr "مسیر [AnimationPlayer] که انیمیشن را پخش می‌کند."
 
 #: doc/classes/AnimationTree.xml
 msgid ""
@@ -13679,7 +13679,7 @@ msgstr ""
 
 #: doc/classes/Area3D.xml
 msgid "The name of the reverb bus to use for this area's associated audio."
-msgstr "نام گذرگاه طنین مورد استفاده برای صدای مرتبط با این ناحیه."
+msgstr "نام گذرگاه ریورب برای صدای مربوط به این ناحیه."
 
 #: doc/classes/Area3D.xml
 msgid ""
@@ -13710,8 +13710,8 @@ msgid ""
 "The [Node3D] which is used to specify the direction and origin of an area-specific wind force. The direction is opposite to the z-axis of the [Node3D]'s local transform, and its origin is the origin of the [Node3D]'s local transform.\n"
 "[b]Note:[/b] This wind force only applies to [SoftBody3D] nodes. Other physics bodies are currently not affected by wind."
 msgstr ""
-"[Node3D] مورد استفاده برای تعیین جهت و مبدأ نیروی باد ویژهٔ ناحیه. جهت آن مخالف محور z در تبدیل محلیِ [Node3D] است و مبدأ آن همان مبدأ تبدیل محلیِ [Node3D] است.\n"
-"[b]نکته:[/b] این نیروی باد فقط بر گره‌های [SoftBody3D] اعمال می‌شود. دیگر اجسام فیزیکی در حال حاضر تحت تأثیر باد قرار نمی‌گیرند."
+"[Node3D] که جهت و مبدأ نیروی باد این ناحیه را مشخص می‌کند. جهت باد خلاف محور z در تبدیل محلی [Node3D] است و مبدأ آن با مبدأ تبدیل محلی [Node3D] یکی است.\n"
+"[b]نکته:[/b] این نیروی باد فقط بر گره‌های [SoftBody3D] اثر دارد. در حال حاضر، باد روی دیگر اجسام فیزیکی اثری ندارد."
 
 #: doc/classes/Area3D.xml
 msgid ""
@@ -15485,7 +15485,7 @@ msgstr ""
 
 #: doc/classes/AspectRatioContainer.xml
 msgid "The stretch mode used to align child controls."
-msgstr "حالت کشیدگی مورد استفاده برای ترازکردن کنترل‌های فرزند."
+msgstr "حالت کشش برای تراز کردن کنترل‌های فرزند."
 
 #: doc/classes/AspectRatioContainer.xml
 msgid ""
@@ -17372,8 +17372,8 @@ msgid ""
 "Distortion type. Changes the nonlinear function used to distort the "
 "waveform. See [enum Mode]."
 msgstr ""
-"نوع اعوجاج. تابع غیرخطی مورد استفاده برای اعوجاج شکل موج را تغییر می‌دهد. "
-"[enum Mode] را ببینید."
+"نوع دیستورشن. تابع غیرخطی‌ای را تغییر می‌دهد که شکل موج را دچار اعوجاج "
+"می‌کند. [enum Mode] را ببینید."
 
 #: doc/classes/AudioEffectDistortion.xml
 msgid "Gain after the effect, in dB. Value can range from -80 to 24."
@@ -17971,9 +17971,9 @@ msgid ""
 "are more demanding on the CPU and may cause audio cracking if the CPU can't "
 "keep up."
 msgstr ""
-"ضریب بیش‌نمونه‌برداری مورد استفاده. مقادیر بالاتر کیفیت بهتری ایجاد می‌کنند،"
-" اما فشار بیشتری به پردازنده وارد می‌کنند و اگر پردازنده نتواند همگام بماند،"
-" ممکن است باعث خش‌خش صدا شوند."
+"ضریب بیش‌نمونه‌برداری. مقدار بالاتر کیفیت صدا را بهتر می‌کند، اما توان "
+"پردازشی بیشتری می‌خواهد. اگر پردازنده نتواند صدا را به‌موقع پردازش کند، ممکن "
+"است صدای خش‌خش بشنوید."
 
 #: doc/classes/AudioEffectPitchShift.xml
 msgid ""
@@ -17981,9 +17981,9 @@ msgid ""
 "sounds unaffected. [member pitch_scale] can range from 0 (infinitely low "
 "pitch, inaudible) to 16 (16 times higher than the initial pitch)."
 msgstr ""
-"ضریب زیر و بمی مورد استفاده. [code]1.0[/code] زیر و بمی پیش‌فرض است و صداها "
-"را بدون تغییر پخش می‌کند. [member pitch_scale] می‌تواند از 0 (زیر و بمی "
-"بی‌نهایت پایین و غیرقابل‌شنیدن) تا 16 (۱۶ برابر زیر و بمی اولیه) باشد."
+"ضریب تغییر زیر و بمی صدا. مقدار [code]1.0[/code] صدا را با زیر و بمی اصلی و "
+"بدون تغییر پخش می‌کند. [member pitch_scale] می‌تواند از 0 (زیر و بمی بی‌نهایت"
+" پایین و غیرقابل‌شنیدن) تا 16 (۱۶ برابر زیر و بمی اولیه) باشد."
 
 #: doc/classes/AudioEffectPitchShift.xml
 #: doc/classes/AudioEffectSpectrumAnalyzer.xml
@@ -18037,7 +18037,7 @@ msgstr "اندازهٔ شمارشی [enum FFTSize] را نشان می‌دهد."
 
 #: doc/classes/AudioEffectRecord.xml
 msgid "Audio effect used for recording the sound from an audio bus."
-msgstr "افکت صوتی مورد استفاده برای ضبط صدای یک گذرگاه صدا."
+msgstr "افکت صوتی برای ضبط صدای یک گذرگاه صوتی."
 
 #: doc/classes/AudioEffectRecord.xml
 msgid ""
@@ -19475,8 +19475,8 @@ msgid ""
 "Enable auto-advance, but instead of specifying a clip, the playback will "
 "return to hold (see [method add_transition])."
 msgstr ""
-"پیشروی خودکار را فعال کنید؛ اما به‌جای تعیین یک قطعه، پخش به حالت نگه‌داشتن "
-"بازمی‌گردد (به [method add_transition] مراجعه کنید)."
+"رفتن خودکار به بخش بعدی را فعال می‌کند، اما به‌جای مشخص کردن یک کلیپ، پخش به "
+"کلیپ قبلیِ به‌خاطرسپرده‌شده برمی‌گردد؛ [method add_transition] را ببینید."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 msgid ""
@@ -19873,7 +19873,7 @@ msgstr "به یک قطعه (بر اساس نام) تغییر می‌دهد."
 
 #: modules/vorbis/doc_classes/AudioStreamPlaybackOggVorbis.xml
 msgid "Playback class used for [AudioStreamOggVorbis]."
-msgstr "کلاس پخش مورد استفاده برای [AudioStreamOggVorbis]."
+msgstr "کلاس پخش [AudioStreamOggVorbis]."
 
 #: modules/vorbis/doc_classes/AudioStreamPlaybackOggVorbis.xml
 msgid ""
@@ -19885,7 +19885,7 @@ msgstr ""
 
 #: modules/interactive_music/doc_classes/AudioStreamPlaybackPlaylist.xml
 msgid "Playback class used for [AudioStreamPlaylist]."
-msgstr "کلاس پخش مورد استفاده برای [AudioStreamPlaylist]."
+msgstr "کلاس پخش [AudioStreamPlaylist]."
 
 #: modules/interactive_music/doc_classes/AudioStreamPlaybackPlaylist.xml
 msgid ""
@@ -19971,15 +19971,15 @@ msgstr ""
 
 #: doc/classes/AudioStreamPlaybackResampled.xml
 msgid "Playback class used for resampled [AudioStream]s."
-msgstr "کلاس پخش مورد استفاده برای [AudioStream]های بازنمونه‌برداری‌شده."
+msgstr "کلاس پخش برای [AudioStream]هایی که دوباره نمونه‌برداری می‌شوند."
 
 #: doc/classes/AudioStreamPlaybackResampled.xml
 msgid ""
 "Playback class used to mix an [AudioStream]'s audio samples to [method "
 "AudioServer.get_mix_rate] using cubic interpolation."
 msgstr ""
-"کلاس پخش مورد استفاده برای آمیختن نمونه‌های صوتی یک [AudioStream] با نرخ "
-"[method AudioServer.get_mix_rate]، با استفاده از درون‌یابی مکعبی."
+"کلاس پخشی که نمونه‌های صوتی [AudioStream] را با درون‌یابی مکعبی، با نرخ "
+"[method AudioServer.get_mix_rate] ترکیب می‌کند."
 
 #: doc/classes/AudioStreamPlaybackResampled.xml
 msgid ""
@@ -20009,7 +20009,7 @@ msgstr ""
 
 #: modules/interactive_music/doc_classes/AudioStreamPlaybackSynchronized.xml
 msgid "Playback class used for [AudioStreamSynchronized]."
-msgstr "کلاس پخش مورد استفاده برای [AudioStreamSynchronized]."
+msgstr "کلاس پخش [AudioStreamSynchronized]."
 
 #: modules/interactive_music/doc_classes/AudioStreamPlaybackSynchronized.xml
 msgid ""
@@ -21100,9 +21100,9 @@ msgid ""
 "to \"draw\" signal. The visual state of the button is defined by the [enum "
 "DrawMode] enum."
 msgstr ""
-"وضعیت ظاهری مورد استفاده برای رسم دکمه را برمی‌گرداند. این ویژگی بیشتر هنگام"
-" پیاده‌سازی کد رسم اختصاصی، با بازنویسی _draw() یا اتصال به سیگنال \"draw\"،"
-" مفید است. وضعیت ظاهری دکمه با شمارش [enum DrawMode] تعریف می‌شود."
+"حالت ظاهری دکمه را هنگام رسم برمی‌گرداند. این متد بیشتر زمانی به کار می‌آید "
+"که با بازنویسی _draw() یا اتصال به سیگنال \"draw\"، کد رسم خودتان را "
+"می‌نویسید. حالت‌های ظاهری دکمه در شمارشی [enum DrawMode] تعریف شده‌اند."
 
 #: doc/classes/BaseButton.xml
 msgid ""
@@ -22177,9 +22177,9 @@ msgid ""
 "ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_scale],"
 " which is set globally."
 msgstr ""
-"شدت جلوهٔ پراکندگی زیرسطحی. عمق این جلوه با [member "
+"شدت افکت پراکندگی زیرسطحی. عمق این افکت به تنظیم سراسری [member "
 "ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_scale]"
-" نیز کنترل می‌شود که به‌صورت سراسری تنظیم می‌گردد."
+" هم بستگی دارد."
 
 msgid ""
 "Texture used to control the subsurface scattering strength. Stored in the "
@@ -25059,8 +25059,8 @@ msgid ""
 "Button's icon, if text is present the icon will be placed before the text.\n"
 "To edit margin and spacing of the icon, use [theme_item h_separation] theme property and [code]content_margin_*[/code] properties of the used [StyleBox]es."
 msgstr ""
-"آیکون دکمه؛ اگر متن وجود داشته باشد، آیکون پیش از متن قرار می‌گیرد.\n"
-"برای ویرایش حاشیه و فاصله‌گذاری آیکون، از ویژگیِ پوستهٔ [theme_item h_separation] و ویژگی‌های [code]content_margin_*[/code] در [StyleBox]های مورد استفاده کمک بگیرید."
+"آیکون دکمه. اگر دکمه متن داشته باشد، آیکون قبل از متن قرار می‌گیرد.\n"
+"برای تنظیم حاشیه و فاصلهٔ آیکون، از ویژگی [theme_item h_separation] پوسته و ویژگی‌های [code]content_margin_*[/code] در [StyleBox]های دکمه استفاده کنید."
 
 msgid ""
 "Specifies if the icon should be aligned horizontally to the left, right, or "
@@ -25076,8 +25076,8 @@ msgid ""
 "Language code used for line-breaking and text shaping algorithms. If left "
 "empty, the current locale is used instead."
 msgstr ""
-"کد زبانِ مورد استفاده برای الگوریتم‌های شکستن سطر و شکل‌دهی متن. اگر خالی "
-"بماند، به‌جای آن از تنظیم محلی فعلی استفاده می‌شود."
+"کد زبان برای الگوریتم‌های شکستن سطر و شکل‌دهی متن. اگر خالی بماند، از زبان و "
+"منطقهٔ فعلی استفاده می‌شود."
 
 msgid "The button's text that will be displayed inside the button's area."
 msgstr "متن دکمه که در محدودهٔ دکمه نمایش داده می‌شود."
@@ -25213,13 +25213,11 @@ msgstr ""
 "نشده باشد."
 
 msgid "[StyleBox] used when the [Button] is disabled."
-msgstr "[StyleBox] مورد استفاده هنگامی که [Button] غیرفعال است."
+msgstr "[StyleBox] دکمهٔ [Button] در حالت غیرفعال."
 
 msgid ""
 "[StyleBox] used when the [Button] is disabled (for right-to-left layouts)."
-msgstr ""
-"[StyleBox] مورد استفاده هنگامی که [Button] غیرفعال است (برای چیدمان‌های "
-"راست‌به‌چپ)."
+msgstr "[StyleBox] دکمهٔ [Button] در حالت غیرفعال، برای چیدمان راست‌به‌چپ."
 
 msgid ""
 "[StyleBox] used when the [Button] is focused. The [theme_item focus] "
@@ -25240,28 +25238,25 @@ msgstr ""
 " بازی را دشوار می‌کند؛ ازاین‌رو به‌دلایل دسترس‌پذیری توصیه نمی‌شود."
 
 msgid "[StyleBox] used when the [Button] is being hovered."
-msgstr "[StyleBox] مورد استفاده هنگامی که نشانگر روی [Button] قرار دارد."
+msgstr "[StyleBox] دکمهٔ [Button] وقتی نشانگر روی آن است."
 
 msgid ""
 "[StyleBox] used when the [Button] is being hovered (for right-to-left "
 "layouts)."
 msgstr ""
-"[StyleBox] مورد استفاده هنگامی که نشانگر روی [Button] قرار دارد (برای "
-"چیدمان‌های راست‌به‌چپ)."
+"[StyleBox] دکمهٔ [Button] وقتی نشانگر روی آن است، برای چیدمان راست‌به‌چپ."
 
 msgid ""
 "[StyleBox] used when the [Button] is being pressed and hovered at the same "
 "time."
-msgstr ""
-"[StyleBox] مورد استفاده هنگامی که [Button] فشرده است و هم‌زمان نشانگر روی آن"
-" قرار دارد."
+msgstr "[StyleBox] دکمهٔ [Button] وقتی فشرده شده و هم‌زمان نشانگر روی آن است."
 
 msgid ""
 "[StyleBox] used when the [Button] is being pressed and hovered at the same "
 "time (for right-to-left layouts)."
 msgstr ""
-"[StyleBox] مورد استفاده هنگامی که [Button] فشرده است و هم‌زمان نشانگر روی آن"
-" قرار دارد (برای چیدمان‌های راست‌به‌چپ)."
+"[StyleBox] دکمهٔ [Button] وقتی فشرده شده و هم‌زمان نشانگر روی آن است، برای "
+"چیدمان راست‌به‌چپ."
 
 msgid "Default [StyleBox] for the [Button]."
 msgstr "[StyleBox] پیش‌فرض [Button]."
@@ -25270,14 +25265,12 @@ msgid "Default [StyleBox] for the [Button] (for right-to-left layouts)."
 msgstr "[StyleBox] پیش‌فرض [Button] (برای چیدمان‌های راست‌به‌چپ)."
 
 msgid "[StyleBox] used when the [Button] is being pressed."
-msgstr "[StyleBox] مورد استفاده هنگامی که [Button] فشرده است."
+msgstr "[StyleBox] دکمهٔ [Button] در حالت فشرده."
 
 msgid ""
 "[StyleBox] used when the [Button] is being pressed (for right-to-left "
 "layouts)."
-msgstr ""
-"[StyleBox] مورد استفاده هنگامی که [Button] فشرده است (برای چیدمان‌های "
-"راست‌به‌چپ)."
+msgstr "[StyleBox] دکمهٔ [Button] در حالت فشرده، برای چیدمان راست‌به‌چپ."
 
 msgid ""
 "A group of buttons that doesn't allow more than one button to be pressed at "
@@ -26231,10 +26224,10 @@ msgstr ""
 "[/codeblock]"
 
 msgid "The [CameraAttributes] to use for this camera."
-msgstr "[CameraAttributes] مورد استفاده برای این دوربین."
+msgstr "[CameraAttributes] این دوربین."
 
 msgid "The [Compositor] to use for this camera."
-msgstr "[Compositor] مورد استفاده برای این دوربین."
+msgstr "[Compositor] این دوربین."
 
 msgid ""
 "The culling mask that describes which [member VisualInstance3D.layers] are rendered by this camera. By default, all 20 user-visible layers are rendered.\n"
@@ -26262,7 +26255,7 @@ msgstr ""
 "[b]نکته:[/b] اثر دوپلر فقط در [AudioStreamPlayer3D]هایی شنیده می‌شود که [member AudioStreamPlayer3D.doppler_tracking] آن‌ها روی [constant AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED] تنظیم نشده باشد."
 
 msgid "The [Environment] to use for this camera."
-msgstr "[Environment] مورد استفاده برای این دوربین."
+msgstr "[Environment] این دوربین."
 
 msgid ""
 "The distance to the far culling boundary for this camera relative to its "
@@ -27657,7 +27650,7 @@ msgid "If [code]true[/code], this node draws behind its parent."
 msgstr "اگر [code]true[/code] باشد، این گره پشت والد خود رسم می‌شود."
 
 msgid "The filtering mode used to render this [CanvasItem]'s texture(s)."
-msgstr "حالت پالایش مورد استفاده برای رندر بافت یا بافت‌های این [CanvasItem]."
+msgstr "روش فیلتر کردن بافت‌های این [CanvasItem] هنگام رندر."
 
 msgid ""
 "The repeating mode used to render this [CanvasItem]'s texture(s). It affects what happens when the texture is sampled outside its extents, for example by setting a [member Sprite2D.region_rect] that is larger than the texture or assigning [Polygon2D] UV points outside the texture.\n"
@@ -28096,8 +28089,7 @@ msgid ""
 "The diffuse (color) texture to use. This is the main texture you want to set"
 " in most cases."
 msgstr ""
-"بافت پخشیده (رنگ) مورد استفاده. این همان بافت اصلی است که در بیشتر موارد "
-"باید تنظیم کنید."
+"بافت رنگ پایه (دیفیوز). این همان بافت اصلی است که معمولاً باید تنظیم کنید."
 
 msgid ""
 "The normal map texture to use. Only has a visible effect if [Light2D]s are affecting this [CanvasTexture].\n"
@@ -28143,10 +28135,10 @@ msgstr ""
 "[CanvasTexture] اثر بگذارند."
 
 msgid "The texture filtering mode to use when drawing this [CanvasTexture]."
-msgstr "حالت پالایش بافت مورد استفاده هنگام ترسیم این [CanvasTexture]."
+msgstr "روش فیلتر کردن بافت هنگام رسم این [CanvasTexture]."
 
 msgid "The texture repeat mode to use when drawing this [CanvasTexture]."
-msgstr "حالت تکرار بافت مورد استفاده هنگام ترسیم این [CanvasTexture]."
+msgstr "روش تکرار بافت هنگام رسم این [CanvasTexture]."
 
 msgid "Class representing a capsule-shaped [PrimitiveMesh]."
 msgstr "کلاسی که یک [PrimitiveMesh] کپسولی‌شکل را نمایش می‌دهد."
@@ -28887,8 +28879,8 @@ msgid ""
 "[TextServer] RID of the font used to render glyph, this value can be used with [code]TextServer.font_*[/code] methods to retrieve font information.\n"
 "[b]Note:[/b] Read-only. Setting this property won't affect drawing."
 msgstr ""
-"شناسهٔ RID در [TextServer] برای قلم مورد استفاده در رندر گلیف؛ می‌توان این مقدار را با متدهای [code]TextServer.font_*[/code] برای دریافت اطلاعات قلم استفاده کرد.\n"
-"[b]نکته:[/b] فقط خواندنی است. تنظیم این ویژگی بر ترسیم اثری ندارد."
+"شناسهٔ RID فونت در [TextServer] که گلیف با آن رندر می‌شود. می‌توانید این مقدار را به متدهای [code]TextServer.font_*[/code] بدهید تا اطلاعات فونت را بگیرید.\n"
+"[b]نکته:[/b] این ویژگی فقط‌خواندنی است و تغییر مقدار آن اثری بر رسم ندارد."
 
 msgid ""
 "Number of glyphs in the grapheme cluster. This value is set in the first glyph of a cluster.\n"
@@ -28976,7 +28968,7 @@ msgid "The color of the unchecked icon when the checkbox is not pressed."
 msgstr "رنگ آیکون بدون علامت هنگام فشرده‌نبودن کادر انتخاب."
 
 msgid "The vertical offset used when rendering the check icons (in pixels)."
-msgstr "جابجایی عمودی مورد استفاده هنگام رندر آیکون‌های علامت (بر حسب پیکسل)."
+msgstr "جابجایی عمودی آیکون‌های تیک هنگام رندر، بر حسب پیکسل."
 
 msgid "The check icon to display when the [CheckBox] is checked."
 msgstr "آیکون علامتی که هنگام علامت‌خوردن [CheckBox] نمایش داده می‌شود."
@@ -29025,8 +29017,7 @@ msgstr ""
 "همچنین [BaseButton] را ببینید که ویژگی‌ها و متدهای مشترک مرتبط با این گره را در بر دارد."
 
 msgid "The vertical offset used when rendering the toggle icons (in pixels)."
-msgstr ""
-"جابجایی عمودی مورد استفاده هنگام رندر آیکون‌های تغییر وضعیت (بر حسب پیکسل)."
+msgstr "جابجایی عمودی آیکون‌های تغییر وضعیت هنگام رندر، بر حسب پیکسل."
 
 msgid ""
 "The icon to display when the [CheckButton] is checked (for left-to-right "
@@ -29443,11 +29434,11 @@ msgid ""
 "characters used depend on [member indent_use_spaces] and [member "
 "indent_size]."
 msgstr ""
-"اگر هیچ انتخابی وجود نداشته باشد، در محل نشانگر تورفتگی درج می‌شود. در غیر "
-"این صورت، خطوط انتخاب‌شده مانند [method indent_lines] تورفته می‌شوند. معادل "
-"کنش [member ProjectSettings.input/ui_text_indent] است. نویسه‌های تورفتگی "
-"مورد استفاده به [member indent_use_spaces] و [member indent_size] بستگی "
-"دارند."
+"اگر متنی انتخاب نشده باشد، در محل نشانگر نوشتن تورفتگی اضافه می‌کند. اگر متن "
+"انتخاب شده باشد، سطرهای انتخاب‌شده را مانند [method indent_lines] تورفته "
+"می‌کند. این کار معادل اکشن [member ProjectSettings.input/ui_text_indent] است."
+" نویسه‌هایی که برای تورفتگی استفاده می‌شوند به [member indent_use_spaces] و "
+"[member indent_size] بستگی دارند."
 
 msgid ""
 "Duplicates all lines currently selected with any caret. Duplicates the "
@@ -30543,9 +30534,9 @@ msgid ""
 " for example be used to prevent the player from breaking through the "
 "boundaries of a level."
 msgstr ""
-"اولویت مورد استفاده برای حل برخورد هنگام رخ‌دادن نفوذ. هرچه اولویت بیشتر "
-"باشد، نفوذ به درون شیء کمتر خواهد بود. برای مثال می‌توان از این قابلیت برای "
-"جلوگیری از عبور بازیکن از مرزهای یک مرحله استفاده کرد."
+"اولویت رفع برخورد وقتی اجسام در هم فرو می‌روند. هرچه این مقدار بیشتر باشد، "
+"اجسام دیگر کمتر در این جسم فرو می‌روند. مثلاً می‌توانید با این گزینه جلوی "
+"عبور بازیکن از مرزهای مرحله را بگیرید."
 
 msgid ""
 "Defines the behavior in physics when [member Node.process_mode] is set to "
@@ -30822,16 +30813,15 @@ msgstr ""
 "[b]نکته:[/b] جهت برخورد یک‌طرفه را می‌توان با تنظیم [member one_way_collision_direction] پیکربندی کرد."
 
 msgid "The direction used for one-way collision."
-msgstr "جهت مورد استفاده برای برخورد یک‌طرفه."
+msgstr "جهت برخورد یک‌طرفه."
 
 msgid ""
 "The margin used for one-way collision (in pixels). Higher values will make "
 "the shape thicker, and work better for colliders that enter the polygon at a"
 " high velocity."
 msgstr ""
-"حاشیهٔ مورد استفاده برای برخورد یک‌طرفه (بر حسب پیکسل). مقدارهای بیشتر شکل "
-"را ضخیم‌تر می‌کنند و برای برخوردکننده‌هایی که با سرعت زیاد وارد چندضلعی "
-"می‌شوند بهتر عمل می‌کنند."
+"حاشیهٔ برخورد یک‌طرفه، بر حسب پیکسل. مقدار بیشتر، شکل را ضخیم‌تر می‌کند و "
+"برای اجسام برخوردکننده‌ای که با سرعت زیاد وارد چندضلعی می‌شوند بهتر است."
 
 msgid ""
 "The polygon's list of vertices. Each point will be connected to the next, and the final point will be connected to the first.\n"
@@ -30948,9 +30938,8 @@ msgid ""
 "the shape thicker, and work better for colliders that enter the shape at a "
 "high velocity."
 msgstr ""
-"حاشیهٔ مورد استفاده برای برخورد یک‌طرفه (بر حسب پیکسل). مقدارهای بیشتر شکل "
-"را ضخیم‌تر می‌کنند و برای برخوردکننده‌هایی که با سرعت زیاد وارد شکل می‌شوند "
-"بهتر عمل می‌کنند."
+"حاشیهٔ برخورد یک‌طرفه، بر حسب پیکسل. مقدار بیشتر، شکل را ضخیم‌تر می‌کند و "
+"برای اجسام برخوردکننده‌ای که با سرعت زیاد وارد شکل می‌شوند بهتر است."
 
 msgid "The actual shape owned by this collision shape."
 msgstr "شکل واقعی متعلق به این شکل برخورد."
@@ -31070,8 +31059,8 @@ msgid ""
 "If [code]true[/code], automatically converts code line numbers, list indices, [SpinBox] and [ProgressBar] values from the Western Arabic (0..9) to the numeral systems used in current locale.\n"
 "[b]Note:[/b] Numbers within the text are not automatically converted, it can be done manually, using [method TextServer.format_number]."
 msgstr ""
-"اگر [code]true[/code] باشد، شمارهٔ خطوط کد، اندیس‌های فهرست و مقادیر [SpinBox] و [ProgressBar] را به‌طور خودکار از ارقام عربی غربی (0..9) به دستگاه اعداد مورد استفاده در محلّی‌سازی کنونی تبدیل می‌کند.\n"
-"[b]نکته:[/b] اعداد درون متن به‌طور خودکار تبدیل نمی‌شوند؛ می‌توان با [method TextServer.format_number] آن‌ها را دستی تبدیل کرد."
+"اگر [code]true[/code] باشد، شمارهٔ سطرهای کد، اندیس‌های فهرست و مقدارهای [SpinBox] و [ProgressBar] را خودکار از ارقام 0 تا 9 به ارقام زبان و منطقهٔ فعلی تبدیل می‌کند.\n"
+"[b]نکته:[/b] عددهای داخل متن خودکار تبدیل نمی‌شوند. برای تبدیل آن‌ها می‌توانید از [method TextServer.format_number] استفاده کنید."
 
 msgid ""
 "Determines which controls can receive mouse input together with [member "
@@ -31155,9 +31144,9 @@ msgid ""
 "The final pivot position is the combined value of this property and [member offset_transform_pivot_ratio].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
-"محور مورد استفادهٔ [member offset_transform_rotation] و [member offset_transform_scale] با واحدهای مطلق.\n"
-"موقعیت نهایی محور، مقدار ترکیبی این ویژگی و [member offset_transform_pivot_ratio] است.\n"
-"تا زمانی که [member offset_transform_enabled] برابر [code]true[/code] نباشد اثری ندارد."
+"نقطهٔ محوری برای [member offset_transform_rotation] و [member offset_transform_scale]، با واحدهای مطلق.\n"
+"موقعیت نهایی نقطهٔ محوری از ترکیب این مقدار با [member offset_transform_pivot_ratio] به دست می‌آید.\n"
+"این گزینه فقط وقتی اثر دارد که [member offset_transform_enabled] برابر با [code]true[/code] باشد."
 
 msgid ""
 "Same as [member offset_transform_pivot] but expressed in units relative to the [Control] [member size] where [code]Vector2(0, 0)[/code] is the top-left corner of this control, and [code]Vector2(1, 1)[/code] is its bottom-right corner.\n"
@@ -32909,8 +32898,8 @@ msgid ""
 "Sets the random seed used by the particle system. Only effective if [member "
 "use_fixed_seed] is [code]true[/code]."
 msgstr ""
-"بذر تصادفی مورد استفادهٔ سامانهٔ ذرات را تنظیم می‌کند. فقط اگر [member "
-"use_fixed_seed] برابر [code]true[/code] باشد اثر دارد."
+"بذر تصادفی سیستم ذرات را تنظیم می‌کند. این گزینه فقط وقتی اثر دارد که [member"
+" use_fixed_seed] برابر با [code]true[/code] باشد."
 
 msgid ""
 "Particle system's running speed scaling ratio. A value of [code]0[/code] can"
@@ -33314,9 +33303,7 @@ msgstr ""
 msgid ""
 "The [Mesh] used for each particle. If [code]null[/code], particles will be "
 "spheres."
-msgstr ""
-"[Mesh] مورد استفاده برای هر ذره. اگر [code]null[/code] باشد، ذرات کروی "
-"خواهند بود."
+msgstr "[Mesh] هر ذره. اگر [code]null[/code] باشد، ذرات کروی می‌شوند."
 
 msgid "Maximum orbit velocity."
 msgstr "بیشترین سرعت مداری."
@@ -36925,9 +36912,9 @@ msgid ""
 "of the child [param node] in the custom container, added to the [member "
 "accessibility_name]."
 msgstr ""
-"این متد را بازنویسی کنید تا توضیحی خوانا برای انسان دربارهٔ موقعیت فرزند "
-"[param node] در نگهدارندهٔ سفارشی برگرداند که به [member accessibility_name]"
-" افزوده می‌شود."
+"این متد را بازنویسی کنید تا توضیحی روشن و خوانا دربارهٔ موقعیت گرهٔ فرزند "
+"[param node] در نگه‌دارندهٔ سفارشی برگرداند. این توضیح به [member "
+"accessibility_name] اضافه می‌شود."
 
 msgid ""
 "Virtual method to be implemented by the user. Returns the cursor shape for the position [param at_position] in the control's local coordinates, which will typically be used while hovering over this control. See [method get_cursor_shape].\n"
@@ -37079,9 +37066,9 @@ msgid ""
 "If not overridden, default behavior is checking if the point is within the control's Rect.\n"
 "[b]Note:[/b] If you want to check if a point is inside the control, you can use [code]Rect2(Vector2.ZERO, size).has_point(point)[/code]."
 msgstr ""
-"متدی مجازی که باید توسط کاربر پیاده‌سازی شود. برمی‌گرداند که آیا [param point] داده‌شده درون این کنترل است یا نه.\n"
-"اگر بازنویسی نشود، رفتار پیش‌فرض بررسی قرار گرفتن نقطه در مستطیل کنترل است.\n"
-"[b]نکته:[/b] اگر می‌خواهید بررسی کنید که نقطه‌ای درون کنترل است یا نه، می‌توانید از [code]Rect2(Vector2.ZERO, size).has_point(point)[/code] استفاده کنید."
+"این متد مجازی را پیاده‌سازی کنید تا مشخص کند نقطهٔ [param point] داخل این کنترل است یا نه.\n"
+"اگر آن را بازنویسی نکنید، به‌طور پیش‌فرض بررسی می‌شود که نقطه داخل مستطیل کنترل باشد.\n"
+"[b]نکته:[/b] برای بررسی اینکه نقطه‌ای داخل کنترل است یا نه، می‌توانید از [code]Rect2(Vector2.ZERO, size).has_point(point)[/code] استفاده کنید."
 
 msgid ""
 "Virtual method to be implemented by the user. Returns a [Control] node that should be used as a tooltip instead of the default one. [param for_text] is the return value of [method get_tooltip].\n"
@@ -37235,36 +37222,36 @@ msgid ""
 "Creates a local override for a theme constant with the specified [param name]. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [method remove_theme_constant_override].\n"
 "See also [method get_theme_constant]."
 msgstr ""
-"یک بازنویسی محلی برای ثابت پوسته با [param name] مشخص‌شده ایجاد می‌کند. بازنویسی‌های محلی هنگام دریافت اقلام پوسته برای کنترل، همواره اولویت دارند. بازنویسی را می‌توان با [method remove_theme_constant_override] حذف کرد.\n"
-"همچنین [method get_theme_constant] را ببینید."
+"مقدار ثابت پوسته با نام [param name] را فقط برای این کنترل جایگزین می‌کند. این جایگزینی محلی هنگام خواندن اجزای پوستهٔ کنترل همیشه اولویت دارد. برای حذف آن، از [method remove_theme_constant_override] استفاده کنید.\n"
+"[method get_theme_constant] را هم ببینید."
 
 msgid ""
 "Creates a local override for a theme [Font] with the specified [param name]. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [method remove_theme_font_override].\n"
 "See also [method get_theme_font]."
 msgstr ""
-"یک بازنویسی محلی برای [Font] پوسته با [param name] مشخص‌شده ایجاد می‌کند. بازنویسی‌های محلی هنگام دریافت اقلام پوسته برای کنترل، همواره اولویت دارند. بازنویسی را می‌توان با [method remove_theme_font_override] حذف کرد.\n"
-"همچنین [method get_theme_font] را ببینید."
+"[Font] پوسته با نام [param name] را فقط برای این کنترل جایگزین می‌کند. این جایگزینی محلی هنگام خواندن اجزای پوستهٔ کنترل همیشه اولویت دارد. برای حذف آن، از [method remove_theme_font_override] استفاده کنید.\n"
+"[method get_theme_font] را هم ببینید."
 
 msgid ""
 "Creates a local override for a theme font size with the specified [param name]. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [method remove_theme_font_size_override].\n"
 "See also [method get_theme_font_size]."
 msgstr ""
-"یک بازنویسی محلی برای اندازهٔ قلم پوسته با [param name] مشخص‌شده ایجاد می‌کند. بازنویسی‌های محلی هنگام دریافت اقلام پوسته برای کنترل، همواره اولویت دارند. بازنویسی را می‌توان با [method remove_theme_font_size_override] حذف کرد.\n"
-"همچنین [method get_theme_font_size] را ببینید."
+"اندازهٔ فونت پوسته با نام [param name] را فقط برای این کنترل جایگزین می‌کند. این جایگزینی محلی هنگام خواندن اجزای پوستهٔ کنترل همیشه اولویت دارد. برای حذف آن، از [method remove_theme_font_size_override] استفاده کنید.\n"
+"[method get_theme_font_size] را هم ببینید."
 
 msgid ""
 "Creates a local override for a theme icon with the specified [param name]. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [method remove_theme_icon_override].\n"
 "See also [method get_theme_icon]."
 msgstr ""
-"یک بازنویسی محلی برای آیکون پوسته با [param name] مشخص‌شده ایجاد می‌کند. بازنویسی‌های محلی هنگام دریافت اقلام پوسته برای کنترل، همواره اولویت دارند. بازنویسی را می‌توان با [method remove_theme_icon_override] حذف کرد.\n"
-"همچنین [method get_theme_icon] را ببینید."
+"آیکون پوسته با نام [param name] را فقط برای این کنترل جایگزین می‌کند. این جایگزینی محلی هنگام خواندن اجزای پوستهٔ کنترل همیشه اولویت دارد. برای حذف آن، از [method remove_theme_icon_override] استفاده کنید.\n"
+"[method get_theme_icon] را هم ببینید."
 
 msgid ""
 "Creates a local override for a theme sound with the specified [param name]. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [method remove_theme_sound_override].\n"
 "See also [method get_theme_sound]."
 msgstr ""
-"یک بازنویسی محلی برای صدای پوسته با [param name] مشخص‌شده ایجاد می‌کند. بازنویسی‌های محلی هنگام دریافت اقلام پوسته برای کنترل، همواره اولویت دارند. بازنویسی را می‌توان با [method remove_theme_sound_override] حذف کرد.\n"
-"همچنین [method get_theme_sound] را ببینید."
+"صدای پوسته با نام [param name] را فقط برای این کنترل جایگزین می‌کند. این جایگزینی محلی هنگام خواندن اجزای پوستهٔ کنترل همیشه اولویت دارد. برای حذف آن، از [method remove_theme_sound_override] استفاده کنید.\n"
+"[method get_theme_sound] را هم ببینید."
 
 msgid ""
 "Creates a local override for a theme [StyleBox] with the specified [param name]. Local overrides always take precedence when fetching theme items for the control. An override can be removed with [method remove_theme_stylebox_override].\n"
@@ -37328,9 +37315,9 @@ msgid ""
 "NOTIFICATION_THEME_CHANGED] until [method end_bulk_theme_override] is "
 "called."
 msgstr ""
-"متدهای [code]*_theme_*_override[/code] را از فرستادن [constant "
-"NOTIFICATION_THEME_CHANGED] بازمی‌دارد تا زمانی که [method "
-"end_bulk_theme_override] فراخوانی شود."
+"تا وقتی [method end_bulk_theme_override] را فراخوانی نکنید، متدهای "
+"[code]*_theme_*_override[/code] اعلان [constant NOTIFICATION_THEME_CHANGED] "
+"را نمی‌فرستند."
 
 msgid ""
 "Ends a bulk theme override update. See [method begin_bulk_theme_override]."
@@ -37383,9 +37370,9 @@ msgid ""
 "This value is the true minimum size of the container, as the maximum size has priority over the minimum size.\n"
 "For example, if the combined minimum size is (100, 100) and the combined maximum size is (50, 150), the bound minimum size will be (50, 100)."
 msgstr ""
-"مقدار [method get_combined_minimum_size] را پس از محدود کردن آن با [method get_combined_maximum_size] برمی‌گرداند.\n"
-"این مقدار، کمینهٔ اندازهٔ واقعی نگهدارنده است، زیرا بیشینهٔ اندازه بر کمینهٔ اندازه اولویت دارد.\n"
-"برای نمونه، اگر کمینهٔ اندازهٔ ترکیبی (100, 100) و بیشینهٔ اندازهٔ ترکیبی (50, 150) باشد، کمینهٔ اندازهٔ محدودشده (50, 100) خواهد بود."
+"مقدار [method get_combined_minimum_size] را با محدودیت [method get_combined_maximum_size] برمی‌گرداند.\n"
+"این مقدار حداقل اندازهٔ واقعی نگه‌دارنده است، چون محدودیت حداکثر اندازه بر حداقل اندازه اولویت دارد.\n"
+"مثلاً اگر حداقل اندازهٔ ترکیبی (100, 100) و حداکثر اندازهٔ ترکیبی (50, 150) باشد، حداقل اندازه پس از اعمال محدودیت (50, 100) خواهد بود."
 
 msgid ""
 "Returns the combined maximum size from [member custom_maximum_size] and "
@@ -37393,10 +37380,10 @@ msgid ""
 "this node's parent if it is a Control node with [member "
 "propagate_maximum_size] set to [code]true[/code]."
 msgstr ""
-"بیشینهٔ اندازهٔ ترکیبی را از [member custom_maximum_size] و [method "
-"get_maximum_size]، و همچنین [member custom_maximum_size] والد این گره، اگر "
-"یک گرهٔ Control با [member propagate_maximum_size] تنظیم‌شده روی "
-"[code]true[/code] باشد، برمی‌گرداند."
+"حداکثر اندازهٔ ترکیبی را از [member custom_maximum_size] و [method "
+"get_maximum_size] برمی‌گرداند. اگر والد این گره از نوع Control باشد و [member"
+" propagate_maximum_size] آن روی [code]true[/code] تنظیم شده باشد، [member "
+"custom_maximum_size] والد هم در محاسبه در نظر گرفته می‌شود."
 
 msgid ""
 "Returns the combined minimum size from [member custom_minimum_size] and "
@@ -38048,8 +38035,8 @@ msgid ""
 "Invalidates the maximum size cache in this node and in child nodes with [member CanvasItem.top_level] set to [code]false[/code]. Intended to be used with [method get_maximum_size] when the return value is changed. Setting [member custom_maximum_size] directly calls this method automatically.\n"
 "[b]Note:[/b] Calling this method also calls [method update_minimum_size] since the combined minimum size may be affected by the maximum size change."
 msgstr ""
-"حافظهٔ نهان بیشینهٔ اندازه را در این گره و گره‌های فرزندی که [member CanvasItem.top_level] آن‌ها روی [code]false[/code] تنظیم شده است، بی‌اعتبار می‌کند. برای استفاده همراه با [method get_maximum_size] هنگام تغییر مقدار بازگشتی آن در نظر گرفته شده است. تنظیم مستقیم [member custom_maximum_size]، این متد را به‌طور خودکار فراخوانی می‌کند.\n"
-"[b]نکته:[/b] فراخوانی این متد، [method update_minimum_size] را نیز فراخوانی می‌کند، زیرا تغییر بیشینهٔ اندازه ممکن است بر کمینهٔ اندازهٔ ترکیبی تأثیر بگذارد."
+"کش حداکثر اندازه را در این گره و فرزندانی که [member CanvasItem.top_level] آن‌ها [code]false[/code] است، نامعتبر می‌کند. وقتی مقدار برگشتی [method get_maximum_size] تغییر می‌کند، از این متد استفاده کنید. اگر [member custom_maximum_size] را مستقیم تنظیم کنید، این متد خودکار فراخوانی می‌شود.\n"
+"[b]نکته:[/b] این متد [method update_minimum_size] را هم فراخوانی می‌کند، چون تغییر حداکثر اندازه ممکن است حداقل اندازهٔ ترکیبی را تغییر دهد."
 
 msgid ""
 "Invalidates the minimum size cache in this node and in parent nodes up to "
@@ -38057,10 +38044,10 @@ msgid ""
 "return value is changed. Setting [member custom_minimum_size] directly calls"
 " this method automatically."
 msgstr ""
-"حافظهٔ نهان کمینهٔ اندازه را در این گره و گره‌های والد تا سطح بالا بی‌اعتبار"
-" می‌کند. برای استفاده همراه با [method get_minimum_size] هنگام تغییر مقدار "
-"بازگشتی آن در نظر گرفته شده است. تنظیم مستقیم [member custom_minimum_size]، "
-"این متد را به‌طور خودکار فراخوانی می‌کند."
+"کش حداقل اندازه را در این گره و والدهای آن تا بالاترین سطح نامعتبر می‌کند. "
+"وقتی مقدار برگشتی [method get_minimum_size] تغییر می‌کند، از این متد استفاده "
+"کنید. اگر [member custom_minimum_size] را مستقیم تنظیم کنید، این متد خودکار "
+"فراخوانی می‌شود."
 
 msgid ""
 "Moves the mouse cursor to [param position], relative to [member position] of this [Control].\n"
@@ -38077,7 +38064,9 @@ msgstr "مسیر گره‌هایی که این گره را توصیف می‌ک�
 
 msgid ""
 "The human-readable node description that is reported to assistive apps."
-msgstr "توضیح خوانای گره برای انسان که به برنامه‌های کمکی گزارش می‌شود."
+msgstr ""
+"توضیحی روشن و خوانا دربارهٔ گره که در اختیار برنامه‌های کمک‌رسانِ دسترس‌پذیری"
+" قرار می‌گیرد."
 
 msgid "The paths to the nodes which this node flows into."
 msgstr "مسیر گره‌هایی که جریان این گره به آن‌ها ادامه می‌یابد."
@@ -38095,7 +38084,8 @@ msgstr ""
 "دیگری باشد."
 
 msgid "The human-readable node name that is reported to assistive apps."
-msgstr "نام خوانای گره برای انسان که به برنامه‌های کمکی گزارش می‌شود."
+msgstr ""
+"نام خوانای گره که در اختیار برنامه‌های کمک‌رسانِ دسترس‌پذیری قرار می‌گیرد."
 
 msgid ""
 "Anchors the bottom edge of the node to the origin, the center, or the end of"
@@ -38148,8 +38138,8 @@ msgid ""
 "Toggles if any text should automatically change to its translated version "
 "depending on the current locale."
 msgstr ""
-"تعیین می‌کند که آیا هر متن، بسته به تنظیمات محلی کنونی، به‌طور خودکار به "
-"نسخهٔ ترجمه‌شدهٔ خود تغییر کند یا نه."
+"مشخص می‌کند که متن‌ها با توجه به زبان و منطقهٔ فعلی، خودکار به ترجمهٔ خود "
+"تغییر کنند یا نه."
 
 msgid ""
 "Enables whether rendering of [CanvasItem] based children should be clipped "
@@ -38157,10 +38147,9 @@ msgid ""
 "would be visibly outside of this control's rectangle will not be rendered "
 "and won't receive input."
 msgstr ""
-"تعیین می‌کند که آیا رندر فرزندان مبتنی بر [CanvasItem] باید به مستطیل این "
-"کنترل بریده شود یا نه. اگر [code]true[/code] باشد، بخش‌هایی از فرزند که "
-"بیرون از مستطیل این کنترل دیده می‌شدند، رندر نمی‌شوند و ورودی نیز دریافت "
-"نمی‌کنند."
+"مشخص می‌کند که بخش قابل‌رندر فرزندان مبتنی بر [CanvasItem] به مستطیل این "
+"کنترل محدود شود یا نه. اگر [code]true[/code] باشد، بخش‌هایی از فرزند که بیرون"
+" از این مستطیل قرار می‌گیرند، رندر نمی‌شوند و ورودی هم دریافت نمی‌کنند."
 
 msgid ""
 "The maximum size of the node's bounding rectangle. If set to a value greater than or equal to [code](0, 0)[/code], the node's bounding rectangle will never exceed this size. A value below [code](0, 0)[/code] means there is no maximum size. This value has priority over [member custom_minimum_size] if the two conflict.\n"
@@ -51996,9 +51985,9 @@ msgid ""
 "process. Returns [constant OK] on success or [constant ERR_DOES_NOT_EXIST] "
 "if there is no scene to close."
 msgstr ""
-"صحنهٔ فعال کنونی را می‌بندد و در این فرایند همهٔ تغییرات در انتظار را کنار "
-"می‌گذارد. در صورت موفقیت [constant OK] یا اگر صحنه‌ای برای بستن وجود نداشته "
-"باشد [constant ERR_DOES_NOT_EXIST] بازمی‌گرداند."
+"صحنهٔ فعال را می‌بندد و همهٔ تغییرات ذخیره‌نشدهٔ آن را کنار می‌گذارد. در صورت"
+" موفقیت، [constant OK] برمی‌گرداند. اگر صحنه‌ای برای بستن وجود نداشته باشد، "
+"[constant ERR_DOES_NOT_EXIST] برمی‌گرداند."
 
 msgid ""
 "Edits the given [Node]. The node will be also selected if it's inside the "
@@ -52042,18 +52031,18 @@ msgid ""
 "file is selected, its base directory will be returned using [method "
 "String.get_base_dir] instead."
 msgstr ""
-"پوشهٔ کنونی در حال مشاهده در [FileSystemDock] را بازمی‌گرداند. اگر فایلی "
-"انتخاب شده باشد، به‌جای آن پوشهٔ پایهٔ فایل با استفاده از [method "
-"String.get_base_dir] بازگردانده می‌شود."
+"پوشه‌ای را که اکنون در [FileSystemDock] نمایش داده می‌شود برمی‌گرداند. اگر "
+"فایلی انتخاب شده باشد، با استفاده از [method String.get_base_dir] پوشهٔ حاوی "
+"آن فایل را برمی‌گرداند."
 
 msgid ""
 "Returns the name of the currently activated feature profile. If the default profile is currently active, an empty string is returned instead.\n"
 "In order to get a reference to the [EditorFeatureProfile], you must load the feature profile using [method EditorFeatureProfile.load_from_file].\n"
 "[b]Note:[/b] Feature profiles created via the user interface are loaded from the [code]feature_profiles[/code] directory, as a file with the [code].profile[/code] extension. The editor configuration folder can be found by using [method EditorPaths.get_config_dir]."
 msgstr ""
-"نام نمایهٔ قابلیت فعال کنونی را بازمی‌گرداند. اگر نمایهٔ پیش‌فرض در حال حاضر فعال باشد، به‌جای آن رشتهٔ خالی بازگردانده می‌شود.\n"
-"برای دریافت ارجاعی به [EditorFeatureProfile]، باید نمایهٔ قابلیت را با استفاده از [method EditorFeatureProfile.load_from_file] بارگذاری کنید.\n"
-"[b]نکته:[/b] نمایه‌های قابلیت ساخته‌شده از طریق رابط کاربری از پوشهٔ [code]feature_profiles[/code]، به‌صورت فایلی با پسوند [code].profile[/code] بارگذاری می‌شوند. پوشهٔ پیکربندی ویرایشگر را می‌توان با استفاده از [method EditorPaths.get_config_dir] یافت."
+"نام پروفایل قابلیت‌های فعال را برمی‌گرداند. اگر پروفایل پیش‌فرض فعال باشد، رشتهٔ خالی برمی‌گرداند.\n"
+"برای گرفتن ارجاع به [EditorFeatureProfile]، پروفایل قابلیت‌ها را با [method EditorFeatureProfile.load_from_file] بارگذاری کنید.\n"
+"[b]نکته:[/b] پروفایل‌هایی که در رابط کاربری می‌سازید، از پوشهٔ [code]feature_profiles[/code] و از فایل‌هایی با پسوند [code].profile[/code] بارگذاری می‌شوند. برای پیدا کردن پوشهٔ تنظیمات ویرایشگر، از [method EditorPaths.get_config_dir] استفاده کنید."
 
 msgid "Returns the current path being viewed in the [FileSystemDock]."
 msgstr "مسیر کنونی در حال مشاهده در [FileSystemDock] را بازمی‌گرداند."
@@ -52149,19 +52138,19 @@ msgstr ""
 msgid ""
 "Returns the amount of degrees the 3D editor's rotational snapping is set to."
 msgstr ""
-"میزان درجه‌ای را بازمی‌گرداند که چسبیدن چرخشی ویرایشگر سه‌بعدی روی آن تنظیم "
-"شده است."
+"اندازهٔ گام چرخش در حالت چفت‌شدن در ویرایشگر سه‌بعدی را بر حسب درجه "
+"برمی‌گرداند."
 
 msgid "Returns the amount of units the 3D editor's scale snapping is set to."
 msgstr ""
-"تعداد واحدهایی را بازمی‌گرداند که چسبیدن مقیاس در ویرایشگر سه‌بعدی روی آن "
-"تنظیم شده است."
+"اندازهٔ گام تغییر مقیاس در حالت چفت‌شدن در ویرایشگر سه‌بعدی را بر حسب واحد "
+"برمی‌گرداند."
 
 msgid ""
 "Returns the amount of units the 3D editor's translation snapping is set to."
 msgstr ""
-"تعداد واحدهایی را بازمی‌گرداند که چسبیدن جابه‌جایی در ویرایشگر سه‌بعدی روی "
-"آن تنظیم شده است."
+"اندازهٔ گام جابه‌جایی در حالت چفت‌شدن در ویرایشگر سه‌بعدی را بر حسب واحد "
+"برمی‌گرداند."
 
 msgid ""
 "Returns an array with references to the root nodes of the currently opened "
@@ -52203,8 +52192,8 @@ msgid ""
 "Returns an array containing the paths of the currently selected files (and "
 "directories) in the [FileSystemDock]."
 msgstr ""
-"آرایه‌ای شامل مسیر فایل‌ها (و پوشه‌های) کنونی انتخاب‌شده در [FileSystemDock]"
-" بازمی‌گرداند."
+"آرایه‌ای از مسیر فایل‌ها و پوشه‌هایی را برمی‌گرداند که اکنون در "
+"[FileSystemDock] انتخاب شده‌اند."
 
 msgid "Returns the editor's [EditorSelection] instance."
 msgstr "نمونهٔ [EditorSelection] ویرایشگر را بازمی‌گرداند."
@@ -52217,13 +52206,12 @@ msgid ""
 "Inspector dock. If [param inspector_only] is [code]true[/code], plugins will"
 " not attempt to edit [param object]."
 msgstr ""
-"ویژگی داده‌شده از [param object] داده‌شده را در پنل بازرس ویرایشگر نمایش "
-"می‌دهد. اگر [param inspector_only] برابر [code]true[/code] باشد، افزونه‌ها "
-"برای ویرایش [param object] تلاش نخواهند کرد."
+"ویژگی موردنظرِ [param object] را در پنل بازرس ویرایشگر نشان می‌دهد. اگر "
+"[param inspector_only] برابر با [code]true[/code] باشد، افزونه‌ها برای ویرایش"
+" [param object] وارد عمل نمی‌شوند."
 
 msgid "Returns [code]true[/code] if the editor is currently exiting."
-msgstr ""
-"اگر ویرایشگر در حال حاضر در حال خروج باشد، [code]true[/code] بازمی‌گرداند."
+msgstr "اگر ویرایشگر در حال بسته‌شدن باشد، [code]true[/code] برمی‌گرداند."
 
 msgid ""
 "Returns [code]true[/code] if multiple window support is enabled in the editor. Multiple window support is enabled if [i]all[/i] of these statements are true:\n"
@@ -52312,29 +52300,29 @@ msgid ""
 "Pops up the [param dialog] in the editor UI with [method Window.popup_exclusive]. The dialog must have no current parent, otherwise the method fails.\n"
 "See also [method Window.set_unparent_when_invisible]."
 msgstr ""
-"[param dialog] را در رابط کاربری ویرایشگر با [method Window.popup_exclusive] باز می‌کند. گفت‌وگو نباید در حال حاضر والد داشته باشد، وگرنه متد شکست می‌خورد.\n"
-"همچنین [method Window.set_unparent_when_invisible] را ببینید."
+"پنجرهٔ [param dialog] را با [method Window.popup_exclusive] در رابط ویرایشگر باز می‌کند. این پنجره نباید والد داشته باشد؛ وگرنه متد خطا می‌دهد.\n"
+"[method Window.set_unparent_when_invisible] را هم ببینید."
 
 msgid ""
 "Pops up the [param dialog] in the editor UI with [method Window.popup_exclusive_centered]. The dialog must have no current parent, otherwise the method fails.\n"
 "See also [method Window.set_unparent_when_invisible]."
 msgstr ""
-"[param dialog] را در رابط کاربری ویرایشگر با [method Window.popup_exclusive_centered] باز می‌کند. گفت‌وگو نباید در حال حاضر والد داشته باشد، وگرنه متد شکست می‌خورد.\n"
-"همچنین [method Window.set_unparent_when_invisible] را ببینید."
+"پنجرهٔ [param dialog] را با [method Window.popup_exclusive_centered] در رابط ویرایشگر باز می‌کند. این پنجره نباید والد داشته باشد؛ وگرنه متد خطا می‌دهد.\n"
+"[method Window.set_unparent_when_invisible] را هم ببینید."
 
 msgid ""
 "Pops up the [param dialog] in the editor UI with [method Window.popup_exclusive_centered_clamped]. The dialog must have no current parent, otherwise the method fails.\n"
 "See also [method Window.set_unparent_when_invisible]."
 msgstr ""
-"[param dialog] را در رابط کاربری ویرایشگر با [method Window.popup_exclusive_centered_clamped] باز می‌کند. گفت‌وگو نباید در حال حاضر والد داشته باشد، وگرنه متد شکست می‌خورد.\n"
-"همچنین [method Window.set_unparent_when_invisible] را ببینید."
+"پنجرهٔ [param dialog] را با [method Window.popup_exclusive_centered_clamped] در رابط ویرایشگر باز می‌کند. این پنجره نباید والد داشته باشد؛ وگرنه متد خطا می‌دهد.\n"
+"[method Window.set_unparent_when_invisible] را هم ببینید."
 
 msgid ""
 "Pops up the [param dialog] in the editor UI with [method Window.popup_exclusive_centered_ratio]. The dialog must have no current parent, otherwise the method fails.\n"
 "See also [method Window.set_unparent_when_invisible]."
 msgstr ""
-"[param dialog] را در رابط کاربری ویرایشگر با [method Window.popup_exclusive_centered_ratio] باز می‌کند. گفت‌وگو نباید در حال حاضر والد داشته باشد، وگرنه متد شکست می‌خورد.\n"
-"همچنین [method Window.set_unparent_when_invisible] را ببینید."
+"پنجرهٔ [param dialog] را با [method Window.popup_exclusive_centered_ratio] در رابط ویرایشگر باز می‌کند. این پنجره نباید والد داشته باشد؛ وگرنه متد خطا می‌دهد.\n"
+"[method Window.set_unparent_when_invisible] را هم ببینید."
 
 msgid ""
 "Pops up an editor dialog for selecting a method from [param object]. The "
@@ -76632,8 +76620,8 @@ msgid ""
 "Sends all buffered input events to the game loop. These events may have been buffered as a result of accumulated input ([member use_accumulated_input]) or agile input flushing ([member ProjectSettings.input_devices/buffering/agile_event_flushing]).\n"
 "The engine will already do this itself at key execution points (at least once per frame). However, this can be useful in advanced cases where you want precise control over the timing of event handling."
 msgstr ""
-"همهٔ رویدادهای ورودی بافرشده را به حلقهٔ بازی می‌فرستد. این رویدادها ممکن است در نتیجهٔ ورودی انباشته ([member use_accumulated_input]) یا تخلیهٔ چابک ورودی ([member ProjectSettings.input_devices/buffering/agile_event_flushing]) در بافر ذخیره شده باشند.\n"
-"موتور از پیش این کار را خودش در نقاط کلیدی اجرا انجام می‌دهد (دست‌کم یک بار در هر فریم). بااین‌حال، این می‌تواند در موارد پیشرفته‌ای مفید باشد که کنترل دقیق زمان رسیدگی به رویدادها را می‌خواهید."
+"همهٔ رویدادهای ورودی ذخیره‌شده در بافر را به حلقهٔ بازی می‌فرستد. این رویدادها ممکن است به‌دلیل جمع‌آوری ورودی‌ها ([member use_accumulated_input]) یا تخلیهٔ سریع بافر ورودی ([member ProjectSettings.input_devices/buffering/agile_event_flushing]) در بافر مانده باشند.\n"
+"موتور در زمان‌های مشخصی از اجرا، دست‌کم یک بار در هر فریم، خودش این کار را انجام می‌دهد. این متد زمانی به کار می‌آید که در کاربردهای پیشرفته به کنترل دقیق زمان رسیدگی به رویدادها نیاز دارید."
 
 msgid ""
 "Returns the acceleration in m/s² of the device's accelerometer sensor, if the device has one. Otherwise, the method returns [constant Vector3.ZERO].\n"
@@ -76798,16 +76786,16 @@ msgid ""
 "[code]xinput_index[/code]: The index of the controller in the XInput system (Windows only). This key won't be present for devices not handled by XInput.\n"
 "[b]Note:[/b] The returned dictionary is always empty on Android and Web."
 msgstr ""
-"فرهنگی با اطلاعات اضافی ویژهٔ سکو دربارهٔ دستگاه، مانند نام خام دستهٔ بازی از سیستم‌عامل یا اندیس Steam Input، برمی‌گرداند.\n"
-"در Windows، Linux، macOS و iOS، فرهنگ شامل فیلدهای زیر است:\n"
-"[code]raw_name[/code]: نام کنترلر همان‌گونه که از سیستم‌عامل دریافت شده، پیش از تغییر نام توسط پایگاه دادهٔ کنترلرها.\n"
+"دیکشنری‌ای از اطلاعات بیشتر دربارهٔ دستگاه برمی‌گرداند که به پلتفرم بستگی دارد؛ مثلاً نام اصلی دستهٔ بازی در سیستم‌عامل یا اندیس آن در Steam Input.\n"
+"در ویندوز، لینوکس، macOS و iOS، این دیکشنری فیلدهای زیر را دارد:\n"
+"[code]raw_name[/code]: نام دستهٔ بازی که سیستم‌عامل گزارش می‌کند، پیش از اینکه پایگاه دادهٔ دسته‌های بازی آن را تغییر دهد.\n"
 "[code]vendor_id[/code]: شناسهٔ فروشندهٔ USB دستگاه.\n"
 "[code]product_id[/code]: شناسهٔ محصول USB دستگاه.\n"
-"[code]serial_number[/code]: شمارهٔ سریال دستگاه. اگر شمارهٔ سریال در دسترس نباشد، این کلید وجود نخواهد داشت.\n"
-"فرهنگ می‌تواند در سکوهای منتخب شامل فیلدهای زیر نیز باشد:\n"
-"[code]steam_input_index[/code]: اندیس دستهٔ بازی در Steam Input (تنها Windows، Linux و macOS). اگر دستگاه از نوع Steam Input نباشد، این کلید وجود نخواهد داشت.\n"
-"[code]xinput_index[/code]: اندیس کنترلر در سامانهٔ XInput (تنها Windows). این کلید برای دستگاه‌هایی که XInput به آن‌ها رسیدگی نمی‌کند، وجود نخواهد داشت.\n"
-"[b]نکته:[/b] فرهنگ بازگشتی در Android و وب همیشه خالی است."
+"[code]serial_number[/code]: شمارهٔ سریال دستگاه. اگر شمارهٔ سریال در دسترس نباشد، این کلید هم وجود ندارد.\n"
+"بسته به پلتفرم، فیلدهای زیر هم ممکن است در دیکشنری باشند:\n"
+"[code]steam_input_index[/code]: اندیس دستهٔ بازی در Steam Input، فقط در ویندوز، لینوکس و macOS. اگر دستگاه از Steam Input استفاده نکند، این کلید وجود ندارد.\n"
+"[code]xinput_index[/code]: اندیس دستهٔ بازی در سیستم XInput، فقط در ویندوز. اگر دستگاه با XInput مدیریت نشود، این کلید وجود ندارد.\n"
+"[b]نکته:[/b] دیکشنری برگشتی در اندروید و وب همیشه خالی است."
 
 msgid ""
 "Returns the calibration information about the specified joypad's motion sensors in the form of a [Dictionary], if it has any and if they have been calibrated, otherwise returns an empty [Dictionary].\n"
@@ -77017,9 +77005,9 @@ msgid ""
 "If [param exact_match] is [code]false[/code], it ignores additional input modifiers for [InputEventKey] and [InputEventMouseButton] events, and the direction for [InputEventJoypadMotion] events.\n"
 "[b]Note:[/b] Due to keyboard ghosting, [method is_action_pressed] may return [code]false[/code] even if one of the action's keys is pressed. See [url=$DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events]Input examples[/url] in the documentation for more information."
 msgstr ""
-"اگر رویداد کنش را می‌فشارید، [code]true[/code] را برمی‌گرداند.\n"
-"اگر [param exact_match] برابر [code]false[/code] باشد، اصلاحگرهای ورودی اضافی را برای رویدادهای [InputEventKey] و [InputEventMouseButton] و جهت را برای رویدادهای [InputEventJoypadMotion] نادیده می‌گیرد.\n"
-"[b]نکته:[/b] به‌دلیل پدیدهٔ شبح‌زدگی صفحه‌کلید، [method is_action_pressed] ممکن است حتی هنگامی که یکی از کلیدهای کنش فشرده است، [code]false[/code] را برگرداند. برای اطلاعات بیشتر، [url=$DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events]نمونه‌های ورودی[/url] را در مستندات ببینید."
+"اگر اکشن ورودی در حالت فشرده باشد، [code]true[/code] را برمی‌گرداند.\n"
+"اگر [param exact_match] برابر [code]false[/code] باشد، کلیدهای تغییردهندهٔ اضافی را برای رویدادهای [InputEventKey] و [InputEventMouseButton] و جهت را برای رویدادهای [InputEventJoypadMotion] نادیده می‌گیرد.\n"
+"[b]نکته:[/b] به‌دلیل محدودیت صفحه‌کلید در تشخیص هم‌زمان بعضی کلیدها (ghosting)، [method is_action_pressed] ممکن است حتی هنگامی که یکی از کلیدهای اکشن فشرده است، [code]false[/code] را برگرداند. برای اطلاعات بیشتر، [url=$DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events]نمونه‌های ورودی[/url] را در مستندات ببینید."
 
 msgid ""
 "Returns [code]true[/code] if any action, key, joypad button, or mouse button"
@@ -77303,7 +77291,7 @@ msgid ""
 "[/codeblocks]\n"
 "[b]Note:[/b] Calling this function has no influence on the operating system. So for example sending an [InputEventMouseMotion] will not move the OS mouse cursor to the specified position (use [method warp_mouse] instead) and sending [kbd]Alt/Cmd + Tab[/kbd] as [InputEventKey] won't toggle between active windows."
 msgstr ""
-"یک [InputEvent] را به بازی می‌دهد. می‌توان از آن برای تحریک مصنوعی رویدادهای ورودی از طریق کد استفاده کرد. همچنین فراخوانی‌های [method Node._input] را ایجاد می‌کند.\n"
+"یک [InputEvent] به بازی می‌فرستد. با این متد می‌توانید رویدادهای ورودی را از داخل کد شبیه‌سازی کنید. این کار باعث فراخوانی [method Node._input] هم می‌شود.\n"
 "[codeblocks]\n"
 "[gdscript]\n"
 "var cancel_event = InputEventAction.new()\n"
@@ -92423,8 +92411,8 @@ msgid ""
 "The elements in the array returned from this method are displayed as warnings in the Scene dock if the script that overrides it is a [code]tool[/code] script, and accessibility warnings are enabled in the editor settings.\n"
 "Returning an empty array produces no warnings."
 msgstr ""
-"اگر اسکریپتی که این متد را بازنویسی می‌کند یک اسکریپت [code]tool[/code] باشد و هشدارهای دسترس‌پذیری در تنظیمات ویرایشگر فعال باشند، عناصر آرایهٔ بازگشتی این متد به‌صورت هشدار در جایگاه صحنه نمایش داده می‌شوند.\n"
-"برگرداندن آرایهٔ خالی هیچ هشداری ایجاد نمی‌کند."
+"اگر اسکریپتی که این متد را بازنویسی می‌کند از نوع [code]tool[/code] باشد و هشدارهای دسترس‌پذیری در تنظیمات ویرایشگر فعال باشند، هر عضو آرایهٔ برگشتی به‌صورت یک هشدار در پنل صحنه نشان داده می‌شود.\n"
+"اگر آرایهٔ خالی برگردانید، هشداری نمایش داده نمی‌شود."
 
 msgid ""
 "The elements in the array returned from this method are displayed as warnings in the Scene dock if the script that overrides it is a [code]tool[/code] script.\n"
@@ -92443,9 +92431,9 @@ msgid ""
 "\t\treturn []\n"
 "[/codeblock]"
 msgstr ""
-"اگر اسکریپتی که این متد را بازنویسی می‌کند یک اسکریپت [code]tool[/code] باشد، عناصر آرایهٔ بازگشتی این متد به‌صورت هشدار در جایگاه صحنه نمایش داده می‌شوند.\n"
-"برگرداندن آرایهٔ خالی هیچ هشداری ایجاد نمی‌کند.\n"
-"هنگامی که هشدارهای این گره باید به‌روزرسانی شوند، [method update_configuration_warnings] را فراخوانی کنید.\n"
+"اگر اسکریپتی که این متد را بازنویسی می‌کند از نوع [code]tool[/code] باشد، هر عضو آرایهٔ برگشتی به‌صورت یک هشدار در پنل صحنه نشان داده می‌شود.\n"
+"اگر آرایهٔ خالی برگردانید، هشداری نمایش داده نمی‌شود.\n"
+"هر وقت هشدارهای این گره به به‌روزرسانی نیاز داشتند، [method update_configuration_warnings] را فراخوانی کنید.\n"
 "[codeblock]\n"
 "@export var energy = 0:\n"
 "\tset(value):\n"
@@ -92521,10 +92509,10 @@ msgid ""
 "Usually used for initialization. For even earlier initialization, [method Object._init] may be used. See also [method _enter_tree].\n"
 "[b]Note:[/b] This method may be called only once for each node. After removing a node from the scene tree and adding it again, [method _ready] will [b]not[/b] be called a second time. This can be bypassed by requesting another call with [method request_ready], which may be called anywhere before adding the node again."
 msgstr ""
-"هنگامی فراخوانی می‌شود که گره «آماده» باشد؛ یعنی هم گره و هم فرزندانش وارد درخت صحنه شده باشند. اگر گره فرزند داشته باشد، ابتدا فراخوان‌های بازگشتی [method _ready] فرزندان اجرا می‌شوند و سپس گره والد اعلان آمادگی را دریافت می‌کند.\n"
-"با اعلان [constant NOTIFICATION_READY] در [method Object._notification] متناظر است. همچنین حاشیه‌نویسی [code]@onready[/code] برای متغیرها را ببینید.\n"
-"معمولاً برای مقداردهی اولیه استفاده می‌شود. برای مقداردهی اولیهٔ زودتر، می‌توان از [method Object._init] استفاده کرد. همچنین [method _enter_tree] را ببینید.\n"
-"[b]نکته:[/b] این متد ممکن است برای هر گره فقط یک بار فراخوانی شود. پس از حذف یک گره از درخت صحنه و افزودن دوبارهٔ آن، [method _ready] بار دوم فراخوانی [b]نمی‌شود[/b]. می‌توان با درخواست فراخوانی دیگری از طریق [method request_ready] این محدودیت را دور زد؛ این متد را می‌توان در هر زمانی پیش از افزودن دوبارهٔ گره فراخوانی کرد."
+"وقتی گره «آماده» می‌شود، این متد فراخوانی می‌شود؛ یعنی وقتی خود گره و فرزندانش وارد درخت صحنه شده‌اند. اگر گره فرزند داشته باشد، ابتدا متد [method _ready] فرزندان فراخوانی می‌شود و بعد والد اعلان آمادگی را دریافت می‌کند.\n"
+"این متد با اعلان [constant NOTIFICATION_READY] در [method Object._notification] متناظر است. حاشیه‌نویسی [code]@onready[/code] برای متغیرها را هم ببینید.\n"
+"معمولاً برای مقداردهی اولیه از آن استفاده می‌شود. اگر به مقداردهی اولیه در مرحله‌ای زودتر نیاز دارید، می‌توانید از [method Object._init] استفاده کنید. [method _enter_tree] را هم ببینید.\n"
+"[b]نکته:[/b] این متد برای هر گره فقط یک بار فراخوانی می‌شود. اگر گره را از درخت صحنه خارج کنید و دوباره به آن اضافه کنید، [method _ready] بار دوم فراخوانی [b]نمی‌شود[/b]. برای درخواست یک فراخوانی دیگر، پیش از اضافه کردن دوبارهٔ گره، [method request_ready] را فراخوانی کنید."
 
 msgid ""
 "Called when an [InputEventKey], [InputEventShortcut], or [InputEventJoypadButton] hasn't been consumed by [method _input] or any GUI [Control] item. It is called before [method _unhandled_key_input] and [method _unhandled_input]. The input event propagates up through the node tree until a node consumes it.\n"
@@ -92620,10 +92608,10 @@ msgid ""
 "Use [method add_child] instead of this method if you don't need the child node to be added below a specific node in the list of children.\n"
 "[b]Note:[/b] If this node is internal, the added sibling will be internal too (see [method add_child]'s [code]internal[/code] parameter)."
 msgstr ""
-"گره [param sibling] را به والد این گره اضافه می‌کند و هم‌نیای افزوده‌شده را درست زیر این گره می‌برد.\n"
-"اگر [param force_readable_name] برابر با [code]true[/code] باشد، خوانایی [param sibling] افزوده‌شده را بهبود می‌دهد. اگر [param sibling] نام نداشته باشد، نام آن به نوعش تغییر می‌کند؛ و اگر [member name] آن با یک هم‌نیا یکسان باشد، عددی به‌شکل مناسب‌تری به انتهای نام افزوده می‌شود. این عملیات بسیار کند است. بنابراین توصیه می‌شود این مقدار را روی [code]false[/code] نگه دارید که در هر دو حالت، یک نام ساختگی دارای [code]@[/code] اختصاص می‌دهد.\n"
-"اگر لازم نیست گره فرزند در فهرست فرزندان زیر گره مشخصی اضافه شود، به‌جای این متد از [method add_child] استفاده کنید.\n"
-"[b]نکته:[/b] اگر این گره داخلی باشد، هم‌نیای افزوده‌شده نیز داخلی خواهد بود (پارامتر [code]internal[/code] در [method add_child] را ببینید)."
+"گرهٔ [param sibling] را به فرزندان والد این گره اضافه می‌کند و آن را در فهرست، درست بعد از این گره قرار می‌دهد.\n"
+"اگر [param force_readable_name] برابر با [code]true[/code] باشد، نام خواناتری برای [param sibling] افزوده‌شده انتخاب می‌شود. اگر [param sibling] نام نداشته باشد، نام نوع آن استفاده می‌شود. اگر [member name] آن با گره‌ای هم‌سطح یکسان باشد، شماره‌ای مناسب‌تر به انتهای نام اضافه می‌شود. این کار بسیار کند است؛ بهتر است مقدار را روی [code]false[/code] بگذارید تا در هر دو حالت، نامی ساختگی شامل [code]@[/code] انتخاب شود.\n"
+"اگر لازم نیست گرهٔ فرزند در فهرست فرزندان درست بعد از گرهٔ مشخصی قرار بگیرد، به‌جای این متد از [method add_child] استفاده کنید.\n"
+"[b]نکته:[/b] اگر این گره داخلی باشد، گرهٔ هم‌سطح تازه هم داخلی خواهد بود؛ پارامتر [code]internal[/code] در [method add_child] را ببینید."
 
 msgid ""
 "Adds the node to the [param group]. Groups can be helpful to organize a subset of nodes, for example [code]\"enemies\"[/code] or [code]\"collectables\"[/code]. See notes in the description, and the group methods in [SceneTree].\n"
@@ -92670,12 +92658,11 @@ msgid ""
 "NOTIFICATION_PHYSICS_PROCESS], the [method _process] or [method "
 "_physics_process] or their internal versions are called."
 msgstr ""
-"این تابع مشابه [method Object.call_deferred] است، با این تفاوت که فراخوانی "
-"هنگام پردازش گروه رشتهٔ گره انجام می‌شود. اگر گروه رشتهٔ گره در رشته‌های "
-"فرعی پردازش شود، فراخوانی در همان رشته، درست پیش از فراخوانی [constant "
-"NOTIFICATION_PROCESS] یا [constant NOTIFICATION_PHYSICS_PROCESS]، متد "
-"[method _process] یا [method _physics_process] یا نسخه‌های داخلی آن‌ها انجام"
-" می‌شود."
+"شبیه [method Object.call_deferred] است، اما فراخوانی را هنگام پردازش گروه "
+"رشتهٔ اجرای این گره انجام می‌دهد. اگر این گروه در رشته‌های اجرای فرعی پردازش "
+"شود، فراخوانی روی همان رشته انجام می‌شود؛ درست پیش از ارسال [constant "
+"NOTIFICATION_PROCESS] یا [constant NOTIFICATION_PHYSICS_PROCESS] و فراخوانی "
+"[method _process] یا [method _physics_process] یا نسخه‌های داخلی آن‌ها."
 
 msgid ""
 "This function ensures that the calling of this function will succeed, no "
@@ -92683,10 +92670,9 @@ msgid ""
 " that is not allowed to call the function, the call will become deferred. "
 "Otherwise, the call will go through directly."
 msgstr ""
-"این تابع تضمین می‌کند که فراخوانی این تابع موفق شود، صرف‌نظر از اینکه از یک "
-"رشته انجام شود یا نه. اگر از رشته‌ای فراخوانی شود که مجاز به فراخوانی تابع "
-"نیست، فراخوانی به تعویق می‌افتد. در غیر این صورت، فراخوانی مستقیماً انجام "
-"می‌شود."
+"تضمین می‌کند که فراخوانی انجام شود، چه از یک رشتهٔ اجرا باشد و چه نباشد. اگر "
+"رشتهٔ فراخواننده اجازهٔ اجرای تابع را نداشته باشد، فراخوانی به بعد موکول "
+"می‌شود؛ در غیر این صورت، مستقیم انجام می‌شود."
 
 msgid ""
 "Returns [code]true[/code] if this node can automatically translate messages "
@@ -93092,15 +93078,15 @@ msgid ""
 "Returns the time elapsed (in seconds) since the last physics callback. This value is identical to [method _physics_process]'s [code]delta[/code] parameter, and is often consistent at run-time, unless [member Engine.physics_ticks_per_second] is changed. See also [constant NOTIFICATION_PHYSICS_PROCESS].\n"
 "[b]Note:[/b] The returned value will be larger than expected if running at a framerate lower than [member Engine.physics_ticks_per_second] / [member Engine.max_physics_steps_per_frame] FPS. This is done to avoid \"spiral of death\" scenarios where performance would plummet due to an ever-increasing number of physics steps per frame. This behavior affects both [method _process] and [method _physics_process]. As a result, avoid using [code]delta[/code] for time measurements in real-world seconds. Use the [Time] singleton's methods for this purpose instead, such as [method Time.get_ticks_usec]."
 msgstr ""
-"زمان سپری‌شده (بر حسب ثانیه) از آخرین فراخوان بازگشتی فیزیک را برمی‌گرداند. این مقدار با پارامتر [code]delta[/code] در [method _physics_process] یکسان است و معمولاً در زمان اجرا ثابت می‌ماند، مگر اینکه [member Engine.physics_ticks_per_second] تغییر کند. همچنین [constant NOTIFICATION_PHYSICS_PROCESS] را ببینید.\n"
-"[b]نکته:[/b] اگر نرخ فریم اجرا کمتر از [member Engine.physics_ticks_per_second] / [member Engine.max_physics_steps_per_frame] فریم بر ثانیه باشد، مقدار بازگشتی بزرگ‌تر از حد انتظار خواهد بود. این کار برای جلوگیری از وضعیت‌های «مارپیچ مرگ» انجام می‌شود که در آن‌ها به‌دلیل افزایش پیوستهٔ تعداد گام‌های فیزیک در هر فریم، عملکرد به‌شدت افت می‌کند. این رفتار هم بر [method _process] و هم بر [method _physics_process] اثر می‌گذارد. بنابراین از [code]delta[/code] برای اندازه‌گیری زمان بر حسب ثانیه‌های واقعی استفاده نکنید. برای این منظور، از متدهای تک‌نمونهٔ [Time] مانند [method Time.get_ticks_usec] استفاده کنید."
+"زمان سپری‌شده (بر حسب ثانیه) از آخرین فراخوانی فیزیک را برمی‌گرداند. این مقدار با پارامتر [code]delta[/code] در [method _physics_process] یکسان است و معمولاً در زمان اجرا ثابت می‌ماند، مگر اینکه [member Engine.physics_ticks_per_second] تغییر کند. همچنین [constant NOTIFICATION_PHYSICS_PROCESS] را ببینید.\n"
+"[b]نکته:[/b] اگر نرخ فریم اجرا کمتر از [member Engine.physics_ticks_per_second] / [member Engine.max_physics_steps_per_frame] فریم بر ثانیه باشد، مقدار بازگشتی بزرگ‌تر از حد انتظار خواهد بود. این کار برای جلوگیری از وضعیت‌های «مارپیچ مرگ» انجام می‌شود که در آن‌ها به‌دلیل افزایش پیوستهٔ تعداد گام‌های فیزیک در هر فریم، عملکرد به‌شدت افت می‌کند. این رفتار هم بر [method _process] و هم بر [method _physics_process] اثر می‌گذارد. بنابراین از [code]delta[/code] برای اندازه‌گیری زمان بر حسب ثانیه‌های واقعی استفاده نکنید. برای این کار، از متدهای نمونهٔ یکتای [Time]، مثل [method Time.get_ticks_usec]، استفاده کنید."
 
 msgid ""
 "Returns the time elapsed (in seconds) since the last process callback. This value is identical to [method _process]'s [code]delta[/code] parameter, and may vary from frame to frame. See also [constant NOTIFICATION_PROCESS].\n"
 "[b]Note:[/b] The returned value will be larger than expected if running at a framerate lower than [member Engine.physics_ticks_per_second] / [member Engine.max_physics_steps_per_frame] FPS. This is done to avoid \"spiral of death\" scenarios where performance would plummet due to an ever-increasing number of physics steps per frame. This behavior affects both [method _process] and [method _physics_process]. As a result, avoid using [code]delta[/code] for time measurements in real-world seconds. Use the [Time] singleton's methods for this purpose instead, such as [method Time.get_ticks_usec]."
 msgstr ""
-"زمان سپری‌شده (بر حسب ثانیه) از آخرین فراخوان بازگشتی پردازش را برمی‌گرداند. این مقدار با پارامتر [code]delta[/code] در [method _process] یکسان است و ممکن است از فریمی به فریم دیگر تغییر کند. همچنین [constant NOTIFICATION_PROCESS] را ببینید.\n"
-"[b]نکته:[/b] اگر نرخ فریم اجرا کمتر از [member Engine.physics_ticks_per_second] / [member Engine.max_physics_steps_per_frame] فریم بر ثانیه باشد، مقدار بازگشتی بزرگ‌تر از حد انتظار خواهد بود. این کار برای جلوگیری از وضعیت‌های «مارپیچ مرگ» انجام می‌شود که در آن‌ها به‌دلیل افزایش پیوستهٔ تعداد گام‌های فیزیک در هر فریم، عملکرد به‌شدت افت می‌کند. این رفتار هم بر [method _process] و هم بر [method _physics_process] اثر می‌گذارد. بنابراین از [code]delta[/code] برای اندازه‌گیری زمان بر حسب ثانیه‌های واقعی استفاده نکنید. برای این منظور، از متدهای تک‌نمونهٔ [Time] مانند [method Time.get_ticks_usec] استفاده کنید."
+"زمان سپری‌شده (بر حسب ثانیه) از آخرین فراخوانی پردازش را برمی‌گرداند. این مقدار با پارامتر [code]delta[/code] در [method _process] یکسان است و ممکن است از فریمی به فریم دیگر تغییر کند. همچنین [constant NOTIFICATION_PROCESS] را ببینید.\n"
+"[b]نکته:[/b] اگر نرخ فریم اجرا کمتر از [member Engine.physics_ticks_per_second] / [member Engine.max_physics_steps_per_frame] فریم بر ثانیه باشد، مقدار بازگشتی بزرگ‌تر از حد انتظار خواهد بود. این کار برای جلوگیری از وضعیت‌های «مارپیچ مرگ» انجام می‌شود که در آن‌ها به‌دلیل افزایش پیوستهٔ تعداد گام‌های فیزیک در هر فریم، عملکرد به‌شدت افت می‌کند. این رفتار هم بر [method _process] و هم بر [method _physics_process] اثر می‌گذارد. بنابراین از [code]delta[/code] برای اندازه‌گیری زمان بر حسب ثانیه‌های واقعی استفاده نکنید. برای این کار، از متدهای نمونهٔ یکتای [Time]، مثل [method Time.get_ticks_usec]، استفاده کنید."
 
 msgid ""
 "Returns [code]true[/code] if this node is an instance load placeholder. See "
@@ -93348,8 +93334,8 @@ msgid ""
 "Moves [param child_node] to the given index. A node's index is the order among its siblings. If [param to_index] is negative, the index is counted from the end of the list. See also [method get_child] and [method get_index].\n"
 "[b]Note:[/b] The processing order of several engine callbacks ([method _ready], [method _process], etc.) and notifications sent through [method propagate_notification] is affected by tree order. [CanvasItem] nodes are also rendered in tree order. See also [member process_priority]."
 msgstr ""
-"[param child_node] را به اندیس داده‌شده منتقل می‌کند. اندیس یک گره، ترتیب آن میان هم‌نیاهایش است. اگر [param to_index] منفی باشد، اندیس از انتهای فهرست شمرده می‌شود. همچنین [method get_child] و [method get_index] را ببینید.\n"
-"[b]نکته:[/b] ترتیب درخت بر ترتیب پردازش چندین فراخوان بازگشتی موتور ([method _ready]، [method _process] و غیره) و اعلان‌های ارسال‌شده از طریق [method propagate_notification] اثر می‌گذارد. گره‌های [CanvasItem] نیز به‌ترتیب درخت رندر می‌شوند. همچنین [member process_priority] را ببینید."
+"[param child_node] را به اندیس موردنظر می‌برد. اندیس هر گره جایگاه آن در میان گره‌های هم‌سطح است. اگر [param to_index] منفی باشد، شمارش از انتهای فهرست انجام می‌شود. [method get_child] و [method get_index] را هم ببینید.\n"
+"[b]نکته:[/b] ترتیب گره‌ها در درخت بر ترتیب اجرای متدهای موتور مانند [method _ready] و [method _process] و اعلان‌های فرستاده‌شده با [method propagate_notification] اثر دارد. گره‌های [CanvasItem] هم به‌ترتیب درخت رندر می‌شوند. [member process_priority] را هم ببینید."
 
 msgid "Similar to [method call_deferred_thread_group], but for notifications."
 msgstr "مشابه [method call_deferred_thread_group]، اما برای اعلان‌ها."
@@ -139548,10 +139534,10 @@ msgid ""
 "The engine keeps a global cache of all loaded resources, referenced by paths (see [method ResourceLoader.has_cached]). A resource will be cached when loaded for the first time and removed from cache once all references are released. When a resource is cached, subsequent loads using its path will return the cached reference.\n"
 "[b]Note:[/b] In C#, resources will not be freed instantly after they are no longer in use. Instead, garbage collection will run periodically and will free resources that are no longer in use. This means that unused resources will remain in memory for a while before being removed."
 msgstr ""
-"Resource کلاس پایهٔ همهٔ نوع‌های منبع اختصاصی Godot است و عمدتاً به‌عنوان ظرف داده به کار می‌رود. از آنجا که منابع از [RefCounted] ارث می‌برند، ارجاع‌های آن‌ها شمارش می‌شود و هنگامی که دیگر استفاده نمی‌شوند آزاد می‌شوند. همچنین می‌توان آن‌ها را درون منابع دیگر جای داد و روی دیسک ذخیره کرد. [PackedScene]، یکی از رایج‌ترین [Object]ها در یک پروژهٔ Godot، نیز یک منبع است که قابلیت منحصربه‌فرد ذخیرهٔ [Node]های درون خود و نمونه‌سازی از آن‌ها به هر تعداد دلخواه را دارد.\n"
-"در GDScript می‌توان منابع را با استفاده از [method @GDScript.load] یا [method @GDScript.preload] و از طریق [member resource_path] آن‌ها از دیسک بارگذاری کرد.\n"
-"موتور یک نهانگاه سراسری از همهٔ منابع بارگذاری‌شده نگه می‌دارد که ارجاع به آن‌ها از طریق مسیرها انجام می‌شود (نگاه کنید به [method ResourceLoader.has_cached]). هنگامی که یک منبع برای نخستین بار بارگذاری شود در نهانگاه قرار می‌گیرد و پس از آزاد شدن همهٔ ارجاع‌ها از نهانگاه حذف می‌شود. هنگامی که منبعی در نهانگاه باشد، بارگذاری‌های بعدی با استفاده از مسیر آن، ارجاع ذخیره‌شده در نهانگاه را برمی‌گردانند.\n"
-"[b]نکته:[/b] در C#، منابع بلافاصله پس از پایان استفاده از آن‌ها آزاد نمی‌شوند. در عوض، زباله‌روبی به‌صورت دوره‌ای اجرا می‌شود و منابعی را که دیگر استفاده نمی‌شوند آزاد می‌کند. این یعنی منابع استفاده‌نشده پیش از حذف شدن، مدتی در حافظه باقی می‌مانند."
+"Resource کلاس پایهٔ همهٔ نوع‌های منبع در گودوت است و بیشتر برای نگه‌داشتن داده‌ها به کار می‌رود. منابع از [RefCounted] ارث می‌برند؛ بنابراین تعداد ارجاع‌هایشان شمرده می‌شود و وقتی دیگر استفاده نشوند، آزاد می‌شوند. می‌توانید منابع را داخل منابع دیگر قرار دهید و روی دیسک ذخیره کنید. [PackedScene] که یکی از رایج‌ترین [Object]ها در پروژه‌های گودوت است، خودش هم یک منبع است. ویژگی خاص آن این است که [Node]های داخل خود را ذخیره می‌کند و می‌توانید به هر تعداد که بخواهید از آن‌ها نمونه بسازید.\n"
+"در GDScript، می‌توانید منابع را با مسیر [member resource_path] و با استفاده از [method @GDScript.load] یا [method @GDScript.preload] از دیسک بارگذاری کنید.\n"
+"موتور همهٔ منابع بارگذاری‌شده را در یک کش سراسری نگه می‌دارد و با مسیرشان به آن‌ها ارجاع می‌دهد؛ [method ResourceLoader.has_cached] را ببینید. منبع در اولین بارگذاری وارد کش می‌شود و پس از آزاد شدن همهٔ ارجاع‌هایش، از کش خارج می‌شود. تا وقتی منبع در کش باشد، بارگذاری دوباره از همان مسیر، ارجاع موجود در کش را برمی‌گرداند.\n"
+"[b]نکته:[/b] در C#، منابع بلافاصله پس از پایان استفاده آزاد نمی‌شوند. پاک‌سازی حافظه به‌صورت دوره‌ای انجام می‌شود و منابع بدون استفاده را آزاد می‌کند؛ به همین دلیل، این منابع پیش از حذف شدن مدتی در حافظه می‌مانند."
 
 msgid ""
 "Override this method to return a custom [RID] when [method get_rid] is "
@@ -144891,9 +144877,9 @@ msgid ""
 "You can also use the [SceneTree] to organize your nodes into [b]groups[/b]: every node can be added to as many groups as you want to create, e.g. an \"enemy\" group. You can then iterate these groups or even call methods and set properties on all the nodes belonging to any given group.\n"
 "[SceneTree] is the default [MainLoop] implementation used by the engine, and is thus in charge of the game loop."
 msgstr ""
-"[SceneTree] به‌عنوان یکی از مهم‌ترین کلاس‌ها، سلسله‌مراتب گره‌های یک صحنه و همچنین خود صحنه‌ها را مدیریت می‌کند. می‌توان گره‌ها را افزود، بازیابی کرد و حذف کرد. کل درخت صحنه (و در نتیجه صحنهٔ کنونی) را می‌توان موقتاً متوقف کرد. صحنه‌ها را می‌توان بارگیری، تعویض و دوباره بارگیری کرد.\n"
-"همچنین می‌توانید از [SceneTree] برای سازمان‌دهی گره‌های خود در [b]گروه‌ها[/b] استفاده کنید: هر گره را می‌توان به هر تعداد گروه که بخواهید ایجاد کنید، برای مثال گروهی به نام \"enemy\"، افزود. سپس می‌توانید این گروه‌ها را پیمایش کنید یا حتی متدهایی را فراخوانی کنید و ویژگی‌هایی را روی همهٔ گره‌های متعلق به هر گروه مشخص تنظیم کنید.\n"
-"[SceneTree] پیاده‌سازی پیش‌فرض [MainLoop] است که موتور از آن استفاده می‌کند و بنابراین مسئول حلقهٔ بازی است."
+"[SceneTree] یکی از کلاس‌های اصلی موتور است و هم ساختار درختی گره‌های هر صحنه و هم خود صحنه‌ها را مدیریت می‌کند. می‌توانید گره‌ها را اضافه کنید، پیدا کنید و حذف کنید؛ کل درخت صحنه، و در نتیجه صحنهٔ فعلی، را در حالت مکث بگذارید؛ و صحنه‌ها را بارگذاری کنید، عوض کنید یا دوباره بارگذاری کنید.\n"
+"با [SceneTree] می‌توانید گره‌ها را در [b]گروه‌ها[/b] هم مرتب کنید. هر گره می‌تواند عضو هر تعداد گروه دلخواه باشد؛ مثلاً گروهی به نام \"enemy\". بعد می‌توانید اعضای گروه‌ها را پیمایش کنید، یا یک متد را روی همهٔ گره‌های یک گروه فراخوانی کنید و ویژگی‌هایشان را تنظیم کنید.\n"
+"[SceneTree] پیاده‌سازی پیش‌فرض [MainLoop] در موتور است و حلقهٔ بازی را اداره می‌کند."
 
 #: doc/classes/SceneTree.xml
 msgid "SceneTree"
@@ -168336,8 +168322,8 @@ msgid ""
 "Starts the timer, or resets the timer if it was started already. Fails if the timer is not inside the scene tree. If [param time_sec] is greater than [code]0[/code], this value is used for the [member wait_time].\n"
 "[b]Note:[/b] This method does not resume a paused timer. See [member paused]."
 msgstr ""
-"زمان‌سنج را آغاز می‌کند، یا اگر از پیش آغاز شده باشد، آن را بازنشانی می‌کند. اگر زمان‌سنج در درخت صحنه نباشد، ناموفق خواهد بود. اگر [param time_sec] بزرگ‌تر از [code]0[/code] باشد، این مقدار برای [member wait_time] استفاده می‌شود.\n"
-"[b]نکته:[/b] این متد زمان‌سنجی را که در حالت مکث است، از سر نمی‌گیرد. [member paused] را ببینید."
+"زمان‌سنج را شروع می‌کند. اگر از قبل شروع شده باشد، زمان آن را از نو تنظیم می‌کند. این متد وقتی زمان‌سنج داخل درخت صحنه نباشد، خطا می‌دهد. اگر [param time_sec] از [code]0[/code] بزرگ‌تر باشد، مقدار [member wait_time] روی آن تنظیم می‌شود.\n"
+"[b]نکته:[/b] این متد زمان‌سنجِ در حالت مکث را دوباره به حرکت نمی‌اندازد. [member paused] را ببینید."
 
 #: doc/classes/Timer.xml
 msgid ""
@@ -168380,10 +168366,9 @@ msgid ""
 "until this property is set back to [code]false[/code], even when [method "
 "start] is called. See also [method stop]."
 msgstr ""
-"اگر [code]true[/code] باشد، زمان‌سنج در حالت مکث است. زمان‌سنجی که در حالت "
-"مکث است، تا زمانی که این ویژگی دوباره روی [code]false[/code] تنظیم نشود "
-"پردازش نمی‌کند، حتی اگر [method start] فراخوانی شود. همچنین [method stop] را"
-" ببینید."
+"اگر [code]true[/code] باشد، زمان‌سنج در حالت مکث قرار می‌گیرد. تا وقتی این "
+"ویژگی را دوباره روی [code]false[/code] نگذارید، پردازش زمان‌سنج ادامه پیدا "
+"نمی‌کند؛ حتی اگر [method start] را فراخوانی کنید. [method stop] را هم ببینید."
 
 #: doc/classes/Timer.xml
 msgid "Specifies when the timer is updated during the main loop."
@@ -168402,8 +168387,8 @@ msgid ""
 "The time required for the timer to end, in seconds. This property can also be set every time [method start] is called.\n"
 "[b]Note:[/b] Timers can only process once per physics or process frame (depending on the [member process_callback]). An unstable framerate may cause the timer to end inconsistently, which is especially noticeable if the wait time is lower than roughly [code]0.05[/code] seconds. For very short timers, it is recommended to write your own code instead of using a [Timer] node. Timers are also affected by [member Engine.time_scale]."
 msgstr ""
-"زمان لازم برای به پایان رسیدن زمان‌سنج، برحسب ثانیه. این ویژگی را می‌توان در هر بار فراخوانی [method start] نیز تنظیم کرد.\n"
-"[b]نکته:[/b] زمان‌سنج‌ها تنها یک بار در هر فریم فیزیک یا پردازش (بسته به [member process_callback]) می‌توانند پردازش شوند. نرخ فریم ناپایدار ممکن است باعث شود زمان پایان یافتن زمان‌سنج یکنواخت نباشد؛ این موضوع به‌ویژه هنگامی محسوس است که زمان انتظار کمتر از حدود [code]0.05[/code] ثانیه باشد. برای زمان‌سنج‌های بسیار کوتاه توصیه می‌شود به‌جای استفاده از گره [Timer]، کد خودتان را بنویسید. زمان‌سنج‌ها تحت تأثیر [member Engine.time_scale] نیز قرار می‌گیرند."
+"مدت شمارش زمان‌سنج، بر حسب ثانیه. می‌توانید این مقدار را هر بار که [method start] را فراخوانی می‌کنید هم تنظیم کنید.\n"
+"[b]نکته:[/b] زمان‌سنج در هر فریم حداکثر یک بار پردازش می‌شود؛ بسته به [member process_callback]، این فریم می‌تواند فریم فیزیک یا پردازش باشد. اگر نرخ فریم ثابت نباشد، زمان پایان شمارش هم ممکن است دقیق و یکسان نباشد. این تفاوت به‌خصوص برای زمان‌های کمتر از حدود [code]0.05[/code] ثانیه محسوس است. برای فاصله‌های زمانی خیلی کوتاه، بهتر است به‌جای گرهٔ [Timer]، کد خودتان را بنویسید. [member Engine.time_scale] هم بر زمان‌سنج‌ها اثر دارد."
 
 #: doc/classes/Timer.xml
 msgid "Emitted when the timer reaches the end."
@@ -172265,8 +172250,7 @@ msgstr "تعداد کل بخش‌های لوله."
 msgid ""
 "Lightweight object used for general-purpose animation via script, using "
 "[Tweener]s."
-msgstr ""
-"شیئی سبک برای پویانمایی عمومی از طریق اسکریپت، با استفاده از [Tweener]ها."
+msgstr "شیئی سبک برای ساخت انواع انیمیشن با اسکریپت و با کمک [Tweener]ها."
 
 #: doc/classes/Tween.xml
 msgid ""
@@ -172451,8 +172435,8 @@ msgid ""
 "Binds this [Tween] with the given [param node]. [Tween]s are processed directly by the [SceneTree], so they run independently of the animated nodes. When you bind a [Node] with the [Tween], the [Tween] will halt the animation when the object is not inside tree and the [Tween] will be automatically killed when the bound object is freed. Also [constant TWEEN_PAUSE_BOUND] will make the pausing behavior dependent on the bound node.\n"
 "For a shorter way to create and bind a [Tween], you can use [method Node.create_tween]."
 msgstr ""
-"این [Tween] را به [param node] داده‌شده متصل می‌کند. [Tween]ها مستقیماً توسط [SceneTree] پردازش می‌شوند؛ بنابراین مستقل از گره‌هایی که پویانمایی می‌شوند اجرا می‌شوند. هنگامی که یک [Node] را به [Tween] متصل می‌کنید، [Tween] زمانی که شیء درون درخت نباشد، پویانمایی را متوقف می‌کند و هنگام آزاد شدن شیء متصل‌شده، [Tween] به‌طور خودکار خاتمه می‌یابد. همچنین [constant TWEEN_PAUSE_BOUND] رفتار مکث را به گرهٔ متصل‌شده وابسته می‌کند.\n"
-"برای ساختن و متصل کردن یک [Tween] با روشی کوتاه‌تر، می‌توانید از [method Node.create_tween] استفاده کنید."
+"این [Tween] را به گرهٔ [param node] متصل می‌کند. [Tween]ها مستقیم توسط [SceneTree] پردازش می‌شوند و اجرای آن‌ها مستقل از گره‌هایی است که انیمیشن روی آن‌ها انجام می‌شود. وقتی یک [Node] را به [Tween] متصل کنید، [Tween] تا زمانی که آن گره بیرون از درخت باشد، انیمیشن را متوقف می‌کند. با آزاد شدن گرهٔ متصل، [Tween] هم خودکار خاتمه می‌یابد. حالت [constant TWEEN_PAUSE_BOUND] نیز رفتار مکث را به آن گره وابسته می‌کند.\n"
+"برای ساخت و اتصال یک [Tween] در یک مرحله، می‌توانید از [method Node.create_tween] استفاده کنید."
 
 #: doc/classes/Tween.xml
 msgid ""
@@ -172493,8 +172477,8 @@ msgid ""
 "Processes the [Tween] by the given [param delta] value, in seconds. This is mostly useful for manual control when the [Tween] is paused. It can also be used to end the [Tween] animation immediately, by setting [param delta] longer than the whole duration of the [Tween] animation.\n"
 "Returns [code]true[/code] if the [Tween] still has [Tweener]s that haven't finished."
 msgstr ""
-"[Tween] را به اندازهٔ مقدار داده‌شدهٔ [param delta]، بر حسب ثانیه، پردازش می‌کند. این کار بیشتر برای کنترل دستی در هنگام مکث [Tween] مفید است. همچنین با تنظیم [param delta] روی مقداری بیشتر از کل مدت پویانمایی [Tween]، می‌توان پویانمایی [Tween] را بی‌درنگ پایان داد.\n"
-"اگر [Tween] هنوز [Tweener]هایی داشته باشد که پایان نیافته‌اند، [code]true[/code] را برمی‌گرداند."
+"پردازش [Tween] را به اندازهٔ [param delta] ثانیه جلو می‌برد. این متد بیشتر برای کنترل دستی یک [Tween] در حالت مکث به کار می‌آید. اگر [param delta] را بیشتر از کل مدت انیمیشن [Tween] بگذارید، می‌توانید انیمیشن [Tween] را همان لحظه تمام کنید.\n"
+"اگر [Tween] هنوز [Tweener] ناتمام داشته باشد، [code]true[/code] برمی‌گرداند."
 
 #: doc/classes/Tween.xml
 msgid ""
@@ -172513,8 +172497,8 @@ msgid ""
 "Returns the total time in seconds the [Tween] has been animating (i.e. the time since it started, not counting pauses etc.). The time is affected by [method set_speed_scale], and [method stop] will reset it to [code]0[/code].\n"
 "[b]Note:[/b] As it results from accumulating frame deltas, the time returned after the [Tween] has finished animating will be slightly greater than the actual [Tween] duration."
 msgstr ""
-"کل زمانی را که [Tween] مشغول پویانمایی بوده است، بر حسب ثانیه برمی‌گرداند (یعنی زمان سپری‌شده از آغاز آن، بدون احتساب مکث‌ها و مانند آن). این زمان تحت تأثیر [method set_speed_scale] است و [method stop] آن را به [code]0[/code] بازنشانی می‌کند.\n"
-"[b]نکته:[/b] چون این زمان از جمع کردن اختلاف زمانی فریم‌ها به دست می‌آید، زمانی که پس از پایان پویانمایی [Tween] برگردانده می‌شود، اندکی بیشتر از مدت واقعی [Tween] خواهد بود."
+"کل زمانی را که [Tween] در حال اجرای انیمیشن بوده، بر حسب ثانیه برمی‌گرداند؛ یعنی زمان سپری‌شده از شروع، بدون حساب کردن مکث‌ها و موارد مشابه. [method set_speed_scale] روی این زمان اثر دارد و [method stop] آن را به [code]0[/code] برمی‌گرداند.\n"
+"[b]نکته:[/b] این زمان از جمع فاصلهٔ زمانی فریم‌ها به دست می‌آید؛ بنابراین پس از پایان انیمیشن [Tween]، مقدار برگشتی کمی بیشتر از مدت واقعی [Tween] است."
 
 #: doc/classes/Tween.xml
 msgid ""
@@ -172523,10 +172507,10 @@ msgid ""
 "tween can end up empty. Killing an empty tween before it starts will prevent"
 " errors."
 msgstr ""
-"اگر دست‌کم یک [Tweener] به [Tween] افزوده شده باشد و [Tween] معتبر باشد، "
-"[code]true[/code] را برمی‌گرداند. این متد هنگامی مفید است که میان‌گذارها "
-"به‌صورت پویا افزوده می‌شوند و ممکن است میان‌گذار در نهایت خالی بماند. خاتمه "
-"دادن به یک میان‌گذار خالی پیش از شروع آن، از بروز خطا جلوگیری می‌کند."
+"اگر دست‌کم یک [Tweener] به [Tween] اضافه شده باشد و [Tween] معتبر باشد، "
+"[code]true[/code] برمی‌گرداند. وقتی مراحل انیمیشن را هنگام اجرا اضافه می‌کنید"
+" و ممکن است انیمیشن در نهایت خالی بماند، این بررسی به کار می‌آید. خاتمه دادن "
+"به انیمیشن خالی پیش از شروع، جلوی خطا را می‌گیرد."
 
 #: doc/classes/Tween.xml
 msgid ""
@@ -172549,8 +172533,8 @@ msgid ""
 "Returns whether the [Tween] is currently running, i.e. it wasn't paused and "
 "it's not finished."
 msgstr ""
-"برمی‌گرداند که آیا [Tween] در حال حاضر در حال اجراست؛ یعنی در حالت مکث نیست "
-"و پایان نیافته است."
+"مشخص می‌کند که [Tween] در حال اجراست یا نه؛ یعنی در حالت مکث نباشد و هنوز "
+"تمام نشده باشد."
 
 #: doc/classes/Tween.xml
 msgid ""
@@ -172561,12 +172545,12 @@ msgid ""
 "with [code]Tween.new()[/code]. Invalid [Tween]s can't have [Tweener]s "
 "appended."
 msgstr ""
-"برمی‌گرداند که آیا [Tween] معتبر است. یک [Tween] معتبر، [Tween]ای است که در "
-"درخت صحنه قرار دارد (یعنی آرایهٔ حاصل از [method "
-"SceneTree.get_processed_tweens] شامل این [Tween] خواهد بود). یک [Tween] ممکن"
-" است هنگام پایان میان‌گذاری، هنگام خاتمه دادن به آن، یا هنگام ساخته شدن با "
-"[code]Tween.new()[/code] نامعتبر شود. به [Tween]های نامعتبر نمی‌توان "
-"[Tweener] افزود."
+"مشخص می‌کند که [Tween] معتبر است یا نه. یک [Tween] معتبر، [Tween]ای است که "
+"درخت صحنه آن را برای پردازش نگه می‌دارد؛ یعنی آرایهٔ برگشتی [method "
+"SceneTree.get_processed_tweens] شامل این [Tween] می‌شود. یک [Tween] ممکن است "
+"پس از پایان انیمیشن، با خاتمه دادن به آن یا با ساختن آن از طریق "
+"[code]Tween.new()[/code] نامعتبر شود. نمی‌توانید به [Tween] نامعتبر، "
+"[Tweener] اضافه کنید."
 
 #: doc/classes/Tween.xml
 msgid "Aborts all tweening operations and invalidates the [Tween]."
@@ -172615,8 +172599,8 @@ msgid ""
 "Pauses the tweening. The animation can be resumed by using [method play].\n"
 "[b]Note:[/b] If a Tween is paused and not bound to any node, it will exist indefinitely until manually started or invalidated. If you lose a reference to such Tween, you can retrieve it using [method SceneTree.get_processed_tweens]."
 msgstr ""
-"میان‌گذاری را در حالت مکث قرار می‌دهد. پویانمایی را می‌توان با [method play] از سر گرفت.\n"
-"[b]نکته:[/b] اگر یک Tween در حالت مکث باشد و به هیچ گرهی متصل نباشد، تا زمانی که به‌صورت دستی آغاز یا نامعتبر شود، برای مدتی نامحدود باقی می‌ماند. اگر ارجاع به چنین Tweenای را از دست بدهید، می‌توانید آن را با استفاده از [method SceneTree.get_processed_tweens] بازیابی کنید."
+"انیمیشن را در حالت مکث قرار می‌دهد. با [method play] می‌توانید آن را ادامه دهید.\n"
+"[b]نکته:[/b] اگر یک Tween در حالت مکث باشد و به گرهی متصل نباشد، تا وقتی خودتان آن را شروع یا نامعتبر نکنید، باقی می‌ماند. اگر ارجاع به چنین Tweenای را از دست بدهید، می‌توانید با [method SceneTree.get_processed_tweens] دوباره آن را پیدا کنید."
 
 #: doc/classes/Tween.xml
 msgid "Resumes a paused or stopped [Tween]."

@@ -30,7 +30,7 @@ msgid "Open"
 msgstr "باز کردن"
 
 msgid "Select Current Folder"
-msgstr "انتخاب پوشهٔ کنونی"
+msgstr "انتخاب پوشهٔ فعلی"
 
 msgid "Select This Folder"
 msgstr "انتخاب این پوشه"
@@ -66,13 +66,13 @@ msgid "Path:"
 msgstr "مسیر:"
 
 msgid "Refresh files."
-msgstr "تازه‌سازی فهرست فایل‌ها."
+msgstr "فهرست فایل‌ها را تازه کنید."
 
 msgid "Directories & Files:"
 msgstr "پوشه‌ها و فایل‌ها:"
 
 msgid "Toggle the visibility of hidden files."
-msgstr "نمایش یا پنهان کردن فایل‌های مخفی."
+msgstr "فایل‌های مخفی را نمایش دهید یا پنهان کنید."
 
 msgid "File:"
 msgstr "فایل:"
@@ -84,7 +84,7 @@ msgid "Name:"
 msgstr "نام:"
 
 msgid "Could not create folder."
-msgstr "ایجاد پوشه ممکن نشد."
+msgstr "ساخت پوشه ممکن نشد."
 
 msgid "Zoom Out"
 msgstr "کوچک‌نمایی"
@@ -168,11 +168,11 @@ msgstr "خطی"
 
 #: scene/gui/color_picker.cpp
 msgid "Pick a color from the screen."
-msgstr "انتخاب رنگ از صفحه‌نمایش."
+msgstr "رنگی را از صفحه‌نمایش انتخاب کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Pick a color from the application window."
-msgstr "انتخاب رنگ از پنجرهٔ برنامه."
+msgstr "رنگی را از پنجرهٔ برنامه انتخاب کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Alpha"
@@ -208,7 +208,7 @@ msgstr "تغییرات این پالت هنوز در فایل ذخیره نشد�
 
 #: scene/gui/color_picker.cpp
 msgid "Save the current color palette to reuse later."
-msgstr "پالت رنگ کنونی را برای استفادهٔ بعدی ذخیره کنید."
+msgstr "پالت رنگ فعلی را ذخیره کنید تا بعداً از آن استفاده کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Save As"
@@ -216,7 +216,7 @@ msgstr "ذخیره با نام"
 
 #: scene/gui/color_picker.cpp
 msgid "Save the current color palette as a new to reuse later."
-msgstr "پالت رنگ کنونی را با نامی تازه برای استفادهٔ بعدی ذخیره کنید."
+msgstr "از پالت رنگ فعلی یک نسخهٔ تازه ذخیره کنید تا بعداً از آن استفاده کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Load"
@@ -224,11 +224,11 @@ msgstr "بارگذاری"
 
 #: scene/gui/color_picker.cpp
 msgid "Load existing color palette."
-msgstr "بارگذاری پالت رنگ موجود."
+msgstr "یک پالت رنگ موجود را بارگذاری کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Clear the currently loaded color palettes in the picker."
-msgstr "پاک کردن پالت‌های بارگذاری‌شده از انتخابگر رنگ."
+msgstr "پالت‌های بارگذاری‌شده را از انتخابگر رنگ پاک کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Pick"
@@ -256,7 +256,7 @@ msgstr "کد هگزادسیمال یا نام رنگ"
 
 #: scene/gui/color_picker.cpp
 msgid "Copy the color value."
-msgstr "کپی کردن مقدار رنگ."
+msgstr "مقدار رنگ را کپی کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Copy Color"
@@ -268,7 +268,7 @@ msgstr "نمونه‌رنگ‌ها"
 
 #: scene/gui/color_picker.cpp
 msgid "Show all options available."
-msgstr "نمایش همهٔ گزینه‌های موجود."
+msgstr "همهٔ گزینه‌های موجود را ببینید."
 
 #: scene/gui/color_picker.cpp
 msgid "Recent Colors"
@@ -276,7 +276,7 @@ msgstr "رنگ‌های اخیر"
 
 #: scene/gui/color_picker.cpp
 msgid "Add current color as a preset."
-msgstr "افزودن رنگ کنونی به پیش‌تنظیم‌ها."
+msgstr "رنگ فعلی را به پیش‌تنظیم‌ها اضافه کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Screen Recording permission missing!"
@@ -356,9 +356,7 @@ msgstr "لطفاً تأیید کنید..."
 msgid ""
 "File \"%s\" already exists.\n"
 "Do you want to overwrite it?"
-msgstr ""
-"فایل «%s» از قبل وجود دارد.\n"
-"آیا می‌خواهید آن را بازنویسی کنید؟"
+msgstr "فایل «%s» از قبل وجود دارد.\nمی‌خواهید آن را بازنویسی کنید؟"
 
 #: scene/gui/file_dialog.cpp
 msgid "Copy Path"
@@ -382,7 +380,7 @@ msgstr "نمایش محتویات بسته"
 
 #: scene/gui/file_dialog.cpp
 msgid "You don't have permission to access contents of this folder."
-msgstr "شما اجازهٔ دسترسی به محتویات این پوشه را ندارید."
+msgstr "اجازهٔ دسترسی به محتویات این پوشه را ندارید."
 
 #: scene/gui/file_dialog.cpp
 msgid "All Files"
@@ -394,11 +392,11 @@ msgstr "درایو"
 
 #: scene/gui/file_dialog.cpp
 msgid "(Un)favorite current folder."
-msgstr "افزودن پوشهٔ کنونی به علاقه‌مندی‌ها یا حذف آن از این فهرست."
+msgstr "افزودن پوشهٔ فعلی به علاقه‌مندی‌ها یا حذف آن از این فهرست."
 
 #: scene/gui/file_dialog.cpp
 msgid "Create a new folder."
-msgstr "ساخت پوشهٔ جدید."
+msgstr "پوشهٔ تازه‌ای بسازید."
 
 #: scene/gui/file_dialog.cpp
 msgid "Favorites:"
@@ -410,15 +408,15 @@ msgstr "موارد اخیر:"
 
 #: scene/gui/file_dialog.cpp
 msgid "View items as a grid of thumbnails."
-msgstr "نمایش موارد به‌صورت شبکه‌ای از تصاویر بندانگشتی."
+msgstr "موارد را به شکل شبکه‌ای از تصاویر بندانگشتی ببینید."
 
 #: scene/gui/file_dialog.cpp
 msgid "View items as a list."
-msgstr "نمایش موارد به‌صورت فهرست."
+msgstr "موارد را به شکل فهرست ببینید."
 
 #: scene/gui/file_dialog.cpp
 msgid "Toggle the visibility of the filter for file names."
-msgstr "نمایش یا پنهان کردن فیلتر نام فایل‌ها."
+msgstr "فیلتر نام فایل‌ها را نمایش دهید یا پنهان کنید."
 
 #: scene/gui/file_dialog.cpp
 msgid "Sort files"
@@ -478,23 +476,23 @@ msgstr "اتصال از %s (%s)، درگاه %d"
 
 #: scene/gui/graph_edit.cpp
 msgid "Toggle the visual grid."
-msgstr "نمایش یا پنهان کردن شبکهٔ راهنما."
+msgstr "شبکهٔ راهنما را نمایش دهید یا پنهان کنید."
 
 #: scene/gui/graph_edit.cpp
 msgid "Toggle snapping to the grid."
-msgstr "فعال یا غیرفعال کردن چفت‌کردن به شبکهٔ راهنما."
+msgstr "چفت‌شدن به شبکهٔ راهنما را فعال یا غیرفعال کنید."
 
 #: scene/gui/graph_edit.cpp
 msgid "Change the snapping distance."
-msgstr "تغییر گام چفت‌کردن."
+msgstr "فاصلهٔ گام‌های چفت‌شدن را تغییر دهید."
 
 #: scene/gui/graph_edit.cpp
 msgid "Toggle the graph minimap."
-msgstr "نمایش یا پنهان کردن نقشهٔ کوچک گراف."
+msgstr "نقشهٔ کوچک گراف را نمایش دهید یا پنهان کنید."
 
 #: scene/gui/graph_edit.cpp
 msgid "Automatically arrange selected nodes."
-msgstr "چیدمان خودکار گره‌های انتخاب‌شده."
+msgstr "گره‌های انتخاب‌شده را خودکار بچینید."
 
 #: scene/gui/graph_node.cpp
 msgid "graph node %s (%s)"

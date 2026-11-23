@@ -3,8 +3,8 @@
   "catalogs": {
     "editor": {
       "catalog": "editor/translations/editor/fa.po",
-      "source_messages": 8865,
-      "valid_translated_messages": 8865,
+      "source_messages": 8868,
+      "valid_translated_messages": 8868,
       "missing_messages": 0,
       "invalid_messages": 0,
       "coverage_percent": 100.0,
@@ -91,7 +91,6 @@
         "Game Center",
         "S3TC BPTC",
         "ETC2 ASTC",
-        "LODs",
         "OpenType",
         "SVG",
         "Blender",
@@ -289,6 +288,7 @@
     }
   },
   "built_in_reference_required": true,
+  "runtime_domain_conflicts": [],
   "passed": true,
   "failed_categories": []
 }
