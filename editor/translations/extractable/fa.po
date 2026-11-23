@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Godot Engine extractable strings\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-21 00:00+0000\n"
+"PO-Revision-Date: 2026-11-23 11:45+0000\n"
 "Last-Translator: John Smith <pkafsharix@gmail.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/godot-engine/godot/fa/>\n"
 "Language: fa\n"
@@ -84,7 +84,7 @@ msgid "Name:"
 msgstr "نام:"
 
 msgid "Could not create folder."
-msgstr "ساخت پوشه ممکن نشد."
+msgstr "پوشه ساخته نشد."
 
 msgid "Zoom Out"
 msgstr "کوچک‌نمایی"
@@ -224,7 +224,7 @@ msgstr "بارگذاری"
 
 #: scene/gui/color_picker.cpp
 msgid "Load existing color palette."
-msgstr "یک پالت رنگ موجود را بارگذاری کنید."
+msgstr "پالت رنگی را که از قبل دارید بارگذاری کنید."
 
 #: scene/gui/color_picker.cpp
 msgid "Clear the currently loaded color palettes in the picker."
@@ -296,7 +296,7 @@ msgid ""
 "LMB: Apply color"
 msgstr ""
 "رنگ: %s\n"
-"دکمهٔ چپ ماوس: اعمال رنگ"
+"کلیک چپ: اعمال رنگ"
 
 #: scene/gui/color_picker.cpp
 msgid ""
@@ -305,8 +305,8 @@ msgid ""
 "RMB: Remove preset"
 msgstr ""
 "رنگ: %s\n"
-"دکمهٔ چپ ماوس: اعمال رنگ\n"
-"دکمهٔ راست ماوس: حذف پیش‌تنظیم"
+"کلیک چپ: اعمال رنگ\n"
+"کلیک راست: حذف پیش‌تنظیم"
 
 #: scene/gui/color_picker.cpp
 msgid "Color: %s"
@@ -356,7 +356,9 @@ msgstr "لطفاً تأیید کنید..."
 msgid ""
 "File \"%s\" already exists.\n"
 "Do you want to overwrite it?"
-msgstr "فایل «%s» از قبل وجود دارد.\nمی‌خواهید آن را بازنویسی کنید؟"
+msgstr ""
+"فایل «%s» از قبل وجود دارد.\n"
+"می‌خواهید این نسخه جایگزین آن شود؟"
 
 #: scene/gui/file_dialog.cpp
 msgid "Copy Path"
@@ -408,7 +410,7 @@ msgstr "موارد اخیر:"
 
 #: scene/gui/file_dialog.cpp
 msgid "View items as a grid of thumbnails."
-msgstr "موارد را به شکل شبکه‌ای از تصاویر بندانگشتی ببینید."
+msgstr "موارد را با پیش‌نمایش کوچک و به‌شکل شبکه‌ای ببینید."
 
 #: scene/gui/file_dialog.cpp
 msgid "View items as a list."
@@ -464,7 +466,7 @@ msgstr ""
 
 #: scene/gui/file_dialog.cpp
 msgid "Invalid extension, or empty filename."
-msgstr "پسوند نامعتبر است یا نام فایل خالی است."
+msgstr "پسوند فایل معتبر نیست یا نامی برای فایل وارد نشده است."
 
 #: scene/gui/graph_edit.cpp
 msgid "connection to %s (%s) port %d"

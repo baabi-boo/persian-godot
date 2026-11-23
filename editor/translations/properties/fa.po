@@ -57,7 +57,7 @@ msgstr ""
 "Project-Id-Version: Godot Engine properties\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-21 00:00+0000\n"
+"PO-Revision-Date: 2026-11-23 11:45+0000\n"
 "Last-Translator: MedProgAyat <hosseinmehriyari1383@gmail.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/godot-engine/godot-properties/fa/>\n"
 "Language: fa\n"
@@ -239,10 +239,10 @@ msgid "Text to Speech"
 msgstr "تبدیل متن به گفتار"
 
 msgid "2D Panning Strength"
-msgstr "شدت پنینگ دوبعدی"
+msgstr "شدت جهت‌دهی صدا در دوبعدی"
 
 msgid "3D Panning Strength"
-msgstr "شدت پنینگ سه‌بعدی"
+msgstr "شدت جهت‌دهی صدا در سه‌بعدی"
 
 msgid "iOS"
 msgstr "سیستم‌عامل iOS"
@@ -3364,7 +3364,7 @@ msgid "Track"
 msgstr "ترک"
 
 msgid "Callback Mode"
-msgstr "حالت فراخوانی برگشتی"
+msgstr "حالت کال‌بک"
 
 msgid "Method"
 msgstr "متد"
@@ -3523,7 +3523,7 @@ msgid "Select Mode"
 msgstr "حالت انتخاب"
 
 msgid "Items"
-msgstr "موارد"
+msgstr "آیتم‌ها"
 
 msgid "Max Columns"
 msgstr "حداکثر تعداد ستون‌ها"
@@ -3628,7 +3628,7 @@ msgid "Expand"
 msgstr "گسترش"
 
 msgid "Self Modulate"
-msgstr "تعدیل رنگ خود گره"
+msgstr "ضریب رنگ خود گره"
 
 msgid "Show Behind Parent"
 msgstr "نمایش پشت والد"
@@ -4087,7 +4087,7 @@ msgid "Minimum Character Width"
 msgstr "حداقل پهنا بر حسب نویسه"
 
 msgid "Caret Width"
-msgstr "پهنای مکان‌نمای متن"
+msgstr "پهنای نشانگر متن"
 
 msgid "Clear"
 msgstr "پاک کردن"
@@ -4162,7 +4162,7 @@ msgid "Slot"
 msgstr "جایگاه"
 
 msgid "Item Margin"
-msgstr "حاشیهٔ مورد"
+msgstr "حاشیهٔ آیتم"
 
 msgid "Button Margin"
 msgstr "حاشیهٔ دکمه"
@@ -4285,7 +4285,7 @@ msgid "Enable Link Connections"
 msgstr "فعال‌سازی اتصال‌های پیوند"
 
 msgid "Inverse Inertia"
-msgstr "معکوس لختی"
+msgstr "معکوس اینرسی"
 
 msgid "Default Gravity"
 msgstr "گرانش پیش‌فرض"
@@ -4550,7 +4550,7 @@ msgstr "کلید Meta فشرده است"
 
 #: core/input/input_event.cpp
 msgid "Screen Relative"
-msgstr "نسبت به صفحه‌نمایش"
+msgstr "جابه‌جایی در مختصات صفحه"
 
 #: core/input/input_event.cpp
 msgid "Double Tap"
@@ -5270,7 +5270,7 @@ msgstr "استفادهٔ اجباری از هینتینگ خودکار"
 #: editor/import/dynamic_font_import_settings.cpp
 #: editor/import/resource_importer_dynamic_font.cpp scene/resources/font.cpp
 msgid "Modulate Color Glyphs"
-msgstr "تعدیل رنگ گلیف‌های رنگی"
+msgstr "اعمال ضریب رنگ به گلیف‌های رنگی"
 
 #: editor/import/dynamic_font_import_settings.cpp
 #: editor/import/resource_importer_dynamic_font.cpp scene/resources/font.cpp
@@ -5840,7 +5840,7 @@ msgstr "بازخورد لمسی هنگام فشردن طولانی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Scale Gizmo Handles"
-msgstr "تغییر مقیاس دسته‌های کنترلی ابزارک"
+msgstr "تغییر مقیاس دسته‌های کنترلی گیزمو"
 
 #: editor/settings/editor_settings.cpp
 msgid "Touch Actions Panel"
@@ -5860,7 +5860,7 @@ msgstr "بازیابی پنجره‌ها هنگام بارگذاری"
 
 #: editor/settings/editor_settings.cpp
 msgid "Maximize Window"
-msgstr "به حداکثر رساندن اندازهٔ پنجره"
+msgstr "بزرگ‌کردن پنجره"
 
 #: editor/settings/editor_settings.cpp
 msgid "Raster Image Editor"
@@ -5980,11 +5980,11 @@ msgstr "فعال‌سازی انتخاب‌گر رنگ درون‌خطی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Caret Blink"
-msgstr "چشمک‌زدن مکان‌نمای متن"
+msgstr "چشمک‌زدن نشانگر متن"
 
 #: editor/settings/editor_settings.cpp
 msgid "Caret Blink Interval"
-msgstr "فاصلهٔ زمانی چشمک‌زدن مکان‌نمای متن"
+msgstr "فاصلهٔ زمانی چشمک‌زدن نشانگر متن"
 
 #: editor/settings/editor_settings.cpp scene/gui/text_edit.cpp
 msgid "Highlight All Occurrences"
@@ -6253,7 +6253,7 @@ msgstr "زنجیرهٔ سینماتیک معکوس"
 
 #: editor/settings/editor_settings.cpp
 msgid "Gizmo Settings"
-msgstr "تنظیمات ابزارک"
+msgstr "تنظیمات گیزمو"
 
 #: editor/settings/editor_settings.cpp
 msgid "Bone Axis Length"
@@ -6289,7 +6289,7 @@ msgstr "کمینهٔ سطح تقسیم‌بندی شبکهٔ راهنما"
 
 #: editor/settings/editor_settings.cpp
 msgid "Grid Division Level Bias"
-msgstr "تعدیل سطح تقسیم‌بندی شبکهٔ راهنما"
+msgstr "تنظیم سطح تقسیم‌بندی شبکهٔ راهنما"
 
 #: editor/settings/editor_settings.cpp
 msgid "Grid XZ Plane"
@@ -6373,11 +6373,11 @@ msgstr "آستانهٔ چفت‌شدن زاویه"
 
 #: editor/settings/editor_settings.cpp
 msgid "Show Viewport Rotation Gizmo"
-msgstr "نمایش ابزارک چرخش نمای دید"
+msgstr "نمایش گیزموی چرخش نمای دید"
 
 #: editor/settings/editor_settings.cpp
 msgid "Show Viewport Navigation Gizmo"
-msgstr "نمایش ابزارک پیمایش نمای دید"
+msgstr "نمایش گیزموی پیمایش نمای دید"
 
 #: editor/settings/editor_settings.cpp
 msgid "Freelook"
@@ -6413,19 +6413,19 @@ msgstr "پیوند سرعت نگاه آزاد با بزرگ‌نمایی"
 
 #: editor/settings/editor_settings.cpp
 msgid "Manipulator Gizmo Size"
-msgstr "اندازهٔ ابزارک دست‌کاری"
+msgstr "اندازهٔ گیزموی تبدیل"
 
 #: editor/settings/editor_settings.cpp
 msgid "Manipulator Gizmo Opacity"
-msgstr "کدری ابزارک دست‌کاری"
+msgstr "کدری گیزموی تبدیل"
 
 #: editor/settings/editor_settings.cpp
 msgid "Show Gizmo During Rotation"
-msgstr "نمایش ابزارک هنگام چرخش"
+msgstr "نمایش گیزمو هنگام چرخش"
 
 #: editor/settings/editor_settings.cpp
 msgid "View Plane Rotation Gizmo Scale"
-msgstr "مقیاس ابزارک چرخش در صفحهٔ دید"
+msgstr "مقیاس گیزموی چرخش در صفحهٔ دید"
 
 #: editor/settings/editor_settings.cpp
 msgid "Smart Snapping Line Color"
@@ -6549,11 +6549,11 @@ msgstr "رنگ صفر دسی‌بل در حالت غیرفعال"
 
 #: editor/settings/editor_settings.cpp
 msgid "Tint over Color"
-msgstr "رنگ تعدیل نشانگر غیرفعال"
+msgstr "ضریب رنگ نشانگر غیرفعال"
 
 #: editor/settings/editor_settings.cpp
 msgid "Tint Under Color"
-msgstr "رنگ تعدیل بخش فاقد صدا"
+msgstr "ضریب رنگ بخش فاقد صدا"
 
 #: editor/settings/editor_settings.cpp
 msgid "Minimap Opacity"
@@ -7591,15 +7591,15 @@ msgstr "مرکز جرم"
 
 #: modules/gltf/extensions/physics/gltf_physics_body.cpp
 msgid "Inertia Diagonal"
-msgstr "مؤلفه‌های قطری لختی"
+msgstr "مؤلفه‌های قطری اینرسی"
 
 #: modules/gltf/extensions/physics/gltf_physics_body.cpp
 msgid "Inertia Orientation"
-msgstr "جهت‌گیری لختی"
+msgstr "جهت‌گیری اینرسی"
 
 #: modules/gltf/extensions/physics/gltf_physics_body.cpp
 msgid "Inertia Tensor"
-msgstr "تانسور لختی"
+msgstr "تانسور اینرسی"
 
 #: modules/gltf/extensions/physics/gltf_physics_shape.cpp
 msgid "Is Trigger"
@@ -8229,19 +8229,19 @@ msgstr "دامنهٔ نوسان"
 
 #: modules/noise/fastnoise_lite.cpp
 msgid "Fractal Type"
-msgstr "نوع فرکتال"
+msgstr "نوع فراکتال"
 
 #: modules/noise/fastnoise_lite.cpp
 msgid "Fractal Octaves"
-msgstr "تعداد اکتاوهای فرکتال"
+msgstr "تعداد اکتاوهای فراکتال"
 
 #: modules/noise/fastnoise_lite.cpp
 msgid "Fractal Lacunarity"
-msgstr "ضریب افزایش فرکانس فرکتال"
+msgstr "ضریب افزایش فرکانس فراکتال"
 
 #: modules/noise/fastnoise_lite.cpp
 msgid "Fractal Gain"
-msgstr "بهرهٔ فرکتال"
+msgstr "بهرهٔ فراکتال"
 
 #: modules/noise/noise_texture_2d.cpp modules/noise/noise_texture_3d.cpp
 msgid "Noise"
@@ -8688,7 +8688,7 @@ msgstr "ترانهاده"
 #: scene/3d/sprite_3d.cpp scene/main/canvas_item.cpp
 #: scene/resources/style_box_texture.cpp
 msgid "Modulate"
-msgstr "تعدیل رنگ"
+msgstr "ضریب رنگ"
 
 #: modules/tilemap/tile_set.cpp
 msgid "Terrain Set"
@@ -9950,7 +9950,7 @@ msgstr "هموارسازی لبه‌ها"
 
 #: scene/2d/marker_2d.cpp scene/3d/marker_3d.cpp
 msgid "Gizmo Extents"
-msgstr "اندازهٔ ابزارک"
+msgstr "اندازهٔ گیزمو"
 
 #: scene/2d/multimesh_instance_2d.cpp scene/3d/multimesh_instance_3d.cpp
 msgid "Multimesh"
@@ -10193,7 +10193,7 @@ msgstr "محاسبهٔ خودکار طول و زاویه"
 
 #: scene/2d/skeleton_2d.cpp
 msgid "Show Bone Gizmo"
-msgstr "نمایش ابزارک استخوان"
+msgstr "نمایش گیزموی استخوان"
 
 #: scene/2d/skeleton_2d.cpp
 msgid "Rest"
@@ -10429,7 +10429,7 @@ msgstr "لبهٔ هموارسازی آلفا"
 
 #: scene/3d/label_3d.cpp
 msgid "Outline Modulate"
-msgstr "تعدیل رنگ خط دور"
+msgstr "رنگ خط دور"
 
 #: scene/3d/label_3d.cpp scene/gui/button.cpp scene/gui/label.cpp
 #: scene/gui/rich_text_label.cpp
@@ -10480,7 +10480,7 @@ msgstr "بازتاب آینه‌ای"
 
 #: scene/3d/light_3d.cpp scene/3d/voxel_gi.cpp scene/resources/environment.cpp
 msgid "Normal Bias"
-msgstr "سوگیری نرمال"
+msgstr "جابه‌جایی در راستای نرمال"
 
 #: scene/3d/light_3d.cpp
 msgid "Reverse Cull Face"
@@ -10954,7 +10954,7 @@ msgstr "حد پایین زاویه"
 
 #: scene/3d/physics/physical_bone_3d.cpp
 msgid "Angular Limit Bias"
-msgstr "سوگیری حد زاویه‌ای"
+msgstr "ضریب اصلاح محدودیت زاویه"
 
 #: scene/3d/physics/physical_bone_3d.cpp
 msgid "Angular Limit Softness"
@@ -11199,7 +11199,7 @@ msgstr "اصلاحگر"
 
 #: scene/3d/skeleton_3d.cpp
 msgid "Callback Mode Process"
-msgstr "حالت پردازش فراخوان برگشتی"
+msgstr "حالت پردازش کال‌بک"
 
 #: scene/3d/skeleton_3d.cpp
 msgid "Animate Physical Bones"
@@ -11292,7 +11292,7 @@ msgstr "حاشیهٔ اضافی محدودهٔ نمایش"
 
 #: scene/3d/visual_instance_3d.cpp
 msgid "LOD Bias"
-msgstr "سوگیری سطح جزئیات"
+msgstr "تنظیم سطح جزئیات (LOD)"
 
 #: scene/3d/visual_instance_3d.cpp
 msgid "Ignore Occlusion Culling"
@@ -11488,7 +11488,7 @@ msgstr "نسبت"
 
 #: scene/gui/base_button.cpp scene/theme/default_theme.cpp
 msgid "Button Pressed"
-msgstr "دکمهٔ فشرده‌شده"
+msgstr "دکمه در حالت فشرده"
 
 #: scene/gui/base_button.cpp
 msgid "Action Mode"
@@ -12252,7 +12252,7 @@ msgstr "ویرایش نمایی"
 
 #: scene/gui/range.cpp
 msgid "Rounded"
-msgstr "گردشده"
+msgstr "گرد کردن به عدد صحیح"
 
 #: scene/gui/range.cpp
 msgid "Allow Greater"
@@ -12488,7 +12488,7 @@ msgstr "گروه تغییر ترتیب زبانه‌ها"
 
 #: scene/gui/tab_bar.cpp
 msgid "Scroll to Selected"
-msgstr "پیمایش تا مورد انتخاب‌شده"
+msgstr "پیمایش تا زبانهٔ انتخاب‌شده"
 
 #: scene/gui/tab_bar.cpp
 msgid "Select with RMB"
@@ -12552,7 +12552,7 @@ msgstr "تنظیم عرض با محتوا"
 
 #: scene/gui/text_edit.cpp
 msgid "Draw When Editable Disabled"
-msgstr "نمایش مکان‌نما هنگام غیرفعال‌بودن ویرایش"
+msgstr "نمایش نشانگر متن هنگام غیرفعال‌بودن ویرایش"
 
 #: scene/gui/text_edit.cpp
 msgid "Move on Right Click"
@@ -12721,11 +12721,11 @@ msgstr "بیش‌نمونه‌برداری متناسب با مقیاس"
 
 #: scene/main/canvas_item.cpp servers/rendering/shader_types.cpp
 msgid "Diffuse"
-msgstr "بازتاب پراکنده"
+msgstr "بازتاب پخشیده"
 
 #: scene/main/canvas_item.cpp
 msgid "Shininess"
-msgstr "درخشندگی"
+msgstr "براقیت"
 
 #: scene/main/http_request.cpp
 msgid "Keep Partial Download"
@@ -12953,7 +12953,7 @@ msgstr "ضریب مقیاس‌بندی سه‌بعدی"
 #: scene/main/viewport.cpp servers/rendering/rendering_server.cpp
 #: servers/rendering/storage/render_scene_buffers.cpp
 msgid "Texture Mipmap Bias"
-msgstr "سوگیری سطح میپ‌مپ بافت"
+msgstr "جابه‌جایی سطح میپ‌مپ بافت"
 
 #: scene/main/viewport.cpp servers/rendering/rendering_server.cpp
 #: servers/rendering/storage/render_scene_buffers.cpp
@@ -13143,7 +13143,7 @@ msgstr "لغزش روی شیب"
 
 #: scene/resources/2d/shape_2d.cpp scene/resources/3d/shape_3d.cpp
 msgid "Custom Solver Bias"
-msgstr "سوگیری سفارشی حل‌گر"
+msgstr "ضریب سفارشی اصلاح تماس"
 
 #: scene/resources/2d/skeleton/skeleton_modification_2d.cpp
 msgid "Execution Mode"
@@ -13316,7 +13316,7 @@ msgstr "پوشش"
 
 #: scene/resources/3d/sky_material.cpp
 msgid "Cover Modulate"
-msgstr "تعدیل رنگ پوشش"
+msgstr "ضریب رنگ پوشش"
 
 #: scene/resources/3d/sky_material.cpp
 msgid "Ground"
@@ -13494,7 +13494,7 @@ msgstr "فریم‌های عمودی انیمیشن ذرات"
 
 #: scene/resources/compositor.cpp
 msgid "Effect Callback Type"
-msgstr "نوع فراخوان برگشتی جلوه"
+msgstr "نوع کال‌بک جلوه"
 
 #: scene/resources/compositor.cpp
 msgid "Access Resolved Color"
@@ -13804,7 +13804,7 @@ msgstr "حالت بازتاب پخشیده"
 
 #: scene/resources/material.cpp
 msgid "Specular Mode"
-msgstr "حالت بازتاب براق"
+msgstr "حالت بازتاب آینه‌ای"
 
 #: scene/resources/material.cpp
 msgid "Disable Ambient Light"
@@ -13816,7 +13816,7 @@ msgstr "غیرفعال‌کردن مه"
 
 #: scene/resources/material.cpp
 msgid "Disable Specular Occlusion"
-msgstr "غیرفعال‌کردن انسداد بازتاب براق"
+msgstr "غیرفعال‌کردن انسداد بازتاب آینه‌ای"
 
 #: scene/resources/material.cpp
 msgid "Vertex Color"
@@ -14776,35 +14776,35 @@ msgstr "پس‌زمینهٔ دکمهٔ پایین در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Icon Modulate"
-msgstr "تعدیل رنگ آیکون بالا"
+msgstr "ضریب رنگ آیکون بالا"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Hover Icon Modulate"
-msgstr "تعدیل رنگ آیکون بالا زیر نشانگر"
+msgstr "ضریب رنگ آیکون بالا زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Pressed Icon Modulate"
-msgstr "تعدیل رنگ آیکون بالا در حالت فشرده"
+msgstr "ضریب رنگ آیکون بالا در حالت فشرده"
 
 #: scene/theme/default_theme.cpp
 msgid "Up Disabled Icon Modulate"
-msgstr "تعدیل رنگ آیکون بالا در حالت غیرفعال"
+msgstr "ضریب رنگ آیکون بالا در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Icon Modulate"
-msgstr "تعدیل رنگ آیکون پایین"
+msgstr "ضریب رنگ آیکون پایین"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Hover Icon Modulate"
-msgstr "تعدیل رنگ آیکون پایین زیر نشانگر"
+msgstr "ضریب رنگ آیکون پایین زیر نشانگر"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Pressed Icon Modulate"
-msgstr "تعدیل رنگ آیکون پایین در حالت فشرده"
+msgstr "ضریب رنگ آیکون پایین در حالت فشرده"
 
 #: scene/theme/default_theme.cpp
 msgid "Down Disabled Icon Modulate"
-msgstr "تعدیل رنگ آیکون پایین در حالت غیرفعال"
+msgstr "ضریب رنگ آیکون پایین در حالت غیرفعال"
 
 #: scene/theme/default_theme.cpp
 msgid "Field and Buttons Separator"
@@ -14872,7 +14872,7 @@ msgstr "اندازهٔ فونت عنوان"
 
 #: scene/theme/default_theme.cpp
 msgid "Title Outline Modulate"
-msgstr "تعدیل رنگ خط دور عنوان"
+msgstr "رنگ خط دور عنوان"
 
 #: scene/theme/default_theme.cpp
 msgid "Title Height"
@@ -15044,11 +15044,11 @@ msgstr "فاصلهٔ نوار جست‌وجو"
 
 #: scene/theme/default_theme.cpp
 msgid "Item Start Padding"
-msgstr "حاشیهٔ داخلی ابتدای مورد"
+msgstr "حاشیهٔ داخلی ابتدای آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Item End Padding"
-msgstr "حاشیهٔ داخلی انتهای مورد"
+msgstr "حاشیهٔ داخلی انتهای آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Gutter Compact"
@@ -15184,7 +15184,7 @@ msgstr "رنگ خط راهنما"
 
 #: scene/theme/default_theme.cpp
 msgid "Drop on Item Color"
-msgstr "رنگ رهاسازی روی مورد"
+msgstr "رنگ رهاکردن روی آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Drop Position Color"
@@ -15212,19 +15212,19 @@ msgstr "رنگ نشانهٔ پیمایش"
 
 #: scene/theme/default_theme.cpp
 msgid "Inner Item Margin Bottom"
-msgstr "حاشیهٔ داخلی پایین مورد"
+msgstr "حاشیهٔ داخلی پایین آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Inner Item Margin Left"
-msgstr "حاشیهٔ داخلی چپ مورد"
+msgstr "حاشیهٔ داخلی چپ آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Inner Item Margin Right"
-msgstr "حاشیهٔ داخلی راست مورد"
+msgstr "حاشیهٔ داخلی راست آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Inner Item Margin Top"
-msgstr "حاشیهٔ داخلی بالای مورد"
+msgstr "حاشیهٔ داخلی بالای آیتم"
 
 #: scene/theme/default_theme.cpp
 msgid "Check H Separation"
@@ -15476,7 +15476,7 @@ msgstr "فونت ضخیم و کج"
 
 #: scene/theme/default_theme.cpp
 msgid "Mono Font"
-msgstr "فونت تک‌عرض"
+msgstr "فونت هم‌عرض"
 
 #: scene/theme/default_theme.cpp
 msgid "Normal Font Size"
@@ -15496,7 +15496,7 @@ msgstr "اندازهٔ فونت ضخیم و کج"
 
 #: scene/theme/default_theme.cpp
 msgid "Mono Font Size"
-msgstr "اندازهٔ فونت تک‌عرض"
+msgstr "اندازهٔ فونت هم‌عرض"
 
 #: scene/theme/default_theme.cpp
 msgid "Table H Separation"
@@ -15994,7 +15994,7 @@ msgstr "نمایش موانع ایستا"
 #: servers/navigation_2d/navigation_server_2d_manager.cpp
 #: servers/navigation_3d/navigation_server_3d_manager.cpp
 msgid "Navigation Engine"
-msgstr "موتور مسیریابی"
+msgstr "موتور ناوبری"
 
 #: servers/navigation_3d/navigation_server_3d.cpp
 msgid "Default Cell Height"
@@ -16167,11 +16167,11 @@ msgstr "گزارش بازیابی به‌عنوان برخورد"
 
 #: servers/physics_3d/direct_states/physics_direct_body_state_3d.cpp
 msgid "Inverse Inertia Tensor"
-msgstr "تانسور معکوس لختی"
+msgstr "تانسور معکوس اینرسی"
 
 #: servers/physics_3d/direct_states/physics_direct_body_state_3d.cpp
 msgid "Principal Inertia Axes"
-msgstr "محورهای اصلی لختی"
+msgstr "محورهای اصلی اینرسی"
 
 #: servers/physics_3d/queries/physics_intersect_ray_result_3d.cpp
 msgid "Collider Face Index"
@@ -16355,7 +16355,7 @@ msgstr "اطلس بازتاب"
 
 #: servers/rendering/rendering_server.cpp
 msgid "Specular Occlusion"
-msgstr "انسداد بازتاب براق"
+msgstr "انسداد بازتاب آینه‌ای"
 
 #: servers/rendering/rendering_server.cpp
 msgid "GI"
@@ -16583,7 +16583,7 @@ msgstr "مه غیرفعال"
 
 #: servers/rendering/shader_types.cpp
 msgid "Specular Occlusion Disabled"
-msgstr "انسداد بازتاب براق غیرفعال"
+msgstr "انسداد بازتاب آینه‌ای غیرفعال"
 
 #: servers/rendering/shader_types.cpp
 msgid "Read"
@@ -16757,12 +16757,12 @@ msgstr "پنجره‌ای"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp scene/main/window.cpp
 msgid "Minimized"
-msgstr "کمینه‌شده"
+msgstr "کوچک‌شده"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp scene/main/window.cpp
 msgid "Maximized"
-msgstr "بیشینه‌شده"
+msgstr "بزرگ‌شده"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: core/config/project_settings.cpp platform/web/export/export_plugin.cpp
@@ -18404,7 +18404,7 @@ msgstr "موقعیت سفارشی"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/settings/editor_settings.cpp
 msgid "Force Maximized"
-msgstr "اجرا در حالت بیشینه"
+msgstr "اجرا با پنجرهٔ بزرگ‌شده"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: editor/settings/editor_settings.cpp
@@ -21738,7 +21738,7 @@ msgstr "بافر نرمال"
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/viewport.cpp
 msgid "VoxelGI Albedo"
-msgstr "آلبیدوی VoxelGI"
+msgstr "آلبدوی VoxelGI"
 
 #. TRANSLATORS:Displayed enum/flag label; its stored value is not translated.
 #: scene/main/viewport.cpp

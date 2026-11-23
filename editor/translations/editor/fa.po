@@ -70,7 +70,7 @@ msgstr ""
 "Project-Id-Version: Godot Engine editor interface\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-21 00:00+0000\n"
+"PO-Revision-Date: 2026-11-23 11:45+0000\n"
 "Last-Translator: theBSH <thebsh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/godot-engine/godot/fa/>\n"
 "Language: fa\n"
@@ -775,7 +775,7 @@ msgid "Remove BlendSpace1D Point"
 msgstr "حذف نقطهٔ BlendSpace1D"
 
 msgid "Reorder BlendSpace1D Point Index"
-msgstr "تغییر ترتیب ایندکس نقطهٔ BlendSpace1D"
+msgstr "تغییر شمارهٔ ترتیبی نقطهٔ BlendSpace1D"
 
 msgid "Change BlendSpace1D Point Name"
 msgstr "تغییر نام نقطهٔ BlendSpace1D"
@@ -2539,7 +2539,7 @@ msgid "Track Name"
 msgstr "نام ترک"
 
 msgid "Solo"
-msgstr "انفرادی"
+msgstr "پخش تکی"
 
 msgid "Mute"
 msgstr "بی‌صدا"
@@ -2844,11 +2844,11 @@ msgid ""
 "Self: Only count the time spent in the function itself, not in other functions called by that function.\n"
 "Use this to find individual functions to optimize."
 msgstr ""
-"شامل فراخوانی‌ها: زمان صرف‌شده در تابع‌های دیگری را که این تابع فراخوانی می‌کند نیز دربرمی‌گیرد.\n"
-"از این گزینه برای پیدا کردن گلوگاه‌ها استفاده کنید.\n"
+"شامل فراخوانی‌ها: زمان تابع‌هایی را هم حساب می‌کند که این تابع فراخوانی کرده است.\n"
+"با این گزینه می‌توانید گلوگاه‌ها را پیدا کنید.\n"
 "\n"
-"خود تابع: فقط زمان صرف‌شده در خود تابع را محاسبه می‌کند، نه زمان تابع‌های دیگری را که این تابع فراخوانی می‌کند.\n"
-"از این گزینه برای یافتن تابع‌هایی که به بهینه‌سازی نیاز دارند استفاده کنید."
+"خود تابع: فقط زمانی را حساب می‌کند که در خود تابع صرف شده، بدون زمان تابع‌هایی که فراخوانی کرده است.\n"
+"با این گزینه می‌توانید تابع‌هایی را پیدا کنید که به بهینه‌سازی نیاز دارند."
 
 msgid "Display internal functions"
 msgstr "نمایش تابع‌های داخلی"
@@ -3483,7 +3483,7 @@ msgid "Favorites"
 msgstr "علاقه‌مندی‌ها"
 
 msgid "View items as a grid of thumbnails."
-msgstr "موارد را به شکل شبکه‌ای از تصاویر بندانگشتی ببینید."
+msgstr "موارد را با پیش‌نمایش کوچک و به‌شکل شبکه‌ای ببینید."
 
 msgid "View items as a list."
 msgstr "موارد را به شکل فهرست ببینید."
@@ -3908,7 +3908,9 @@ msgstr "پیشرفته..."
 msgid ""
 "The imported resource is currently loaded. All instances will be replaced "
 "and undo history will be cleared."
-msgstr "منبع واردشده در حال حاضر بارگذاری شده است. همهٔ نمونه‌ها جایگزین می‌شوند و تاریخچهٔ بازگردانی پاک می‌شود."
+msgstr ""
+"این منبع واردشده همین حالا بارگذاری شده است. همهٔ نمونه‌های آن جایگزین "
+"می‌شوند و تاریخچهٔ بازگردانی پاک می‌شود."
 
 msgid ""
 "WARNING: Assets exist that use this resource. They may stop loading properly"
@@ -4259,7 +4261,7 @@ msgid ""
 "Inserts \"type:\". You can also use the shorthand \"t:\"."
 msgstr ""
 "همهٔ گره‌های نوع مشخص‌شده را انتخاب می‌کند.\n"
-"\"type:\" را درج می‌کند. همچنین می‌توانید از شکل کوتاه \"t:\" استفاده کنید."
+"پیشوند \"type:\" را وارد می‌کند. می‌توانید شکل کوتاه آن، \"t:\"، را هم بنویسید."
 
 msgid "Filter by Group"
 msgstr "فیلتر بر اساس گروه"
@@ -4650,7 +4652,8 @@ msgid "Save Scene As..."
 msgstr "ذخیرهٔ صحنه به‌عنوان..."
 
 msgid "Can't undo while mouse buttons are pressed."
-msgstr "هنگام فشرده بودن دکمه‌های ماوس نمی‌توان عملیات را بازگرداند."
+msgstr ""
+"تا وقتی دکمه‌های ماوس را نگه داشته‌اید، نمی‌توانید تغییرات را بازگردانید."
 
 msgid "Nothing to undo."
 msgstr "چیزی برای بازگردانی نیست."
@@ -4689,7 +4692,7 @@ msgid "Save before reloading the scene?"
 msgstr "پیش از بارگذاری دوبارهٔ صحنه، تغییرات ذخیره شوند؟"
 
 msgid "Stop running project before reloading the current project?"
-msgstr "پیش از بارگذاری دوبارهٔ پروژهٔ کنونی، اجرای پروژه متوقف شود؟"
+msgstr "قبل از بارگذاری دوبارهٔ این پروژه، اجرای آن متوقف شود؟"
 
 msgid "Stop & Reload"
 msgstr "توقف و بارگذاری دوباره"
@@ -6461,7 +6464,9 @@ msgstr "شناسهٔ وارد کردن ندارد"
 msgid ""
 "Material has no name nor any other way to identify on re-import.\n"
 "Please name it or ensure it is exported with an unique ID."
-msgstr "این متریال نام یا شناسهٔ دیگری ندارد تا هنگام وارد کردن دوباره شناسایی شود.\nبرای آن نام بگذارید یا مطمئن شوید همراه با شناسه‌ای یکتا از آن خروجی گرفته می‌شود."
+msgstr ""
+"این متریال نامی ندارد و راه دیگری هم برای شناسایی آن هنگام وارد کردن دوباره نیست.\n"
+"برای آن نام بگذارید یا مطمئن شوید با یک شناسهٔ یکتا خروجی گرفته می‌شود."
 
 msgid "Extract Materials to Resource Files"
 msgstr "ذخیرهٔ متریال‌ها به‌صورت فایل‌های منبع"
@@ -6485,7 +6490,9 @@ msgstr "در یک فایل جدید ذخیره می‌شود"
 msgid ""
 "Mesh has no name nor any other way to identify on re-import.\n"
 "Please name it or ensure it is exported with an unique ID."
-msgstr "این مش نام یا شناسهٔ دیگری ندارد تا هنگام وارد کردن دوباره شناسایی شود.\nبرای آن نام بگذارید یا مطمئن شوید همراه با شناسه‌ای یکتا از آن خروجی گرفته می‌شود."
+msgstr ""
+"این مش نامی ندارد و راه دیگری هم برای شناسایی آن هنگام وارد کردن دوباره نیست.\n"
+"برای آن نام بگذارید یا مطمئن شوید با یک شناسهٔ یکتا خروجی گرفته می‌شود."
 
 msgid "Set paths to save meshes as resource files on Reimport"
 msgstr "تعیین مسیر ذخیرهٔ مش‌ها به‌صورت فایل منبع، هنگام وارد کردن دوباره"
@@ -6626,7 +6633,9 @@ msgstr "پیکربندی‌های پیش‌رندر"
 
 msgid ""
 "Add font size, and variation coordinates, and select glyphs to pre-render:"
-msgstr "اندازهٔ فونت و مختصات گونهٔ آن را اضافه کنید، سپس گلیف‌هایی را که می‌خواهید از پیش رندر شوند انتخاب کنید:"
+msgstr ""
+"اندازهٔ فونت و مقدار محورهای متغیر آن را اضافه کنید؛ بعد گلیف‌هایی را که "
+"می‌خواهید از پیش رندر شوند انتخاب کنید:"
 
 msgid "Configuration:"
 msgstr "پیکربندی:"
@@ -6663,7 +6672,9 @@ msgstr "گلیف‌های جدول کاراکترها"
 msgid ""
 "Add or remove glyphs from the character map to pre-render list:\n"
 "Note: Some stylistic alternatives and glyph variants do not have one-to-one correspondence to character, and not shown in this map, use \"Glyphs from the text\" tab to add these."
-msgstr "از جدول کاراکترها، گلیف‌ها را به فهرست پیش‌رندر اضافه کنید یا از آن بردارید:\nتوجه: بعضی شکل‌های جایگزین و گونه‌های گلیف با کاراکترها تناظر یک‌به‌یک ندارند و در این جدول دیده نمی‌شوند. برای افزودن آن‌ها از زبانهٔ «گلیف‌های متن» استفاده کنید."
+msgstr ""
+"گلیف‌های جدول کاراکترها را به فهرست پیش‌رندر اضافه کنید یا از آن بردارید:\n"
+"نکته: بعضی شکل‌های جایگزین و گونه‌های گلیف، با کاراکترها ارتباط یک‌به‌یک ندارند و در این جدول دیده نمی‌شوند. برای افزودن آن‌ها از زبانهٔ «گلیف‌های متن» استفاده کنید."
 
 msgid "Disable FBX2glTF & Restart"
 msgstr "غیرفعال کردن FBX2glTF و اجرای دوباره"
@@ -6726,24 +6737,22 @@ msgid ""
 "%s: Texture detected as used as a normal map in 3D. Enabling red-green "
 "texture compression to reduce memory usage (blue channel is discarded)."
 msgstr ""
-"%s: تشخیص داده شد که این بافت به‌عنوان نقشهٔ نرمال در محیط سه‌بعدی استفاده "
-"می‌شود. برای کاهش مصرف حافظه، فشرده‌سازی قرمز-سبز فعال می‌شود (کانال آبی حذف"
-" می‌شود)."
+"%s: این بافت به‌عنوان نقشهٔ نرمال سه‌بعدی شناسایی شد. برای کاهش مصرف حافظه، "
+"فشرده‌سازی کانال‌های قرمز و سبز فعال می‌شود و کانال آبی کنار گذاشته می‌شود."
 
 msgid ""
 "%s: Texture detected as used as a roughness map in 3D. Enabling roughness "
 "limiter based on the detected associated normal map at %s."
 msgstr ""
-"%s: تشخیص داده شد که این بافت به‌عنوان نقشهٔ زبری در محیط سه‌بعدی استفاده "
-"می‌شود. محدودکنندهٔ زبری بر اساس نقشهٔ نرمال مرتبطی که در %s شناسایی شده، "
-"فعال می‌شود."
+"%s: این بافت به‌عنوان نقشهٔ زبری سه‌بعدی شناسایی شد. محدودکنندهٔ زبری با "
+"استفاده از نقشهٔ نرمال مرتبطی که در %s پیدا شد، فعال می‌شود."
 
 msgid ""
 "%s: Texture detected as used in 3D. Enabling mipmap generation and setting "
 "the texture compression mode to %s."
 msgstr ""
-"%s: تشخیص داده شد که این بافت در محیط سه‌بعدی استفاده می‌شود. ساخت میپ‌مپ "
-"فعال می‌شود و حالت فشرده‌سازی بافت روی %s قرار می‌گیرد."
+"%s: این بافت برای استفاده در محیط سه‌بعدی شناسایی شد. ساخت میپ‌مپ فعال "
+"می‌شود و حالت فشرده‌سازی بافت روی %s قرار می‌گیرد."
 
 msgid "2D/3D (Auto-Detect)"
 msgstr "دوبعدی/سه‌بعدی (شناسایی خودکار)"
@@ -7914,9 +7923,9 @@ msgid ""
 " is intended only for basic editing to troubleshoot such issues, and "
 "therefore it is not possible to run a project in this mode."
 msgstr ""
-"اگر پروژه در حالت عادی باز نمی‌شود، به‌احتمال زیاد یکی از این اجزا مانع باز "
-"شدن آن است. حالت بازیابی فقط برای ویرایش‌های ساده با هدف پیدا کردن و رفع این"
-" مشکلات است؛ به همین دلیل نمی‌توانید پروژه را در این حالت اجرا کنید."
+"اگر پروژه در حالت عادی باز نمی‌شود، به‌احتمال زیاد یکی از این اجزا جلوی باز "
+"شدن آن را می‌گیرد. در حالت بازیابی فقط می‌توانید ویرایش‌های ساده انجام دهید "
+"تا مشکل را پیدا و برطرف کنید؛ اجرای پروژه در این حالت ممکن نیست."
 
 msgid ""
 "To disable Recovery Mode, reload the project by pressing the Reload button "
@@ -8759,22 +8768,22 @@ msgid ""
 "Mesh cannot unwrap UVs because it does not belong to the edited scene. Make "
 "it unique first."
 msgstr ""
-"نمی‌توان UVهای این مش را گسترد، چون مش به صحنهٔ در حال ویرایش تعلق ندارد. "
-"ابتدا یک نسخهٔ مستقل از آن بسازید."
+"نمی‌توان UVهای این مش را گسترد، چون به صحنه‌ای که ویرایش می‌کنید تعلق ندارد."
+" اول یک نسخهٔ مستقل از مش بسازید."
 
 msgid ""
 "Mesh cannot unwrap UVs because it belongs to another resource which was "
 "imported from another file type. Make it unique first."
 msgstr ""
-"نمی‌توان UVهای این مش را گسترد، چون به منبع دیگری تعلق دارد که از فایلی با "
-"قالب دیگری وارد شده است. ابتدا یک نسخهٔ مستقل از آن بسازید."
+"نمی‌توان UVهای این مش را گسترد، چون بخشی از منبعی است که از فایلی با قالب "
+"دیگر وارد شده است. اول یک نسخهٔ مستقل از مش بسازید."
 
 msgid ""
 "Mesh cannot unwrap UVs because it was imported from another file type. Make "
 "it unique first."
 msgstr ""
-"نمی‌توان UVهای این مش را گسترد، چون از فایلی با قالب دیگری وارد شده است. "
-"ابتدا یک نسخهٔ مستقل از آن بسازید."
+"نمی‌توان UVهای این مش را گسترد، چون از فایلی با قالب دیگر وارد شده است. اول "
+"یک نسخهٔ مستقل از مش بسازید."
 
 msgid "Unwrap UV2"
 msgstr "گستردن UV2"
@@ -8792,7 +8801,7 @@ msgid "Normals are required for lightmap unwrap."
 msgstr "برای گستردن UV نقشهٔ نور، وجود بردارهای نرمال لازم است."
 
 msgid "UV Unwrap failed, mesh may not be manifold?"
-msgstr "گستردن UV انجام نشد؛ شاید مش منیفلد نباشد."
+msgstr "گستردن UV انجام نشد؛ ممکن است مش منیفولد نباشد."
 
 msgid "No mesh to debug."
 msgstr "مشی برای اشکال‌زدایی وجود ندارد."
@@ -10361,10 +10370,10 @@ msgid ""
 msgstr "ویژگی‌های چیدمان را متناسب با جایی که می‌خواهید گره را قرار دهید تنظیم کنید."
 
 msgid "This node is a child of a container."
-msgstr "این گره فرزند یک کانتینر است."
+msgstr "این گره فرزند یک نگه‌دارنده است."
 
 msgid "Use container properties for positioning."
-msgstr "برای تنظیم موقعیت، از ویژگی‌های کانتینر استفاده کنید."
+msgstr "برای تنظیم موقعیت این گره، ویژگی‌های نگه‌دارندهٔ آن را تغییر دهید."
 
 msgid "This node is a child of a regular control."
 msgstr "این گره فرزند یک کنترل معمولی است."
@@ -10379,7 +10388,7 @@ msgid "Expand positioning hint."
 msgstr "باز کردن راهنمای تنظیم موقعیت."
 
 msgid "Container Default"
-msgstr "پیش‌فرض کانتینر"
+msgstr "پیش‌فرض نگه‌دارنده"
 
 msgid "Fill"
 msgstr "پر کردن"
@@ -10590,61 +10599,69 @@ msgid "Select by data type:"
 msgstr "انتخاب بر اساس نوع داده:"
 
 msgid "Select all visible color items."
-msgstr "همهٔ موارد رنگِ نمایش‌داده‌شده را انتخاب کنید."
+msgstr "همهٔ رنگ‌هایی را که در فهرست می‌بینید انتخاب کنید."
 
 msgid "Select all visible color items and their data."
-msgstr "همهٔ موارد رنگِ نمایش‌داده‌شده را همراه با داده‌هایشان انتخاب کنید."
+msgstr ""
+"همهٔ رنگ‌هایی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب کنید."
 
 msgid "Deselect all visible color items."
-msgstr "همهٔ موارد رنگِ نمایش‌داده‌شده را از انتخاب خارج کنید."
+msgstr "انتخاب همهٔ رنگ‌هایی را که در فهرست می‌بینید لغو کنید."
 
 msgid "Select all visible constant items."
-msgstr "همهٔ موارد ثابتِ نمایش‌داده‌شده را انتخاب کنید."
+msgstr "همهٔ ثابت‌هایی را که در فهرست می‌بینید انتخاب کنید."
 
 msgid "Select all visible constant items and their data."
-msgstr "همهٔ موارد ثابتِ نمایش‌داده‌شده را همراه با داده‌هایشان انتخاب کنید."
+msgstr ""
+"همهٔ ثابت‌هایی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب کنید."
 
 msgid "Deselect all visible constant items."
-msgstr "همهٔ موارد ثابتِ نمایش‌داده‌شده را از انتخاب خارج کنید."
+msgstr "انتخاب همهٔ ثابت‌هایی را که در فهرست می‌بینید لغو کنید."
 
 msgid "Select all visible font items."
-msgstr "همهٔ موارد فونتِ نمایش‌داده‌شده را انتخاب کنید."
+msgstr "همهٔ فونت‌هایی را که در فهرست می‌بینید انتخاب کنید."
 
 msgid "Select all visible font items and their data."
-msgstr "همهٔ موارد فونتِ نمایش‌داده‌شده را همراه با داده‌هایشان انتخاب کنید."
+msgstr ""
+"همهٔ فونت‌هایی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب کنید."
 
 msgid "Deselect all visible font items."
-msgstr "همهٔ موارد فونتِ نمایش‌داده‌شده را از انتخاب خارج کنید."
+msgstr "انتخاب همهٔ فونت‌هایی را که در فهرست می‌بینید لغو کنید."
 
 msgid "Font sizes"
 msgstr "اندازه‌های فونت"
 
 msgid "Select all visible font size items."
-msgstr "همهٔ موارد اندازهٔ فونتِ نمایش‌داده‌شده را انتخاب کنید."
+msgstr "همهٔ اندازه‌های فونتی را که در فهرست می‌بینید انتخاب کنید."
 
 msgid "Select all visible font size items and their data."
-msgstr "همهٔ موارد اندازهٔ فونتِ نمایش‌داده‌شده را همراه با داده‌هایشان انتخاب کنید."
+msgstr ""
+"همهٔ اندازه‌های فونتی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب "
+"کنید."
 
 msgid "Deselect all visible font size items."
-msgstr "همهٔ موارد اندازهٔ فونتِ نمایش‌داده‌شده را از انتخاب خارج کنید."
+msgstr "انتخاب همهٔ اندازه‌های فونتی را که در فهرست می‌بینید لغو کنید."
 
 msgid "Select all visible icon items."
-msgstr "همهٔ موارد آیکونِ نمایش‌داده‌شده را انتخاب کنید."
+msgstr "همهٔ آیکون‌هایی را که در فهرست می‌بینید انتخاب کنید."
 
 msgid "Select all visible icon items and their data."
-msgstr "همهٔ موارد آیکونِ نمایش‌داده‌شده را همراه با داده‌هایشان انتخاب کنید."
+msgstr ""
+"همهٔ آیکون‌هایی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب کنید."
 
 msgid "Deselect all visible icon items."
-msgstr "همهٔ موارد آیکونِ نمایش‌داده‌شده را از انتخاب خارج کنید."
+msgstr "انتخاب همهٔ آیکون‌هایی را که در فهرست می‌بینید لغو کنید."
 
 msgid "Select all visible stylebox items."
-msgstr "همهٔ موارد استایل‌باکسِ نمایش‌داده‌شده را انتخاب کنید."
+msgstr "همهٔ استایل‌باکس‌هایی را که در فهرست می‌بینید انتخاب کنید."
 
 msgid "Select all visible stylebox items and their data."
-msgstr "همهٔ موارد استایل‌باکسِ نمایش‌داده‌شده را همراه با داده‌هایشان انتخاب کنید."
+msgstr ""
+"همهٔ استایل‌باکس‌هایی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب "
+"کنید."
 
 msgid "Deselect all visible stylebox items."
-msgstr "همهٔ موارد استایل‌باکسِ نمایش‌داده‌شده را از انتخاب خارج کنید."
+msgstr "انتخاب همهٔ استایل‌باکس‌هایی را که در فهرست می‌بینید لغو کنید."
 
 msgid ""
 "Caution: Adding icon data may considerably increase the size of your Theme "
@@ -10678,7 +10695,9 @@ msgstr "وارد کردن موارد انتخاب‌شده"
 msgid ""
 "Import Items tab has some items selected. Selection will be lost upon closing this window.\n"
 "Close anyway?"
-msgstr "در زبانهٔ «وارد کردن موارد»، چند مورد انتخاب شده‌اند. با بستن این پنجره، انتخاب‌ها از دست می‌روند.\nپنجره بسته شود؟"
+msgstr ""
+"در زبانهٔ «وارد کردن موارد»، چند مورد انتخاب کرده‌اید. با بستن پنجره، این انتخاب‌ها حفظ نمی‌شوند.\n"
+"با این حال پنجره بسته شود؟"
 
 msgid "Remove Type"
 msgstr "حذف نوع"
@@ -10686,25 +10705,27 @@ msgstr "حذف نوع"
 msgid ""
 "Select a theme type from the list to edit its items.\n"
 "You can add a custom type or import a type with its items from another theme."
-msgstr "برای ویرایش موارد هر نوع پوسته، آن نوع را از فهرست انتخاب کنید.\nمی‌توانید نوعی سفارشی بسازید یا نوعی را همراه با مواردش از پوسته‌ای دیگر وارد کنید."
+msgstr ""
+"برای ویرایش موارد یک نوع پوسته، آن را از فهرست انتخاب کنید.\n"
+"می‌توانید نوع سفارشی خودتان را بسازید یا نوعی را همراه با همهٔ مواردش از پوسته‌ای دیگر وارد کنید."
 
 msgid "Remove All Color Items"
-msgstr "حذف همهٔ موارد رنگ"
+msgstr "حذف همهٔ رنگ‌ها"
 
 msgid "Rename Item"
 msgstr "تغییر نام مورد"
 
 msgid "Remove All Constant Items"
-msgstr "حذف همهٔ موارد ثابت"
+msgstr "حذف همهٔ ثابت‌ها"
 
 msgid "Remove All Font Items"
-msgstr "حذف همهٔ موارد فونت"
+msgstr "حذف همهٔ فونت‌ها"
 
 msgid "Remove All Font Size Items"
-msgstr "حذف همهٔ موارد اندازهٔ فونت"
+msgstr "حذف همهٔ اندازه‌های فونت"
 
 msgid "Remove All Icon Items"
-msgstr "حذف همهٔ موارد آیکون"
+msgstr "حذف همهٔ آیکون‌ها"
 
 msgid ""
 "This theme type is empty.\n"
@@ -10738,34 +10759,34 @@ msgid "Remove All Items From Theme"
 msgstr "حذف همهٔ موارد از پوسته"
 
 msgid "Add Color Item"
-msgstr "افزودن مورد رنگ"
+msgstr "افزودن رنگ"
 
 msgid "Add Constant Item"
-msgstr "افزودن مورد ثابت"
+msgstr "افزودن ثابت"
 
 msgid "Add Font Item"
-msgstr "افزودن مورد فونت"
+msgstr "افزودن فونت"
 
 msgid "Add Font Size Item"
-msgstr "افزودن مورد اندازهٔ فونت"
+msgstr "افزودن اندازهٔ فونت"
 
 msgid "Add Icon Item"
-msgstr "افزودن مورد آیکون"
+msgstr "افزودن آیکون"
 
 msgid "Rename Color Item"
-msgstr "تغییر نام مورد رنگ"
+msgstr "تغییر نام رنگ"
 
 msgid "Rename Constant Item"
-msgstr "تغییر نام مورد ثابت"
+msgstr "تغییر نام ثابت"
 
 msgid "Rename Font Item"
-msgstr "تغییر نام مورد فونت"
+msgstr "تغییر نام فونت"
 
 msgid "Rename Font Size Item"
-msgstr "تغییر نام مورد اندازهٔ فونت"
+msgstr "تغییر نام اندازهٔ فونت"
 
 msgid "Rename Icon Item"
-msgstr "تغییر نام مورد آیکون"
+msgstr "تغییر نام آیکون"
 
 msgid "Rename Theme Item"
 msgstr "تغییر نام مورد پوسته"
@@ -12362,7 +12383,7 @@ msgid "Delete Layout"
 msgstr "حذف چیدمان"
 
 msgid "Focus Search/Filter Bar"
-msgstr "انتقال تمرکز به نوار جست‌وجو/فیلتر"
+msgstr "انتقال فوکوس به نوار جست‌وجو/فیلتر"
 
 msgid "Edit Built-in Action: %s"
 msgstr "ویرایش عملیات داخلی: %s"
@@ -13140,7 +13161,9 @@ msgstr "بیک کردن NavigationPolygon"
 msgid ""
 "Bakes the NavigationPolygon by first parsing the scene for source geometry "
 "and then creating the navigation polygon vertices and polygons."
-msgstr "ابتدا هندسهٔ منبع را از صحنه می‌خواند و سپس رأس‌ها و چندضلعی‌های ناوبری را می‌سازد تا NavigationPolygon بیک شود."
+msgstr ""
+"NavigationPolygon را بیک می‌کند: اول هندسهٔ منبع را از صحنه می‌خواند و بعد "
+"رأس‌ها و چندضلعی‌های ناوبری را می‌سازد."
 
 msgid "Clear NavigationPolygon"
 msgstr "پاک کردن NavigationPolygon"
@@ -13185,7 +13208,9 @@ msgstr "برای کار کردن این گره، یک منبع NavigationMesh ب
 msgid ""
 "Cannot generate navigation mesh because it does not belong to the edited "
 "scene. Make it unique first."
-msgstr "مش ناوبری به صحنهٔ در حال ویرایش تعلق ندارد و نمی‌توان آن را ساخت. ابتدا یک نسخهٔ مستقل از آن بسازید."
+msgstr ""
+"این مش ناوبری به صحنه‌ای که ویرایش می‌کنید تعلق ندارد و نمی‌توانید آن را "
+"بسازید. اول یک نسخهٔ مستقل از آن بسازید."
 
 msgid ""
 "Cannot generate navigation mesh because it belongs to a resource which was "
@@ -13203,7 +13228,9 @@ msgstr "بیک کردن NavigationMesh"
 msgid ""
 "Bakes the NavigationMesh by first parsing the scene for source geometry and "
 "then creating the navigation mesh vertices and polygons."
-msgstr "ابتدا هندسهٔ منبع را از صحنه می‌خواند و سپس رأس‌ها و چندضلعی‌های مش ناوبری را می‌سازد تا NavigationMesh بیک شود."
+msgstr ""
+"NavigationMesh را بیک می‌کند: اول هندسهٔ منبع را از صحنه می‌خواند و بعد "
+"رأس‌ها و چندضلعی‌های مش ناوبری را می‌سازد."
 
 msgid "Clear NavigationMesh"
 msgstr "پاک کردن NavigationMesh"
@@ -13327,7 +13354,9 @@ msgid "Remove action set."
 msgstr "حذف مجموعهٔ عملیات."
 
 msgid "Note: modifiers will only be applied if supported on the host system."
-msgstr "توجه: اصلاح‌گرها فقط در صورتی اعمال می‌شوند که سیستم میزبان از آن‌ها پشتیبانی کند."
+msgstr ""
+"نکته: اصلاح‌گرها فقط وقتی اعمال می‌شوند که سیستم میزبان از آن‌ها پشتیبانی "
+"کند."
 
 msgid "Binding modifiers for:"
 msgstr "اصلاح‌گرهای پیوند برای:"
@@ -16136,7 +16165,8 @@ msgstr "جابه‌جایی CanvasItem «%s» به (%d، %d)"
 msgid ""
 "Children of a container get their position and size determined only by their"
 " parent."
-msgstr "موقعیت و اندازهٔ فرزندان کانتینر را فقط والدشان تعیین می‌کند."
+msgstr ""
+"موقعیت و اندازهٔ فرزندان یک نگه‌دارنده را فقط گرهٔ والدشان تعیین می‌کند."
 
 msgid ""
 "All selected CanvasItems are either invisible or locked in some way and "
@@ -16235,12 +16265,16 @@ msgstr "سبک فعلی پوسته برای پنجره‌های بازشو سا�
 msgid ""
 "ScrollContainer is intended to work with a single child control.\n"
 "Use a container as child (VBox, HBox, etc.), or a Control and set the custom minimum size manually."
-msgstr "ScrollContainer فقط با یک کنترلِ فرزند کار می‌کند.\nیک کانتینر مثل VBox یا HBox را فرزند آن قرار دهید؛ یا از یک Control استفاده کنید و حداقل اندازهٔ سفارشی آن را دستی تعیین کنید."
+msgstr ""
+"ScrollContainer برای کار با یک کنترلِ فرزند طراحی شده است.\n"
+"یک نگه‌دارنده مثل VBox یا HBox را فرزند آن قرار دهید؛ یا از یک Control استفاده کنید و حداقل اندازهٔ سفارشی آن را دستی تنظیم کنید."
 
 msgid ""
 "This node doesn't have a SubViewport as child, so it can't display its intended content.\n"
 "Consider adding a SubViewport as a child to provide something displayable."
-msgstr "این گره فرزندی از نوع SubViewport ندارد، بنابراین نمی‌تواند محتوای موردنظرش را نمایش دهد.\nبرای فراهم کردن محتوای قابل‌نمایش، می‌توانید یک SubViewport به‌عنوان فرزند اضافه کنید."
+msgstr ""
+"این گره فرزندی از نوع SubViewport ندارد و نمی‌تواند محتوای موردنظر را نشان دهد.\n"
+"می‌توانید یک SubViewport به‌عنوان فرزند به آن اضافه کنید تا محتوایی برای نمایش داشته باشد."
 
 msgid ""
 "The default mouse cursor shape of SubViewportContainer has no effect.\n"
@@ -17484,7 +17518,10 @@ msgid ""
 "Clear all caches for the current project, including the cache for imported assets, exported assets, shaders, UIDs, scripts, and scene groups. New caches will be built upon restarting or exporting the project.\n"
 "\n"
 "Note that clearing the cache is almost always a workaround for a bug. If you can consistently reproduce the invalid cache or unexpected behavior that is solved by clearing the cache, please report this bug (\"Help > Report a Bug\") with reproduction steps."
-msgstr "همهٔ کش‌های پروژهٔ فعلی را پاک می‌کند؛ از جمله کش دارایی‌های واردشده، دارایی‌های خروجی، شیدرها، شناسه‌های یکتا، اسکریپت‌ها و گروه‌های صحنه. با راه‌اندازی دوباره یا خروجی گرفتن از پروژه، کش‌های تازه ساخته می‌شوند.\n\nپاک‌کردن کش تقریباً همیشه فقط راه‌حلی موقتی برای یک اشکال است. اگر مشکلِ کش یا رفتار غیرمنتظره‌ای که با پاک‌کردن کش رفع می‌شود، به‌شکلی قابل‌تکرار رخ می‌دهد، آن را همراه با مراحل بازتولید از «راهنما > گزارش اشکال» گزارش کنید."
+msgstr ""
+"همهٔ کش‌های پروژهٔ فعلی را پاک می‌کند؛ از جمله کش دارایی‌های واردشده، دارایی‌های خروجی، شیدرها، شناسه‌های یکتا، اسکریپت‌ها و گروه‌های صحنه. با راه‌اندازی دوباره یا خروجی گرفتن از پروژه، کش‌ها دوباره ساخته می‌شوند.\n"
+"\n"
+"پاک کردن کش تقریباً همیشه راه‌حلی موقتی برای یک اشکال است. اگر می‌توانید مشکل کش یا رفتار غیرمنتظره‌ای را دوباره ایجاد کنید که با پاک کردن کش برطرف می‌شود، آن را از مسیر «راهنما > گزارش اشکال» گزارش کنید و مراحل ایجاد مشکل را هم بنویسید."
 
 #: editor/editor_node.cpp
 msgid "Clear & Restart"
@@ -17653,7 +17690,9 @@ msgstr "بدون سرور دانلود"
 msgid ""
 "Remove all installed template files? (Cannot be undone.)\n"
 "Depending on your filesystem configuration, the files will either be moved to the system trash or deleted permanently."
-msgstr "همهٔ فایل‌های قالب نصب‌شده حذف شوند؟ این عملیات قابل‌برگشت نیست.\nبسته به تنظیمات سیستم فایل، فایل‌ها به سطل زبالهٔ سیستم می‌روند یا برای همیشه حذف می‌شوند."
+msgstr ""
+"همهٔ فایل‌های قالب نصب‌شده حذف شوند؟ این کار را نمی‌توانید بازگردانید.\n"
+"بسته به تنظیمات سیستم فایل، فایل‌ها به سطل زبالهٔ سیستم می‌روند یا برای همیشه حذف می‌شوند."
 
 #: editor/export/export_template_manager.cpp
 msgid "32-bit build for Microsoft Windows, including console wrapper."
@@ -17822,7 +17861,9 @@ msgstr "سروری برای دانلود در دسترس نیست."
 msgid ""
 "Remove the selected template files? (Cannot be undone.)\n"
 "Depending on your filesystem configuration, the files will either be moved to the system trash or deleted permanently."
-msgstr "فایل‌های قالب انتخاب‌شده حذف شوند؟ این عملیات قابل‌برگشت نیست.\nبسته به تنظیمات سیستم فایل، فایل‌ها به سطل زبالهٔ سیستم می‌روند یا برای همیشه حذف می‌شوند."
+msgstr ""
+"فایل‌های قالب انتخاب‌شده حذف شوند؟ این کار را نمی‌توانید بازگردانید.\n"
+"بسته به تنظیمات سیستم فایل، فایل‌ها به سطل زبالهٔ سیستم می‌روند یا برای همیشه حذف می‌شوند."
 
 #: editor/export/export_template_manager.cpp
 msgid "Download Failed"
@@ -17834,7 +17875,7 @@ msgstr "در حال دریافت قالب‌های خروجی..."
 
 #: editor/export/export_template_manager.cpp
 msgid "Canceled by the user"
-msgstr "توسط کاربر لغو شد"
+msgstr "کاربر لغو کرد"
 
 #: editor/export/export_template_manager.cpp
 msgid ""
@@ -18257,7 +18298,9 @@ msgstr "برای کپی کردن آن، ابتدا از منبع والدش نس
 msgid ""
 "Hold %s while drag-and-dropping from the FileSystem dock or another resource"
 " picker to automatically make a dropped resource unique."
-msgstr "هنگام کشیدن و رها کردن از پنل سیستم فایل یا انتخابگر منبع دیگر، %s را نگه دارید تا از منبع رهاشده به‌طور خودکار نسخهٔ مستقل ساخته شود."
+msgstr ""
+"هنگام کشیدن منبع از پنل سیستم فایل یا یک انتخابگر منبع دیگر، %s را نگه دارید"
+" تا با رها کردن آن، یک نسخهٔ مستقل ساخته شود."
 
 #: editor/inspector/editor_resource_picker.cpp
 msgid "This Resource is already unique."
@@ -19029,7 +19072,9 @@ msgstr "وارد کردن MeshLibrary از صحنه"
 msgid ""
 "No items found inside the MeshLibrary.\n"
 "You can add some by using the Add button on the left, or by importing them from a scene file via the Import menu."
-msgstr "هیچ موردی در MeshLibrary پیدا نشد.\nبا دکمهٔ افزودن در سمت چپ، مورد جدید بسازید یا از منوی وارد کردن، موارد را از یک فایل صحنه وارد کنید."
+msgstr ""
+"MeshLibrary خالی است.\n"
+"با دکمهٔ «افزودن» در سمت چپ، آیتم تازه‌ای بسازید یا از منوی «وارد کردن»، آیتم‌ها را از یک فایل صحنه وارد کنید."
 
 #: editor/scene/3d/node_3d_editor_plugin.cpp
 msgid ""
@@ -19767,13 +19812,13 @@ msgid ""
 "Enable to also set the Maximize flag.\n"
 "Disable to only set Shrink/Fill/Expand flags."
 msgstr ""
-"اگر فعال باشد، پرچم بیشینه‌سازی هم تنظیم می‌شود.\n"
-"اگر غیرفعال باشد، فقط پرچم‌های جمع‌شدن/پرکردن/گسترش تنظیم می‌شوند."
+"اگر فعال باشد، گزینهٔ «بیشینه‌سازی» هم تنظیم می‌شود.\n"
+"اگر غیرفعال باشد، فقط گزینه‌های «کوچک‌سازی»، «پر کردن» و «گسترش» تنظیم می‌شوند."
 
 #: editor/scene/gui/control_editor_plugin.cpp
 msgid "Some parents of the selected nodes do not support the Maximize flag."
 msgstr ""
-"برخی والدهای گره‌های انتخاب‌شده از پرچم بیشینه‌سازی پشتیبانی نمی‌کنند."
+"والد بعضی از گره‌های انتخاب‌شده از گزینهٔ «بیشینه‌سازی» پشتیبانی نمی‌کند."
 
 #: editor/scene/gui/control_editor_plugin.cpp
 msgid "Change Anchors, Grow Direction"
@@ -19781,11 +19826,11 @@ msgstr "تغییر لنگرها و جهت رشد"
 
 #: editor/scene/gui/control_editor_plugin.cpp
 msgid "Change Vertical Maximize Flag"
-msgstr "تغییر پرچم بیشینه‌سازی عمودی"
+msgstr "تغییر گزینهٔ بیشینه‌سازی عمودی"
 
 #: editor/scene/gui/control_editor_plugin.cpp
 msgid "Change Horizontal Maximize Flag"
-msgstr "تغییر پرچم بیشینه‌سازی افقی"
+msgstr "تغییر گزینهٔ بیشینه‌سازی افقی"
 
 #: editor/scene/gui/control_editor_plugin.cpp
 msgid "Reposition"
@@ -19846,12 +19891,12 @@ msgstr[1] "%d آیکون"
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "%d stylebox"
 msgid_plural "%d styleboxes"
-msgstr[0] "%d جعبهٔ سبک"
-msgstr[1] "%d جعبهٔ سبک"
+msgstr[0] "%d استایل‌باکس"
+msgstr[1] "%d استایل‌باکس"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "No styleboxes found."
-msgstr "هیچ جعبهٔ سبکی پیدا نشد."
+msgstr "هیچ استایل‌باکسی پیدا نشد."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "%d sound"
@@ -19875,15 +19920,16 @@ msgstr "در حال نهایی کردن"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Select all visible sound items."
-msgstr "انتخاب همهٔ موارد صوتی نمایش‌داده‌شده."
+msgstr "همهٔ صداهایی را که در فهرست می‌بینید انتخاب کنید."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Select all visible sound items and their data."
-msgstr "انتخاب همهٔ موارد صوتی نمایش‌داده‌شده همراه با داده‌هایشان."
+msgstr ""
+"همهٔ صداهایی را که در فهرست می‌بینید، همراه با داده‌هایشان انتخاب کنید."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Deselect all visible sound items."
-msgstr "لغو انتخاب همهٔ موارد صوتی نمایش‌داده‌شده."
+msgstr "انتخاب همهٔ صداهایی را که در فهرست می‌بینید لغو کنید."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Rename Theme Type"
@@ -19891,31 +19937,31 @@ msgstr "تغییر نام نوع پوسته"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Remove All StyleBox Items"
-msgstr "حذف همهٔ موارد StyleBox"
+msgstr "حذف همهٔ استایل‌باکس‌ها"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Remove All Sound Items"
-msgstr "حذف همهٔ موارد صوتی"
+msgstr "حذف همهٔ صداها"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Add Stylebox Item"
-msgstr "افزودن مورد جعبهٔ سبک"
+msgstr "افزودن استایل‌باکس"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Add Sound Item"
-msgstr "افزودن مورد صوتی"
+msgstr "افزودن صدا"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Rename Stylebox Item"
-msgstr "تغییر نام مورد جعبهٔ سبک"
+msgstr "تغییر نام استایل‌باکس"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Rename Sound Item"
-msgstr "تغییر نام مورد صوتی"
+msgstr "تغییر نام صدا"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Add StyleBox Item"
-msgstr "افزودن مورد جعبهٔ سبک"
+msgstr "افزودن استایل‌باکس"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Available Node-based types:"
@@ -19923,11 +19969,11 @@ msgstr "نوع‌های در دسترس بر پایهٔ گره:"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Pin this StyleBox as a main style."
-msgstr "این StyleBox را به‌عنوان سبک اصلی سنجاق کنید."
+msgstr "این استایل‌باکس را به‌عنوان استایل اصلی سنجاق کنید."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Set Stylebox Item in Theme"
-msgstr "تنظیم مورد جعبهٔ سبک در پوسته"
+msgstr "تنظیم استایل‌باکس در پوسته"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Set Sound Item in Theme"
@@ -19935,7 +19981,7 @@ msgstr "تنظیم مورد صوتی در پوسته"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Pin Stylebox"
-msgstr "سنجاق‌کردن جعبهٔ سبک"
+msgstr "سنجاق کردن استایل‌باکس"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "A type cannot be set as a variation of itself."
@@ -19955,7 +20001,7 @@ msgstr "حذف نوع فعلی."
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "StyleBoxes"
-msgstr "جعبه‌های سبک"
+msgstr "استایل‌باکس‌ها"
 
 #: editor/scene/gui/theme_editor_plugin.cpp
 msgid "Toggle Theme Dock"
@@ -20422,28 +20468,38 @@ msgstr "رها کنید تا مسیر فایل‌ها درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add const preload by %s."
-msgstr "%s را نگه دارید تا یک const preload با استفاده از %s اضافه شود."
+msgstr ""
+"%s را نگه دارید تا یک ثابت با const و preload، با استفاده از %s، اضافه شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add const preloads by %s."
-msgstr "%s را نگه دارید تا چند const preload با استفاده از %s اضافه شوند."
+msgstr ""
+"%s را نگه دارید تا چند ثابت با const و preload، با استفاده از %s، اضافه "
+"شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s+Shift: Add const preload by %s."
-msgstr "%s+Shift را نگه دارید تا یک const preload با استفاده از %s اضافه شود."
+msgstr ""
+"%s+Shift را نگه دارید تا یک ثابت با const و preload، با استفاده از %s، اضافه"
+" شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s+Shift: Add const preloads by %s."
 msgstr ""
-"%s+Shift را نگه دارید تا چند const preload با استفاده از %s اضافه شوند."
+"%s+Shift را نگه دارید تا چند ثابت با const و preload، با استفاده از %s، "
+"اضافه شوند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export var pointing to the resource."
-msgstr "%s را نگه دارید تا یک @export var با ارجاع به منبع اضافه شود."
+msgstr ""
+"%s را نگه دارید تا یک متغیر با @export var اضافه شود که به این منبع اشاره "
+"می‌کند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export vars pointing to the resources."
-msgstr "%s را نگه دارید تا چند @export var با ارجاع به منابع اضافه شوند."
+msgstr ""
+"%s را نگه دارید تا چند متغیر با @export var اضافه شوند که به این منابع اشاره"
+" می‌کنند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop node path."
@@ -20455,20 +20511,27 @@ msgstr "رها کنید تا مسیر گره‌ها درج شود."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @onready var pointing to the node path."
-msgstr "%s را نگه دارید تا یک @onready var با ارجاع به مسیر گره اضافه شود."
+msgstr ""
+"%s را نگه دارید تا یک متغیر با @onready var اضافه شود که به مسیر گره اشاره "
+"می‌کند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @onready vars pointing to the node paths."
 msgstr ""
-"%s را نگه دارید تا چند @onready var با ارجاع به مسیرهای گره اضافه شوند."
+"%s را نگه دارید تا چند متغیر با @onready var اضافه شوند که به مسیر گره‌ها "
+"اشاره می‌کنند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export var pointing to the node."
-msgstr "%s را نگه دارید تا یک @export var با ارجاع به گره اضافه شود."
+msgstr ""
+"%s را نگه دارید تا یک متغیر با @export var اضافه شود که به این گره اشاره "
+"می‌کند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Hold %s: Add @export vars pointing to the nodes."
-msgstr "%s را نگه دارید تا چند @export var با ارجاع به گره‌ها اضافه شوند."
+msgstr ""
+"%s را نگه دارید تا چند متغیر با @export var اضافه شوند که به این گره‌ها "
+"اشاره می‌کنند."
 
 #: editor/script/script_text_editor.cpp
 msgid "Drop property path."
@@ -20529,8 +20592,8 @@ msgstr "مسیر فایل بارگیری خودکار. برای بازکردن �
 #: editor/settings/editor_autoload_settings.cpp
 msgid "If enabled, this autoload can be accessed in scripts using its name."
 msgstr ""
-"اگر فعال باشد، می‌توانید در اسکریپت‌ها با نام این بارگیری خودکار به آن "
-"دسترسی داشته باشید."
+"اگر فعال باشد، در اسکریپت‌ها کافی است نام این بارگیری خودکار را بنویسید تا "
+"به آن دسترسی داشته باشید."
 
 #: editor/settings/editor_autoload_settings.cpp
 msgid "Enter Autoload Name"
@@ -21846,7 +21909,7 @@ msgstr "نام مجموعهٔ عملیات"
 #: modules/openxr/editor/openxr_action_set_editor.cpp
 msgid ""
 "Human-readable name of the action set. This can be displayed to end users."
-msgstr "نامی خوانا برای مجموعهٔ عملیات که می‌توان آن را به کاربران نهایی نشان داد."
+msgstr "نام خوانای مجموعهٔ عملیات؛ این نام را می‌توانید به کاربران نشان دهید."
 
 #: modules/openxr/editor/openxr_action_set_editor.cpp
 msgid "Action Set Localized Name"
@@ -21992,11 +22055,11 @@ msgstr "مشخص می‌کند انیمیشن چطور شروع شود. در ح�
 
 #: modules/tilemap/editor/tile_set_atlas_source_editor.cpp
 msgid "If [code]true[/code], the tile is horizontally flipped."
-msgstr "اگر [code]true[/code] باشد، کاشی به‌صورت افقی وارونه می‌شود."
+msgstr "اگر [code]true[/code] باشد، کاشی به‌صورت افقی قرینه می‌شود."
 
 #: modules/tilemap/editor/tile_set_atlas_source_editor.cpp
 msgid "If [code]true[/code], the tile is vertically flipped."
-msgstr "اگر [code]true[/code] باشد، کاشی به‌صورت عمودی وارونه می‌شود."
+msgstr "اگر [code]true[/code] باشد، کاشی به‌صورت عمودی قرینه می‌شود."
 
 #: modules/tilemap/editor/tile_set_atlas_source_editor.cpp
 msgid "Create an Alternative Tile"
@@ -22435,39 +22498,39 @@ msgid ""
 "Returns an associated 4D vector if the provided boolean value is true or "
 "false."
 msgstr ""
-"بر اساس درست یا نادرست‌بودن مقدار بولی داده‌شده، بردار چهاربعدی متناظر را "
-"برمی‌گرداند."
+"بسته به درست یا نادرست بودن مقدار بولی ورودی، بردار چهاربعدی مربوط به آن "
+"حالت را برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid ""
 "Returns an associated boolean if the provided boolean value is true or "
 "false."
 msgstr ""
-"بر اساس درست یا نادرست‌بودن مقدار بولی داده‌شده، مقدار بولی متناظر را "
-"برمی‌گرداند."
+"بسته به درست یا نادرست بودن مقدار بولی ورودی، مقدار بولی مربوط به آن حالت را"
+" برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid ""
 "Returns an associated floating-point scalar if the provided boolean value is"
 " true or false."
 msgstr ""
-"بر اساس درست یا نادرست‌بودن مقدار بولی داده‌شده، اسکالر ممیز شناور متناظر را"
-" برمی‌گرداند."
+"بسته به درست یا نادرست بودن مقدار بولی ورودی، اسکالر ممیز شناور مربوط به آن "
+"حالت را برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid ""
 "Returns an associated integer scalar if the provided boolean value is true "
 "or false."
 msgstr ""
-"بر اساس درست یا نادرست‌بودن مقدار بولی داده‌شده، اسکالر صحیح متناظر را "
-"برمی‌گرداند."
+"بسته به درست یا نادرست بودن مقدار بولی ورودی، اسکالر صحیح مربوط به آن حالت "
+"را برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid ""
 "Returns an associated transform if the provided boolean value is true or "
 "false."
 msgstr ""
-"بر اساس درست یا نادرست‌بودن مقدار بولی داده‌شده، تبدیل متناظر را "
+"بسته به درست یا نادرست بودن مقدار بولی ورودی، تبدیل مربوط به آن حالت را "
 "برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
@@ -22475,8 +22538,8 @@ msgid ""
 "Returns an associated unsigned integer scalar if the provided boolean value "
 "is true or false."
 msgstr ""
-"بر اساس درست یا نادرست‌بودن مقدار بولی داده‌شده، اسکالر صحیحِ بدون علامت "
-"متناظر را برمی‌گرداند."
+"بسته به درست یا نادرست بودن مقدار بولی ورودی، اسکالر صحیح بدون علامت مربوط "
+"به آن حالت را برمی‌گرداند."
 
 #: modules/visual_shader/editor/visual_shader_editor_plugin.cpp
 msgid "Boolean parameter."
@@ -23382,8 +23445,8 @@ msgid ""
 "No VoxelGI data set, so this node is disabled. Bake static objects to enable"
 " GI."
 msgstr ""
-"هیچ دادهٔ VoxelGI تنظیم نشده است، بنابراین این گره غیرفعال است. برای "
-"فعال‌کردن روشنایی سراسری، اشیای ایستا را پیش‌محاسبه کنید."
+"این گره دادهٔ VoxelGI ندارد و غیرفعال است. برای فعال کردن روشنایی سراسری، "
+"اشیای ایستا را بیک کنید."
 
 #: scene/3d/world_environment.cpp
 msgid ""
@@ -23462,7 +23525,7 @@ msgstr "تعیین رنگ با اجرای یک عبارت."
 
 #: scene/gui/color_picker.cpp
 msgid "Load existing color palette."
-msgstr "یک پالت رنگ موجود را بارگذاری کنید."
+msgstr "پالت رنگی را که از قبل دارید بارگذاری کنید."
 
 #: scene/gui/label.cpp
 msgid ""
@@ -32381,7 +32444,7 @@ msgid "Can't load global class %s"
 msgstr "بارگیری کلاس سراسری %s ممکن نیست"
 
 msgid "Can't load global class %s, cyclic reference?"
-msgstr "بارگیری کلاس سراسری %s ممکن نیست؛ آیا ارجاع چرخه‌ای وجود دارد؟"
+msgstr "کلاس سراسری %s بارگذاری نشد؛ ممکن است ارجاع چرخه‌ای وجود داشته باشد."
 
 msgid "Identifier not found: %s"
 msgstr "شناسه پیدا نشد: %s"
