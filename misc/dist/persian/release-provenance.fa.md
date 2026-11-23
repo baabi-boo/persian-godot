@@ -15,11 +15,19 @@
 
 <!-- PERSIAN_DOWNLOADS_START -->
 
-**نسخهٔ تازه هنوز منتشر نشده است.**
-[انتشار قبلیِ تأییدشدهٔ ویندوز و لینوکس](https://github.com/baabi-boo/godot/releases/tag/persian-4.8-beta-5f55ecc5120f)
-از کد `5f55ecc5120f7252509f296ed2acbf9d5fa4392a` ساخته شده و اصلاحات بازبینی
-تازه را ندارد. ساخت‌های تازهٔ ویندوز و لینوکس و بستهٔ universal مک در انتظار
-پایان ساخت و آزمون هستند؛ **هنوز بستهٔ تأییدشده‌ای برای macOS منتشر نشده است**.
+بسته‌های این انتشار آمادهٔ دانلود هستند. فایل مناسب سیستم‌عاملتان و فایل
+هم‌نام با پسوند `.sha256` را از همین انتشار بگیرید.
+
+| سیستم‌عامل | دانلود | بررسی فایل |
+| --- | --- | --- |
+| ویندوز، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-windows-x86_64.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-windows-x86_64.zip.sha256) |
+| لینوکس، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-linux-x86_64.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-linux-x86_64.zip.sha256) |
+| macOS، Intel و Apple Silicon | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-macos-universal.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-macos-universal.zip.sha256) |
+
+[صفحهٔ انتشار](https://github.com/baabi-boo/godot/releases/tag/persian-4.8-beta-d70466715fae) · [کد منبع این بسته‌ها](https://github.com/baabi-boo/godot/commit/d70466715fae73861c8a1efe6ec50ff89a57af7c)
+
+شناسهٔ کد منبع: `d70466715fae73861c8a1efe6ec50ff89a57af7c`. هر سه بسته از همین کد ساخته شده‌اند.
+مقدار `source_commit` در فایل `build-info.json` داخل بسته هم همین شناسه است.
 
 <!-- PERSIAN_DOWNLOADS_END -->
 

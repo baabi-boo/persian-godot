@@ -21,21 +21,19 @@
 
 <!-- PERSIAN_DOWNLOADS_START -->
 
-**بسته‌های نسخهٔ تازه هنوز منتشر نشده‌اند.** لینک‌های زیر مربوط به **ساخت قبلیِ
-تأییدشده** هستند و تغییرات بازبینی تازه را ندارند:
+بسته‌های این انتشار آمادهٔ دانلود هستند. فایل مناسب سیستم‌عاملتان و فایل
+هم‌نام با پسوند `.sha256` را از همین انتشار بگیرید.
 
-| سیستم‌عامل | دانلود ساخت قبلی |
-| --- | --- |
-| ویندوز، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-5f55ecc5120f/godot-persian-4.8-beta-windows-x86_64.zip) |
-| لینوکس، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-5f55ecc5120f/godot-persian-4.8-beta-linux-x86_64.zip) |
+| سیستم‌عامل | دانلود | بررسی فایل |
+| --- | --- | --- |
+| ویندوز، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-windows-x86_64.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-windows-x86_64.zip.sha256) |
+| لینوکس، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-linux-x86_64.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-linux-x86_64.zip.sha256) |
+| macOS، Intel و Apple Silicon | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-macos-universal.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-macos-universal.zip.sha256) |
 
-فایل‌های `.sha256` و جزئیات این ساخت در
-[صفحهٔ انتشار قبلی](https://github.com/baabi-boo/godot/releases/tag/persian-4.8-beta-5f55ecc5120f)
-قرار دارند. شناسهٔ کد منبع آن `5f55ecc5120f7252509f296ed2acbf9d5fa4392a` است.
+[صفحهٔ انتشار](https://github.com/baabi-boo/godot/releases/tag/persian-4.8-beta-d70466715fae) · [کد منبع این بسته‌ها](https://github.com/baabi-boo/godot/commit/d70466715fae73861c8a1efe6ec50ff89a57af7c)
 
-بسته‌های تازهٔ ویندوز و لینوکس پس از پایان ساخت و آزمون منتشر می‌شوند. بستهٔ
-**macOS هنوز آمادهٔ دانلود نیست**؛ انتشار آن به ساخت و آزمون روی مک‌های Intel
-و Apple Silicon وابسته است.
+شناسهٔ کد منبع: `d70466715fae73861c8a1efe6ec50ff89a57af7c`. هر سه بسته از همین کد ساخته شده‌اند.
+مقدار `source_commit` در فایل `build-info.json` داخل بسته هم همین شناسه است.
 
 <!-- PERSIAN_DOWNLOADS_END -->
 
