@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 downloads = importlib.import_module("update_persian_downloads")
 
 COMMIT = "0123456789abcdef0123456789abcdef01234567"
-REPOSITORY = "baabi-boo/godot"
+REPOSITORY = "baabi-boo/persian-godot"
 VERSION = "4.8-beta"
 TAG = f"persian-{VERSION}-{COMMIT[:12]}"
 BASE = f"https://github.com/{REPOSITORY}"

@@ -25,7 +25,7 @@
 <!-- PERSIAN_DOWNLOADS_END -->
 
 همهٔ انتشارها در
-[صفحهٔ گودوت فارسی](https://github.com/baabi-boo/godot/releases) قرار می‌گیرند.
+[صفحهٔ گودوت فارسی](https://github.com/baabi-boo/persian-godot/releases) قرار می‌گیرند.
 فایل ZIP و فایل هم‌نام با پسوند `.sha256` را از **همان انتشار** دانلود کنید.
 
 ## تمرکز این به‌روزرسانی

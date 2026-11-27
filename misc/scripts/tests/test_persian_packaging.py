@@ -112,6 +112,7 @@ class PackagedContentTests(unittest.TestCase):
             manifest = json.loads((target / "build-info.json").read_text(encoding="utf-8"))
             smoke.verify_manifest(target, manifest)
             self.assertEqual(manifest["binary_version"], VERSION)
+            self.assertEqual(manifest["source_repository"], "https://github.com/baabi-boo/persian-godot")
             self.assertFalse((target / "editor_data").exists())
             self.assertEqual(archive.with_suffix(".zip.sha256").read_text().split()[0], packager.file_sha256(archive))
             if sys.platform != "win32":

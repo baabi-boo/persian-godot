@@ -21,24 +21,20 @@
 
 <!-- PERSIAN_DOWNLOADS_START -->
 
-بسته‌های این انتشار آمادهٔ دانلود هستند. فایل مناسب سیستم‌عاملتان و فایل
-هم‌نام با پسوند `.sha256` را از همین انتشار بگیرید.
+در این مخزن هنوز بستهٔ آمادهٔ دانلود منتشر نشده است. پس از کامل‌شدن ساخت و
+آزمون نسخه‌های ویندوز، لینوکس و macOS، لینک ZIP و فایل `.sha256` هر سه بسته
+به‌طور خودکار اینجا قرار می‌گیرد.
 
-| سیستم‌عامل | دانلود | بررسی فایل |
-| --- | --- | --- |
-| ویندوز، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-windows-x86_64.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-windows-x86_64.zip.sha256) |
-| لینوکس، `x86_64` | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-linux-x86_64.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-linux-x86_64.zip.sha256) |
-| macOS، Intel و Apple Silicon | [دانلود ZIP](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-macos-universal.zip) | [SHA-256](https://github.com/baabi-boo/godot/releases/download/persian-4.8-beta-d70466715fae/godot-persian-4.8-beta-macos-universal.zip.sha256) |
+[پیگیری ساخت تازه](https://github.com/baabi-boo/persian-godot/actions/workflows/persian_builds.yml) ·
+[صفحهٔ انتشارها](https://github.com/baabi-boo/persian-godot/releases)
 
-[صفحهٔ انتشار](https://github.com/baabi-boo/godot/releases/tag/persian-4.8-beta-d70466715fae) · [کد منبع این بسته‌ها](https://github.com/baabi-boo/godot/commit/d70466715fae73861c8a1efe6ec50ff89a57af7c)
-
-شناسهٔ کد منبع: `d70466715fae73861c8a1efe6ec50ff89a57af7c`. هر سه بسته از همین کد ساخته شده‌اند.
-مقدار `source_commit` در فایل `build-info.json` داخل بسته هم همین شناسه است.
+لینک‌های انتشار مخزن قبلی دیگر معتبر نیستند. برای دریافت نسخهٔ فارسی، منتظر
+انتشار موفق بسته‌های همین مخزن بمانید.
 
 <!-- PERSIAN_DOWNLOADS_END -->
 
 همهٔ انتشارها را می‌توانید در
-[صفحهٔ انتشارهای گودوت فارسی](https://github.com/baabi-boo/godot/releases) ببینید.
+[صفحهٔ انتشارهای گودوت فارسی](https://github.com/baabi-boo/persian-godot/releases) ببینید.
 فایل ZIP و فایل هم‌نام آن با پسوند `.sha256` را همیشه از **همان انتشار** بگیرید.
 
 ## شروع کار
@@ -113,10 +109,10 @@
 
 شناسهٔ کد منبع هر بسته در فیلد `source_commit` فایل `build-info.json` آمده است.
 برای مقایسه با کد فعلی،
-[آخرین تغییرات شاخهٔ `master`](https://github.com/baabi-boo/godot/commits/master/)
+[آخرین تغییرات شاخهٔ `master`](https://github.com/baabi-boo/persian-godot/commits/master/)
 را ببینید. ممکن است بستهٔ منتشرشده از آخرین کد منبع قدیمی‌تر باشد.
 نتیجهٔ ساخت و آزمون‌ها در
-[گردش‌کار انتشار فارسی](https://github.com/baabi-boo/godot/actions/workflows/persian_builds.yml)
+[گردش‌کار انتشار فارسی](https://github.com/baabi-boo/persian-godot/actions/workflows/persian_builds.yml)
 و گزارش ترجمه‌ها در
 [گزارش اعتبارسنجی](misc/dist/persian/validation-report.json) قرار می‌گیرد.
 این بررسی‌ها جای دیدن و آزمودن همهٔ پنجره‌ها و حالت‌های رابط را نمی‌گیرند.

@@ -193,7 +193,7 @@ def package(platform, bin_dir, output_dir, require_clean=False):
         "source_commit": commit,
         "source_modified": dirty,
         "binary_version": binary_version,
-        "source_repository": "https://github.com/baabi-boo/godot",
+        "source_repository": "https://github.com/baabi-boo/persian-godot",
         "executable": filename,
         "default_locale": "fa",
         "portable_profile": "_sc_",

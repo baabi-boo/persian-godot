@@ -2,8 +2,8 @@ name: ساخت و انتشار گودوت فارسی
 
 on:
   push:
-    # Review builds publish workflow artifacts; only master can publish a release.
-    branches: [master, codex/persian-ui-completion, codex/persian-natural-language]
+    # Automatic releases follow master; review branches can be built manually.
+    branches: [master]
     paths:
       - .github/workflows/persian_builds.yml
       - editor/translations/**/fa.po
@@ -301,7 +301,7 @@ jobs:
   release:
     name: انتشار نسخهٔ قابل دریافت
     needs: [validate, validate-reference, build, build-macos, verify-macos-intel]
-    if: github.repository == 'baabi-boo/godot' && github.ref == 'refs/heads/master'
+    if: github.repository == 'baabi-boo/persian-godot' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

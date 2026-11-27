@@ -11,7 +11,7 @@
 <!-- PERSIAN_DOWNLOADS_START -->
 
 فایل ZIP و فایل هم‌نام با پسوند `.sha256` را از یک انتشار در
-[صفحهٔ دانلود گودوت فارسی](https://github.com/baabi-boo/godot/releases) بگیرید.
+[صفحهٔ دانلود گودوت فارسی](https://github.com/baabi-boo/persian-godot/releases) بگیرید.
 برای ویندوز و لینوکس، بستهٔ `x86_64` را انتخاب کنید. بستهٔ `macos-universal`
 برای هر دو نوع مک Intel و Apple Silicon است.
 
@@ -20,7 +20,7 @@
 
 <!-- PERSIAN_DOWNLOADS_END -->
 
-1. در [صفحهٔ انتشارها](https://github.com/baabi-boo/godot/releases)، انتشار موردنظر
+1. در [صفحهٔ انتشارها](https://github.com/baabi-boo/persian-godot/releases)، انتشار موردنظر
    را باز کنید. از بخش **Assets**، فایل ZIP مناسب و فایل هم‌نام آن با پسوند
    `.sha256` را بگیرید.
 2. با روش بخش «بررسی فایل دانلودشده»، جمع کنترلی ZIP را بررسی کنید.

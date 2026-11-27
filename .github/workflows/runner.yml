@@ -1,5 +1,10 @@
 name: 🔗 GHA
-on: [push, pull_request, merge_group, workflow_dispatch]
+on:
+  push:
+    branches: [master]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}|${{ github.ref_name }}
@@ -9,7 +14,11 @@ jobs:
   # First stage: Only static checks, fast and prevent expensive builds from running.
 
   static-checks:
-    if: ${{ !vars.DISABLE_GODOT_CI || github.run_attempt > 1 || github.event_name == 'workflow_dispatch' }}
+    # Persian master pushes use persian_builds.yml. Keep the full upstream matrix
+    # for pull requests, merge groups, manual dispatches, and explicit reruns.
+    if: >-
+      ${{ (github.repository != 'baabi-boo/persian-godot' || github.event_name != 'push' || github.run_attempt > 1) &&
+          (!vars.DISABLE_GODOT_CI || github.run_attempt > 1 || github.event_name == 'workflow_dispatch') }}
     name: 📊 Static checks
     uses: ./.github/workflows/static_checks.yml
 
