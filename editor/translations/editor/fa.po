@@ -34232,3 +34232,7 @@ msgstr "متقاطع"
 msgctxt "Face culling"
 msgid "Back"
 msgstr "پشت"
+
+#: editor/docks/scene_tree_dock.cpp:1405 editor/docks/scene_tree_dock.cpp:2787
+msgid "Toggle Load as Placeholder"
+msgstr "فعال یا غیرفعال کردن بارگذاری به‌عنوان جای‌نگهدار"

@@ -111,11 +111,20 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install polib==1.2.0
-      - run: python misc/scripts/validate_persian_localization.py --require-docs
+      - run: python misc/scripts/validate_persian_localization.py --require-docs --report "$RUNNER_TEMP/persian-validation.json"
+      - name: ذخیرهٔ گزارش اعتبارسنجی ترجمه‌ها
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: localization-validation-report
+          path: ${{ runner.temp }}/persian-validation.json
+          if-no-files-found: ignore
+          retention-days: 30
 
   build:
     name: ساخت ${{ matrix.platform }}
-    # Compile independently of validation runner queues; publication requires every gate.
+    # Do not spend native build time on a catalog that cannot be released.
+    needs: [validate, validate-reference]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     strategy:
@@ -207,6 +216,7 @@ jobs:
 
   build-macos:
     name: ساخت macOS برای Intel و Apple Silicon
+    needs: [validate, validate-reference]
     runs-on: macos-26
     timeout-minutes: 180
     defaults:
